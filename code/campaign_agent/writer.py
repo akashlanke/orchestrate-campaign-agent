@@ -1,0 +1,423 @@
+"""Plan writer.
+
+Deterministic parts (allocations, decision metrics, evidence citations, test
+cost arithmetic) are rendered straight from the solver and the records. The
+LLM writes the parts that need judgement and language: creative
+recommendations, completed-test findings, proposed test designs and the
+rationale. Its draft is then checked by ``verify_llm_sections`` so that only
+known IDs, arms and comparison IDs survive, and all numbers that can be
+computed are overwritten with the computed values.
+"""
+
+from __future__ import annotations
+
+import math
+from datetime import date
+from typing import Any
+
+from .data import Request
+from .llm import GeminiClient, LLMError
+from .metrics import CONFIRMED, PENDING, Candidate
+from .planner import Plan, efficiency, net_value
+from .spec import PlanSpec
+from .tools import Toolbox, compact
+
+
+# ----------------------------------------------------------------- helpers
+def _num(x: float | None, nd: int = 2) -> float | int | None:
+    if x is None:
+        return None
+    r = round(float(x), nd)
+    return int(r) if r.is_integer() else r
+
+
+def _usd(x: float) -> str:
+    return f"${_num(x)}" if not float(x).is_integer() else f"${int(x):,}"
+
+
+def _day(iso: str | None) -> str:
+    if not iso:
+        return "a later date"
+    d = date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}"
+
+
+def _region(scope: dict[str, Any]) -> str:
+    r = scope.get("region") or scope.get("country") or scope["scope_id"]
+    if r in {"Northeast", "West Coast", "Midwest", "Twin Cities", "South", "Southeast"}:
+        return f"the {r}"
+    return r
+
+
+def _humanize(metric: str) -> str:
+    s = metric.replace("_", " ")
+    return s[:1].upper() + s[1:]
+
+
+def _primary_name(req: Request) -> tuple[str, str]:
+    if req.objective == "net_value":
+        return "net_value", "USD"
+    if req.objective == "max_confirmed_outcomes":
+        return "max_confirmed_outcomes", "count"
+    return "cost_per_outcome", "USD"
+
+
+def _goal_phrase(req: Request) -> str:
+    event = req.success_event.replace("_", " ")
+    if req.objective == "net_value":
+        return f"Higher net value from {event}"
+    if req.objective == "max_confirmed_outcomes":
+        return f"More confirmed {event} outcomes"
+    return f"Lower cost per {event}"
+
+
+# ------------------------------------------------------- deterministic parts
+def allocations_json(plan: Plan) -> list[dict[str, Any]]:
+    return [{"ad_variant_id": a.candidate.ad_id, "scope": {"scope_id": a.candidate.scope_id},
+             "allocation_usd": _num(a.amount_usd)} for a in plan.allocations]
+
+
+def metric_entry(req: Request, c: Candidate, spec: PlanSpec) -> dict[str, Any]:
+    name, unit = _primary_name(req)
+    if c.outcome.status != CONFIRMED:
+        pval, pstatus = None, c.outcome.status
+    elif req.objective == "net_value":
+        nv = net_value(req, c, spec)
+        pval, pstatus = (_num(nv), CONFIRMED) if nv is not None else (None, "unavailable")
+    elif req.objective == "max_confirmed_outcomes":
+        pval, pstatus = c.outcome.count, CONFIRMED
+    else:
+        cpo = c.cost_per_outcome
+        pval, pstatus = (_num(cpo), CONFIRMED) if cpo is not None else (None, "unavailable")
+    s = c.secondary
+    return {
+        "ad_variant_id": c.ad_id,
+        "scope": {"scope_id": c.scope_id},
+        "spend_usd": _num(c.spend_usd),
+        "qualifying_outcomes": c.outcome.count if c.outcome.status == CONFIRMED else None,
+        "primary": {"name": name, "unit": unit, "value": pval, "status": pstatus},
+        "secondary": {"name": req.secondary_metric, "unit": "percent",
+                      "value": _num(s.rate_pct) if s.status == CONFIRMED else None,
+                      "status": s.status, "limit": req.secondary_limit_pct,
+                      "operator": req.secondary_operator,
+                      "meets_limit": s.meets_limit if s.status == CONFIRMED else None},
+    }
+
+
+def decision_metrics_json(req: Request, cands: list[Candidate], plan: Plan, spec: PlanSpec) -> list[dict[str, Any]]:
+    funded = {(a.candidate.ad_id, a.candidate.scope_id) for a in plan.allocations}
+    rows = [c for c in cands if c.eligible or (c.ad_id, c.scope_id) in funded]
+    rows.sort(key=lambda c: ((c.ad_id, c.scope_id) not in funded, c.scope_id,
+                             -(efficiency(req, c, spec) or -1)))
+    return [metric_entry(req, c, spec) for c in rows]
+
+
+def _secondary_detail(req: Request, c: Candidate) -> str:
+    rep = c.secondary.report
+    name = _humanize(req.secondary_metric)
+    if c.secondary.status == PENDING:
+        return f"{name} is pending. Expected {_day(rep and rep.get('settles_on'))}."
+    if c.secondary.status == CONFIRMED:
+        return f"{name} was {c.secondary.numerator} of {c.secondary.denominator} over {rep['window_days']} days."
+    return f"{name} has no usable value at the cutoff."
+
+
+def evidence_refs(req: Request, cands: list[Candidate], plan: Plan, spec: PlanSpec,
+                  extra: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
+    refs: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    def add(sid: str | None, detail: str) -> None:
+        if sid and sid not in seen:
+            seen.add(sid)
+            refs.append({"source_id": sid, "detail": detail})
+
+    add(req.case_id, f"{_goal_phrase(req)}. The budget is {_usd(req.budget_usd)} and the evidence cutoff is "
+                     f"{_day(req.as_of)}. Secondary limit: {req.secondary_metric} {req.secondary_operator} "
+                     f"{req.secondary_limit_pct:g}%.")
+    scopes: dict[str, list[Candidate]] = {}
+    for c in cands:
+        scopes.setdefault(c.scope_id, []).append(c)
+    funded = {(a.candidate.ad_id, a.candidate.scope_id) for a in plan.allocations}
+    for sid, group in scopes.items():
+        scope = group[0].scope
+        if not scope.get("eligible"):
+            continue
+        cap = scope.get("max_spend_usd")
+        add(sid, f"Eligible placement in {_region(scope)}." + (f" Spend cap {_usd(cap)}." if cap is not None else ""))
+        for c in sorted(group, key=lambda c: (-(efficiency(req, c, spec) or -1))):
+            if c.outcome.report:
+                if c.outcome.status == CONFIRMED:
+                    add(c.outcome.report["report_id"], f"{_region(scope)} qualifying outcome report for {c.ad_id}: "
+                                                      f"{c.outcome.count} {req.success_event} on {_usd(c.spend_usd)} spend.")
+                else:
+                    add(c.outcome.report["report_id"], f"{_region(scope)} qualifying outcome for {c.ad_id} is "
+                                                      f"{c.outcome.status}; expected {_day(c.outcome.report.get('settles_on'))}.")
+            if c.secondary.report:
+                add(c.secondary.report["report_id"], f"{c.ad_id} in {_region(scope)}: {_secondary_detail(req, c)}")
+            if c.ad_limit is not None and ((c.ad_id, c.scope_id) in funded or c.ad_limit["max_spend_usd"] == 0):
+                add(c.ad_limit["limit_id"], f"{c.ad_id} in {_region(scope)} is limited to "
+                                            f"{_usd(c.ad_limit['max_spend_usd'])}: {c.ad_limit['reason']}")
+    for a in plan.allocations:
+        c = a.candidate
+        for d in c.deliveries:
+            add(d["delivery_id"], f"{c.ad_id} ran in {_region(c.scope)} on {_day(d['delivery_date'])}. "
+                                  f"{_usd(d['spend_usd'])} spent, {d['impressions']:,} impressions, {d['clicks']:,} clicks.")
+    for sc in spec.shared_caps:
+        add(f"{req.case_id}", f"Shared cap {_usd(sc.cap_usd)} across {', '.join(sc.ad_ids)}")
+    for item in extra or []:
+        add(item.get("source_id"), item.get("detail", ""))
+    return refs
+
+
+# ------------------------------------------------------------ test numbers
+def test_feasibility(req: Request, spec: PlanSpec, plan: Plan) -> dict[str, Any] | None:
+    t = spec.test
+    if t.per_arm_usd is None:
+        return None
+    arms = t.arms or 2
+    cost = arms * t.per_arm_usd + (t.fixed_fee_usd or 0.0)
+    available = plan.unallocated_usd
+    out: dict[str, Any] = {
+        "estimated_cost_usd": _num(cost),
+        "available_for_test_usd": _num(available),
+        "fits_budget": available + 1e-9 >= cost,
+        "per_arm_usd": _num(t.per_arm_usd),
+        "arms": arms,
+    }
+    if t.fixed_fee_usd:
+        out["one_time_fee_usd"] = _num(t.fixed_fee_usd)
+    if not out["fits_budget"]:
+        out["shortfall_usd"] = _num(cost - available)
+        out["affordable_per_arm_usd"] = _num(max(available - (t.fixed_fee_usd or 0.0), 0) / arms)
+    else:
+        out["room_after_test_usd"] = _num(available - cost)
+    if t.result_needed_by:
+        out["result_needed_by"] = t.result_needed_by
+    return out
+
+
+def ab_readouts(req: Request, tb: Toolbox) -> list[dict[str, Any]]:
+    """Per-arm pooled results for completed comparisons (computed, not generated)."""
+    out = []
+    for comp in tb.get_ab_tests():
+        arms: dict[str, dict[str, Any]] = {}
+        for a in comp["arms"]:
+            arm = arms.setdefault(a["arm_id"], {"arm_id": a["arm_id"], "ad_ids": set(), "scope_ids": set(),
+                                                "delivery_ids": [], "spend_usd": 0.0, "outcomes": 0,
+                                                "outcome_pending": False, "sec_num": 0, "sec_den": 0,
+                                                "sec_pending": False, "report_ids": [],
+                                                "changed_element": a["changed_element"],
+                                                "held_fixed": a["held_fixed"],
+                                                "assignment_method": a["assignment_method"]})
+            arm["ad_ids"].add(a["ad_id"])
+            arm["scope_ids"].add(a["scope_id"])
+            arm["delivery_ids"].append(a["delivery_id"])
+            arm["spend_usd"] += a["spend_usd"] or 0
+            o, s = a.get("outcome"), a.get("secondary")
+            if not o or o["count"] is None:
+                arm["outcome_pending"] = True
+            else:
+                arm["outcomes"] += o["count"]
+                arm["report_ids"].append(o["report_id"])
+            if not s or s["numerator"] is None:
+                arm["sec_pending"] = True
+                if s:
+                    arm["report_ids"].append(s["report_id"])
+            else:
+                arm["sec_num"] += s["numerator"]
+                arm["sec_den"] += s["denominator"]
+                arm["report_ids"].append(s["report_id"])
+        rows = []
+        for arm in arms.values():
+            cpo = arm["spend_usd"] / arm["outcomes"] if arm["outcomes"] and not arm["outcome_pending"] else None
+            rate = 100 * arm["sec_num"] / arm["sec_den"] if arm["sec_den"] and not arm["sec_pending"] else None
+            meets = None
+            if rate is not None:
+                meets = rate <= req.secondary_limit_pct + 1e-9 if req.secondary_operator == "<=" \
+                    else rate >= req.secondary_limit_pct - 1e-9
+            rows.append({**{k: v for k, v in arm.items() if k not in ("ad_ids", "scope_ids")},
+                         "ad_ids": sorted(arm["ad_ids"]), "scope_ids": sorted(arm["scope_ids"]),
+                         "spend_usd": _num(arm["spend_usd"]),
+                         "cost_per_outcome": _num(cpo), "secondary_rate_pct": _num(rate),
+                         "meets_secondary_limit": meets})
+        out.append({"comparison_id": comp["comparison_id"], "arms": rows})
+    return out
+
+
+# -------------------------------------------------------------- LLM writer
+WRITER_SYSTEM = """You are a senior performance-marketing strategist writing the client-facing parts of a
+campaign plan. The budget allocation and all metrics were already computed by a verified solver:
+never change them, never invent numbers, and only cite IDs that appear in the evidence.
+Write in plain, confident business English. Be specific and brief.
+
+Produce:
+1. creative_recommendations: what to keep, edit or make. Only when the request asks about creative,
+   a test, a peer idea, or when a creative detail changes the decision. Each item names the ad
+   (ad_variant_id, or null for a brand-new idea), the element (e.g. "video opening", "primary copy",
+   "image", "headline", "CTA"), proposed_change, reference (exact timestamp like 00:03-00:04, image
+   detail, or quoted copy line taken from the creative card or ad copy), reason, and source_id (the ad
+   or video-segment ID behind the reference). Cite timestamps measured from the start of the video.
+   When the request wants a new creative, write a brief: scene, headline/copy, and CTA.
+2. comparisons: for each RELEVANT completed comparison in ab_readouts use status "analyzed", the
+   real comparison_id and arm IDs, varied (what changed), held_fixed, and a finding that reports
+   each arm's primary result (spend, qualifying outcomes, cost per outcome or counts) and secondary
+   result, which arm met the limit, what is pending, and whether the result changes today's plan.
+   Credit a specific element only if the comparison isolates it; if several things changed, say so.
+   When the request asks for a test or more evidence would change the decision, add ONE proposed
+   test: status "proposed", comparison_id null, short arm names, varied, held_fixed (audience,
+   placement, offer, CTA, spend per arm, etc.), and decision_rule naming the primary metric and the
+   secondary limit. Do not invent test costs; they are added by the system.
+3. extra_evidence: source_id + detail for creatives, video segments, comparisons, peer ads or
+   reference deliveries you relied on (one line each, factual).
+4. rationale: 2-4 short sentences explaining how the plan fits the goal, budget and secondary limit.
+   Name the funded ads and the key numbers. Explain blocked options (pending, failed limit,
+   ineligible scope, cap) when they matter to the request. Mention unallocated money when there is
+   any and what would change the plan.
+Return JSON matching the schema."""
+
+WRITER_SCHEMA: dict[str, Any] = {
+    "type": "OBJECT",
+    "properties": {
+        "creative_recommendations": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "ad_variant_id": {"type": "STRING", "nullable": True}, "element": {"type": "STRING"},
+            "proposed_change": {"type": "STRING"}, "reference": {"type": "STRING", "nullable": True},
+            "reason": {"type": "STRING"}, "source_id": {"type": "STRING", "nullable": True}},
+            "required": ["ad_variant_id", "element", "proposed_change", "reason"]}},
+        "comparisons": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "status": {"type": "STRING", "enum": ["analyzed", "proposed"]},
+            "comparison_id": {"type": "STRING", "nullable": True},
+            "arms": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "varied": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "held_fixed": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "finding": {"type": "STRING", "nullable": True},
+            "decision_rule": {"type": "STRING", "nullable": True}},
+            "required": ["status", "arms", "varied", "held_fixed"]}},
+        "extra_evidence": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "source_id": {"type": "STRING"}, "detail": {"type": "STRING"}}, "required": ["source_id", "detail"]}},
+        "rationale": {"type": "STRING"},
+    },
+    "required": ["creative_recommendations", "comparisons", "extra_evidence", "rationale"],
+}
+
+
+def plan_summary(req: Request, plan: Plan, spec: PlanSpec) -> dict[str, Any]:
+    return {
+        "allocations": [{"ad_id": a.candidate.ad_id, "scope_id": a.candidate.scope_id,
+                         "region": a.candidate.scope.get("region"), "amount_usd": a.amount_usd,
+                         "stopped_by": a.binding, "cost_per_outcome": _num(a.candidate.cost_per_outcome),
+                         "net_value_hist": _num(net_value(req, a.candidate, spec))} for a in plan.allocations],
+        "unallocated_usd": plan.unallocated_usd,
+        "blocked_or_excluded": [{"ad_id": k[0], "scope_id": k[1], "reason": v} for k, v in plan.excluded.items()],
+        "scope_room_left_usd": plan.headroom,
+        "fixed_option_results": [{"name": r.option.name, "feasible": r.feasible, "reasons": r.reasons,
+                                  "projected_outcomes": r.projected_outcomes, "net_value": _num(r.net_value),
+                                  "total_usd": r.total_usd} for r in plan.option_results],
+        "spec": {"exclusions": [e.__dict__ for e in spec.exclusions], "min_confirmed_outcomes": spec.min_confirmed_outcomes,
+                 "shared_caps": [s.__dict__ for s in spec.shared_caps], "unit_values": spec.unit_values},
+    }
+
+
+def llm_sections(req: Request, llm: GeminiClient, pack: dict[str, Any], plan: Plan, spec: PlanSpec,
+                 readouts: list[dict[str, Any]], segments: list[dict[str, Any]], test_numbers: dict[str, Any] | None,
+                 peers: list[dict[str, Any]], references: list[dict[str, Any]]) -> dict[str, Any]:
+    payload = {
+        **pack,
+        "solver_plan": plan_summary(req, plan, spec),
+        "ab_readouts": readouts,
+        "video_segments": segments,
+        "test_feasibility": test_numbers,
+        "peer_ads": peers,
+        "reference_deliveries": references,
+        "deliverables": {"creative_recommendation": spec.wants_creative_recommendation,
+                         "proposed_test": spec.wants_proposed_test or spec.test.requested,
+                         "completed_test_readout": spec.wants_completed_test_readout},
+    }
+    return llm.generate_json(purpose="write_plan", system=WRITER_SYSTEM,
+                             prompt="CASE FILE (JSON):\n" + compact(payload), schema=WRITER_SCHEMA)
+
+
+def verify_llm_sections(draft: dict[str, Any], tb: Toolbox, readouts: list[dict[str, Any]],
+                        test_numbers: dict[str, Any] | None) -> tuple[dict[str, Any], list[str]]:
+    """Keep only grounded items; attach computed test numbers."""
+    notes: list[str] = []
+    known_ads = set(tb.ds.ads)
+    known_ids = known_ads | set(tb.ds.deliveries) | {s["segment_report_id"] for s in tb.ds.tables["segments"]} \
+        | {r["report_id"] for r in tb.ds.tables["outcomes"]} | {r["report_id"] for r in tb.ds.tables["secondary"]} \
+        | set(tb.ds.ab_tests) | {r["limit_id"] for r in tb.ds.tables["limits"]} | set(tb.ds.scopes) | {tb.req.case_id}
+    arms_by_comp = {r["comparison_id"]: {a["arm_id"] for a in r["arms"]} for r in readouts}
+
+    recs = []
+    for r in draft.get("creative_recommendations") or []:
+        if r.get("ad_variant_id") and r["ad_variant_id"] not in known_ads:
+            notes.append(f"dropped creative rec for unknown ad {r['ad_variant_id']}")
+            continue
+        if r.get("source_id") and r["source_id"] not in known_ids:
+            notes.append(f"cleared unknown source {r['source_id']}")
+            r["source_id"] = None
+        recs.append({k: v for k, v in r.items() if v is not None or k == "ad_variant_id"})
+
+    comps = []
+    proposed_seen = False
+    for c in draft.get("comparisons") or []:
+        if c["status"] == "analyzed":
+            cid = c.get("comparison_id")
+            if cid not in arms_by_comp:
+                notes.append(f"dropped analyzed comparison with unknown id {cid}")
+                continue
+            c["arms"] = [a for a in c["arms"] if a in arms_by_comp[cid]] or sorted(arms_by_comp[cid])
+            c.pop("decision_rule", None) if not c.get("decision_rule") else None
+        else:
+            c["comparison_id"] = None
+            c.pop("finding", None) if not c.get("finding") else None
+            if test_numbers and not proposed_seen:
+                c.update(test_numbers)
+            proposed_seen = True
+        comps.append({k: v for k, v in c.items() if v is not None or k == "comparison_id"})
+    if test_numbers and not proposed_seen:
+        notes.append("request priced a test but the draft proposed none; added a minimal design")
+        comps.append({"status": "proposed", "comparison_id": None, "arms": ["current creative", "edited creative"],
+                      "varied": [tb.req.question.split("‘")[1].split("’")[0] if "‘" in tb.req.question else "one creative element"],
+                      "held_fixed": ["audience", "placement", "offer", "CTA", "spend per arm"],
+                      "decision_rule": f"Switch if the edit lowers cost per {tb.req.success_event.replace('_', ' ')} and "
+                                       f"{tb.req.secondary_metric} stays {tb.req.secondary_operator} "
+                                       f"{tb.req.secondary_limit_pct:g}% after both arms settle.",
+                      **test_numbers})
+
+    extra = [e for e in draft.get("extra_evidence") or [] if e.get("source_id") in known_ids]
+    if len(extra) != len(draft.get("extra_evidence") or []):
+        notes.append("dropped evidence refs with unknown IDs")
+    return {"creative_recommendations": recs, "comparisons": comps, "extra_evidence": extra,
+            "rationale": (draft.get("rationale") or "").strip()}, notes
+
+
+def fallback_sections(req: Request, plan: Plan, spec: PlanSpec, readouts: list[dict[str, Any]],
+                      test_numbers: dict[str, Any] | None) -> dict[str, Any]:
+    """Template text used when no model is available."""
+    parts = []
+    for a in plan.allocations:
+        c = a.candidate
+        parts.append(f"Fund {c.ad_id} in {_region(c.scope)} with {_usd(a.amount_usd)}"
+                     + (f" at {_usd(_num(c.cost_per_outcome))} per qualifying outcome" if c.cost_per_outcome else "")
+                     + (f", {req.secondary_metric} {_num(c.secondary.rate_pct)}%" if c.secondary.rate_pct is not None else "")
+                     + ".")
+    if not plan.allocations:
+        parts.append("Hold the budget: no eligible placement has settled results that pass the secondary limit.")
+    if plan.unallocated_usd > 0 and plan.allocations:
+        parts.append(f"{_usd(plan.unallocated_usd)} stays unallocated because the remaining options are capped or unsupported.")
+    comps = []
+    for r in readouts:
+        arms = r["arms"]
+        finding = " ".join(
+            f"{a['arm_id']} ({', '.join(a['ad_ids'])}) spent {_usd(a['spend_usd'])} for {a['outcomes']} outcomes"
+            + (f", {req.secondary_metric} {a['secondary_rate_pct']}%" if a['secondary_rate_pct'] is not None else ", secondary pending")
+            + "." for a in arms)
+        comps.append({"status": "analyzed", "comparison_id": r["comparison_id"], "arms": [a["arm_id"] for a in arms],
+                      "varied": [arms[0]["changed_element"][:160]], "held_fixed": [arms[0]["held_fixed"][:160]],
+                      "finding": finding})
+    if test_numbers:
+        comps.append({"status": "proposed", "comparison_id": None, "arms": ["current creative", "edited creative"],
+                      "varied": ["one creative element"], "held_fixed": ["audience", "placement", "offer", "CTA", "spend per arm"],
+                      "decision_rule": f"Switch if the edit lowers cost per outcome and {req.secondary_metric} stays "
+                                       f"{req.secondary_operator} {req.secondary_limit_pct:g}%.", **test_numbers})
+    return {"creative_recommendations": [], "comparisons": comps, "extra_evidence": [], "rationale": " ".join(parts)}

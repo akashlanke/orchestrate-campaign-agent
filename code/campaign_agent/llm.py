@@ -1,0 +1,210 @@
+"""Model client: Gemini over REST, with JSON-schema output, disk caching,
+retries, and a token/cost ledger for the usage report.
+
+Only the standard library is used so the agent runs anywhere Python 3.10+
+runs. Set ``GEMINI_API_KEY`` to enable model calls. Without a key the agent
+falls back to its deterministic paths and records zero model calls.
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import mimetypes
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
+
+# USD per 1M tokens (input, output). Public list prices for the paid tier
+# (Gemini 3.5 Flash: $1.50 / $9.00 as of Dec 2026). Update here if prices change; only used for the cost report.
+PRICES = {
+    "gemini-3.5-flash": (1.50, 9.00),
+    "gemini-3.1-flash-lite": (0.25, 1.50),
+    "gemini-2.5-flash": (0.30, 2.50),
+}
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+@dataclass
+class CallRecord:
+    model: str
+    purpose: str
+    input_tokens: int
+    output_tokens: int
+    cached: bool
+    latency_s: float
+
+
+@dataclass
+class UsageLedger:
+    """Thread-safe record of every model call made during a run."""
+
+    calls: list[CallRecord] = field(default_factory=list)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    def add(self, rec: CallRecord) -> None:
+        with self._lock:
+            self.calls.append(rec)
+
+    def summary(self) -> dict[str, Any]:
+        per_model: dict[str, dict[str, Any]] = {}
+        for c in self.calls:
+            m = per_model.setdefault(c.model, {"calls": 0, "cache_hits": 0, "input_tokens": 0,
+                                               "output_tokens": 0, "by_purpose": {}})
+            m["calls"] += 1
+            m["cache_hits"] += int(c.cached)
+            m["input_tokens"] += c.input_tokens
+            m["output_tokens"] += c.output_tokens
+            p = m["by_purpose"].setdefault(c.purpose, {"calls": 0, "input_tokens": 0, "output_tokens": 0})
+            p["calls"] += 1
+            p["input_tokens"] += c.input_tokens
+            p["output_tokens"] += c.output_tokens
+        for model, m in per_model.items():
+            pin, pout = PRICES.get(model, (0.0, 0.0))
+            m["est_cost_usd"] = round(m["input_tokens"] / 1e6 * pin + m["output_tokens"] / 1e6 * pout, 4)
+        return per_model
+
+
+def _media_part(path: Path) -> dict[str, Any]:
+    mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    return {"inline_data": {"mime_type": mime, "data": data}}
+
+
+class GeminiClient:
+    """Minimal structured-output client for the Gemini generateContent API."""
+
+    def __init__(
+        self,
+        model: str = "gemini-3.5-flash",
+        *,
+        api_key: str | None = None,
+        cache_dir: Path | str | None = None,
+        ledger: UsageLedger | None = None,
+        timeout_s: float = 120.0,
+        max_retries: int = 5,
+        thinking_budget: int | None = None,
+    ):
+        self.model = model
+        self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        self.cache_dir = Path(cache_dir) if cache_dir else None
+        if self.cache_dir:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.ledger = ledger or UsageLedger()
+        self.timeout_s = timeout_s
+        self.max_retries = max_retries
+        self.thinking_budget = thinking_budget
+
+    @property
+    def available(self) -> bool:
+        return bool(self.api_key)
+
+    # ------------------------------------------------------------------
+    def generate_json(
+        self,
+        *,
+        purpose: str,
+        system: str,
+        prompt: str,
+        schema: dict[str, Any] | None = None,
+        media: list[Path] | None = None,
+        temperature: float = 0.0,
+        model: str | None = None,
+    ) -> dict[str, Any]:
+        """Return the model's JSON answer. Results are cached by content hash."""
+        model = model or self.model
+        media = media or []
+        key = self._cache_key(model, system, prompt, schema, media, temperature)
+        cached = self._cache_get(key)
+        if cached is not None:
+            self.ledger.add(CallRecord(model, purpose, cached["usage"]["input_tokens"],
+                                       cached["usage"]["output_tokens"], True, 0.0))
+            return cached["json"]
+        if not self.available:
+            raise LLMError("GEMINI_API_KEY is not set")
+
+        parts: list[dict[str, Any]] = [_media_part(p) for p in media]
+        parts.append({"text": prompt})
+        gen_cfg: dict[str, Any] = {"temperature": temperature, "responseMimeType": "application/json"}
+        if schema:
+            gen_cfg["responseSchema"] = schema
+        if self.thinking_budget is not None:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": self.thinking_budget}
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": parts}],
+            "generationConfig": gen_cfg,
+        }
+        start = time.time()
+        resp = self._post(model, body)
+        latency = time.time() - start
+        text = "".join(
+            p.get("text", "") for p in resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        )
+        usage = resp.get("usageMetadata", {})
+        in_tok = int(usage.get("promptTokenCount", 0))
+        out_tok = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise LLMError(f"model returned invalid JSON for {purpose}: {text[:200]}") from exc
+        self.ledger.add(CallRecord(model, purpose, in_tok, out_tok, False, latency))
+        self._cache_put(key, {"json": parsed, "usage": {"input_tokens": in_tok, "output_tokens": out_tok},
+                              "model": model, "purpose": purpose})
+        return parsed
+
+    # ------------------------------------------------------------------
+    def _post(self, model: str, body: dict[str, Any]) -> dict[str, Any]:
+        url = f"{API_ROOT}/{model}:generateContent"
+        data = json.dumps(body).encode("utf-8")
+        delay = 2.0
+        last: Exception | None = None
+        for _ in range(self.max_retries):
+            req = urllib.request.Request(url, data=data, method="POST", headers={
+                "Content-Type": "application/json", "x-goog-api-key": self.api_key or "",
+            })
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                last = exc
+                detail = exc.read().decode("utf-8", "replace")[:300]
+                if exc.code not in (429, 500, 502, 503, 504):
+                    raise LLMError(f"Gemini HTTP {exc.code}: {detail}") from exc
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last = exc
+            time.sleep(delay)
+            delay = min(delay * 2, 30)
+        raise LLMError(f"Gemini request failed after retries: {last}")
+
+    def _cache_key(self, model, system, prompt, schema, media, temperature) -> str:
+        h = hashlib.sha256()
+        for chunk in (model, system, prompt, json.dumps(schema, sort_keys=True), str(temperature)):
+            h.update(chunk.encode("utf-8"))
+            h.update(b"\x00")
+        for p in media:
+            h.update(hashlib.sha256(p.read_bytes()).digest())
+        return h.hexdigest()[:32]
+
+    def _cache_get(self, key: str) -> dict[str, Any] | None:
+        if not self.cache_dir:
+            return None
+        path = self.cache_dir / f"{key}.json"
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+        return None
+
+    def _cache_put(self, key: str, value: dict[str, Any]) -> None:
+        if self.cache_dir:
+            (self.cache_dir / f"{key}.json").write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
