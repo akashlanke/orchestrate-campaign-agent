@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import tempfile
 import threading
 from pathlib import Path
 from typing import Any
@@ -60,6 +62,14 @@ CARD_SCHEMA: dict[str, Any] = {
 }
 
 
+WINDOW_PROMPT = """This clip is the portion of a longer ad video that actually played in one placement:
+original-video time {start} to {end}. Describe only what is in this clip.
+Return JSON with: summary, opening (first frame / first second), people (framing: forward-facing,
+side profile, close-up, selfie), setting, product_details (is the product visible? how?),
+on_screen_text (exact captions with times converted to ORIGINAL-video time by adding {offset_s} s),
+scenes (start/end in ORIGINAL-video time), cta_moments, notable_details."""
+
+
 class CreativeInspector:
     """Builds and caches creative cards for ads."""
 
@@ -96,6 +106,38 @@ class CreativeInspector:
                 self._failed.add(key)
             return None
         card["media_kind"] = kind
+        with self._lock:
+            self.cards[key] = card
+        return card
+
+    def window_card(self, path: Path, start_ms: int, end_ms: int) -> dict[str, Any] | None:
+        """VLM card for the portion of a video that played in a delivery (cached)."""
+        key = f"{path.relative_to(self.ds.root).as_posix()}#{self._hash(path)}@{start_ms}-{end_ms}"
+        with self._lock:
+            if key in self.cards:
+                return self.cards[key]
+            if key in self._failed:
+                return None
+        if not self.llm or not self.llm.available:
+            return None
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp) / "clip.mp4"
+            cmd = ["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{start_ms / 1000:.3f}", "-i", str(path),
+                   "-t", f"{(end_ms - start_ms) / 1000:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                   "-crf", "28", "-c:a", "aac", "-b:a", "64k", str(clip)]
+            try:
+                subprocess.run(cmd, check=True, timeout=120)
+                fmt = lambda ms: f"{int(ms // 60000):02d}:{(ms % 60000) / 1000:04.1f}"
+                card = self.llm.generate_json(
+                    purpose="creative_window_inspection", system=VLM_SYSTEM,
+                    prompt=WINDOW_PROMPT.format(start=fmt(start_ms), end=fmt(end_ms), offset_s=start_ms / 1000),
+                    schema=CARD_SCHEMA, media=[clip])
+            except (subprocess.SubprocessError, OSError, LLMError):
+                with self._lock:
+                    self._failed.add(key)
+                return None
+        card["media_kind"] = "video_window"
+        card["window_ms"] = [start_ms, end_ms]
         with self._lock:
             self.cards[key] = card
         return card

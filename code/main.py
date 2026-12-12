@@ -37,6 +37,8 @@ def parse_args() -> argparse.Namespace:
                    help="comma-separated fallback chain for interpretation and writing")
     p.add_argument("--vlm-model", default="gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite",
                    help="comma-separated fallback chain for creative inspection")
+    p.add_argument("--writer-model", default=None,
+                   help="comma-separated chain for the plan writer (default: start on a second free model)")
     p.add_argument("--no-warm", action="store_true", help="inspect creatives lazily instead of up front")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--cases", nargs="*", help="only run these case_ids")
@@ -54,6 +56,8 @@ def main() -> int:
 
     ledger = UsageLedger()
     llm = None if args.offline else GeminiClient(args.model.split(","), cache_dir=Path(args.cache) / "llm", ledger=ledger)
+    if llm is not None and args.writer_model:
+        llm.writer_chain = args.writer_model.split(",")
     if llm is not None and not llm.available:
         print("GEMINI_API_KEY not set: running deterministic fallback only", file=sys.stderr)
         llm = None

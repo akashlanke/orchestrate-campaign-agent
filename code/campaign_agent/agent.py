@@ -67,7 +67,7 @@ class CampaignAgent:
             try:
                 draft = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers, peers, references)
                 trace.log("llm", "write_plan", {"model": self.llm.model}, compact(draft)[:3000])
-                sections, write_notes = verify_llm_sections(draft, tb, readouts, test_numbers)
+                sections, write_notes = verify_llm_sections(draft, tb, readouts, test_numbers, plan)
             except LLMError as exc:
                 write_notes.append(f"writer failed: {exc}")
         if sections is None:

@@ -12,6 +12,7 @@ computed are overwritten with the computed values.
 from __future__ import annotations
 
 import math
+import re
 from datetime import date
 from typing import Any
 
@@ -293,7 +294,9 @@ Produce:
    video-segment ID behind the reference). When suggesting a new opening, use
    video_segment_insights: move the strongest_cta_segment to the front, cite its window exactly as
    given and its segment_report_id, and compare its CTA clicks per 100 starts with the opening's.
-   Describe what is on screen in that window using the creative card's scenes and on-screen text. For a new creative, write a usable brief: scene, headline or
+   Describe what is on screen in that window using the creative card's scenes and on-screen text.
+   When an ad has played_windows, cite what viewers actually saw in that window (clip_card) and give
+   the window bounds. For a new creative, write a usable brief: scene, headline or
    copy, and CTA.
 2. comparisons. For each completed comparison in ab_readouts that bears on the request: status
    "analyzed", the real comparison_id and arm IDs, varied (what actually changed, read from the arm
@@ -324,6 +327,10 @@ creative recommendation: {"ad_variant_id":"ad_13","element":"video opening","ref
 "reason":"The phone shot gives viewers a clear next step; test it up front on completed orders.",
 "source_id":"video-segment_02"}
 Return JSON matching the schema."""
+
+# The writer starts on a different model than the interpreter so the two
+# per-minute free-tier quotas are used in parallel.
+WRITER_CHAIN = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"]
 
 WRITER_SCHEMA: dict[str, Any] = {
     "type": "OBJECT",
@@ -384,11 +391,77 @@ def llm_sections(req: Request, llm: GeminiClient, pack: dict[str, Any], plan: Pl
                          "completed_test_readout": spec.wants_completed_test_readout},
     }
     return llm.generate_json(purpose="write_plan", system=WRITER_SYSTEM,
-                             prompt="CASE FILE (JSON):\n" + compact(payload), schema=WRITER_SCHEMA)
+                             prompt="CASE FILE (JSON):\n" + compact(payload), schema=WRITER_SCHEMA,
+                             chain=WRITER_CHAIN if llm.writer_chain is None else llm.writer_chain)
+
+
+FUND_VERBS = re.compile(r"\b(allocat\w*|fund\w*|book\w*|use|put|send|spend|commit\w*|shift|move|reserve)\b", re.I)
+
+
+def decision_sentence(req: Request, plan: Plan) -> str:
+    """Deterministic lead sentence stating the solver's decision."""
+    if not plan.allocations:
+        return f"Hold the {_usd(req.budget_usd)}: no eligible placement is supported by settled evidence today."
+    parts = [f"{a.candidate.ad_id} in {_region(a.candidate.scope)} ({_usd(a.amount_usd)})" for a in plan.allocations]
+    lead = "Fund " + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0])
+    if plan.unallocated_usd > 0:
+        lead += f", leaving {_usd(plan.unallocated_usd)} unallocated"
+    return lead + "."
+
+
+def computed_rationale(req: Request, plan: Plan) -> str:
+    """Rationale built only from solver facts."""
+    out = [decision_sentence(req, plan)]
+    sec = req.secondary_metric.replace("_", " ")
+    for a in plan.allocations[:2]:
+        c = a.candidate
+        bits = []
+        if req.objective == "net_value" and c.outcome.count is not None:
+            bits.append(f"{c.outcome.count} qualifying outcomes on {_usd(c.spend_usd)}")
+        elif c.cost_per_outcome is not None:
+            bits.append(f"{_usd(_num(c.cost_per_outcome))} per qualifying outcome")
+        if c.secondary.rate_pct is not None:
+            bits.append(f"{sec} {_num(c.secondary.rate_pct)}% against the {req.secondary_limit_pct:g}% limit")
+        if bits:
+            out.append(f"{c.ad_id} delivered {' with '.join(bits)}; the {a.binding.replace('_', ' ')} sets its amount.")
+    funded = {(a.candidate.ad_id, a.candidate.scope_id) for a in plan.allocations}
+    blocked = [(k, v) for k, v in plan.excluded.items() if k not in funded and "not eligible" not in v]
+    if blocked:
+        (ad, sid), why = blocked[0]
+        out.append(f"{ad} in {sid} is not funded: {why}.")
+    return " ".join(out)
+
+
+def reconcile_rationale(req: Request, plan: Plan, text: str) -> tuple[str, list[str]]:
+    """Keep LLM sentences that agree with the plan; always lead with the solver's decision."""
+    funded = {a.candidate.ad_id for a in plan.allocations}
+    notes = []
+    kept = []
+    for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
+        ads = set(re.findall(r"\bad_\d+\b", sent, re.I))
+        ads = {a.lower() for a in ads}
+        wrong = ads - funded
+        if wrong and FUND_VERBS.search(sent) and not re.search(r"\b(not|no|blocked|cannot|can't|fails?|miss|pending|"
+                                                               r"instead|rather|zero|ineligible|excluded|hold)\b",
+                                                               sent, re.I):
+            notes.append(f"dropped rationale sentence contradicting the plan: {sent[:80]}")
+            continue
+        if not plan.allocations and FUND_VERBS.search(sent) and re.search(r"\$\d", sent) and \
+                not re.search(r"\b(not|no|hold|cannot|unallocated|later|once|if|would)\b", sent, re.I):
+            notes.append(f"dropped rationale sentence implying spend: {sent[:80]}")
+            continue
+        kept.append(sent)
+    if notes:  # the draft contradicted the solver: fall back to the computed explanation
+        return computed_rationale(req, plan), notes
+    body = " ".join(kept[:3]).strip()
+    lead = decision_sentence(req, plan)
+    if body and all(a in body for a in funded) and plan.allocations:
+        return body, notes
+    return (lead + (" " + body if body else "")).strip(), notes
 
 
 def verify_llm_sections(draft: dict[str, Any], tb: Toolbox, readouts: list[dict[str, Any]],
-                        test_numbers: dict[str, Any] | None) -> tuple[dict[str, Any], list[str]]:
+                        test_numbers: dict[str, Any] | None, plan: Plan | None = None) -> tuple[dict[str, Any], list[str]]:
     """Keep only grounded items; attach computed test numbers."""
     notes: list[str] = []
     known_ads = set(tb.ds.ads)
@@ -437,8 +510,12 @@ def verify_llm_sections(draft: dict[str, Any], tb: Toolbox, readouts: list[dict[
     extra = [e for e in draft.get("extra_evidence") or [] if e.get("source_id") in known_ids]
     if len(extra) != len(draft.get("extra_evidence") or []):
         notes.append("dropped evidence refs with unknown IDs")
+    rationale = (draft.get("rationale") or "").strip()
+    if plan is not None:
+        rationale, rnotes = reconcile_rationale(tb.req, plan, rationale)
+        notes += rnotes
     return {"creative_recommendations": recs, "comparisons": comps, "extra_evidence": extra,
-            "rationale": (draft.get("rationale") or "").strip()}, notes
+            "rationale": rationale}, notes
 
 
 def fallback_sections(req: Request, plan: Plan, spec: PlanSpec, readouts: list[dict[str, Any]],

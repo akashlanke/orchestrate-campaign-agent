@@ -123,7 +123,9 @@ specification. A deterministic solver will compute metrics and dollar amounts fr
   limit/handoff note makes an ad or ad+scope unusable (e.g. the shipped creative lacks the required visual/copy element, the creative
   names another market's store, a market is closed for this buy). Judge creative requirements
   against the creative card (what actually appears in the media) and the ad copy, not the ad's name.
-  Give a concrete reason citing the detail (timestamp, image detail or copy line).
+  Give a concrete reason citing the detail (timestamp, image detail or copy line). Several ads can
+  share one master video but play different portions: when an ad has played_windows, judge the
+  requirement on that clip_card (what viewers actually saw), not on the full-video card.
 - fixed_options: use mode "fixed_options" only when the request offers indivisible blocks,
   full-budget reservations or a fixed menu of booking options. List every option with its lines.
   For options whose projected counts are stated in the request, fill projected_outcomes and the
@@ -200,10 +202,14 @@ def creative_digest(card: dict[str, Any] | None) -> dict[str, Any] | None:
 
 def evidence_pack(req: Request, tb: Toolbox, include_media: bool = True) -> dict[str, Any]:
     ads = []
+    windows = tb.played_windows()
     for ad_id in tb.ads_in_play():
         d = tb.inspect_creative(ad_id)
-        ads.append({"ad_id": ad_id, "ad_copy": d["ad_copy"], "cta": d["cta"], "media_path": d["media_path"],
-                    "creative": creative_digest(d.get("creative_card")) if include_media else None})
+        entry = {"ad_id": ad_id, "ad_copy": d["ad_copy"], "cta": d["cta"], "media_path": d["media_path"],
+                 "creative": creative_digest(d.get("creative_card")) if include_media else None}
+        if windows.get(ad_id):
+            entry["played_windows"] = windows[ad_id]
+        ads.append(entry)
     return {
         "request": {"case_id": req.case_id, "as_of": req.as_of, "decision_deadline": req.decision_deadline,
                     "budget_usd": req.budget_usd, "objective": req.objective,
@@ -343,10 +349,26 @@ def merge(rules: PlanSpec, llm: PlanSpec | None, tb: Toolbox) -> tuple[PlanSpec,
     return spec, notes
 
 
+def needs_llm_reading(req: Request, tb: Toolbox) -> bool:
+    """True when the request or an in-force limit note carries terms only a reader can apply.
+
+    The grounding check keeps an LLM term only if such text exists, so for requests without
+    creative/handoff requirements, shared caps, signed contribution or fixed booking options the
+    interpretation call cannot change the plan and is skipped (saves ~40% of calls).
+    """
+    q = req.question
+    notes = " ".join(l["reason"] for l in tb.get_ad_limits() if l["effective_at_cutoff"])
+    text = q + " " + notes
+    return bool(REQUIREMENT_TERMS.search(text) or CHOICE_TERMS.search(q) or "shared" in q.lower()
+                or "contribution" in text.lower() or re.search(r"at least \d+ confirmed", q))
+
+
 def interpret(req: Request, tb: Toolbox, llm: GeminiClient | None, pack: dict[str, Any]) -> tuple[PlanSpec, list[str]]:
     rules = rule_spec(req, tb)
     if llm is None or not llm.available:
         return rules, ["llm unavailable; rule reading used"]
+    if not needs_llm_reading(req, tb):
+        return rules, ["no contractual or creative terms to interpret; rule reading used (LLM call skipped)"]
     try:
         spec = llm_spec(req, tb, llm, pack)
     except LLMError as exc:

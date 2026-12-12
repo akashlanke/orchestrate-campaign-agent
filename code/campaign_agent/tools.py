@@ -176,6 +176,31 @@ class Toolbox:
             return out
         return self._call("get_video_segments", {"case_id": self.req.case_id}, run, lambda o: f"{len(o)} segments")
 
+    def played_windows(self) -> dict[str, list[dict[str, Any]]]:
+        """For each ad, the portion of its video that actually played, with a VLM card of that clip."""
+        def run():
+            from .interpreter import creative_digest
+            out: dict[str, list[dict[str, Any]]] = {}
+            seen = set()
+            for c in self.candidates():
+                path = self.ds.media_path(c.ad_id)
+                for d in c.deliveries:
+                    segs = self.ds.segments_by_delivery.get(d["delivery_id"], [])
+                    if not segs or path is None:
+                        continue
+                    start, end = segs[0]["segment_start_ms"], segs[-1]["segment_end_ms"]
+                    if (c.ad_id, start, end) in seen:
+                        continue
+                    seen.add((c.ad_id, start, end))
+                    card = self.inspector.window_card(path, start, end)
+                    out.setdefault(c.ad_id, []).append({
+                        "delivery_id": d["delivery_id"], "scope_id": c.scope_id,
+                        "window": f"{start / 1000:.1f}s-{end / 1000:.1f}s of the original video",
+                        "clip_card": creative_digest(card)})
+            return out
+        return self._call("played_windows", {"case_id": self.req.case_id}, run,
+                          lambda o: f"{sum(len(v) for v in o.values())} played windows")
+
     def get_delivery(self, delivery_id: str) -> dict[str, Any] | None:
         """Look up any delivery (including archive or peer extracts) with its reports."""
         def run():

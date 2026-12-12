@@ -13,6 +13,7 @@ import hashlib
 import json
 import mimetypes
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -97,6 +98,36 @@ def _media_part(path: Path) -> dict[str, Any]:
     return {"inline_data": {"mime_type": mime, "data": data}}
 
 
+# Free-tier requests per minute (kept slightly under the published limits).
+RPM = {"gemini-3.5-flash-lite": 14, "gemini-3.1-flash-lite": 14, "gemini-3.5-flash": 4,
+       "gemma-4-26b-a4b-it": 3, "gemma-4-31b-it": 3}  # gemma free tier: 16k input tokens/min
+
+
+class RateLimiter:
+    """Spaces requests per model so parallel workers stay under the per-minute quota."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._next: dict[str, float] = {}
+
+    def wait(self, model: str) -> None:
+        gap = 60.0 / RPM.get(model.split("|")[0], 30)
+        with self._lock:
+            now = time.time()
+            slot = max(now, self._next.get(model, 0.0))
+            self._next[model] = slot + gap
+        delay = slot - time.time()
+        if delay > 0:
+            time.sleep(delay)
+
+    def backoff(self, model: str, seconds: float) -> None:
+        with self._lock:
+            self._next[model] = max(self._next.get(model, 0.0), time.time() + seconds)
+
+
+LIMITER = RateLimiter()
+
+
 class GeminiClient:
     """Minimal structured-output client for the Gemini generateContent API."""
 
@@ -108,13 +139,18 @@ class GeminiClient:
         cache_dir: Path | str | None = None,
         ledger: UsageLedger | None = None,
         timeout_s: float = 120.0,
-        max_retries: int = 7,
+        max_retries: int = 12,
         thinking_budget: int | None = None,
     ):
         self.models = [model] if isinstance(model, str) else list(model)
         self.model = self.models[0]
         self._exhausted: set[str] = set()
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        self.writer_chain: list[str] | None = None
+        keys = api_key or os.environ.get("GEMINI_API_KEYS") or os.environ.get("GEMINI_API_KEY") \
+            or os.environ.get("GOOGLE_API_KEY") or ""
+        # several keys (e.g. one per free-tier project) are tried in turn for each model
+        self.api_keys = [k.strip() for k in keys.split(",") if k.strip()]
+        self.api_key = self.api_keys[0] if self.api_keys else None
         self.cache_dir = Path(cache_dir) if cache_dir else None
         if self.cache_dir:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -138,12 +174,19 @@ class GeminiClient:
         media: list[Path] | None = None,
         temperature: float = 0.0,
         model: str | None = None,
+        chain: list[str] | None = None,
     ) -> dict[str, Any]:
         """Return the model's JSON answer. Results are cached by content hash."""
-        chain = [model] if model else self.models
+        chain = [model] if model else (chain or self.models)
         media = media or []
-        key = self._cache_key(chain[0], system, prompt, schema, media, temperature)
+        key = self._cache_key("any-model", system, prompt, schema, media, temperature)
         cached = self._cache_get(key)
+        if cached is None:  # entries written before the cache became model-independent
+            for legacy in dict.fromkeys([*chain, "gemini-3.5-flash-lite", "gemini-3.5-flash"]):
+                cached = self._cache_get(self._cache_key(legacy, system, prompt, schema, media, temperature))
+                if cached is not None:
+                    self._cache_put(key, cached)
+                    break
         if cached is not None:
             self.ledger.add(CallRecord(cached.get("model", chain[0]), purpose, cached["usage"]["input_tokens"],
                                        cached["usage"]["output_tokens"], True, 0.0))
@@ -164,14 +207,14 @@ class GeminiClient:
             "generationConfig": gen_cfg,
         }
         last_error: Exception | None = None
-        for m in chain:
-            if m in self._exhausted:
+        for m, k in [(m, k) for m in chain for k in self.api_keys]:
+            if (m, k) in self._exhausted:
                 continue
             start = time.time()
             try:
-                resp = self._post(m, body)
+                resp = self._post(m, body, k)
             except QuotaExhausted as exc:
-                self._exhausted.add(m)
+                self._exhausted.add((m, k))
                 last_error = exc
                 continue
             latency = time.time() - start
@@ -195,14 +238,16 @@ class GeminiClient:
         raise LLMError(f"all models failed for {purpose}: {last_error}")
 
     # ------------------------------------------------------------------
-    def _post(self, model: str, body: dict[str, Any]) -> dict[str, Any]:
+    def _post(self, model: str, body: dict[str, Any], key: str) -> dict[str, Any]:
         url = f"{API_ROOT}/{model}:generateContent"
         data = json.dumps(body).encode("utf-8")
         delay = 5.0
         last: Exception | None = None
+        throttled = 0
         for _ in range(self.max_retries):
+            LIMITER.wait(f"{model}|{key[-6:]}")
             req = urllib.request.Request(url, data=data, method="POST", headers={
-                "Content-Type": "application/json", "x-goog-api-key": self.api_key or "",
+                "Content-Type": "application/json", "x-goog-api-key": key,
             })
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
@@ -214,6 +259,11 @@ class GeminiClient:
                     raise QuotaExhausted(f"{model}: daily quota exhausted") from exc
                 if exc.code not in (429, 500, 502, 503, 504):
                     raise LLMError(f"Gemini HTTP {exc.code}: {detail}") from exc
+                if exc.code == 429:
+                    throttled += 1
+                    m = re.search(r"retry in ([\d.]+)s", detail)
+                    LIMITER.backoff(f"{model}|{key[-6:]}", float(m.group(1)) if m else 30.0)
+                    continue
             except (urllib.error.URLError, TimeoutError) as exc:
                 last = exc
             time.sleep(delay)
