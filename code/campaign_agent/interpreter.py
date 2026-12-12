@@ -118,8 +118,9 @@ specification. A deterministic solver will compute metrics and dollar amounts fr
   test pricing, test deadlines.
 - Only use terms that are published AND effective on or before the cutoff (as_of). Ignore later
   revisions and "next booking proposal" notes that are not yet effective.
-- Exclusions: add one only when a request term or an in-force limit/handoff note makes an ad or
-  ad+scope unusable (e.g. the shipped creative lacks the required visual/copy element, the creative
+- Exclusions: NEVER exclude for performance, pending reports, secondary-limit failures, ineligible
+  scopes or caps (the solver already does that). Add one only when a request term or an in-force
+  limit/handoff note makes an ad or ad+scope unusable (e.g. the shipped creative lacks the required visual/copy element, the creative
   names another market's store, a market is closed for this buy). Judge creative requirements
   against the creative card (what actually appears in the media) and the ad copy, not the ad's name.
   Give a concrete reason citing the detail (timestamp, image detail or copy line).
@@ -129,7 +130,10 @@ specification. A deterministic solver will compute metrics and dollar amounts fr
   projected secondary numerator/denominator. Otherwise leave them null and set projection_rule to
   "historical_rate_floor" when the request says to project from historical outcomes per dollar.
   max_options is how many options may be booked together.
-- unit_values: contribution per qualifying outcome per ad. Set incentive_already_included=true
+- unit_values: ONLY when the request or an in-force limit note states a signed contribution per
+  qualifying outcome for specific ads; otherwise return an empty list. Never output zeros.
+- shared_caps: ONLY for a cap the request says is shared by several ads. Scope caps and single-ad
+  limits are already known to the solver; do not repeat them. Set incentive_already_included=true
   when the request says the values already reflect incentives/credits; false when it says to
   subtract the per-order incentive.
 - test: fill when the request prices or schedules a test (per-arm media, one-time fees, slot
@@ -153,8 +157,10 @@ SPEC_SCHEMA: dict[str, Any] = {
             "scope_ids": {"type": "ARRAY", "items": _STR}, "source": _STR},
             "required": ["ad_ids", "cap_usd"]}},
         "exclusions": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "ad_id": _STR, "scope_id": {"type": "STRING", "nullable": True}, "reason": _STR},
-            "required": ["ad_id", "reason"]}},
+            "ad_id": _STR, "scope_id": {"type": "STRING", "nullable": True},
+            "basis": {"type": "STRING", "enum": ["creative_requirement", "market_closed", "request_instruction"]},
+            "reason": _STR},
+            "required": ["ad_id", "basis", "reason"]}},
         "options": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "name": _STR,
             "lines": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
@@ -226,6 +232,64 @@ def llm_spec(req: Request, tb: Toolbox, llm: GeminiClient, pack: dict[str, Any])
     return spec
 
 
+SOLVER_KNOWN = re.compile(r"pending|misses|miss the|fails? the|not eligible|ineligible|secondary|"
+                          r"rate|cap\b|limit of|zero spend|no spend room|confirmed outcomes", re.I)
+REQUIREMENT_TERMS = re.compile(r"requires?|must|only approved|reserved for|needs? the|cannot be used|clearance|"
+                               r"handoff|approval|names the other|closed|hard stop|not satisfy|only presentation", re.I)
+CHOICE_TERMS = re.compile(r"block|reservation|fixed booking|booking options|cannot be prorated|options?\b", re.I)
+
+
+def _numbers(text: str) -> set[float]:
+    return {float(x.replace(",", "")) for x in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", text)}
+
+
+def ground_llm_spec(spec: PlanSpec, tb: Toolbox) -> list[str]:
+    """Drop LLM terms that are not grounded in the request or an in-force limit note."""
+    notes: list[str] = []
+    q = tb.req.question
+    in_force = [l for l in tb.get_ad_limits() if l["effective_at_cutoff"]]
+    source_text = q + " " + " ".join(l["reason"] for l in in_force)
+    nums = _numbers(source_text)
+    has_requirements = bool(REQUIREMENT_TERMS.search(source_text))
+
+    kept = []
+    for e in spec.exclusions:
+        basis = getattr(e, "basis", None)
+        if SOLVER_KNOWN.search(e.reason or "") and not REQUIREMENT_TERMS.search(e.reason or ""):
+            notes.append(f"dropped solver-known exclusion {e.ad_id}@{e.scope_id}")
+        elif not has_requirements:
+            notes.append(f"dropped ungrounded exclusion {e.ad_id}@{e.scope_id}: no requirement in request or notes")
+        else:
+            kept.append(e)
+    spec.exclusions = kept
+
+    uv = {}
+    for ad, v in spec.unit_values.items():
+        if v and v > 0 and float(v) in nums and "contribution" in source_text.lower():
+            uv[ad] = v
+        else:
+            notes.append(f"dropped ungrounded unit value {ad}={v}")
+    spec.unit_values = uv
+
+    if "shared" not in q.lower():
+        if spec.shared_caps:
+            notes.append("dropped shared caps: request names no shared cap")
+        spec.shared_caps = []
+    else:
+        spec.shared_caps = [c for c in spec.shared_caps if len(c.ad_ids) > 1 and float(c.cap_usd) in nums]
+
+    if spec.min_confirmed_outcomes is not None and float(spec.min_confirmed_outcomes) not in _numbers(q):
+        notes.append("dropped ungrounded minimum outcomes")
+        spec.min_confirmed_outcomes = None
+
+    if spec.mode == "fixed_options":
+        grounded = CHOICE_TERMS.search(q) and all(float(ln.amount_usd) in nums for o in spec.options for ln in o.lines)
+        if not grounded:
+            notes.append("dropped fixed options: request offers no fixed blocks or amounts are not stated")
+            spec.mode, spec.options = "greedy", []
+    return notes
+
+
 def _valid_ids(tb: Toolbox) -> tuple[set[str], set[str]]:
     cands = tb.candidates()
     return {c.ad_id for c in cands}, {c.scope_id for c in cands}
@@ -238,6 +302,7 @@ def merge(rules: PlanSpec, llm: PlanSpec | None, tb: Toolbox) -> tuple[PlanSpec,
     notes: list[str] = []
     ads, scopes = _valid_ids(tb)
     spec = llm
+    notes += ground_llm_spec(spec, tb)
     spec.exclusions = [e for e in spec.exclusions if e.ad_id in ads and (e.scope_id in (None, *scopes))]
     spec.options = [o for o in spec.options
                     if o.lines and all(ln.ad_id in ads and ln.scope_id in scopes for ln in o.lines)]

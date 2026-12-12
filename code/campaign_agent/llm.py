@@ -26,6 +26,9 @@ API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 # USD per 1M tokens (input, output). Public list prices for the paid tier
 # (Gemini 3.5 Flash: $1.50 / $9.00 as of Dec 2026). Update here if prices change; only used for the cost report.
 PRICES = {
+    "gemini-3.5-flash-lite": (0.25, 1.50),
+    "gemma-4-26b-a4b-it": (0.0, 0.0),
+    "gemma-4-31b-it": (0.0, 0.0),
     "gemini-3.5-flash": (1.50, 9.00),
     "gemini-3.1-flash-lite": (0.25, 1.50),
     "gemini-2.5-flash": (0.30, 2.50),
@@ -34,6 +37,10 @@ PRICES = {
 
 class LLMError(RuntimeError):
     pass
+
+
+class QuotaExhausted(LLMError):
+    """The model's daily quota is used up; try the next model in the chain."""
 
 
 @dataclass
@@ -76,6 +83,14 @@ class UsageLedger:
         return per_model
 
 
+def _strip_fence(text: str) -> str:
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else text
+        text = text.rsplit("```", 1)[0]
+    return text.strip()
+
+
 def _media_part(path: Path) -> dict[str, Any]:
     mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     data = base64.b64encode(path.read_bytes()).decode("ascii")
@@ -87,16 +102,18 @@ class GeminiClient:
 
     def __init__(
         self,
-        model: str = "gemini-3.5-flash",
+        model: str | list[str] = "gemini-3.5-flash-lite",
         *,
         api_key: str | None = None,
         cache_dir: Path | str | None = None,
         ledger: UsageLedger | None = None,
         timeout_s: float = 120.0,
-        max_retries: int = 5,
+        max_retries: int = 7,
         thinking_budget: int | None = None,
     ):
-        self.model = model
+        self.models = [model] if isinstance(model, str) else list(model)
+        self.model = self.models[0]
+        self._exhausted: set[str] = set()
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         self.cache_dir = Path(cache_dir) if cache_dir else None
         if self.cache_dir:
@@ -123,12 +140,12 @@ class GeminiClient:
         model: str | None = None,
     ) -> dict[str, Any]:
         """Return the model's JSON answer. Results are cached by content hash."""
-        model = model or self.model
+        chain = [model] if model else self.models
         media = media or []
-        key = self._cache_key(model, system, prompt, schema, media, temperature)
+        key = self._cache_key(chain[0], system, prompt, schema, media, temperature)
         cached = self._cache_get(key)
         if cached is not None:
-            self.ledger.add(CallRecord(model, purpose, cached["usage"]["input_tokens"],
+            self.ledger.add(CallRecord(cached.get("model", chain[0]), purpose, cached["usage"]["input_tokens"],
                                        cached["usage"]["output_tokens"], True, 0.0))
             return cached["json"]
         if not self.available:
@@ -146,29 +163,42 @@ class GeminiClient:
             "contents": [{"role": "user", "parts": parts}],
             "generationConfig": gen_cfg,
         }
-        start = time.time()
-        resp = self._post(model, body)
-        latency = time.time() - start
-        text = "".join(
-            p.get("text", "") for p in resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        )
-        usage = resp.get("usageMetadata", {})
-        in_tok = int(usage.get("promptTokenCount", 0))
-        out_tok = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
-        try:
-            parsed = json.loads(text)
-        except json.JSONDecodeError as exc:
-            raise LLMError(f"model returned invalid JSON for {purpose}: {text[:200]}") from exc
-        self.ledger.add(CallRecord(model, purpose, in_tok, out_tok, False, latency))
-        self._cache_put(key, {"json": parsed, "usage": {"input_tokens": in_tok, "output_tokens": out_tok},
-                              "model": model, "purpose": purpose})
-        return parsed
+        last_error: Exception | None = None
+        for m in chain:
+            if m in self._exhausted:
+                continue
+            start = time.time()
+            try:
+                resp = self._post(m, body)
+            except QuotaExhausted as exc:
+                self._exhausted.add(m)
+                last_error = exc
+                continue
+            latency = time.time() - start
+            text = "".join(
+                p.get("text", "") for p in resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                if not p.get("thought")
+            )
+            usage = resp.get("usageMetadata", {})
+            in_tok = int(usage.get("promptTokenCount", 0))
+            out_tok = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
+            try:
+                parsed = json.loads(_strip_fence(text))
+            except json.JSONDecodeError as exc:
+                last_error = LLMError(f"{m} returned invalid JSON for {purpose}: {text[:200]}")
+                self.ledger.add(CallRecord(m, purpose, in_tok, out_tok, False, latency))
+                continue
+            self.ledger.add(CallRecord(m, purpose, in_tok, out_tok, False, latency))
+            self._cache_put(key, {"json": parsed, "usage": {"input_tokens": in_tok, "output_tokens": out_tok},
+                                  "model": m, "purpose": purpose})
+            return parsed
+        raise LLMError(f"all models failed for {purpose}: {last_error}")
 
     # ------------------------------------------------------------------
     def _post(self, model: str, body: dict[str, Any]) -> dict[str, Any]:
         url = f"{API_ROOT}/{model}:generateContent"
         data = json.dumps(body).encode("utf-8")
-        delay = 2.0
+        delay = 5.0
         last: Exception | None = None
         for _ in range(self.max_retries):
             req = urllib.request.Request(url, data=data, method="POST", headers={
@@ -179,13 +209,15 @@ class GeminiClient:
                     return json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as exc:
                 last = exc
-                detail = exc.read().decode("utf-8", "replace")[:300]
+                detail = exc.read().decode("utf-8", "replace")[:600]
+                if exc.code == 429 and ("per day" in detail.lower() or "PerDay" in detail):
+                    raise QuotaExhausted(f"{model}: daily quota exhausted") from exc
                 if exc.code not in (429, 500, 502, 503, 504):
                     raise LLMError(f"Gemini HTTP {exc.code}: {detail}") from exc
             except (urllib.error.URLError, TimeoutError) as exc:
                 last = exc
             time.sleep(delay)
-            delay = min(delay * 2, 30)
+            delay = min(delay * 2, 60)
         raise LLMError(f"Gemini request failed after retries: {last}")
 
     def _cache_key(self, model, system, prompt, schema, media, temperature) -> str:

@@ -16,6 +16,17 @@ from .data import DataStore, Request, Row
 
 CONFIRMED, PENDING, UNAVAILABLE = "confirmed", "pending", "unavailable"
 
+# Reports that carry the success event's name but are not a qualifying count
+# (operational exports that include repeats and unchecked rows). They explain
+# demand but never replace a signed or reconciled count.
+NON_QUALIFYING_DEFINITIONS = ("operational dashboard", "dashboard export", "dashboard placeholder",
+                              "provisional browser-session")
+
+
+def is_qualifying_report(row: Row) -> bool:
+    definition = (row.get("measurement_definition") or "").lower()
+    return not any(tag in definition for tag in NON_QUALIFYING_DEFINITIONS)
+
 
 def latest_report(rows: list[Row], as_of: str, **match: Any) -> Row | None:
     """Most recent report published by ``as_of`` that matches every field."""
@@ -95,8 +106,8 @@ def _compare(value: float, operator: str, limit: float) -> bool:
 def _outcome(ds: DataStore, deliveries: list[Row], req: Request) -> tuple[Outcome, list[Row]]:
     reports = []
     for d in deliveries:
-        rep = latest_report(ds.outcomes_by_delivery.get(d["delivery_id"], []), req.as_of,
-                            event=req.success_event)
+        rows = [r for r in ds.outcomes_by_delivery.get(d["delivery_id"], []) if is_qualifying_report(r)]
+        rep = latest_report(rows, req.as_of, event=req.success_event)
         reports.append(rep)
     if not any(reports):
         return Outcome(UNAVAILABLE, None, None), []

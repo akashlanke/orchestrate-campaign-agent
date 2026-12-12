@@ -69,6 +69,7 @@ class CreativeInspector:
         self.cards_path = Path(cards_path)
         self._lock = threading.Lock()
         self.cards: dict[str, Any] = {}
+        self._failed: set[str] = set()
         if self.cards_path.exists():
             self.cards = json.loads(self.cards_path.read_text(encoding="utf-8"))
 
@@ -80,6 +81,8 @@ class CreativeInspector:
         with self._lock:
             if key in self.cards:
                 return self.cards[key]
+            if key in self._failed:
+                return None
         if not self.llm or not self.llm.available:
             return None
         kind = "video" if path.suffix.lower() in {".mp4", ".mov", ".webm"} else "image"
@@ -89,6 +92,8 @@ class CreativeInspector:
                 prompt=VLM_PROMPT.format(kind=kind), schema=CARD_SCHEMA, media=[path],
             )
         except LLMError:
+            with self._lock:
+                self._failed.add(key)
             return None
         card["media_kind"] = kind
         with self._lock:

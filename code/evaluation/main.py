@@ -120,7 +120,8 @@ class Records:
         out_counts, sec_n, sec_d, o_ok, s_ok = 0, 0, 0, bool(dels), bool(dels)
         for d in dels:
             outs = sorted((r for r in self.out_by_del[d["delivery_id"]]
-                           if r["event"] == req["success_event"] and r["reported_on"] <= req["as_of"]),
+                           if r["event"] == req["success_event"] and r["reported_on"] <= req["as_of"]
+                           and "operational dashboard" not in (r["measurement_definition"] or "").lower()),
                           key=lambda r: (r["reported_on"], r["report_id"]))
             if not outs or outs[-1]["count"] is None:
                 o_ok = False

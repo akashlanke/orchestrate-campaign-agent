@@ -183,7 +183,7 @@ def test_feasibility(req: Request, spec: PlanSpec, plan: Plan) -> dict[str, Any]
         "available_for_test_usd": _num(available),
         "fits_budget": available + 1e-9 >= cost,
         "per_arm_usd": _num(t.per_arm_usd),
-        "arms": arms,
+        "arm_count": arms,
     }
     if t.fixed_fee_usd:
         out["one_time_fee_usd"] = _num(t.fixed_fee_usd)
@@ -245,35 +245,84 @@ def ab_readouts(req: Request, tb: Toolbox) -> list[dict[str, Any]]:
     return out
 
 
+def _ts(ms: int) -> str:
+    sec = ms / 1000
+    m, s_ = divmod(sec, 60)
+    return f"{int(m):02d}:{s_:04.1f}".replace(".0", "") if s_ == int(s_) else f"{int(m):02d}:{s_:04.1f}"
+
+
+def segment_insights(segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Opening vs strongest CTA segment per delivery, computed from segment counts."""
+    by_del: dict[str, list[dict[str, Any]]] = {}
+    for s in segments:
+        by_del.setdefault(s["delivery_id"], []).append(s)
+    out = []
+    for did, segs in by_del.items():
+        segs.sort(key=lambda s: s["segment_start_ms"])
+        rated = [s for s in segs if s.get("cta_clicks_per_100_starts") is not None]
+        if not rated:
+            continue
+        opening = segs[0]
+        best = max(rated, key=lambda s: (s["cta_clicks_per_100_starts"], -s["segment_start_ms"]))
+
+        def view(s: dict[str, Any]) -> dict[str, Any]:
+            return {"segment_report_id": s["segment_report_id"],
+                    "window": f"{_ts(s['segment_start_ms'])}-{_ts(s['segment_end_ms'])}",
+                    "playbacks_at_start": s["playbacks_at_start"], "playbacks_at_end": s["playbacks_at_end"],
+                    "cta_clicks": s["cta_clicks"], "cta_clicks_per_100_starts": s["cta_clicks_per_100_starts"]}
+        out.append({"delivery_id": did, "ad_id": segs[0]["ad_id"], "scope_id": segs[0]["scope_id"],
+                    "opening_segment": view(opening), "strongest_cta_segment": view(best),
+                    "opening_is_strongest": best is opening})
+    return out
+
+
 # -------------------------------------------------------------- LLM writer
 WRITER_SYSTEM = """You are a senior performance-marketing strategist writing the client-facing parts of a
-campaign plan. The budget allocation and all metrics were already computed by a verified solver:
-never change them, never invent numbers, and only cite IDs that appear in the evidence.
-Write in plain, confident business English. Be specific and brief.
+campaign plan. The budget allocation and all metrics were already computed by a verified solver
+(see solver_plan, performance, ab_readouts): never change them, never invent numbers, and only cite
+IDs that appear in the case file. Write plain, confident business English. Use "$12" style money,
+"8.33%" style rates and ad IDs like ad_13. Be specific and brief.
 
 Produce:
-1. creative_recommendations: what to keep, edit or make. Only when the request asks about creative,
-   a test, a peer idea, or when a creative detail changes the decision. Each item names the ad
-   (ad_variant_id, or null for a brand-new idea), the element (e.g. "video opening", "primary copy",
-   "image", "headline", "CTA"), proposed_change, reference (exact timestamp like 00:03-00:04, image
-   detail, or quoted copy line taken from the creative card or ad copy), reason, and source_id (the ad
-   or video-segment ID behind the reference). Cite timestamps measured from the start of the video.
-   When the request wants a new creative, write a brief: scene, headline/copy, and CTA.
-2. comparisons: for each RELEVANT completed comparison in ab_readouts use status "analyzed", the
-   real comparison_id and arm IDs, varied (what changed), held_fixed, and a finding that reports
-   each arm's primary result (spend, qualifying outcomes, cost per outcome or counts) and secondary
-   result, which arm met the limit, what is pending, and whether the result changes today's plan.
-   Credit a specific element only if the comparison isolates it; if several things changed, say so.
-   When the request asks for a test or more evidence would change the decision, add ONE proposed
-   test: status "proposed", comparison_id null, short arm names, varied, held_fixed (audience,
-   placement, offer, CTA, spend per arm, etc.), and decision_rule naming the primary metric and the
-   secondary limit. Do not invent test costs; they are added by the system.
-3. extra_evidence: source_id + detail for creatives, video segments, comparisons, peer ads or
-   reference deliveries you relied on (one line each, factual).
-4. rationale: 2-4 short sentences explaining how the plan fits the goal, budget and secondary limit.
-   Name the funded ads and the key numbers. Explain blocked options (pending, failed limit,
-   ineligible scope, cap) when they matter to the request. Mention unallocated money when there is
-   any and what would change the plan.
+1. creative_recommendations (0-2 items). Include one when the request asks about creative, an
+   opening, a timestamp, copy, an image, a peer idea or a test, or when a creative detail changes the
+   decision. Fields: ad_variant_id (null for a brand-new idea), element (e.g. "video opening",
+   "primary copy", "image", "headline", "CTA"), proposed_change, reference (exact timestamp such as
+   "00:03-00:04" measured from the start of the video, an image detail, or a quoted copy line taken
+   from the creative card or ad copy), reason (one sentence, cite the numbers), source_id (the ad or
+   video-segment ID behind the reference). When suggesting a new opening, use
+   video_segment_insights: move the strongest_cta_segment to the front, cite its window exactly as
+   given and its segment_report_id, and compare its CTA clicks per 100 starts with the opening's.
+   Describe what is on screen in that window using the creative card's scenes and on-screen text. For a new creative, write a usable brief: scene, headline or
+   copy, and CTA.
+2. comparisons. For each completed comparison in ab_readouts that bears on the request: status
+   "analyzed", the real comparison_id and arm IDs, varied (what actually changed, read from the arm
+   notes), held_fixed, and finding: each arm's spend, qualifying outcomes, cost per outcome and
+   secondary rate with pass/fail against the limit, what is pending, and whether it changes today's
+   plan. Credit a single element only if the arm notes say everything else was held fixed; if several
+   things changed, say the test cannot isolate the element. If the request asks for a test, or more
+   evidence would change the decision, add ONE proposed test: status "proposed", comparison_id null,
+   two short arm names, varied (one element), held_fixed (audience, placement, offer, CTA, copy,
+   spend per arm as relevant), decision_rule ("Switch if ... lowers cost per <outcome> and
+   <secondary> stays at or below X% after both arms settle."). Never write costs; the system adds
+   them. If test_feasibility says the test does not fit, still describe it and say in the rationale
+   that it should wait.
+3. extra_evidence: source_id + one factual line for creatives, video segments, comparisons, peer
+   ads or reference deliveries you relied on.
+4. rationale: at most 3 sentences and 70 words. Lead with the decision (which ad where), then the
+   key number, then why the main alternative is blocked (pending report, failed limit, ineligible
+   scope, zero cap). Mention unallocated money and what would change the plan when relevant.
+
+Example of the expected tone (different case):
+rationale: "Use Boston text. The video is cheaper per order but misses the uninstall limit. In
+Seattle, the text ad's uninstall report arrives Jun 8, a day late for this decision. Keep the Seattle
+video and try the order-ahead phone shot as its opener."
+analyzed finding: "Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10%
+limit. Text passed at 4% and cost $9 per order."
+creative recommendation: {"ad_variant_id":"ad_13","element":"video opening","reference":"00:03-00:04",
+"proposed_change":"Open with the phone shot and the on-screen line 'Order ahead in the app.'",
+"reason":"The phone shot gives viewers a clear next step; test it up front on completed orders.",
+"source_id":"video-segment_02"}
 Return JSON matching the schema."""
 
 WRITER_SCHEMA: dict[str, Any] = {
@@ -325,7 +374,8 @@ def llm_sections(req: Request, llm: GeminiClient, pack: dict[str, Any], plan: Pl
         **pack,
         "solver_plan": plan_summary(req, plan, spec),
         "ab_readouts": readouts,
-        "video_segments": segments,
+        "video_segment_insights": segment_insights(segments),
+        "video_segments": segments[:40],
         "test_feasibility": test_numbers,
         "peer_ads": peers,
         "reference_deliveries": references,
@@ -366,7 +416,7 @@ def verify_llm_sections(draft: dict[str, Any], tb: Toolbox, readouts: list[dict[
                 notes.append(f"dropped analyzed comparison with unknown id {cid}")
                 continue
             c["arms"] = [a for a in c["arms"] if a in arms_by_comp[cid]] or sorted(arms_by_comp[cid])
-            c.pop("decision_rule", None) if not c.get("decision_rule") else None
+            c.pop("decision_rule", None)
         else:
             c["comparison_id"] = None
             c.pop("finding", None) if not c.get("finding") else None
