@@ -2,7 +2,7 @@
  "case_id": "case_62",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-07",
- "elapsed_s": 0.04,
+ "elapsed_s": 56.14,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -41,7 +41,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -60,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.006,
+   "t": 1797154670.914,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +71,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797124729.006,
+   "t": 1797154670.914,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +83,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.007,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.012,
+   "t": 1797154670.937,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.018,
+   "t": 1797154670.955,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.018,
+   "t": 1797154670.956,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +119,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.018,
+   "t": 1797154670.956,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +128,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.018,
+   "t": 1797154670.956,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +138,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.018,
+   "t": 1797154670.956,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +147,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797124729.018,
+   "t": 1797154670.956,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +156,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154670.974,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +165,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_135\",\"scope_id\":\"scope_674\",\"reason\":\"Updated operations approval ad-limit 138 sets max_spend_usd to 0.0 with 0 remaining capacity as of 2026-10-06, making the ad unusable for this buy.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154670.974,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +174,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154670.974,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +182,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154670.975,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +192,7 @@
    "unallocated": 63.0
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154670.975,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154670.975,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,7 +211,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154670.992,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -218,12 +220,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_138\",\"detail\":\"Updated operations approval sets max spend to $0.0 for ad_135 as of 2026-10-06.\"},{\"source_id\":\"ad-limit_140\",\"detail\":\"Approved local backup capacity sets max spend to $62.0 for ad_136 as of 2026-10-06.\"}],\"rationale\":\"Allocate the available $62.0 to ad_136 on the West Coast under ad-limit_140. Ad_135 in the Northeast is blocked because ad-limit_138 sets its maximum spend to $0.0 with zero remaining capacity due to local availability limits. There is $63.0 remaining unallocated in the overall budget that cannot be placed due to these regional caps. This plan achieves first submitted reviews at a cost of $5.59 per outcome while maintaining a failure rate of 10.34%, which satisfies the 12% limit.\"}"
   },
   {
-   "t": 1797124729.049,
+   "t": 1797154684.629,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer how many additional reviews can be funded with the remaining $63.0 unallocated budget given the $5.59 cost per outcome.\",\"The draft states the $63.0 cannot be placed due to regional caps, but does not explicitly confirm if there are any eligible developers remaining in the West Coast region or other regions where spend is permitted to utilize these funds.\"]}"
+  },
+  {
+   "t": 1797154727.05,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_138\",\"detail\":\"Updated operations approval sets max spend to $0.0 for ad_135 as of 2026-10-06.\"},{\"source_id\":\"ad-limit_140\",\"detail\":\"Approved local backup capacity sets max spend to $62.0 for ad_136 as of 2026-10-06.\"}],\"rationale\":\"Allocate $62.0 to ad_136 on the West Coast under ad-limit_140, securing 80 qualifying outcomes under outcome-report_2835 at $5.59 per outcome and a 10.34% secondary failure rate that meets the 12% limit. Ad_135 in the Northeast is blocked because ad-limit_138 sets its maximum spend to $0.0 with zero remaining capacity. The remaining $63.0 unallocated budget cannot fund additional reviews because West Coast scope room left is only $13.0 and regional caps prevent transferring the remaining funds to Northeast.\"}"
+  },
+  {
+   "t": 1797154727.053,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

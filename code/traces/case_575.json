@@ -2,7 +2,7 @@
  "case_id": "case_575",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-14",
- "elapsed_s": 0.02,
+ "elapsed_s": 82.64,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.916,
+   "t": 1797155739.945,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797124730.916,
+   "t": 1797155739.945,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124730.916,
+   "t": 1797155739.945,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.916,
+   "t": 1797155739.945,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.924,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.924,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.924,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.924,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.924,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797124730.924,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.946,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.946,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +172,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.947,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +180,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.947,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +190,7 @@
    "unallocated": 40.0
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.947,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.947,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,7 +209,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.938,
+   "t": 1797155739.947,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -216,12 +218,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_34\",\"element\":\"image\",\"proposed_change\":\"Use the single-image asset featuring a woman holding the dark red case against a neutral background.\",\"reason\":\"Ad 34 achieved a lower cost per qualifying outcome of $3.26 in Mumbai compared to $4.66 for ad_33.\",\"reference\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\",\"source_id\":\"ad_34\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_34\",\"detail\":\"Ad 34 delivered 160 qualifying outcomes in Mumbai at $3.26 per outcome and an 8.51% secondary return rate.\"},{\"source_id\":\"scope_1030\",\"detail\":\"Delhi NCR scope was funded at $35.00 for ad_34 with an outcome cost of $6.29 and a 7.76% return rate.\"}],\"rationale\":\"Fund ad_34 with $75.00 in Mumbai and $35.00 in Delhi NCR, fully utilizing the approved market caps. Ad 34 is credited in the performance deck for retained eligible case orders, achieving a cost per outcome of $3.26 in Mumbai and $6.29 in Delhi NCR with return rates well below the 10% limit at 8.51% and 7.76%. Ad 33 is blocked from funding because its cost per outcome is higher at $4.66 in Mumbai. There is $40.00 in unallocated money remaining across the scopes, but regional caps prevent further spend today.\"}"
   },
   {
-   "t": 1797124730.94,
+   "t": 1797155742.92,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window as requested.\",\"The creative recommendation attributes the performance success solely to the image, but the comparison in the rationale references ad_33, which involves different creative elements, violating the requirement to avoid crediting one element when multiple things changed.\"]}"
+  },
+  {
+   "t": 1797155822.579,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_34\",\"detail\":\"Ad 34 delivered 160 qualifying outcomes in Mumbai via outcome-report_3946 at $3.26 per outcome and an 8.51% secondary return rate.\"},{\"source_id\":\"scope_1030\",\"detail\":\"Delhi NCR scope was funded at $35.00 for ad_34 with 88 qualifying outcomes via outcome-report_3950 at a cost of $6.29 and a 7.76% return rate.\"}],\"rationale\":\"Fund ad_34 with $75.00 in Mumbai and $35.00 in Delhi NCR, utilizing the approved market caps. Ad 34 delivered 160 qualifying outcomes in Mumbai (outcome-report_3946) at $3.26 per outcome, and 88 qualifying outcomes in Delhi NCR (outcome-report_3950) at $6.29 per outcome, both meeting the secondary return rate limit at 8.51% and 7.76%. Ad 33 is blocked from funding because its cost per outcome is higher at $4.66 in Mumbai with 112 qualifying outcomes (outcome-report_3948). There is $40.00 in unallocated money remaining across the scopes, but regional caps prevent further spend today.\"}"
+  },
+  {
+   "t": 1797155822.582,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

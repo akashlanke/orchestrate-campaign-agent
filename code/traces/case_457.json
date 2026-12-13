@@ -2,7 +2,7 @@
  "case_id": "case_457",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-22",
- "elapsed_s": 0.04,
+ "elapsed_s": 50.96,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -40,7 +40,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -59,7 +61,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.486,
+   "t": 1797155518.666,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +70,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.486,
+   "t": 1797155518.666,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +82,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.486,
+   "t": 1797155518.666,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +91,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.49,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +100,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.491,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.5,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -116,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.5,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -125,7 +127,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.5,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -134,7 +136,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.5,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -144,7 +146,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.5,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -153,7 +155,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.5,
+   "t": 1797155518.667,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -162,7 +164,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.511,
+   "t": 1797155518.668,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -171,7 +173,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_617\",\"delivery_618\",\"delivery_619\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Nashik receipt pilot opening reservation requested using historical data under scope_189.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.511,
+   "t": 1797155518.668,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -180,7 +182,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -188,7 +190,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -198,7 +200,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -208,7 +210,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -217,7 +219,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -226,7 +228,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -235,7 +237,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.512,
+   "t": 1797155518.668,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -244,7 +246,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.524,
+   "t": 1797155518.669,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -253,12 +255,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_167\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the headline addition 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\",\"reason\":\"The modified caption on ad_167 delivered 81 qualifying outcomes at $4.35 per outcome compared to ad_71 at $7.34.\",\"reference\":\"Visit the Panchvati parlour in Nashik for this campaign.\",\"source_id\":\"delivery_619\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_457\",\"decision_rule\":null,\"finding\":\"Arm arm_01 (ad_71) spent $352.23, achieved 48 qualifying outcomes, cost $7.34 per outcome, and recorded a 9.17% secondary rate passing the 10% limit. Arm arm_02 (ad_167) spent $352.23, achieved 81 qualifying outcomes, cost $4.35 per outcome, and recorded an 8.41% secondary rate passing the 10% limit. No metrics are pending, and this comparison establishes ad_167 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_617\",\"detail\":\"Control delivery for ad_71 in Nashik generated 48 outcomes at $7.34 per outcome with a 9.17% invalid campaign code rate.\"},{\"source_id\":\"delivery_619\",\"detail\":\"Treatment delivery for ad_167 in Nashik generated 57 outcomes with an invalid campaign code rate of 8.41% across the combined treatment delivery.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"The next Nashik placement requires rendering only the top 76% of the common storefront photo with the supplied Nashik caption and CTA unchanged.\"}],\"rationale\":\"Use ad_167 in Nashik with a $150.00 spend allocation. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms, exactly one paid receipt per eligible campaign code, and confirmed 27 rejected codes for arm_02 and 30 for arm_01, meeting the secondary limit of 10%. The account team can fully credit the opening line addition for reducing the cost per outcome to $4.35. The signed storefront artwork clearance requires displaying only the top 76% of its height with the supplied Nashik caption and CTA unchanged. Parbhani is excluded because scope_190 is not eligible for this request, and there is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.526,
+   "t": 1797155519.723,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to reconcile the assignment audit, paid receipts, and rejected codes as requested; it only provides the total count of rejected codes without linking them to the specific paid receipt-verified purchase count per eligible campaign code.\",\"The draft attributes the performance improvement solely to the headline addition, but the comparison section indicates that the arms were identical in design, offer, and CTA, failing to isolate the impact of the copy change from other potential variables.\",\"The draft does not explicitly state what must be displayed if the alternative supplied caption is funded, only addressing the requirement for the current caption.\"]}"
+  },
+  {
+   "t": 1797155569.625,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_167\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the headline addition 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\",\"reason\":\"The modified caption on ad_167 delivered 81 qualifying outcomes at $4.35 per outcome compared to ad_71 at $7.34.\",\"reference\":\"Visit the Panchvati parlour in Nashik for this campaign.\",\"source_id\":\"delivery_619\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_457\",\"finding\":\"Arm arm_01 (ad_71) spent $352.23, achieved 48 qualifying outcomes via outcome-report_1290, cost $7.34 per outcome, and recorded a 9.17% secondary rate with 30 rejected codes out of 327 denominator passing the 10% limit. Arm arm_02 (ad_167) spent $352.23, achieved 81 qualifying outcomes via outcome-report_1294 and outcome-report_1292, cost $4.35 per outcome, and recorded an 8.41% secondary rate with 27 rejected codes out of 321 denominator passing the 10% limit. Nothing is pending, and this comparison establishes ad_167 for today's plan. The test cannot strictly isolate the copy element because both historical arms used the full uncropped image instead of the newly cleared top 76% storefront crop.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_617\",\"detail\":\"Control delivery for ad_71 in Nashik generated 48 outcomes at $7.34 per outcome with a 9.17% invalid campaign code rate.\"},{\"source_id\":\"delivery_619\",\"detail\":\"Treatment delivery for ad_167 in Nashik generated 57 outcomes with an invalid campaign code rate of 8.41% across the combined treatment delivery.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"The next Nashik placement requires rendering only the top 76% of the common storefront photo with the supplied Nashik caption and CTA unchanged.\"}],\"rationale\":\"Use ad_167 in Nashik with a $150.00 spend allocation. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms, yielding 81 paid receipt-verified purchases for ad_167 across outcome-report_1294 and outcome-report_1292 and 48 for ad_71, alongside 27 and 30 rejected codes respectively, meeting the secondary limit of 10%. The new opening line cannot be fully credited alone because the test used uncropped images. If funding either supplied caption, the signed storefront artwork clearance requires displaying only the top 76% of its height with the supplied Nashik caption and CTA unchanged, excluding any other store address. Parbhani is excluded because scope_190 is ineligible, and there is $0.00 unallocated money.\"}"
+  },
+  {
+   "t": 1797155569.628,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_562",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-17",
- "elapsed_s": 0.0,
+ "elapsed_s": 41.72,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.876,
+   "t": 1797155714.352,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124730.876,
+   "t": 1797155714.352,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.352,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.353,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.879,
+   "t": 1797155714.354,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -197,12 +199,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1264\",\"detail\":\"Ad ad_54 spent $324.76 and achieved 76 qualifying outcomes at $4.27 each with a 20.00% no-show rate.\"},{\"source_id\":\"delivery_1265\",\"detail\":\"Ad ad_55 spent $324.76 and achieved 56 qualifying outcomes at $5.80 each with an 18.00% no-show rate.\"}],\"rationale\":\"Allocate the next $130 to ad_54 in scope_623. Ad ad_54 achieved a cost per attended qualified demo of $4.27, outperforming ad_55 which cost $5.80 per outcome. Both ads met the qualified demo no-show rate limit of 20% or less, with ad_54 at 20.00% and ad_55 at 18.00%. Ad_54's alternative delivery on the West Coast is blocked because that scope is ineligible for this request. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797124730.881,
+   "t": 1797155719.695,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of attended Token Spend Management demos that the $130 allocation will generate based on the $4.27 cost per outcome.\",\"The draft does not explicitly confirm if the $130 allocation fits the budget constraint of $130.0 provided in the question.\"]}"
+  },
+  {
+   "t": 1797155756.069,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1264\",\"detail\":\"Ad ad_54 spent $324.76 and achieved 76 qualifying outcomes via outcome-report_2654 at $4.27 each with a 20.00% no-show rate.\"},{\"source_id\":\"delivery_1265\",\"detail\":\"Ad ad_55 spent $324.76 and achieved 56 qualifying outcomes at $5.80 each with an 18.00% no-show rate.\"}],\"rationale\":\"Allocate the next $130.0 to ad_54 in scope_623, which exactly matches the $130 budget constraint and will generate approximately 30 attended Token Spend Management demos based on its $4.27 cost per outcome from outcome-report_2654. Ad_54 outperformed ad_55, which had a higher cost per outcome of $5.80. Both ads satisfied the secondary limit by keeping the qualified demo no-show rate at or below 20%, with ad_54 at 20.00% and ad_55 at 18.00%. Ad_54's West Coast delivery is blocked because that scope is ineligible for this request. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155756.072,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

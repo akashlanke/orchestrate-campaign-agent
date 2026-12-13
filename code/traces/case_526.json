@@ -2,7 +2,7 @@
  "case_id": "case_526",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-15",
- "elapsed_s": 0.02,
+ "elapsed_s": 90.33,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -60,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.739,
+   "t": 1797155645.415,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +71,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797124730.739,
+   "t": 1797155645.415,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +83,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124730.739,
+   "t": 1797155645.415,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +119,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +128,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +138,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +147,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +156,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.749,
+   "t": 1797155645.416,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +165,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Using available room in each approved market where results support it.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.749,
+   "t": 1797155645.416,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +174,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.749,
+   "t": 1797155645.417,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +182,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.749,
+   "t": 1797155645.417,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +192,7 @@
    "unallocated": 30.0
   },
   {
-   "t": 1797124730.749,
+   "t": 1797155645.417,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.749,
+   "t": 1797155645.417,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,7 +211,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.757,
+   "t": 1797155645.417,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -218,12 +220,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_97\",\"element\":\"image\",\"proposed_change\":\"Maintain the retro-themed room image showing two models with Puma apparel and footwear.\",\"reason\":\"Ad_97 achieved a lower cost per outcome at $5.87 in Colorado compared to ad_98's $10.27.\",\"reference\":\"An ad image showing two models posing in a retro-themed room with Puma apparel and footwear.\",\"source_id\":\"ad_97\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad_97 generated 154 qualifying outcomes at a cost per outcome of $5.87 and a 5.88% uninstall rate in Colorado.\"},{\"source_id\":\"ad_98\",\"detail\":\"Ad_98 generated 55 qualifying outcomes at a cost per outcome of $17.46 and a 6.25% uninstall rate in Texas.\"}],\"rationale\":\"Fund ad_97 in Colorado for $65.00 and ad_98 in Texas for $35.00 based on the solver plan, utilizing the available room in each approved market where delivery results support it. Ad_97 achieved a lower cost per outcome of $5.87 in Colorado, while ad_98 recorded $17.46 in Texas. Both ads met the secondary uninstall rate limit of 10% or below, with ad_97 at 5.88% and ad_98 at 6.25%. There remains $30.00 in unallocated budget that cannot be deployed due to zero remaining room in the approved scopes. No alternative variants are eligible due to scope caps and placement limits.\"}"
   },
   {
-   "t": 1797124730.76,
+   "t": 1797155647.512,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The creative recommendation attributes the performance difference to the image, but the comparison cites a cost per outcome of $10.27 for ad_98 while the rationale states $17.46, creating a contradiction in the case-file numbers.\",\"The creative recommendation credits the image for the performance difference, but the comparison changed several things (ad_97 vs ad_98) rather than isolating the image element.\"]}"
+  },
+  {
+   "t": 1797155735.745,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad_97 achieved 154 qualifying outcomes at a cost per outcome of $5.87 with a 5.88% uninstall rate in Colorado under outcome-report_3828.\"},{\"source_id\":\"ad_98\",\"detail\":\"Ad_98 achieved 88 qualifying outcomes in Colorado at $10.27 per outcome and 55 qualifying outcomes in Texas at $17.46 per outcome.\"}],\"rationale\":\"Fund ad_97 in Colorado with $65.00 and ad_98 in Texas with $35.00 based on the solver plan. Ad_97 delivered 154 qualifying outcomes at $5.87 per outcome with a 5.88% uninstall rate, while ad_98 delivered 55 qualifying outcomes in Texas at $17.46 per outcome with a 6.25% uninstall rate, both meeting the 10% limit. Ad_98 in Colorado is blocked by its scope cap of $65.00. There is $30.00 in unallocated budget that cannot be deployed because all approved scope room is exhausted.\"}"
+  },
+  {
+   "t": 1797155735.748,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

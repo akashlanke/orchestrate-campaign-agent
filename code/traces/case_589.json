@@ -2,7 +2,7 @@
  "case_id": "case_589",
  "campaign_id": "campaign_11",
  "as_of": "2026-12-17",
- "elapsed_s": 0.04,
+ "elapsed_s": 16.09,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -51,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.972,
+   "t": 1797155773.324,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +62,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155773.324,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.973,
+   "t": 1797155773.324,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.981,
+   "t": 1797155773.325,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.994,
+   "t": 1797155773.326,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.994,
+   "t": 1797155773.326,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +110,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.994,
+   "t": 1797155773.326,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +119,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.994,
+   "t": 1797155773.326,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.994,
+   "t": 1797155773.326,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +138,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797124730.994,
+   "t": 1797155773.326,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +147,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.996,
+   "t": 1797155773.327,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.996,
+   "t": 1797155773.327,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.996,
+   "t": 1797155773.327,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.996,
+   "t": 1797155773.327,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +183,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.996,
+   "t": 1797155773.327,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.996,
+   "t": 1797155773.327,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124731.005,
+   "t": 1797155773.327,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_461\",\"detail\":\"Approved local backup capacity for Northeast ad_50 is $125.0 max spend.\"},{\"source_id\":\"ad-limit_463\",\"detail\":\"Approved local backup capacity for Midwest ad_51 is $62.0 max spend.\"}],\"rationale\":\"Use ad_50 in the Northeast scope for $125.0 in additional spend. Ad_50 generated confirmed qualifying outcomes at a cost of $4.68 per outcome with a late gift delivery rate of 5.19%, which meets the 8% limit. Ad_51 in the Midwest scope is blocked because its ad limit caps spend at $62.0 which has already been reached or exceeded by historical delivery. There is $0.0 unallocated money remaining across the plan. No test is proposed because budget is fully utilized within approved regional limits.\"}"
   },
   {
-   "t": 1797124731.007,
+   "t": 1797155776.947,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of paid, fulfilled orders for eligible playsets that customers keep through the return window.\",\"The draft does not explicitly calculate the additional spend available for net contribution based on the requested criteria, instead simply stating the total budget is utilized.\"]}"
+  },
+  {
+   "t": 1797155789.41,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"Ad 50 in the Northeast scope generated 352 confirmed qualifying outcomes reported in outcome-report_3971.\"},{\"source_id\":\"ad_51\",\"detail\":\"Ad 51 in the Midwest scope generated 256 confirmed qualifying outcomes reported in outcome-report_3973.\"}],\"rationale\":\"Use ad_50 in the Northeast scope for $125.0 in additional spend to drive net contribution from retained eligible playsets. Ad_50 delivered 352 qualifying outcomes reported via outcome-report_3971 at a cost of $4.68 per outcome with a late gift delivery rate of 5.19% meeting the 8% limit under secondary-report_1957. Ad_51 in the Midwest scope delivered 256 qualifying outcomes via outcome-report_3973 but is blocked from further spend increases because its local backup capacity is capped at $62.0. There is $0.0 unallocated money remaining across the solver plan. No additional spend can be used for ad_51 before the operating cutoff because its approved local cap is fully utilized.\"}"
+  },
+  {
+   "t": 1797155789.412,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

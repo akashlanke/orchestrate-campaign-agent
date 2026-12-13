@@ -2,7 +2,7 @@
  "case_id": "case_118",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-04",
- "elapsed_s": 0.03,
+ "elapsed_s": 46.19,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 8,
@@ -39,7 +39,9 @@
  "interpreter_notes": [
   "dropped solver-known exclusion ad_37@None"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.209,
+   "t": 1797154801.061,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124729.209,
+   "t": 1797154801.061,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.209,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.222,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.227,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.227,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124729.227,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.227,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.227,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124729.227,
+   "t": 1797154801.062,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.23,
+   "t": 1797154801.063,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_37\",\"scope_id\":null,\"reason\":\"Qualifying outcome is pending at cutoff, preventing verification of the success event.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 8 confirmed outcomes before funding an unproven option; ad_37 is excluded due to pending outcomes.\",\"ad_38 is subject to an effective ad-limit of $77.00.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.23,
+   "t": 1797154801.063,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +172,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.23,
+   "t": 1797154801.063,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +182,7 @@
    ]
   },
   {
-   "t": 1797124729.23,
+   "t": 1797154801.063,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +192,7 @@
    "unallocated": 78.0
   },
   {
-   "t": 1797124729.23,
+   "t": 1797154801.063,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.23,
+   "t": 1797154801.063,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,7 +211,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.235,
+   "t": 1797154801.063,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -218,12 +220,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"Confirmed 10 qualifying outcomes with a cost of $10.39 per outcome and a 5.49% secondary rate.\"},{\"source_id\":\"ad_37\",\"detail\":\"Blocked due to pending qualifying outcomes at the cutoff.\"}],\"rationale\":\"Commit the last $77.00 to ad_38 today, which achieved 10 confirmed outcomes at $10.39 per outcome and a 5.49% invalid estimate rate against the 8.00% limit. We cannot commit the full $155.00 because ad_38 hits its $77.00 ad limit and ad_37 is blocked with a pending outcome report. There is $78.00 unallocated money remaining, but it cannot fund ad_37 due to the pending status and requires at least 8 confirmed outcomes which ad_37 lacks. Fund ad_38 up to its limit today before the booking deadline.\"}"
   },
   {
-   "t": 1797124729.237,
+   "t": 1797154802.086,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer the client's request to count the first completed trade-in estimate for a supported device and condition.\",\"The draft does not explicitly confirm if the $77.00 allocation for ad_38 can be committed today as requested.\",\"The draft does not address the client's requirement for a plan covering the full $155.00, only explaining why the remaining $78.00 cannot be allocated.\"]}"
+  },
+  {
+   "t": 1797154847.249,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"Confirmed 10 qualifying outcomes with a cost of $10.39 per outcome and a 5.49% secondary rate.\"},{\"source_id\":\"ad_37\",\"detail\":\"Blocked due to pending qualifying outcomes at the cutoff.\"}],\"rationale\":\"We can commit $77.00 to ad_38 today, achieving 10 confirmed qualifying outcomes for the first completed trade-in estimate for a supported device and condition under outcome-report_1792 at $10.39 per outcome and a 5.49% invalid estimate rate against the 8.00% limit. We cannot commit the full $155.00 because ad_38 hits its $77.00 ad limit and ad_37 is blocked with a pending outcome report. There is $78.00 unallocated money remaining, but it cannot fund ad_37 due to its pending status and the requirement for at least 8 confirmed outcomes which ad_37 lacks. Fund ad_38 up to its $77.00 limit today before the booking deadline.\"}"
+  },
+  {
+   "t": 1797154847.252,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

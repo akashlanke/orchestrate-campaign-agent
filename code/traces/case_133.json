@@ -2,7 +2,7 @@
  "case_id": "case_133",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-17",
- "elapsed_s": 0.04,
+ "elapsed_s": 118.81,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.256,
+   "t": 1797154827.257,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124729.256,
+   "t": 1797154827.257,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154827.257,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.262,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.291,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.291,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.292,
+   "t": 1797154827.258,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797124729.295,
+   "t": 1797154827.259,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2031\",\"detail\":\"Delivery 2031 is not a valid benchmark because it measures landing page sessions rather than attended qualified demos and ran on an ineligible scope.\"}],\"rationale\":\"Spend $130 on ad_54 in the Northeast scope_1130. Delivery 2031 is not a valid benchmark for this review because it measures landing page sessions instead of attended qualified demos and ran on an ineligible scope. Ad_54 delivered 60 qualifying outcomes at $4.60 per outcome with an 18.42% no-show rate meeting the 20% limit. Ad_55 in scope_1130 is blocked because the solver allocated the entire $130 budget to ad_54 based on its lower cost per outcome. There is no unallocated money.\"}"
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.792,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of attended Token Spend Management demos per qualifying company.\",\"The draft does not explicitly state whether delivery_2031 is a valid benchmark for this specific client, only that it is not a valid benchmark for the review.\"]}"
+  },
+  {
+   "t": 1797154946.061,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2031\",\"detail\":\"Delivery 2031 is not a valid benchmark for this client because it measures landing page sessions instead of attended qualified demos and ran on an ineligible scope.\"},{\"source_id\":\"scope_1130\",\"detail\":\"Scope 1130 generated 60 qualifying outcomes via outcome-report_4261 for ad_54 at $4.60 per outcome.\"}],\"rationale\":\"Delivery 2031 is not a valid benchmark for this client because it measures landing page sessions rather than attended qualified demos and ran on an ineligible scope. Spend $130 on ad_54 in Northeast scope_1130. Ad_54 achieved 60 qualifying outcomes via outcome-report_4261 at $4.60 per outcome with an 18.42% no-show rate meeting the 20% limit. Ad_55 in scope_1130 is blocked because the solver allocated the entire $130 budget to ad_54 based on its lower cost per outcome. There is zero unallocated money.\"}"
+  },
+  {
+   "t": 1797154946.064,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

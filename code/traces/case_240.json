@@ -2,7 +2,7 @@
  "case_id": "case_240",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-10",
- "elapsed_s": 0.02,
+ "elapsed_s": 77.69,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.652,
+   "t": 1797155062.63,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797124729.652,
+   "t": 1797155062.63,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.652,
+   "t": 1797155062.63,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.661,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.631,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.632,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.632,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.632,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.632,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.664,
+   "t": 1797155062.632,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797124729.673,
+   "t": 1797155062.632,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man discussing how to fire tasks off at 00:09.5 instead of the initial interview question.\",\"reason\":\"The direct product-focused discussion engages developers faster and can improve conversion rates from the $5.60 baseline.\",\"reference\":\"00:09.5-00:12.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative and copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2106\",\"detail\":\"Delivery_2106 shows 25,596 impressions and 508 clicks for ad_135 on scope_1183 with outcomes unavailable due to ineligibility.\"}],\"rationale\":\"Spend $125.0 on ad_135 in scope_1184, which yields first submitted reviews at $5.60 per outcome with a 10.0% secondary failure rate meeting the 12% limit. Delivery_2106 is not a valid benchmark because its scope is ineligible and outcome data is unavailable. Ad_136 is blocked from today's plan due to higher costs at $7.09 per outcome. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.675,
+   "t": 1797155063.958,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state where to spend for the first submitted reviews of passing agent changes, as the question asks for a location/strategy for these reviews beyond just the allocation amount.\",\"The comparison section claims to hold 'spend per arm' fixed, which contradicts the allocation of $125.0 to ad_135 and $0.0 to ad_136.\",\"The creative recommendation credits the proposed change for improving conversion rates from the $5.60 baseline, but the comparison section lists multiple varied elements (creative and copy), making it impossible to isolate the impact of the video opening change.\"]}"
+  },
+  {
+   "t": 1797155140.314,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man discussing how to fire tasks off at 00:09.5 instead of the initial interview question.\",\"reason\":\"The direct product-focused discussion engages developers faster, though past tests varied multiple elements simultaneously.\",\"reference\":\"00:09.5-00:12.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative and copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2106\",\"detail\":\"Delivery_2106 shows 25,596 impressions and 508 clicks for ad_135 on scope_1183 with outcomes unavailable due to ineligibility.\"},{\"source_id\":\"outcome-report_4418\",\"detail\":\"Outcome-report_4418 confirms 76 qualifying outcomes for ad_135 in scope_1184.\"}],\"rationale\":\"Spend $125.0 on ad_135 in scope_1184, which yields 76 qualifying outcomes via outcome-report_4418 at $5.60 per outcome with a 10.0% secondary failure rate meeting the 12% limit. Delivery_2106 is not a valid benchmark because its scope is ineligible and outcome data is unavailable. Ad_136 is blocked from today's plan due to higher costs at $7.09 per outcome. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155140.317,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

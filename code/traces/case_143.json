@@ -2,7 +2,7 @@
  "case_id": "case_143",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-04",
- "elapsed_s": 0.04,
+ "elapsed_s": 3.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -48,7 +48,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -72,7 +74,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.288,
+   "t": 1797154843.839,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +83,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797124729.288,
+   "t": 1797154843.839,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +95,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.288,
+   "t": 1797154843.839,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +104,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.291,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +122,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +131,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +140,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +159,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154843.84,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.312,
+   "t": 1797154843.841,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +177,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_113\",\"ad_114\"],\"cap_usd\":145.0,\"scope_ids\":[],\"source\":\"\"}],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1385\",\"result_needed_by\":\"2026-02-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $145 is effective as of 2026-02-03.\",\"The client has $145 remaining for the current budget period.\",\"The test question is: 'when should the workflow check appear in the ad?'\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.312,
+   "t": 1797154843.841,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +186,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.312,
+   "t": 1797154843.841,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +194,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.312,
+   "t": 1797154843.841,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +204,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.312,
+   "t": 1797154843.841,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +214,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.312,
+   "t": 1797154843.841,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,7 +223,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.327,
+   "t": 1797154843.842,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -230,12 +232,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_114\",\"element\":\"video opening\",\"proposed_change\":\"Move the schedule interface view from 00:06-00:11 to the opening\",\"reason\":\"Showcasing the functional app interface earlier highlights the workflow check clearly for new builders.\",\"reference\":\"00:06-00:11\",\"source_id\":\"ad_114\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow check timing in copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the workflow check lowers cost per verified first published working project and post_publish_verification_failure_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 delivered in the Northeast scope with a spend of $516.95 and cost per outcome of $6.08.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 delivered in the West Coast scope with a spend of $516.95 and cost per outcome of $9.40.\"}],\"rationale\":\"Use ad_113 at $82.00 and ad_114 at $63.00 to fully exhaust the $145.00 shared cap, leaving $0.00 for next week's budget from this allocation window. Next week's budget can receive $145.00 under ad-limit_500 starting 2026-02-08. The test for ad_114 can be run later once the new allocation window opens and additional budget is cleared. Ad 113 achieved a cost per outcome of $6.08 with a 7.69% failure rate, while ad_114 reached $9.40 with a 7.45% failure rate, both meeting the 10% secondary limit. Alternative spending is blocked by current signed spend clearance limits of $82.00 for ad_113 and $63.00 for ad_114.\"}"
   },
   {
-   "t": 1797124729.329,
+   "t": 1797154844.778,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of first published projects per builder as requested.\",\"The comparison claims the workflow check timing is the only variable, but the rationale notes ad_113 and ad_114 have different cost per outcome metrics, implying they are not identical in other creative elements.\",\"The draft does not explicitly state what can go live today regarding the timestamp or copy line for the workflow check.\"]}"
+  },
+  {
+   "t": 1797154846.86,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_114\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate the workflow check earlier into the primary copy\",\"reason\":\"Ad 114 achieved 55 qualifying outcomes at $9.40 per outcome with a 7.45% secondary rate, but testing the timing of the workflow check requires holding all other elements fixed.\",\"reference\":\"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\"source_id\":\"ad_114\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow check placement in copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if placing the workflow check earlier lowers cost per verified_first_published_working_project and post_publish_verification_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 achieved 85 qualifying outcomes in the Northeast scope under outcome-report_4998.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved 55 qualifying outcomes in the West Coast scope under outcome-report_5000.\"}],\"rationale\":\"The $145.00 shared cap is fully allocated today to ad_113 at $82.00 and ad_114 at $63.00, leaving $0.00 to roll into next week's budget from this window, while ad-limit_500 clears $145.00 on 2026-02-08. Ad 113 delivered 85 qualifying outcomes at $6.08 with a 7.69% failure rate, and ad_114 delivered 55 qualifying outcomes at $9.40 with a 7.45% failure rate, both meeting the 10% secondary limit. Testing the second variant can occur once the new allocation window opens, though ad_113 and ad_114 currently feature differing copy elements rather than isolated timestamp variations. Alternative spending is blocked by current signed spend clearance limits of $82.00 for ad_113 and $63.00 for ad_114.\"}"
+  },
+  {
+   "t": 1797154846.863,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

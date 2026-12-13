@@ -2,7 +2,7 @@
  "case_id": "case_327",
  "campaign_id": "campaign_19",
  "as_of": "2026-11-17",
- "elapsed_s": 0.02,
+ "elapsed_s": 38.49,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 11,
@@ -38,7 +38,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -57,7 +59,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.979,
+   "t": 1797155221.522,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +68,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.979,
+   "t": 1797155221.522,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +80,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.979,
+   "t": 1797155221.522,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +89,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155221.522,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +98,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.989,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.989,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +116,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124729.989,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +125,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.989,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +135,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.989,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +144,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.989,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +153,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155221.523,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -160,7 +162,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The client requires at least 11 confirmed outcomes before funding an unproven option.\",\"Ad ad_86 is limited to $60.00 spend by ad-limit_104.\",\"Ad ad_85 is excluded from consideration by the solver due to pending qualifying outcomes.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +171,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155221.523,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -177,7 +179,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155221.523,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -187,7 +189,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155221.523,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -206,7 +208,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.998,
+   "t": 1797155221.524,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -215,12 +217,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_86\",\"element\":\"image\",\"proposed_change\":\"Maintain the clean product shot of the red plastic twisting disc against a white background.\",\"reason\":\"Ad 86 successfully achieved 13 confirmed outcomes at $6.33 per outcome.\",\"reference\":\"Angled studio view of a bright red circular waist-twisting disc\",\"source_id\":\"ad_86\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_86\",\"detail\":\"Spent $82.23 with 13 confirmed qualifying outcomes and a cost per outcome of $6.33.\"},{\"source_id\":\"ad_85\",\"detail\":\"Blocked from funding because qualifying outcomes are pending at the cutoff.\"}],\"rationale\":\"We cannot commit the last $120 today because ad_85 has pending outcomes and ad_86 is restricted by a $60 ad limit. Allocate the available $60 to ad_86 in Hyderabad, leaving $60 unallocated due to the spending ceiling. Ad_86 generated 13 confirmed outcomes at $6.33 each with an 8.22% failure rate, meeting the 10% limit. Ad_85 is blocked with outcome-report_2206 pending at cutoff.\"}"
   },
   {
-   "t": 1797124730.0,
+   "t": 1797155222.599,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft states it cannot commit the last $120, which contradicts the user's explicit request to commit the remaining $120 today.\",\"The draft fails to provide a plan for the remaining $60 unallocated budget, despite the user's requirement to have a plan before the booking deadline.\",\"The rationale claims ad_86 is restricted by a $60 ad limit, but the user provided no such constraint in the prompt, creating a contradiction with the available budget.\"]}"
+  },
+  {
+   "t": 1797155260.004,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_86\",\"element\":\"image\",\"proposed_change\":\"Maintain the clean product shot of the red plastic twisting disc against a white background.\",\"reason\":\"Ad 86 successfully achieved 13 confirmed outcomes at $6.33 per outcome.\",\"reference\":\"Angled studio view of a bright red circular waist-twisting disc\",\"source_id\":\"ad_86\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_86\",\"detail\":\"Spent $82.23 with 13 confirmed qualifying outcomes and a cost per outcome of $6.33.\"},{\"source_id\":\"ad_85\",\"detail\":\"Blocked from funding because qualifying outcomes are pending at outcome-report_2206.\"}],\"rationale\":\"We cannot commit the full remaining $120 today because ad_86 is restricted by ad-limit_104 to $60 and ad_85 is blocked with 11 confirmed outcomes pending in outcome-report_2206. Allocate the available $60 to ad_86 in Hyderabad, leaving $60 unallocated due to the spending ceiling. Ad_86 generated 13 confirmed outcomes at $6.33 each with an 8.22% failure rate, meeting the 10% limit. Ad_85 cannot be funded yet because it lacks the required 11 confirmed outcomes before the cutoff.\"}"
+  },
+  {
+   "t": 1797155260.007,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

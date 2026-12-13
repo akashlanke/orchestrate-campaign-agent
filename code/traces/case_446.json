@@ -2,7 +2,7 @@
  "case_id": "case_446",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-22",
- "elapsed_s": 0.01,
+ "elapsed_s": 98.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -63,7 +65,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.435,
+   "t": 1797155496.695,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -72,7 +74,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.435,
+   "t": 1797155496.696,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -84,7 +86,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.696,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -93,7 +95,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -120,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -129,7 +131,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -139,7 +141,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -148,7 +150,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -157,7 +159,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.441,
+   "t": 1797155496.697,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +177,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_323\",\"result_needed_by\":\"2026-07-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"whether a larger product crop helps people place and collect an oolong tiramisu drink order\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Test slot in Los Angeles using the balance after rollout allocations.\",\"A useful comparison requires at least $27 of media per arm.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +186,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +194,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +204,7 @@
    "unallocated": 54.0
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +214,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,7 +223,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.442,
+   "t": 1797155496.698,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -230,12 +232,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"image\",\"proposed_change\":\"Maintain the Da Hong Pao oolong focus in the product crop while highlighting ingredients clearly.\",\"reason\":\"ad_102 achieved a qualifying cost per outcome of $5.05 and met the cancellation limit at 4.17%.\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Da Hong Pao oolong crop arm\",\"Matcha crop arm\"],\"varied\":[\"product crop\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Da Hong Pao crop lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"Spent $106.00 with 21 qualifying outcomes at $5.05 per outcome and 4.17% cancellation rate in Los Angeles.\"},{\"source_id\":\"ad_101\",\"detail\":\"Spent $106.00 in Orange County with 15 qualifying outcomes at $7.07 per outcome and 6.67% cancellation rate.\"}],\"rationale\":\"Use ad_102 in Los Angeles for $51.00 up to its ad limit and ad_101 in Orange County for $71.00 up to its scope cap, leaving $54.00 unallocated for a separate test slot. ad_101 is blocked in Los Angeles because its secondary cancellation rate of 10.71% missed the 8% client limit. The proposed test is affordable since $54.00 covers two arms at $27.00 each, fitting the test feasibility budget.\"}"
   },
   {
-   "t": 1797124730.444,
+   "t": 1797155499.08,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to define the specific metric for counting a paid order as requested: it does not specify that a paid order for a featured tiramisu drink is counted once it is fulfilled and that each order ID is counted only once.\",\"The draft does not explicitly state whether the review date of 2026-07-24 is supported by the campaign timeline or if it allows sufficient time for the arms to settle.\"]}"
+  },
+  {
+   "t": 1797155594.743,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"image\",\"proposed_change\":\"Maintain the Da Hong Pao oolong focus in the product crop while highlighting ingredients clearly.\",\"reason\":\"ad_102 achieved a qualifying cost per outcome of $5.05 and met the cancellation rate limit at 4.17% using outcome-report_1607.\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Da Hong Pao oolong crop arm\",\"Matcha crop arm\"],\"varied\":[\"product crop\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Da Hong Pao crop lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"Spent $106.00 with 21 qualifying outcomes at $5.05 per outcome and 4.17% cancellation rate in Los Angeles under outcome-report_1607.\"},{\"source_id\":\"ad_101\",\"detail\":\"Spent $106.00 in Orange County with 15 qualifying outcomes at $7.07 per outcome and 6.67% cancellation rate under outcome-report_1609.\"}],\"rationale\":\"Deploy ad_102 in Los Angeles for $51.00 up to its ad limit and ad_101 in Orange County for $71.00 up to its scope cap, leaving $54.00 unallocated for a separate test slot. ad_101 is blocked in Los Angeles because its secondary cancellation rate of 10.71% missed the 8% client limit under outcome-report_1611. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once. The decision deadline of 2026-07-24 is supported by the campaign timeline and allows sufficient time for the arms to settle given the available test budget of $54.00 across two arms at $27.00 each.\"}"
+  },
+  {
+   "t": 1797155594.746,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

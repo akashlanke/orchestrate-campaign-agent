@@ -2,7 +2,7 @@
  "case_id": "case_473",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-05",
- "elapsed_s": 0.03,
+ "elapsed_s": 115.45,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -51,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.561,
+   "t": 1797155555.849,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +62,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124730.561,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.561,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.568,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.58,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.58,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +110,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.58,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +119,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.58,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.58,
+   "t": 1797155555.85,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +138,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124730.58,
+   "t": 1797155555.851,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +147,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.851,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.851,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.851,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.851,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +183,7 @@
    "unallocated": 78.0
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.851,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.851,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.591,
+   "t": 1797155555.852,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_371\",\"detail\":\"Ad ad_37 in California has a max spend of $0.0 due to updated operations approval.\"}],\"rationale\":\"We can allocate $77.0 of additional spend to ad_38 in New York before the next operating cutoff. California ad ad_37 is blocked with a $0 limit due to updated operations approval. There is also $78.0 in unallocated money that cannot be used because ad_37 is capped at zero and scope_951 has no remaining eligible spend capacity.\"}"
   },
   {
-   "t": 1797124730.593,
+   "t": 1797155561.791,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of the first completed trade-in estimate for a supported device and condition.\",\"The draft does not explicitly state which portion of the $78.0 unallocated budget can be used for the specific trade-in estimate goal before the cutoff, only stating why it cannot be used for other purposes.\"]}"
+  },
+  {
+   "t": 1797155671.295,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_371\",\"detail\":\"Ad ad_37 in California has a max spend of $0.0 due to updated operations approval.\"},{\"source_id\":\"outcome-report_3720\",\"detail\":\"Ad ad_38 in New York delivered 56 qualifying outcomes for first completed eligible trade-in estimates.\"}],\"rationale\":\"We can allocate $77.0 of additional spend to ad_38 in New York before the next operating cutoff, achieving 56 qualifying outcomes under outcome-report_3720. California ad ad_37 is blocked with a $0 limit under ad-limit_371 due to updated operations approval. The remaining $78.0 of unallocated budget cannot be used for first completed eligible trade-in estimates because scope_951 is capped at zero and no other eligible capacity exists.\"}"
+  },
+  {
+   "t": 1797155671.299,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

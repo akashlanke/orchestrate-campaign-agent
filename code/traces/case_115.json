@@ -2,7 +2,7 @@
  "case_id": "case_115",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-17",
- "elapsed_s": 0.02,
+ "elapsed_s": 35.38,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -70,7 +70,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -87,7 +89,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.191,
+   "t": 1797154795.785,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -96,7 +98,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.191,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -108,7 +110,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.191,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -117,7 +119,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.195,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -126,7 +128,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.197,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -135,7 +137,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.197,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -144,7 +146,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.197,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -153,7 +155,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.197,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -163,7 +165,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.197,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -172,7 +174,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.197,
+   "t": 1797154795.79,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -181,7 +183,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.199,
+   "t": 1797154795.791,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -190,7 +192,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Twin Cities Allocation\",\"lines\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_704\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_155\"},{\"name\":\"Chicago Allocation\",\"lines\":[{\"ad_id\":\"ad_11\",\"scope_id\":\"scope_705\",\"amount_usd\":62.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_157\"}],\"max_options\":2,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget is constrained by individual ad-limit caps: ad_09 (125 USD) and ad_11 (62 USD).\",\"Total available spend across these specific ad-scope pairs is 187 USD, which is within the total campaign budget of 650 USD.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.199,
+   "t": 1797154795.791,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -199,7 +201,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.199,
+   "t": 1797154795.791,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -207,7 +209,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.199,
+   "t": 1797154795.791,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -217,7 +219,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.199,
+   "t": 1797154795.791,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -227,7 +229,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.199,
+   "t": 1797154795.791,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -236,7 +238,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.209,
+   "t": 1797154795.792,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -245,12 +247,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_155\",\"detail\":\"Ad ad_09 in Twin Cities has a max spend limit of $125.0 effective on 2026-12-16.\"}],\"rationale\":\"Use ad_09 in the Twin Cities scope for the $125.0 spend as allocated in the solver plan. No additional spend can be used because ad_09 has reached its $125.0 max spend cap under ad-limit_155, and ad_11 in Chicago is blocked from further budget allocation in this solver plan. The late gift fulfillment rate for ad_09 is 1.96%, which meets the 6% limit. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.212,
+   "t": 1797154796.913,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of individual net fulfilled featured Apple units as explicitly requested in the question.\",\"The draft does not confirm if the current fulfillment rate of 1.96% is a valid benchmark for the requested additional spend calculation.\"]}"
+  },
+  {
+   "t": 1797154831.158,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad ad_09 in Twin Cities generated 128 qualifying outcomes under outcome-report_2930.\"},{\"source_id\":\"ad-limit_155\",\"detail\":\"Ad ad_09 has a max spend limit of $125.0 effective on 2026-12-16.\"}],\"rationale\":\"Use ad_09 in the Twin Cities scope for the $125.0 spend as allocated in the solver plan, yielding 128 qualifying outcomes under outcome-report_2930. No additional spend can be used because ad_09 has reached its $125.0 max spend cap under ad-limit_155, and Chicago is excluded from this allocation. The current late gift fulfillment rate of 1.96% under secondary-report_1460 is a valid benchmark meeting the 6% limit. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797154831.16,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

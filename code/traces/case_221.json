@@ -2,7 +2,7 @@
  "case_id": "case_221",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-11",
- "elapsed_s": 0.07,
+ "elapsed_s": 3.18,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -51,7 +51,9 @@
  "interpreter_notes": [
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -75,7 +77,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.582,
+   "t": 1797155022.847,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -84,7 +86,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797124729.582,
+   "t": 1797155022.847,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -96,7 +98,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.585,
+   "t": 1797155022.848,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -105,7 +107,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.591,
+   "t": 1797155022.848,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +116,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.603,
+   "t": 1797155022.849,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +125,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.603,
+   "t": 1797155022.849,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -132,7 +134,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.603,
+   "t": 1797155022.849,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -141,7 +143,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.603,
+   "t": 1797155022.849,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -151,7 +153,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.603,
+   "t": 1797155022.849,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -160,7 +162,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797124729.603,
+   "t": 1797155022.849,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +171,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.624,
+   "t": 1797155022.85,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -178,7 +180,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_139\",\"ad_140\"],\"cap_usd\":115.0,\"scope_ids\":[],\"source\":\"\"}],\"exclusions\":[],\"options\":[{\"name\":\"Current Allocation\",\"lines\":[{\"ad_id\":\"ad_139\",\"scope_id\":\"scope_1396\",\"amount_usd\":75.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_140\",\"scope_id\":\"scope_1397\",\"amount_usd\":55.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Current signed spend clearance\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1396\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $130 remaining for the current budget period.\",\"The shared cap for ad_139 and ad_140 is $115 as of 2026-11-10.\",\"The test question is: 'can a result verification cue improve completed practice runs?'\",\"The test is currently awaiting approval.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.624,
+   "t": 1797155022.85,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -187,7 +189,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.624,
+   "t": 1797155022.85,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -197,7 +199,7 @@
    ]
   },
   {
-   "t": 1797124729.624,
+   "t": 1797155022.85,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -207,7 +209,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797124729.624,
+   "t": 1797155022.85,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -217,7 +219,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.624,
+   "t": 1797155022.85,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -226,7 +228,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.646,
+   "t": 1797155022.851,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -235,12 +237,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Introduce a verification cue in the headline asking 'Can a result verification cue improve completed practice runs?'\",\"reason\":\"The draft creative question specifically tests if a result verification cue improves completed practice runs.\",\"reference\":null,\"source_id\":null}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_139\",\"ad_140\"],\"varied\":[\"result verification cue\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding a result verification cue lowers cost per first verified assigned workflow and workflow verification failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"ad_139 achieved a cost per outcome of $5.97 with a secondary verification failure rate of 9.15%.\"},{\"source_id\":\"ad_140\",\"detail\":\"ad_140 achieved a cost per outcome of $7.97 with a secondary verification failure rate of 8.93%.\"}],\"rationale\":\"Allocate $75 to ad_139 in scope_1396 and $40 to ad_140 in scope_1397, leaving $15 unallocated due to the shared cap of $115 established on 2026-11-10. This exhausts the active signed spend clearance for both placements under current limits. The remaining $15 can go into next week's budget to support first verified assigned workflows after install. The test featuring the second variant should wait until approval, comparing ad_139 against ad_140 with the proposed verification cue.\"}"
   },
   {
-   "t": 1797124729.649,
+   "t": 1797155024.281,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a specific test design for the second variant beyond waiting for approval.\",\"The comparison claims to hold 'spend per arm' fixed, which contradicts the provided allocations of $75 and $40.\",\"The comparison attributes the potential performance difference solely to the 'result verification cue' while the draft creative recommendation also changes the headline, making it impossible to isolate the cue's impact.\"]}"
+  },
+  {
+   "t": 1797155026.02,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_140\",\"element\":\"headline\",\"proposed_change\":\"Introduce a result verification cue in the headline asking 'Can a result verification cue improve completed practice runs?'\",\"reason\":\"The draft creative question specifically tests if a result verification cue improves completed practice runs for ad_140.\",\"reference\":\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\"source_id\":\"ad_140\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_139\",\"ad_140\"],\"varied\":[\"result verification cue and headline copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding a result verification cue lowers cost per first verified assigned workflow and workflow verification failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"ad_139 achieved 120 qualifying outcomes under outcome-report_5026 with a $5.97 cost per outcome.\"},{\"source_id\":\"ad_140\",\"detail\":\"ad_140 achieved 90 qualifying outcomes under outcome-report_5028 with a $7.97 cost per outcome.\"}],\"rationale\":\"Allocate $75 to ad_139 and $40 to ad_140, leaving $15 unallocated due to the shared cap of $115. Ad_139 delivered 120 qualifying outcomes under outcome-report_5026 and ad_140 delivered 90 qualifying outcomes under outcome-report_5028. The remaining $15 of the client's $130 budget can roll into next week's budget to support first verified assigned workflows after install. The proposed test for the second variant should wait until approval since multiple elements vary between the ads, and spend per arm is unequal at $75 versus $40.\"}"
+  },
+  {
+   "t": 1797155026.023,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

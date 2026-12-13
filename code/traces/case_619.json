@@ -2,7 +2,7 @@
  "case_id": "case_619",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-01",
- "elapsed_s": 0.02,
+ "elapsed_s": 62.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -35,7 +35,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Releasing additional funds must wait until ad_81 settles."
+  "revised after self-review (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797124731.089,
+   "t": 1797155828.287,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797124731.089,
+   "t": 1797155828.287,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124731.09,
+   "t": 1797155828.287,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124731.092,
+   "t": 1797155828.288,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.094,
+   "t": 1797155828.289,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.094,
+   "t": 1797155828.289,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124731.094,
+   "t": 1797155828.289,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124731.094,
+   "t": 1797155828.289,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124731.094,
+   "t": 1797155828.289,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797124731.094,
+   "t": 1797155828.289,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124731.103,
+   "t": 1797155828.29,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -158,7 +158,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124731.103,
+   "t": 1797155828.29,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +167,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124731.103,
+   "t": 1797155828.29,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -175,7 +175,7 @@
    "notes": []
   },
   {
-   "t": 1797124731.103,
+   "t": 1797155828.29,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -185,7 +185,7 @@
    "unallocated": 80.0
   },
   {
-   "t": 1797124731.103,
+   "t": 1797155828.29,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -195,7 +195,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124731.103,
+   "t": 1797155828.29,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -204,7 +204,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124731.107,
+   "t": 1797155828.29,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -213,13 +213,27 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1301\",\"detail\":\"Ad ad_82 spent $106.89 and generated 12 confirmed qualifying outcomes at $8.91 per outcome in Atlanta.\"}],\"rationale\":\"We cannot commit the full $160 today because ad_82 is capped at $80 by ad-limit_127, leaving $80 unallocated. Ad ad_81 has a pending qualifying outcome report at cutoff and cannot be funded yet since it lacks the required 10 confirmed outcomes. We can fund ad_82 for $80 today, achieving 12 confirmed outcomes at $8.91 per outcome while meeting the substitution rate limit at 7.53%. Releasing additional funds must wait until ad_81 settles.\"}"
   },
   {
-   "t": 1797124731.109,
+   "t": 1797155832.42,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The plan does not address the client's request to commit the full $160 today, leaving $80 unallocated without explanation.\",\"The plan fails to confirm if the 10-outcome threshold has been met for ad_82 to justify the funding, or if it remains an unproven option.\",\"The rationale does not explicitly state if the remaining $80 can be deployed today or why it is being held back.\"]}"
+  },
+  {
+   "t": 1797155890.332,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1301\",\"detail\":\"Ad ad_82 spent $106.89 and generated 12 confirmed qualifying outcomes under outcome-report_2736.\"},{\"source_id\":\"ad-limit_127\",\"detail\":\"Ad ad_82 is capped at $80.0 max spend under ad-limit_127.\"}],\"rationale\":\"We cannot commit the full $160 today because ad_82 is capped at $80.0 by ad-limit_127, leaving $80 unallocated. Ad ad_82 has successfully met the requirement of at least 10 confirmed outcomes, delivering 12 confirmed outcomes via outcome-report_2736 at $8.91 per outcome while meeting the substitution rate limit at 7.53%. Ad ad_81 cannot be funded today because its qualifying outcome report is pending at cutoff. The remaining $80 cannot be deployed today due to the ad limit on ad_82 and the pending status of ad_81.\"}"
+  },
+  {
+   "t": 1797155890.334,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "dropped rationale sentence contradicting the plan: Releasing additional funds must wait until ad_81 settles."
+    "revised after self-review (3 gaps)"
    ]
   }
  ]

@@ -2,7 +2,7 @@
  "case_id": "case_573",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-08",
- "elapsed_s": 0.02,
+ "elapsed_s": 47.5,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.907,
+   "t": 1797155735.748,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797124730.907,
+   "t": 1797155735.748,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.908,
+   "t": 1797155735.748,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.916,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.922,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.922,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.922,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.922,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.922,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797124730.923,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.923,
+   "t": 1797155735.749,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.923,
+   "t": 1797155735.749,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.923,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.923,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.923,
+   "t": 1797155735.749,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.925,
+   "t": 1797155735.75,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2321\",\"detail\":\"Delivery_2321 is from scope_1339 which is ineligible for this request and lacks confirmed outcome data.\"}],\"rationale\":\"Delivery_2321 is not a valid benchmark because it comes from scope_1339, which is ineligible for this request and has an unavailable outcome status with null qualifying outcomes. Spend $145.0 on ad_113 in scope_1340 to achieve verified first published working projects. Ad_113 delivered a cost per outcome of $4.26 and a secondary failure rate of 7.32%, successfully meeting the 10% limit. The alternative ad_114 is blocked in this eligible scope due to the $145.0 budget cap constraint. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.927,
+   "t": 1797155739.027,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of first published projects per builder after URL and workflow verification.\",\"The draft does not explicitly state whether delivery_2321 is a valid benchmark beyond noting the scope ineligibility, failing to address the client's specific request for a benchmark assessment.\"]}"
+  },
+  {
+   "t": 1797155783.245,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2321\",\"detail\":\"Delivery_2321 is from scope_1339 which is ineligible for this request, yielding 0 confirmed outcomes and unavailable outcome data.\"}],\"rationale\":\"Delivery_2321 is not a valid benchmark because it comes from scope_1339, which is ineligible for this request and has an unavailable outcome status with null qualifying outcomes. Spend $145.0 on ad_113 in scope_1340 to achieve verified first published working projects, which delivered 204 qualifying outcomes under outcome-report_4869. Ad_113 achieved a cost per outcome of $4.26 and a secondary failure rate of 7.32%, successfully meeting the 10% limit. The alternative ad_114 in scope_1340 is blocked by the $145.0 scope budget cap constraint. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155783.249,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

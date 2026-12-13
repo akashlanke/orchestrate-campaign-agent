@@ -2,7 +2,7 @@
  "case_id": "case_431",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-20",
- "elapsed_s": 0.03,
+ "elapsed_s": 42.55,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -54,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.377,
+   "t": 1797155465.888,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +65,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124730.377,
+   "t": 1797155465.888,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.381,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.391,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.393,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.393,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.393,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.393,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.393,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +141,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124730.393,
+   "t": 1797155465.889,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.399,
+   "t": 1797155465.89,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.399,
+   "t": 1797155465.89,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.399,
+   "t": 1797155465.89,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.399,
+   "t": 1797155465.89,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.399,
+   "t": 1797155465.89,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.399,
+   "t": 1797155465.89,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,7 +205,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.407,
+   "t": 1797155465.891,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -212,12 +214,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 achieved 55 qualifying outcomes at $9.44 per outcome with a secondary rate of 85.71% meeting the 84% limit.\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad 25 achieved 75 qualifying outcomes at $6.92 per outcome but missed the secondary limit with a rate of 78.69%.\"}],\"rationale\":\"Reserve ad_24 against the signed US audience audit today. Ad_24 costs $9.44 per confirmed intended-guide download and meets the secondary limit with an 85.71% intended audience share. Ad_25 is blocked because its secondary rate of 78.69% misses the client limit of at least 84%. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155466.653,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested ranking of ads that pass the floor by cost per confirmed intended-guide download.\",\"The draft does not explicitly confirm which specific ad can go live today with the required timestamp or copy line details.\"]}"
+  },
+  {
+   "t": 1797155508.439,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 achieved 55 qualifying outcomes under outcome-report_2405 at $9.44 per outcome with an 85.71% secondary rate.\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad 25 achieved 75 qualifying outcomes under outcome-report_2404 at $6.92 per outcome with a 78.69% secondary rate.\"}],\"rationale\":\"Reserve ad_24 against the signed US audience audit today using scope_550. Ad_24 can go live today with copy starting with 'Teams building the same API twice?', ranking first among ads that pass the floor at $9.44 per confirmed intended-guide download with 55 qualifying outcomes under outcome-report_2405 and an 85.71% secondary rate meeting the 84% limit. Ad_25 is blocked because its secondary rate of 78.69% misses the client limit of at least 84%. There is $0.0 unallocated money remaining in the budget.\"}"
+  },
+  {
+   "t": 1797155508.442,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

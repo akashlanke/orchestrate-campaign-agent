@@ -2,7 +2,7 @@
  "case_id": "case_389",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-15",
- "elapsed_s": 0.02,
+ "elapsed_s": 108.44,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -54,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.21,
+   "t": 1797155357.445,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +65,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124730.211,
+   "t": 1797155357.445,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.211,
+   "t": 1797155357.445,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.224,
+   "t": 1797155357.445,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.445,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.445,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +141,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.446,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,7 +205,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.232,
+   "t": 1797155357.447,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -212,12 +214,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1116\",\"detail\":\"Ad ad_54 in scope scope_527 achieved 45 qualifying outcomes at a cost per outcome of $4.17.\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"Ad ad_54 achieved a secondary rate of 75.0%, meeting the client limit of at least 75%.\"},{\"source_id\":\"delivery_1117\",\"detail\":\"Ad ad_55 in scope scope_527 achieved 57 qualifying outcomes at a cost per outcome of $3.29 but missed the secondary limit with 72.0%.\"}],\"rationale\":\"Use ad_54 for the Northeast Ramp ad to get the next budget at the lowest cost per attended qualifying demo. Ad ad_54 spent $187.77, achieved 45 qualifying outcomes at $4.17 per outcome, and met the secondary metric limit with an audited rate of 75.0% (numerator 60, denominator 80). The main alternative, ad_55, is blocked because its secondary metric rate of 72.0% (numerator 72, denominator 100) misses the client limit of at least 75%. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.234,
+   "t": 1797155360.863,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale fails to provide the calculation for the specific qualifying metric requested: the ratio of audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking, divided by all audited demo bookings.\",\"The rationale does not confirm if the 75% audited rate mentioned refers to the specific qualifying metric requested or the general booking audit mentioned in the prompt.\",\"The rationale attributes the success of ad_54 to the cost per qualifying outcome without explicitly stating if this outcome matches the specific definition of a qualifying demo requested by the client.\"]}"
+  },
+  {
+   "t": 1797155465.886,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1116\",\"detail\":\"Ad ad_54 in scope scope_527 achieved 45 qualifying outcomes at a cost per outcome of $4.17.\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"Ad ad_54 achieved a secondary rate of 75.0% (numerator 60, denominator 80), meeting the client limit of at least 75% for companies with at least two supported AI providers and an attending budget owner identified at booking.\"},{\"source_id\":\"delivery_1117\",\"detail\":\"Ad ad_55 in scope scope_527 achieved 57 qualifying outcomes at $3.29 per outcome but missed the secondary limit with a rate of 72.0% (numerator 72, denominator 100).\"}],\"rationale\":\"Use ad_54 for the Northeast Ramp ad to receive the next budget. Ad ad_54 achieved 45 qualifying outcomes at $4.17 per outcome in delivery_1116 and met the required secondary rate of exactly 75.0%, calculated as 60 qualifying bookings from companies with at least two supported AI providers and an attending budget owner divided by 80 total audited demo bookings in secondary-report_2509. The main alternative, ad_55, is blocked because its secondary rate of 72.0% (numerator 72, denominator 100) misses the client limit of at least 75%. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155465.888,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

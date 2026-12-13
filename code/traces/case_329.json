@@ -2,7 +2,7 @@
  "case_id": "case_329",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-21",
- "elapsed_s": 0.02,
+ "elapsed_s": 24.64,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (1 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.987,
+   "t": 1797155229.112,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.987,
+   "t": 1797155229.112,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.988,
+   "t": 1797155229.112,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.995,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155229.113,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155229.114,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -197,12 +199,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1066\",\"detail\":\"Ad ad_72 in Parbhani generated 325 parlour directions taps and 120 verified in-store purchases at $2.80 per outcome.\"}],\"rationale\":\"Parlour directions taps and the final results differ because a tap measures initial interest while final purchases require physical store visits and receipt verification. Put the next $150 into ad_72 in scope_493 in Parbhani, where the cost per outcome is $2.80 and the secondary invalid campaign code rate is 8.0%, meeting the 10% limit. Scope_494 in Nashik is blocked because ad_71 has a higher cost per outcome of $4.00, and scope_495 is ineligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.008,
+   "t": 1797155232.246,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of eligible paid parlour purchases per campaign code verified by the store receipt.\"]}"
+  },
+  {
+   "t": 1797155253.75,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1066\",\"detail\":\"Ad ad_72 in Parbhani generated 325 parlour directions taps and 120 verified in-store purchases at $2.80 per outcome under outcome-report_2209.\"}],\"rationale\":\"Parlour directions taps and final results differ because a tap measures initial interest while final purchases require physical store visits and receipt verification. Put the next $150 into ad_72 in scope_493 in Parbhani, achieving 120 verified in-store purchases confirmed by outcome-report_2209 at $2.80 per outcome with an 8.0% secondary invalid campaign code rate meeting the limit. Scope_494 in Nashik is blocked due to a higher cost per outcome of $4.00, and scope_495 is ineligible. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155253.753,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (1 gaps)"
+   ]
   }
  ]
 }

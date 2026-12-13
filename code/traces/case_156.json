@@ -2,7 +2,7 @@
  "case_id": "case_156",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-17",
- "elapsed_s": 0.05,
+ "elapsed_s": 95.65,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -62,7 +64,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.337,
+   "t": 1797154867.207,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -71,7 +73,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.337,
+   "t": 1797154867.207,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -83,7 +85,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124729.341,
+   "t": 1797154867.207,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -92,7 +94,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.356,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.366,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.366,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -119,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.366,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -128,7 +130,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124729.366,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -138,7 +140,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.366,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -147,7 +149,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.366,
+   "t": 1797154867.208,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -156,7 +158,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124729.378,
+   "t": 1797154867.209,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -165,7 +167,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to fund ads based on delivery-level results supporting the objective of net fulfilled featured Apple units.\",\"Ad ad_09 and ad_11 are eligible for scope_725; ad_11 is eligible for scope_726.\",\"The solver will determine the optimal allocation based on the provided performance data and scope caps.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.378,
+   "t": 1797154867.209,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -174,7 +176,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124729.378,
+   "t": 1797154867.209,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -182,7 +184,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.378,
+   "t": 1797154867.209,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -192,7 +194,7 @@
    "unallocated": 28.0
   },
   {
-   "t": 1797124729.378,
+   "t": 1797154867.209,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -202,7 +204,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.378,
+   "t": 1797154867.209,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -211,7 +213,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.381,
+   "t": 1797154867.209,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -220,12 +222,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"image\",\"proposed_change\":\"Highlight the heart rate sensing feature on a solid white background with the red badge reading 'New'.\",\"reason\":\"ad_09 achieved a lower cost per outcome of $5.83 in Twin Cities compared to ad_11 at $9.01.\",\"reference\":\"Two brown Apple Watch Series 12 devices with dark metallic mesh bands are shown against a solid white background.\",\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Image ad for Apple Watch Series 12 with a cost per outcome of $5.83 and 2.41% secondary rate in Twin Cities.\"},{\"source_id\":\"ad_11\",\"detail\":\"Image ad for AirPods Max 2 with a cost per outcome of $9.01 in Twin Cities and $13.17 in Chicago.\"}],\"rationale\":\"Fund ad_09 in Twin Cities with $62.00 and ad_11 in Chicago with $35.00 based on the solver plan, leaving $28.00 unallocated. In Twin Cities, ad_09 delivers net fulfilled featured Apple units at $5.83 per outcome with a 2.41% secondary rate, outperforming ad_11 which costs $9.01 per outcome. In Chicago, ad_11 is funded up to its $35.00 scope cap, achieving 88 qualifying outcomes at $13.17 each while meeting the 6% late fulfillment limit at 3.45%. Funding ad_11 in Twin Cities is blocked because ad_09 fully exhausts the $62.00 scope cap for scope_725.\"}"
   },
   {
-   "t": 1797124729.383,
+   "t": 1797154867.974,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of net fulfilled featured Apple units for each ad as requested in the prompt.\",\"The creative recommendation attributes the performance difference solely to the image change, but the comparison fails to account for the fact that ad_09 and ad_11 are distinct ad variants with potentially different copy or other variables, violating the requirement to avoid crediting one element when multiple things changed.\"]}"
+  },
+  {
+   "t": 1797154962.857,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Image ad for Apple Watch Series 12 achieving 187 qualifying outcomes at $5.83 per outcome in Twin Cities.\"},{\"source_id\":\"ad_11\",\"detail\":\"Image ad for AirPods Max 2 achieving 121 qualifying outcomes at $9.01 per outcome in Twin Cities and 88 qualifying outcomes at $13.17 in Chicago.\"}],\"rationale\":\"Fund ad_09 in Twin Cities with $62.00, generating 187 qualifying outcomes, and fund ad_11 in Chicago with $35.00, generating 88 qualifying outcomes, leaving $28.00 unallocated. In Twin Cities, ad_09 costs $5.83 per outcome with a 2.41% secondary rate, outperforming ad_11 which delivers 121 qualifying outcomes at $9.01 per outcome with a 3.7% secondary rate. In Chicago, ad_11 reaches its $35.00 scope cap while meeting the 6% late fulfillment limit at 3.45%. Funding ad_11 in Twin Cities is blocked because ad_09 fully exhausts the $62.00 scope cap for scope_725.\"}"
+  },
+  {
+   "t": 1797154962.86,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_438",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-10",
- "elapsed_s": 0.01,
+ "elapsed_s": 215.97,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.409,
+   "t": 1797155477.441,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +151,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797124730.409,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.41,
+   "t": 1797155477.442,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +170,7 @@
    ]
   },
   {
-   "t": 1797124730.41,
+   "t": 1797155477.442,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.41,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.41,
+   "t": 1797155477.442,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.417,
+   "t": 1797155477.443,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -206,12 +208,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_163\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the preview and check both publishing destinations.' and set CTA to 'Learn More'.\",\"reason\":\"Ad_163 achieved a lower cost per outcome of $3.83 compared to ad_58 at $8.30 while meeting the secondary failure rate limit at 10.81%.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"delivery_603\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from “Schedule a test post” to “Learn More”\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_438\",\"decision_rule\":null,\"finding\":\"Arm A (ad_58) spent $597.90, yielded 72 qualifying outcomes at $8.30 per outcome, with an 11.24% secondary rate which passes the 12% limit. Arm B (ad_163) spent $597.90, yielded 156 qualifying outcomes at $3.83 per outcome, with a 10.81% secondary rate which passes the 12% limit. There are no pending reports, and this result confirms ad_163 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ad_163\",\"detail\":\"Ad_163 generated 156 confirmed qualifying outcomes in US Eastern with a cost per outcome of $3.83.\"}],\"rationale\":\"Run ad_163 in US Eastern up to the $135.00 budget limit, delivering a cost per outcome of $3.83 and a secondary failure rate of 10.81%, which passes the 12% limit. Ad_58 is blocked by its higher cost of $8.30 per outcome. Ad_61 in US Pacific is excluded because that scope is not eligible for this request. There is $0.00 unallocated money left in the solver plan. The account team can claim that adding the specific preview instruction line and changing the CTA improved performance.\"}"
   },
   {
-   "t": 1797124730.419,
+   "t": 1797155484.528,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale incorrectly credits a single creative edit for the performance improvement, while the comparison section explicitly states that both the opening line and the CTA were changed simultaneously.\",\"The draft fails to answer where the creative edit could be repeated, as it does not identify which other scopes or audiences share the same eligibility or characteristics as the test environment.\"]}"
+  },
+  {
+   "t": 1797155693.405,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_163\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the preview and check both publishing destinations.' and set CTA to 'Learn More'.\",\"reason\":\"Ad_163 achieved a lower cost per outcome of $3.83 compared to ad_58 at $8.30 while meeting the secondary failure rate limit at 10.81%.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"delivery_603\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from “Schedule a test post” to “Learn More”\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_438\",\"decision_rule\":null,\"finding\":\"Arm A (ad_58) spent $597.90, yielded 72 qualifying outcomes at $8.30 per outcome, with an 11.24% secondary rate which passes the 12% limit. Arm B (ad_163) spent $597.90, yielded 156 qualifying outcomes at $3.83 per outcome, with a 10.81% secondary rate which passes the 12% limit. The test cannot isolate a single element because both the opening line and the CTA changed simultaneously. There are no pending reports, and this confirms ad_163 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ad_163\",\"detail\":\"Ad_163 generated 156 confirmed qualifying outcomes in US Eastern with a cost per outcome of $3.83 via outcome-report_1262.\"}],\"rationale\":\"Run ad_163 in US Eastern up to the $135.00 budget limit, delivering 156 qualifying outcomes via outcome-report_1262 at a cost per outcome of $3.83 and a secondary failure rate of 10.81%, which passes the 12% limit. We cannot claim a single creative edit caused the improvement because the test varied both the opening line and the CTA simultaneously. Ad_58 is blocked by its higher cost of $8.30 per outcome. Ad_61 in US Pacific is excluded because that scope is not eligible for this request. There is $0.00 unallocated money left in the solver plan. This edit can be repeated within eligible US Eastern small marketing team scopes, as US Pacific is currently ineligible.\"}"
+  },
+  {
+   "t": 1797155693.408,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

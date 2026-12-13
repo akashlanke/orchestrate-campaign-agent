@@ -2,7 +2,7 @@
  "case_id": "case_208",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-14",
- "elapsed_s": 0.04,
+ "elapsed_s": 41.73,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -59,7 +61,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.525,
+   "t": 1797154981.122,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +70,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124729.525,
+   "t": 1797154981.122,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +82,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797124729.531,
+   "t": 1797154981.122,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +91,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.533,
+   "t": 1797154981.123,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +100,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.539,
+   "t": 1797154981.123,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.54,
+   "t": 1797154981.123,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -116,7 +118,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.54,
+   "t": 1797154981.123,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -125,7 +127,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.54,
+   "t": 1797154981.123,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -135,7 +137,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.54,
+   "t": 1797154981.124,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -144,7 +146,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124729.54,
+   "t": 1797154981.124,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -153,7 +155,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.553,
+   "t": 1797154981.125,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -162,7 +164,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for the most efficient qualified delivery for households with four active lines and completed ports.\",\"The budget is USD 145.0 for the specified scope.\",\"The objective is cost_per_outcome.\",\"The secondary metric is number_transfer_failure_rate <= 10%.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.553,
+   "t": 1797154981.125,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -171,7 +173,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.553,
+   "t": 1797154981.125,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -179,7 +181,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.553,
+   "t": 1797154981.125,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -189,7 +191,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.553,
+   "t": 1797154981.125,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -199,7 +201,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.553,
+   "t": 1797154981.125,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -208,7 +210,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.561,
+   "t": 1797154981.126,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -217,12 +219,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1484\",\"detail\":\"ad_28 in scope_766 delivered 132 qualifying outcomes at $5.58 per outcome with a 5.71% secondary rate.\"}],\"rationale\":\"Allocate the next $145.0 to ad_28 in scope_766 (Dallas-Fort Worth, mobile, iOS, age 45-54). This option achieves an efficient cost per qualifying outcome of $5.58 with a 5.71% transfer failure rate, comfortably meeting the 10% secondary limit. Scope_767 has a zero scope cap ($0.0) blocking its deployment, and Houston scopes are ineligible. The key breakdown that matters is the scope-level eligibility and device/OS segment split, which isolates where the offer can legally and effectively run. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.563,
+   "t": 1797154983.589,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the specific requirement to explain how the credit is applied to one eligible household when four distinct lines are active and transfers are complete within seven days.\",\"The draft does not explicitly confirm if the $145.0 allocation covers the cost of the qualified delivery for the four-line household requirement or if additional budget is needed to satisfy the full criteria.\"]}"
+  },
+  {
+   "t": 1797155022.843,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1484\",\"detail\":\"ad_28 in scope_766 delivered 132 qualifying outcomes via outcome-report_3123 at $5.58 per outcome with a 5.71% secondary rate.\"}],\"rationale\":\"Allocate the next $145.0 to ad_28 in scope_766 in Dallas-Fort Worth on mobile iOS. This option achieves an efficient cost per qualifying outcome of $5.58 with a 5.71% transfer failure rate, meeting the 10% secondary limit. One eligible household receives the credit when four distinct lines are active and required transfers are complete within seven days of the ad click, as confirmed in outcome-report_3123 for 132 qualifying outcomes. The $145.0 allocation covers the cost of qualified deliveries for the four-line household requirement under the scope cap of $145.0. Scope_767 is blocked by a zero scope cap, and Houston scopes are ineligible. The scope and device breakdown matters because it isolates where the offer can legally run. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155022.847,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

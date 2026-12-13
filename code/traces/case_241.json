@@ -2,7 +2,7 @@
  "case_id": "case_241",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-20",
- "elapsed_s": 0.02,
+ "elapsed_s": 361.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (4 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.655,
+   "t": 1797155063.337,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.655,
+   "t": 1797155063.337,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.655,
+   "t": 1797155063.337,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.337,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +117,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +126,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +135,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +145,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +154,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.658,
+   "t": 1797155063.338,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +163,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.662,
+   "t": 1797155063.339,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -170,7 +172,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":70.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1186\",\"result_needed_by\":\"2026-02-23\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does the general engineering edition (ad_211) outperform the financial services edition (ad_210) in unique guide downloads among US engineering managers?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The current trafficking handoff (ad-limit_880, ad-limit_879) mandates the use of the general engineering PDF for the current flight, superseding the financial-services edition.\",\"Ad_210 (Financial Services edition) and Ad_211 (General edition) are the two arms for the proposed test.\",\"The budget for this test is USD 140 total, split between the two arms.\",\"The test must be conducted within scope_1186 (US Engineering managers).\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.662,
+   "t": 1797155063.339,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -179,7 +181,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.662,
+   "t": 1797155063.339,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -187,7 +189,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.662,
+   "t": 1797155063.339,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -197,7 +199,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.662,
+   "t": 1797155063.339,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -207,7 +209,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.662,
+   "t": 1797155063.339,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -216,7 +218,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.67,
+   "t": 1797155063.339,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -225,12 +227,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_210\",\"element\":\"image\",\"proposed_change\":\"Update the visible thumbnail cover to feature the general engineering guide title and artwork while keeping all other elements fixed.\",\"reason\":\"Ad_210 achieved a lower cost per outcome of $6.07 compared to ad_211 at $8.21, but requires removing the financial services label per the signed handoff.\",\"reference\":\"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\"source_id\":\"ad_210\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset.\"],\"comparison_id\":\"ab-test_241\",\"decision_rule\":null,\"finding\":\"Arm arm_01 (ad_211) spent $558.46, achieved 68 qualifying outcomes, cost $8.21 per outcome, and had a 5.56% secondary rate meeting the limit. Arm arm_02 (ad_210) spent $558.46, achieved 92 qualifying outcomes, cost $6.07 per outcome, and had a 5.88% secondary rate meeting the limit. No reports are pending. This result supports running ad_210 with the required general edition cover.\"},{\"status\":\"proposed\",\"arms\":[\"arm_headline_a\",\"arm_headline_b\"],\"varied\":[\"primary copy headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm as relevant\"],\"comparison_id\":null,\"decision_rule\":\"Switch if headline variant B lowers cost per unique confirmed guide download and secondary rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_210\",\"detail\":\"Static image ad delivering $6.07 cost per outcome and 5.88% secondary failure rate.\"},{\"source_id\":\"ad_211\",\"detail\":\"Static image ad delivering $8.21 cost per outcome and 5.56% secondary failure rate.\"},{\"source_id\":\"ab-test_241\",\"detail\":\"Completed account experiment export comparing ad_211 and ad_210 under scope_1186.\"}],\"rationale\":\"Run ad_210 for US engineering managers with $140.00 from solver_plan, ensuring the cover matches the general engineering PDF per ad-limit_880. Ad_210 achieved a cost per outcome of $6.07 with a 5.88% secondary rate, outperforming ad_211 at $8.21 per outcome and 5.56% secondary rate. Both variants met the 8% failure limit. Ad_211 is blocked by higher cost per outcome. There is $0.00 unallocated money. The test is currently unaffordable given available testing budget, so the proposed A/B test should wait until additional funds are secured.\"}"
   },
   {
-   "t": 1797124729.672,
+   "t": 1797155064.916,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to identify what can go live today by citing a specific timestamp, image detail, or line of copy as requested.\",\"The draft does not credit the first successful delivery of the exact guide advertised to each eligible person.\",\"The draft attributes the performance difference to the cover change, but the comparison analysis confirms the handoff changed both the advertised PDF edition and the destination, violating the instruction to not credit one element when multiple things changed.\",\"The draft does not explain the completed comparison in terms of the two thumbnails looking almost the same at a glance.\"]}"
+  },
+  {
+   "t": 1797155424.351,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_210\",\"element\":\"image\",\"proposed_change\":\"Display the general edition thumbnail cover with no 'for Financial Services' label, crediting the first successful delivery of the exact guide advertised to each eligible person.\",\"reason\":\"Ad_210 achieved a lower cost per outcome of $6.07 compared to ad_211 at $8.21 while meeting the secondary failure rate limit at 5.88%.\",\"reference\":\"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\"source_id\":\"ad_210\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset.\"],\"comparison_id\":\"ab-test_241\",\"decision_rule\":null,\"finding\":\"Arm arm_01 (ad_211) spent $558.46, achieved 68 qualifying outcomes, cost $8.21 per outcome, and had a 5.56% secondary rate passing the 8.00% limit. Arm arm_02 (ad_210) spent $558.46, achieved 92 qualifying outcomes, cost $6.07 per outcome, and had a 5.88% secondary rate passing the 8.00% limit. No reports are pending. This test cannot isolate a single element because both the advertised PDF edition and the destination changed. Both thumbnails look almost the same at a glance, differing only in their subtitle text.\"},{\"status\":\"proposed\",\"arms\":[\"arm_headline_a\",\"arm_headline_b\"],\"varied\":[\"primary copy headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm as relevant\"],\"comparison_id\":null,\"decision_rule\":\"Switch if headline variant B lowers cost per unique confirmed guide download and secondary rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_210\",\"detail\":\"Static image ad delivering 92 qualifying outcomes at $6.07 per outcome with a 5.88% secondary rate.\"},{\"source_id\":\"ad_211\",\"detail\":\"Static image ad delivering 68 qualifying outcomes at $8.21 per outcome with a 5.56% secondary rate.\"},{\"source_id\":\"ab-test_241\",\"detail\":\"Completed account experiment export comparing ad_211 and ad_210 under scope_1186.\"}],\"rationale\":\"Run ad_210 for US engineering managers with $140.00 from solver_plan, ensuring the cover matches the general engineering PDF per ad-limit_880 while crediting the first successful delivery of the exact guide advertised to each eligible person. Ad_210 achieved 92 qualifying outcomes at $6.07 per outcome with a 5.88% secondary rate, outperforming ad_211 at $8.21 per outcome and 5.56% secondary rate across 68 qualifying outcomes. Both variants met the 8% failure limit, but ad_211 is blocked by its higher cost per outcome. The completed comparison cannot isolate a single element because the handoff changed both the advertised PDF edition and desti"
+  },
+  {
+   "t": 1797155424.354,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (4 gaps)"
+   ]
   }
  ]
 }

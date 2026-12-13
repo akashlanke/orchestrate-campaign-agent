@@ -2,7 +2,7 @@
  "case_id": "case_138",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-09",
- "elapsed_s": 0.03,
+ "elapsed_s": 6.84,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -47,7 +47,9 @@
  "interpreter_notes": [
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -67,7 +69,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.273,
+   "t": 1797154831.669,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -76,7 +78,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124729.273,
+   "t": 1797154831.669,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -88,7 +90,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.274,
+   "t": 1797154831.67,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -97,7 +99,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.291,
+   "t": 1797154831.67,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154831.67,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +117,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154831.67,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +126,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154831.67,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +135,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154831.67,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +145,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154831.671,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +154,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124729.294,
+   "t": 1797154831.671,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +163,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.671,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -170,7 +172,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_23\",\"scope_id\":null,\"reason\":\"The creative displays terms and conditions referencing an expired promotion (Ends 20/12/2020), which is inconsistent with the current campaign requirements.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"London and West Midlands Rollout\",\"lines\":[{\"ad_id\":\"ad_21\",\"scope_id\":\"scope_295\",\"amount_usd\":58.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_23\",\"scope_id\":\"scope_296\",\"amount_usd\":77.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request to fund London and West Midlands rollout\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":23.0,\"arms\":2,\"fixed_fee_usd\":0.0,\"slot_scope_id\":\"scope_295\",\"result_needed_by\":\"2026-12-13\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the London video experiment settle by December 13?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"The London video experiment (ad_21) is priced at $23 per arm based on the signed placement clearance note.\",\"The result date for the experiment is calculated as: Start Date (Day 0) + Delivery Days + Review Days (2 days).\",\"Ad_23 is excluded due to outdated T&Cs in the creative.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.671,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -179,7 +181,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.671,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -189,7 +191,7 @@
    ]
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.671,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -199,7 +201,7 @@
    "unallocated": 123.0
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.671,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -209,7 +211,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.298,
+   "t": 1797154831.671,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -218,7 +220,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.304,
+   "t": 1797154831.672,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -227,12 +229,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21 Arm A\",\"ad_21 Arm B\"],\"varied\":[\"postal worker prompt timing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm as relevant\"],\"comparison_id\":null,\"decision_rule\":\"Switch if earlier prompt lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_22\",\"detail\":\"Media is $23 per arm with no setup charge, settling on December 13.\"}],\"rationale\":\"Fund ad_21 in Greater London with $58.00 as set by the solver plan, leaving $123.00 unallocated. Both arms of the London video experiment can settle by December 13 because the slot takes 19 unique eligible people per arm with 24 available, and allowing two days after delivery for the claims review results in settlement by December 13. Ad_23 in Greater London is blocked because its secondary metric rate of 10.17% misses the client limit of 8%, and ad_23 in West Midlands is excluded due to expired promotion terms in the creative. The $123.00 unallocated money would change the plan if additional inventory or approvals cleared.\"}"
   },
   {
-   "t": 1797124729.306,
+   "t": 1797154836.474,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to price the London video experiment using the signed production note as requested, instead providing an estimated cost.\",\"The draft does not address the client's request to fund the West Midlands rollout, only mentioning that ad_23 in West Midlands is excluded.\",\"The draft does not explicitly confirm if the West Midlands rollout can settle by December 13 alongside the London experiment.\"]}"
+  },
+  {
+   "t": 1797154838.511,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm A\",\"Arm B\"],\"varied\":[\"postal worker prompt timing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if earlier prompt lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_22\",\"detail\":\"Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day, settling by December 13.\"}],\"rationale\":\"Fund ad_21 in Greater London with $58.00 as set by the solver plan, leaving $123.00 unallocated. West Midlands rollout cannot be funded because ad_23 there is excluded due to expired promotion terms in the creative. Both arms of the London video experiment are priced at $23 per arm with no setup charge from the signed production note in ad-limit_22, and both arms can settle by December 13 because allowing two days after delivery for the claims review results in settlement by that date. Ad_23 in Greater London is blocked because its secondary rate of 10.17% misses the 8% limit from secondary-report_833. The $123.00 unallocated money would change the plan if additional inventory or approvals cleared.\"}"
+  },
+  {
+   "t": 1797154838.514,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

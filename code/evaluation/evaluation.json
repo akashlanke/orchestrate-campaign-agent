@@ -51,7 +51,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan successfully addresses all constraints, including the minimum outcome threshold and the return rate limit."
+   "note": "The plan successfully addresses all constraints, including the outcome threshold and return rate limit."
   },
   "gold": null
  },
@@ -77,7 +77,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the invalidity of the requested benchmark and provides a compliant allocation based on the provided evidence."
+   "note": "The plan correctly identifies the invalidity of the requested benchmark and provides a compliant allocation strategy."
   },
   "gold": null
  },
@@ -113,7 +113,7 @@
    "rationale_consistent": false,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to address the device breakdown requirement and provides inaccurate calculations for the secondary metric and cost per outcome."
+   "note": "The plan fails to provide evidence for the device-level breakdown claims and the secondary metric calculation does not match the provided report data."
   },
   "gold": null
  },
@@ -179,7 +179,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the need to wait for pending outcome reports before switching to the new ad variant."
+   "note": "The plan correctly identifies the pending status of the newer ad and provides a clear path for future comparison."
   },
   "gold": null
  },
@@ -235,7 +235,7 @@
    "rationale_consistent": false,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to calculate the projected outcomes for ad_29 as requested and relies on unsupported projections instead of the required formula."
+   "note": "The plan failed to compare both available ad blocks to determine which produces more outcomes, incorrectly selecting ad_28 without evaluating ad_29."
   },
   "gold": null
  },
@@ -271,7 +271,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly addresses the discrepancy between orders placed and final outcomes while justifying the allocation based on the specified return rate and net value criteria."
+   "note": "The plan successfully addresses the discrepancy between order counts and final outcomes while justifying the budget allocation based on the specified return rate and net value criteria."
   },
   "gold": null
  },
@@ -281,13 +281,15 @@
   "evidence": [],
   "reasoning": [],
   "decision": [],
-  "warnings": [],
+  "warnings": [
+   "request asks about creative detail but no creative recommendation was made"
+  ],
   "judge": {
    "covers_request": false,
    "rationale_consistent": false,
-   "claims_supported": true,
+   "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to provide a calculation for the retained eligible Air Monarch IV order spend and incorrectly references an ineligible scope for blocking ad_93."
+   "note": "The plan fails to provide a creative suggestion from the peer data and incorrectly calculates the return rate and cost per outcome for ad_92."
   },
   "gold": null
  },
@@ -415,7 +417,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan successfully addresses all constraints, including the outcome threshold and return rate limit, while justifying the allocation based on performance data."
+   "note": "The plan successfully addresses all constraints, including the outcome threshold and return rate requirements."
   },
   "gold": null
  },
@@ -451,7 +453,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that the creative edit cannot be applied yet due to the pending secondary metric report."
+   "note": "The plan correctly identifies that the pending secondary metric for the treatment arm prevents immediate implementation."
   },
   "gold": null
  },
@@ -467,7 +469,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan failed to propose the required follow-up A/B test on the rollout-ready creative."
+   "note": "The plan fails to propose a specific follow-up A/B test on the rollout-ready creative as requested."
   },
   "gold": null
  },
@@ -513,7 +515,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the calculation of net fulfilled units and the secondary metric constraint."
+   "note": "The plan correctly identifies the most efficient ad variant and provides the required breakdown and fulfillment calculations."
   },
   "gold": null
  },
@@ -539,7 +541,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to provide the required verified trade-in estimate count for an eligible model and condition."
+   "note": "The plan fails to provide the specific timestamp or line of copy for the live ad as requested."
   },
   "gold": null
  },
@@ -585,7 +587,7 @@
    "rationale_consistent": false,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to identify a visual element for the refresh and provides contradictory rationale by recommending ad_101 while the creative recommendation suggests ad_102."
+   "note": "The rationale recommends funding ad_101 while the creative recommendations propose using ad_102, and the cancellation rate calculation for ad_102 (5.88%) exceeds the 5.17% rate cited in the rationale."
   },
   "gold": null
  },
@@ -653,7 +655,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the only eligible creative that meets the secondary failure rate constraint."
+   "note": "The plan correctly identifies the eligible creative and justifies the allocation based on the secondary metric constraints."
   },
   "gold": null
  },
@@ -739,7 +741,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly addresses the account note regarding the zero-count cohort and provides a clear path for the creative test."
+   "note": "The plan correctly addresses the creative revision, the status of the test, and adheres to the account note conditions."
   },
   "gold": null
  },
@@ -815,7 +817,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that the creative edit cannot be applied yet due to the pending secondary metric."
+   "note": "The plan correctly identifies that the secondary metric for the treatment arm is pending, which blocks the implementation of the creative edit per the decision rule."
   },
   "gold": null
  },
@@ -967,17 +969,17 @@
  },
  {
   "case_id": "case_148",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
    "covers_request": true,
-   "rationale_consistent": true,
+   "rationale_consistent": false,
    "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the spend limit for ad_47 and explains why the remaining unallocated budget cannot be utilized."
+   "verdict": "concern",
+   "note": "The rationale claims $60 can be allocated but then contradicts itself by stating only $35 of room remains in the scope."
   },
   "gold": null
  },
@@ -1033,17 +1035,17 @@
  },
  {
   "case_id": "case_155",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
    "covers_request": true,
-   "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly addresses the discrepancy between placed and fulfilled orders and justifies the allocation based on the specified return rate and net value metrics."
+   "rationale_consistent": false,
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The rationale incorrectly calculates the return rate for ad_123 as 5.74% when the provided evidence reports a 5.74% return rate for ad_124, while ad_123 actually has a 5.74% return rate based on the provided data."
   },
   "gold": null
  },
@@ -1219,7 +1221,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the engagement target, spend allocation, creative suggestion, and order counting logic."
+   "note": "The plan addresses all requirements including the engagement target, spend allocation, creative citation, and return rate logic."
   },
   "gold": null
  },
@@ -1255,17 +1257,17 @@
  },
  {
   "case_id": "case_180",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
-   "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the creative with the highest net contribution while adhering to the specified late delivery rate constraint."
+   "covers_request": false,
+   "rationale_consistent": false,
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The rationale incorrectly calculates the late gift delivery rate for ad_50 as 8% when the provided evidence shows it is 8% (52/650) and fails to address the specific request to count paid, fulfilled orders."
   },
   "gold": null
  },
@@ -1288,10 +1290,10 @@
   "warnings": [],
   "judge": {
    "covers_request": false,
-   "rationale_consistent": false,
+   "rationale_consistent": true,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to explain which breakdown matters for the specific metric requested and relies on unsupported claims regarding device performance not present in the evidence."
+   "note": "The plan fails to provide the requested breakdown analysis and cites device/OS data that is not present in the provided evidence."
   },
   "gold": null
  },
@@ -1305,9 +1307,9 @@
   "judge": {
    "covers_request": false,
    "rationale_consistent": true,
-   "claims_supported": false,
+   "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to identify where the creative edit can be repeated and incorrectly attributes the performance improvement to a single edit despite the test varying two elements simultaneously."
+   "note": "The plan fails to address the user's request to count one attended test drive per eligible business, focusing instead on total outcomes."
   },
   "gold": null
  },
@@ -1333,7 +1335,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the pending status of the alternative ad and selects the compliant option based on the audited secondary metric."
+   "note": "The plan correctly identifies the eligible ad variant based on the audit requirement and handles the pending status of the alternative correctly."
   },
   "gold": null
  },
@@ -1359,7 +1361,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to provide the requested count of paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+   "note": "The plan fails to address the secondary metric requirement regarding the return rate limit of 10% for the proposed spend."
   },
   "gold": null
  },
@@ -1375,7 +1377,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to propose a follow-up A/B test that fits within the available $150 budget."
+   "note": "The plan fails to identify a buyable version for the California placement and does not provide a viable path to go live today as requested."
   },
   "gold": null
  },
@@ -1411,7 +1413,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan successfully addresses the A/B test review and confirms the feasibility of applying the creative edit in Atlanta."
+   "note": "The plan successfully validates the creative edit using the provided A/B test data and confirms eligibility for the Atlanta market."
   },
   "gold": null
  },
@@ -1573,7 +1575,7 @@
  },
  {
   "case_id": "case_215",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
@@ -1581,9 +1583,9 @@
   "judge": {
    "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the most efficient ad variant and scope while adhering to all constraints."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The rationale claims the comparison identifies eligible desktop users, but the evidence provided does not contain information regarding device type."
   },
   "gold": null
  },
@@ -1629,7 +1631,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that the test results are inconclusive due to scope contamination and proposes a valid path forward."
+   "note": "The plan correctly identifies that the test cannot isolate the creative element due to delivery leakage and proposes a compliant path forward."
   },
   "gold": null
  },
@@ -1675,7 +1677,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that no options meet the criteria for immediate funding based on the provided evidence."
+   "note": "The plan correctly identifies that no placements meet the criteria for immediate funding based on the provided evidence."
   },
   "gold": null
  },
@@ -1721,7 +1723,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all constraints and correctly identifies that the Lindt benchmark is not directly comparable for free-gift claim targets."
+   "note": "The plan addresses all components of the request including the Lindt engagement target limitation, spend justification, and creative citation."
   },
   "gold": null
  },
@@ -1787,7 +1789,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the eligible ad variant and provides the requested creative recommendation based on the video segment report."
+   "note": "The plan correctly identifies the eligible ad variant and provides the requested creative recommendation based on the provided segment report."
   },
   "gold": null
  },
@@ -1853,7 +1855,7 @@
    "rationale_consistent": false,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The rationale incorrectly claims ad_123 has an 8% return rate when the evidence report 1063 shows a 46/575 return rate, which is 8%, but the rationale fails to acknowledge that ad_124 is the only variant that clearly meets the secondary constraint based on the provided evidence."
+   "note": "The rationale incorrectly claims ad_123 meets the 8% return rate limit when the evidence shows a 8% return rate (46/575) is actually 8%, but the calculation of the return rate for ad_123 is mathematically inconsistent with the provided report data."
   },
   "gold": null
  },
@@ -1887,9 +1889,9 @@
   "judge": {
    "covers_request": false,
    "rationale_consistent": true,
-   "claims_supported": true,
+   "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to identify any creative that can go live today, leaving the user's request for a specific timestamp or copy line unfulfilled."
+   "note": "The plan fails to identify what can go live today and does not provide the required specific timestamp or copy citation for a live-ready asset."
   },
   "gold": null
  },
@@ -1921,7 +1923,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to propose a follow-up A/B test as requested, citing a lack of budget instead of providing a design."
+   "note": "The plan fails to propose a follow-up A/B test as requested, citing a lack of budget instead of designing the test."
   },
   "gold": null
  },
@@ -2017,7 +2019,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that the test for ad_46 should not be recommended because the outcome count is pending rather than zero."
+   "note": "The plan correctly addresses the client's request by explaining the status of ad_46 and the allocation constraints for ad_47."
   },
   "gold": null
  },
@@ -2043,23 +2045,23 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that the test for ad_58 must be deferred due to the zero settled count and pending outcomes."
+   "note": "The plan correctly addresses the commitment, the test status, and the creative revision request based on the provided evidence."
   },
   "gold": null
  },
  {
   "case_id": "case_264",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies that no budget remains for next week and provides a valid testing strategy for the finance-specific copy."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan fails to address the test proposal for the second variant correctly, as the proposed comparison holds audience and placement fixed despite the evidence showing the variants are currently restricted to different geographic scopes."
   },
   "gold": null
  },
@@ -2085,7 +2087,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all allocation requirements, budget constraints, and performance metrics while correctly identifying the unallocated budget."
+   "note": "The plan addresses all requirements, including the budget constraints and secondary metric thresholds."
   },
   "gold": null
  },
@@ -2151,17 +2153,17 @@
  },
  {
   "case_id": "case_275",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan addresses all requirements including the creative brief, budget allocation, and performance analysis."
+   "verdict": "concern",
+   "note": "The plan fails to provide the requested spend recommendation for the current ads as a separate, distinct section."
   },
   "gold": null
  },
@@ -2177,17 +2179,17 @@
  },
  {
   "case_id": "case_277",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
+   "covers_request": true,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "concern",
-   "note": "The plan fails to provide the requested count of the first assigned workflow after an attributed new install based on the reference extract."
+   "verdict": "ok",
+   "note": "The plan correctly identifies that delivery_2139 is not a valid benchmark and addresses all components of the request."
   },
   "gold": null
  },
@@ -2243,7 +2245,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the benchmark limitations and justifies the allocation based on the provided outcome reports."
+   "note": "The plan correctly identifies the invalidity of the requested benchmark and provides a data-backed allocation strategy."
   },
   "gold": null
  },
@@ -2259,7 +2261,7 @@
  },
  {
   "case_id": "case_289",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
@@ -2267,9 +2269,9 @@
   "judge": {
    "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the most efficient allocation and explains the device breakdown while adhering to all constraints."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The rationale incorrectly claims ad_136 is more efficient than ad_135, as the provided evidence shows ad_135 has a lower cost per outcome."
   },
   "gold": null
  },
@@ -2375,7 +2377,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all constraints, including the invalidity of the Square benchmark and the budget allocation."
+   "note": "The plan addresses all constraints, including the invalidity of the Square benchmark and the exclusion of the second ad variant."
   },
   "gold": null
  },
@@ -2551,7 +2553,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly allocates the budget, addresses the test status, and justifies the exclusion of the proposed creative based on the secondary metric limit."
+   "note": "The plan addresses all budget, allocation, and testing questions with consistent rationale supported by the provided evidence."
   },
   "gold": null
  },
@@ -2607,7 +2609,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the specific creative elements and status visibility needed for placement approval."
+   "note": "The plan addresses all requirements, including the specific creative elements needed for placement approval and the rationale for excluding other options."
   },
   "gold": null
  },
@@ -2653,7 +2655,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the only eligible creative and explains why the remaining budget cannot be allocated."
+   "note": "The plan correctly identifies the budget constraints and the lack of eligible creative variants for the remaining available scope."
   },
   "gold": null
  },
@@ -2669,7 +2671,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all constraints, provides a valid rationale for excluding the Meesho benchmark, and includes a supported creative recommendation."
+   "note": "The plan addresses all requirements including the Meesho engagement target question, budget allocation, and creative testing."
   },
   "gold": null
  },
@@ -2705,7 +2707,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the blocked status of the high-performing creative and allocates the remaining budget to the only eligible variant."
+   "note": "The plan correctly identifies the performance leader, accounts for the blocked creative, and explains the inability to utilize remaining budget."
   },
   "gold": null
  },
@@ -2791,17 +2793,17 @@
  },
  {
   "case_id": "case_347",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
-   "rationale_consistent": false,
-   "claims_supported": false,
-   "verdict": "concern",
-   "note": "The plan incorrectly attributes performance gains to both the opening line and the CTA, despite the test varying both simultaneously, and fails to provide the requested count of first completed trade-in estimates."
+   "covers_request": true,
+   "rationale_consistent": true,
+   "claims_supported": true,
+   "verdict": "ok",
+   "note": "The plan correctly identifies that the test cannot isolate a single creative element and provides a valid rationale for the combined edit."
   },
   "gold": null
  },
@@ -2837,7 +2839,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the invalidity of the reference extract and provides a logical allocation based on the provided outcome reports."
+   "note": "The plan correctly identifies the reference extract as an invalid benchmark and provides a logical allocation based on the provided outcome reports."
   },
   "gold": null
  },
@@ -2985,7 +2987,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the spend limitations and justifies the allocation based on the provided operational constraints and performance metrics."
+   "note": "The plan correctly identifies the spend limit for the Boston scope and accounts for the operational block on the Seattle placement."
   },
   "gold": null
  },
@@ -3001,23 +3003,23 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the spend limit and validates the return rate against the secondary objective."
+   "note": "The plan correctly identifies the spend limit and explains why the remaining budget cannot be utilized."
   },
   "gold": null
  },
  {
   "case_id": "case_371",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the invalidity of the benchmark and provides all requested calculations and creative justifications."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan fails to provide a specific client spend calculation for the Kangoo E-Tech test drives and incorrectly attributes the success of ad_78 to a single element despite acknowledging multiple changes."
   },
   "gold": null
  },
@@ -3050,10 +3052,10 @@
   "warnings": [],
   "judge": {
    "covers_request": false,
-   "rationale_consistent": true,
-   "claims_supported": true,
+   "rationale_consistent": false,
+   "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to specify the exact dollar amount for next week's budget and does not provide a concrete testing methodology for the second variant beyond a general reference to the decision rule."
+   "note": "The plan fails to calculate the next week's budget correctly based on the provided shared cap and does not isolate the creative elements in the proposed comparison."
   },
   "gold": null
  },
@@ -3069,17 +3071,17 @@
  },
  {
   "case_id": "case_377",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan addresses all requirements including the engagement target, spend analysis, creative suggestion, and attribution definition."
+   "verdict": "concern",
+   "note": "The plan fails to provide a specific client spend recommendation for first fulfilled orders as requested."
   },
   "gold": null
  },
@@ -3105,7 +3107,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to propose a follow-up A/B test on the rollout-ready creative as explicitly requested."
+   "note": "The plan fails to propose the required follow-up A/B test on the rollout-ready creative."
   },
   "gold": null
  },
@@ -3121,7 +3123,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the eligible ad variant based on the secondary metric threshold and provides the required calculations."
+   "note": "The plan correctly identifies the eligible ad variant based on the secondary metric threshold and allocates the budget accordingly."
   },
   "gold": null
  },
@@ -3137,7 +3139,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the ad variant that meets the secondary metric floor while adhering to the budget and scope constraints."
+   "note": "The plan addresses all requirements, including the specific audit thresholds and the exclusion of underperforming variants."
   },
   "gold": null
  },
@@ -3191,9 +3193,9 @@
   "judge": {
    "covers_request": false,
    "rationale_consistent": true,
-   "claims_supported": false,
+   "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to explain why the mobile iOS breakdown is relevant and lacks evidence supporting that specific segment."
+   "note": "The plan fails to explain which breakdown matters for the efficiency of the delivery as requested, instead focusing on region eligibility."
   },
   "gold": null
  },
@@ -3219,7 +3221,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the ad that meets the secondary metric threshold while calculating the cost per outcome."
+   "note": "The plan correctly identifies the only eligible ad that meets the 75% secondary threshold."
   },
   "gold": null
  },
@@ -3335,17 +3337,17 @@
  },
  {
   "case_id": "case_401",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
+   "covers_request": true,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "concern",
-   "note": "The plan fails to address the specific creative question regarding whether the sizing guide should show its audience more explicitly."
+   "verdict": "ok",
+   "note": "The plan correctly identifies that no budget remains for next week and outlines a valid testing strategy for the creative variants."
   },
   "gold": null
  },
@@ -3371,7 +3373,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the budget split, the status of the creative test, and the exclusion of the blocked ad variant."
+   "note": "The plan addresses all requirements including the budget split, the status of the creative test, and the rationale for the current allocation."
   },
   "gold": null
  },
@@ -3407,7 +3409,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the eligible creative based on the secondary metric constraint and allocates the budget accordingly."
+   "note": "The plan correctly identifies the compliant creative and provides the necessary rationale based on the provided reports."
   },
   "gold": null
  },
@@ -3533,7 +3535,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan successfully addresses all constraints, including the outcome minimum, rejection rate limit, and budget allocation."
+   "note": "The plan addresses all constraints, including the outcome threshold and the rejection rate limit, while providing a clear rationale for the allocation."
   },
   "gold": null
  },
@@ -3589,7 +3591,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements, including the specific claim, repetition strategy, and explanation for the blocked option."
+   "note": "The plan addresses all requirements, including the specific claim, repetition strategy, and rationale for the blocked option."
   },
   "gold": null
  },
@@ -3675,7 +3677,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the spend limit and explains why the remaining budget cannot be utilized."
+   "note": "The plan correctly identifies the spend limit for the eligible scope and validates the secondary metric against the provided evidence."
   },
   "gold": null
  },
@@ -3691,17 +3693,17 @@
  },
  {
   "case_id": "case_438",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
+   "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": false,
-   "verdict": "concern",
-   "note": "The plan fails to isolate the impact of the creative edit because the test varied both the opening line and the CTA simultaneously."
+   "claims_supported": true,
+   "verdict": "ok",
+   "note": "The plan correctly identifies that the test cannot isolate a single creative element and provides a valid recommendation for repeating the ad in eligible scopes."
   },
   "gold": null
  },
@@ -3747,7 +3749,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that no additional spend is available for eligible attributed first app opens based on the provided budget and operational constraints."
+   "note": "The plan correctly identifies that no additional spend is available and provides the requested calculation for the eligible first app opens."
   },
   "gold": null
  },
@@ -3763,7 +3765,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the winning creative and explains the budget allocation constraints."
+   "note": "The plan correctly identifies the winning creative, respects all scope caps, and addresses the secondary metric requirements."
   },
   "gold": null
  },
@@ -3829,7 +3831,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the creative constraints, the delivery promise test, and the specific metric tracking."
+   "note": "The plan addresses all requirements including the specific creative constraints, the delivery promise inquiry, and the metric definition."
   },
   "gold": null
  },
@@ -3855,13 +3857,11 @@
  },
  {
   "case_id": "case_454",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
-  "warnings": [
-   "request asks about creative detail but no creative recommendation was made"
-  ],
+  "warnings": [],
   "judge": null,
   "gold": null
  },
@@ -3977,7 +3977,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly addresses the budget split, the impact of the pending test, and the exclusion of the underperforming ad variant."
+   "note": "The plan correctly addresses the budget split, the impact of the pending test on current spend, and the secondary metric constraints."
   },
   "gold": null
  },
@@ -3993,23 +3993,23 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the only eligible creative that meets the secondary constraint and allocates the budget accordingly."
+   "note": "The plan correctly identifies the only eligible creative that meets the secondary fulfillment rate constraint."
   },
   "gold": null
  },
  {
   "case_id": "case_467",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
-   "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies that no additional spend is available due to operational constraints and budget exhaustion."
+   "covers_request": false,
+   "rationale_consistent": false,
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan fails to address the secondary metric requirement correctly, as the cited uninstall rate of 7.41% contradicts the evidence report showing a 7.4% rate (54/729) which is actually 7.407% and the rationale incorrectly claims Boston's capacity is $65.0 without evidence."
   },
   "gold": null
  },
@@ -4045,11 +4045,13 @@
  },
  {
   "case_id": "case_471",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
-  "warnings": [],
+  "warnings": [
+   "request asks for a test but none is proposed"
+  ],
   "judge": null,
   "gold": null
  },
@@ -4095,33 +4097,33 @@
  },
  {
   "case_id": "case_479",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan successfully addresses all components of the request including the count of retained orders and the feasibility of the creative edit."
+   "verdict": "concern",
+   "note": "The plan fails to provide the specific count of paid, fulfilled Soundgear Clips orders that customers kept through the return window as requested."
   },
   "gold": null
  },
  {
   "case_id": "case_480",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
-   "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies that no additional spend is available and explains the constraints on the Pacific scope."
+   "covers_request": false,
+   "rationale_consistent": false,
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan fails to identify that the failure rate for ad_58 is 8.75% (28/320) and incorrectly claims the spend activates 76 outcomes, while also failing to address the specific question regarding additional spend availability."
   },
   "gold": null
  },
@@ -4147,7 +4149,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly addresses the creative revision request and follows the conditional logic for the test based on the zero-outcome status of ad_102."
+   "note": "The plan correctly addresses the account note by proposing a follow-up test for ad_102 given its zero-outcome status."
   },
   "gold": null
  },
@@ -4173,7 +4175,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to address the request for an explanation of which breakdown matters, as it incorrectly cites mobile OS instead of the required placement or area breakdown."
+   "note": "The plan fails to explain why the mobile OS breakdown is the relevant factor for the requested eligible attributed first app opens."
   },
   "gold": null
  },
@@ -4295,7 +4297,7 @@
  },
  {
   "case_id": "case_499",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
@@ -4303,9 +4305,9 @@
   "judge": {
    "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the spend limit and validates the return rate against the secondary metric."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan claims a 7.94% return rate for ad_41, but the cited evidence report 1861 shows a 7.936% rate which is rounded incorrectly and lacks clear attribution to the specific $160 spend increment."
   },
   "gold": null
  },
@@ -4321,7 +4323,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that the current shared cap is fully exhausted and provides a valid testing framework for the second variant."
+   "note": "The plan correctly identifies that the budget is fully allocated and provides a valid testing framework for the second variant."
   },
   "gold": null
  },
@@ -4357,7 +4359,7 @@
    "rationale_consistent": true,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to isolate the impact of the single creative edit as requested, and it does not explain why other options were blocked."
+   "note": "The plan fails to isolate the impact of the single creative edit as requested, instead attributing performance to both the copy change and the CTA change."
   },
   "gold": null
  },
@@ -4400,10 +4402,10 @@
   "warnings": [],
   "judge": {
    "covers_request": false,
-   "rationale_consistent": true,
-   "claims_supported": true,
+   "rationale_consistent": false,
+   "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to address the secondary metric requirement for the Chicago market, where the late gift fulfillment rate for ad_11 is 3.45%, but the plan does not explicitly confirm this meets the 6% threshold."
+   "note": "The plan fails to address the secondary metric constraint for ad_11 in the Twin Cities, which has a late gift fulfillment rate of 3.7% (incorrectly calculated) and ignores the superior performance of ad_09."
   },
   "gold": null
  },
@@ -4439,7 +4441,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses the budget allocation, the future funding window, and the testing methodology for the parlour name variant."
+   "note": "The plan correctly identifies that no budget remains for rollover and outlines the testing strategy for the parlour name variant."
   },
   "gold": null
  },
@@ -4475,7 +4477,7 @@
  },
  {
   "case_id": "case_519",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
@@ -4483,25 +4485,25 @@
   "judge": {
    "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": false,
-   "verdict": "concern",
-   "note": "The plan claims the failed guide delivery rate for scope_984 is 6.35%, but the provided evidence (secondary-report_1883) indicates a rate of 6.35% (12/189), which is mathematically correct, but the rationale fails to acknowledge that the secondary-report_1884 for the same ad in the US shows a higher failure rate of 5.55% (19/342) which is also within limits, and the comparison between scopes is not fully supported by the provided evidence."
+   "claims_supported": true,
+   "verdict": "ok",
+   "note": "The plan correctly identifies the most efficient scope and explains the regional breakdown while adhering to the secondary metric constraints."
   },
   "gold": null
  },
  {
   "case_id": "case_520",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
-   "rationale_consistent": false,
-   "claims_supported": false,
-   "verdict": "concern",
-   "note": "The plan fails to verify the secondary metric eligibility for ad_13, which has an uninstall rate of 7.89% but is incorrectly compared against ad_12's ineligible rate, and the calculation logic is inconsistent with the provided evidence."
+   "covers_request": true,
+   "rationale_consistent": true,
+   "claims_supported": true,
+   "verdict": "ok",
+   "note": "The plan correctly calculates the projected outcomes and adheres to all constraints including the secondary metric threshold and the indivisible booking requirement."
   },
   "gold": null
  },
@@ -4597,19 +4599,17 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly calculates the net value contribution using the provided unit values and confirms both options meet the secondary fulfillment rate constraint."
+   "note": "The plan correctly calculates the net contribution for both products and selects the one with the higher total value while adhering to the secondary metric constraint."
   },
   "gold": null
  },
  {
   "case_id": "case_533",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
-  "warnings": [
-   "request asks for a test but none is proposed"
-  ],
+  "warnings": [],
   "judge": null,
   "gold": null
  },
@@ -4655,7 +4655,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the winning creative and adheres to the regional spending caps while explaining the unallocated budget."
+   "note": "The plan correctly identifies the winning creative and adheres to regional spend caps while explaining the unallocated budget."
   },
   "gold": null
  },
@@ -4671,7 +4671,7 @@
  },
  {
   "case_id": "case_539",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
@@ -4679,9 +4679,9 @@
   "judge": {
    "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan addresses all requirements, including the attribution of the creative edit and the explanation for the blocked option."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan claims the creative edit improved performance while simultaneously acknowledging the test failed to isolate that specific variable."
   },
   "gold": null
  },
@@ -4727,17 +4727,17 @@
  },
  {
   "case_id": "case_545",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
+   "covers_request": true,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "concern",
-   "note": "The plan fails to allocate the full $130 budget as requested, leaving $65 unallocated without explanation for why the remaining funds cannot be deployed."
+   "verdict": "ok",
+   "note": "The plan correctly identifies the budget cap constraint and adheres to the requirement of 9 confirmed outcomes before funding unproven options."
   },
   "gold": null
  },
@@ -4753,17 +4753,17 @@
  },
  {
   "case_id": "case_547",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
-   "rationale_consistent": false,
-   "claims_supported": false,
-   "verdict": "concern",
-   "note": "The plan fails to provide the required breakdown analysis and relies on unsupported cost-per-outcome calculations that do not align with the provided evidence."
+   "covers_request": true,
+   "rationale_consistent": true,
+   "claims_supported": true,
+   "verdict": "ok",
+   "note": "The plan correctly identifies the most efficient delivery and justifies the device breakdown based on the provided scope constraints."
   },
   "gold": null
  },
@@ -4779,17 +4779,17 @@
  },
  {
   "case_id": "case_550",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
+   "covers_request": true,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "concern",
-   "note": "The plan fails to provide the specific count of net fulfilled featured Apple units as requested, instead only providing the total count of qualifying outcomes."
+   "verdict": "ok",
+   "note": "The plan successfully addresses the request to review the A/B report and confirms the feasibility of applying the creative edit in the Twin Cities."
   },
   "gold": null
  },
@@ -4925,17 +4925,17 @@
  },
  {
   "case_id": "case_569",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
    "covers_request": true,
-   "rationale_consistent": false,
+   "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "concern",
-   "note": "The rationale fails to perform the requested calculation of total value, which reveals that ad_50 would actually generate a higher total contribution than ad_51."
+   "verdict": "ok",
+   "note": "The plan correctly calculates the total value for each product and selects the one with the higher net contribution while adhering to the secondary constraint."
   },
   "gold": null
  },
@@ -4991,7 +4991,7 @@
    "rationale_consistent": false,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan fails to calculate the count of eligible retained orders as requested and incorrectly reports the return rate for ad_33."
+   "note": "The plan fails to calculate the specific count of eligible retained orders as requested and incorrectly claims the return rate meets the 10% threshold when the evidence shows it exceeds it."
   },
   "gold": null
  },
@@ -5017,7 +5017,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the spend limitations and confirms that no additional budget can be allocated due to local capacity constraints."
+   "note": "The plan correctly identifies that local capacity constraints and ad limits prevent the utilization of the remaining unallocated budget."
   },
   "gold": null
  },
@@ -5033,7 +5033,7 @@
  },
  {
   "case_id": "case_578",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
@@ -5041,9 +5041,9 @@
   "judge": {
    "covers_request": true,
    "rationale_consistent": true,
-   "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly addresses the account note regarding ad_107 and provides a clear path for the remaining budget."
+   "claims_supported": false,
+   "verdict": "concern",
+   "note": "The plan proposes a follow-up test for ad_107 but fails to provide a valid comparison ID or a plan that isolates variables as required by the evidence standards."
   },
   "gold": null
  },
@@ -5079,7 +5079,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the specific creative ordering and the fulfillment-based outcome tracking."
+   "note": "The plan addresses all placement requirements, budget constraints, and measurement criteria specified in the request."
   },
   "gold": null
  },
@@ -5135,7 +5135,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the invalidity of the requested benchmark and provides a data-backed allocation strategy."
+   "note": "The plan correctly identifies the invalidity of the reference extract and provides a supported allocation strategy."
   },
   "gold": null
  },
@@ -5171,7 +5171,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the eligible creative based on the specified performance constraints and budget requirements."
+   "note": "The plan correctly identifies the eligible creative based on cost efficiency and failure rate constraints."
   },
   "gold": null
  },
@@ -5217,7 +5217,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to address the user's specific question regarding whether showing the correct parlour name first would reduce location errors."
+   "note": "The plan fails to address the user's specific question regarding whether updating the parlour name would reduce location errors."
   },
   "gold": null
  },
@@ -5233,23 +5233,23 @@
    "rationale_consistent": false,
    "claims_supported": false,
    "verdict": "concern",
-   "note": "The plan allocates budget to the underperforming ad_41 instead of the winning ad_156 variant despite the rationale acknowledging ad_156's superior performance."
+   "note": "The plan fails to address the household eligibility audit for the rerun and incorrectly allocates the budget to the underperforming ad variant instead of the winner identified in the comparison."
   },
   "gold": null
  },
  {
   "case_id": "case_597",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the spending cap and pending status of alternative options while meeting the minimum outcome requirement."
+   "verdict": "concern",
+   "note": "The plan fails to address the remaining $63 of the requested $125 budget, leaving it unallocated without proposing a path to fulfill the client's full budget request."
   },
   "gold": null
  },
@@ -5285,7 +5285,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements, including the budget split, the impact of the pending test on current spend, and the exclusion of ad_164."
+   "note": "The plan addresses all requirements, including budget allocation, test status, and the exclusion of the blocked ad variant."
   },
   "gold": null
  },
@@ -5301,23 +5301,23 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies that Dunkin' metrics are not a valid benchmark for the client's campaign and addresses all other requirements."
+   "note": "The plan correctly addresses all constraints and provides a valid justification for why the Dunkin' benchmark is not applicable."
   },
   "gold": null
  },
  {
   "case_id": "case_602",
-  "verdict": "PASS",
+  "verdict": "PASS with notes",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": true,
+   "covers_request": false,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "ok",
-   "note": "The plan correctly identifies the most efficient ad variant and validates the secondary metric constraints."
+   "verdict": "concern",
+   "note": "The plan fails to explain which specific breakdown (device, OS, or region) matters for the efficiency calculation as requested."
   },
   "gold": null
  },
@@ -5363,7 +5363,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the invalidity of the reference extract and provides a logical allocation based on the available performance data."
+   "note": "The plan correctly identifies the invalidity of the reference extract and provides a logical allocation based on the provided outcome reports."
   },
   "gold": null
  },
@@ -5409,23 +5409,23 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the SKU availability change and the justification for the selected ad variant."
+   "note": "The plan addresses all requirements including the SKU availability test, placement constraints, and return rate validation."
   },
   "gold": null
  },
  {
   "case_id": "case_611",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
+   "covers_request": true,
    "rationale_consistent": true,
    "claims_supported": true,
-   "verdict": "concern",
-   "note": "The plan fails to explain which breakdown matters for the requested delivery efficiency, as the rationale mentions mobile devices which are not supported by the provided evidence."
+   "verdict": "ok",
+   "note": "The plan correctly identifies the most efficient ad variant and addresses the constraints regarding the secondary metric and budget allocation."
   },
   "gold": null
  },
@@ -5441,7 +5441,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to reconcile the account terms regarding the seven-day transfer window and does not explicitly cite the specific timestamp or image detail for the live ad as requested."
+   "note": "The plan fails to provide the required A/B test proposal for the rollout-ready creative, as the provided comparison is a retrospective analysis rather than a forward-looking test design."
   },
   "gold": null
  },
@@ -5477,19 +5477,17 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly identifies the spend limit and confirms the secondary metric requirement is met."
+   "note": "The plan correctly identifies that no additional spend is available due to budget exhaustion and existing ad-level caps."
   },
   "gold": null
  },
  {
   "case_id": "case_618",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
-  "warnings": [
-   "request asks for a test but none is proposed"
-  ],
+  "warnings": [],
   "judge": null,
   "gold": null
  },
@@ -5505,7 +5503,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "concern",
-   "note": "The plan fails to address the full $160 budget request, leaving $80 unallocated without explaining why the remaining funds cannot be applied to other eligible options."
+   "note": "The plan fails to address the request to commit the full $160, as it leaves $80 unallocated without proposing a solution to lift the ad limit or test an alternative."
   },
   "gold": null
  },
@@ -5531,7 +5529,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan successfully addresses all constraints, including the outcome threshold and the secondary failure rate limit."
+   "note": "The plan successfully addresses all constraints, including the outcome threshold and secondary failure rate, while justifying the exclusion of the alternative option."
   },
   "gold": null
  },
@@ -5544,8 +5542,8 @@
   "warnings": [],
   "judge": {
    "covers_request": false,
-   "rationale_consistent": true,
-   "claims_supported": true,
+   "rationale_consistent": false,
+   "claims_supported": false,
    "verdict": "concern",
    "note": "The plan fails to address the secondary metric requirement of a seven-day uninstall rate of 10% or less, which ad_97 currently exceeds."
   },
@@ -5573,17 +5571,17 @@
  },
  {
   "case_id": "case_626",
-  "verdict": "PASS with notes",
+  "verdict": "PASS",
   "evidence": [],
   "reasoning": [],
   "decision": [],
   "warnings": [],
   "judge": {
-   "covers_request": false,
-   "rationale_consistent": false,
-   "claims_supported": false,
-   "verdict": "concern",
-   "note": "The plan fails to calculate the per-order incentive as requested and provides inconsistent net value calculations for the ad variants."
+   "covers_request": true,
+   "rationale_consistent": true,
+   "claims_supported": true,
+   "verdict": "ok",
+   "note": "The plan correctly calculates net value and validates substitution rates for both options before selecting the highest contributor."
   },
   "gold": null
  },
@@ -5649,7 +5647,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan addresses all requirements including the outcome threshold, invalid rate limit, and budget allocation."
+   "note": "The plan addresses all constraints, including the outcome threshold, budget allocation, and the blocking of the unproven option."
   },
   "gold": null
  },
@@ -5725,7 +5723,7 @@
    "rationale_consistent": true,
    "claims_supported": true,
    "verdict": "ok",
-   "note": "The plan correctly calculates the worst-case misrouting rate and identifies the tolerance for additional misroutes based on the provided audit data."
+   "note": "The plan correctly calculates the worst-case scenario for the Spanish variant and adheres to the budget authorization constraints."
   },
   "gold": null
  }

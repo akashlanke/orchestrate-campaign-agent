@@ -2,7 +2,7 @@
  "case_id": "case_316",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-21",
- "elapsed_s": 0.01,
+ "elapsed_s": 38.64,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.934,
+   "t": 1797155204.407,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.934,
+   "t": 1797155204.407,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "4 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124729.934,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.934,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.934,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.934,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.408,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.409,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.409,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.409,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.409,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.935,
+   "t": 1797155204.409,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.944,
+   "t": 1797155204.409,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -197,12 +199,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"image\",\"proposed_change\":\"Highlight the FinServ edition more prominently with the financial services copy.\",\"reason\":\"Ad 25 achieves a lower cost per outcome of $2.57 compared to ad 24's $3.59 on US desktop.\",\"reference\":\"Platform Engineering for Financial Services\",\"source_id\":\"ad_25\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1607\",\"detail\":\"Ad 25 delivered in Canada desktop at $2.57 per outcome with a 5.0% secondary rate.\"}],\"rationale\":\"Allocate the next $140 to ad 25 in scope 843 in Canada, which achieves a cost per outcome of $2.57 and a secondary failed guide delivery rate of 5.0%, meeting the 8% limit. The regional breakdown matters because Canada desktop yields a lower cost per outcome than US desktop at $3.59. US mobile scope 840 is blocked with zero cap. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.946,
+   "t": 1797155208.175,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explain why the regional breakdown (Canada vs US) is the specific breakdown that matters for unique intended PDF downloads compared to other potential breakdowns like device type or audience segment.\",\"The creative recommendation credits the lower cost per outcome of ad 25 to the image change, but the comparison provided in the rationale references a different ad (ad 24) and does not isolate the image as the sole variable changed between the two.\",\"The draft does not explicitly confirm that the $140 allocation for ad 25 is the next spend backed by the most efficient qualified delivery, as it does not compare ad 25 against all other available options to prove it is the most efficient.\"]}"
+  },
+  {
+   "t": 1797155243.041,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1607\",\"detail\":\"Ad 25 delivered in Canada desktop with 105 qualifying outcomes at $2.57 per outcome and a 5.0% secondary rate.\"},{\"source_id\":\"delivery_1605\",\"detail\":\"Ad 24 delivered in US desktop with 75 qualifying outcomes at $3.59 per outcome and a 5.56% secondary rate.\"},{\"source_id\":\"delivery_1604\",\"detail\":\"Ad 24 delivered in US mobile with 115 qualifying outcomes at $2.34 per outcome but zero scope cap.\"}],\"rationale\":\"Allocate the next $140 to ad 25 in scope 843 in Canada, which achieves the most efficient qualified delivery at $2.57 per outcome with 105 qualifying outcomes in outcome-report_3379 and a secondary failed guide delivery rate of 5.0% meeting the 8% limit. The regional breakdown matters because comparing Canada desktop to US desktop (ad 24 at $3.59 per outcome with 75 outcomes in outcome-report_3375) reveals Canada is more cost-efficient for desktop users. US mobile scope 840 is blocked with a $0 scope cap despite a $2.34 cost per outcome, and scope 842 is ineligible. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155243.043,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

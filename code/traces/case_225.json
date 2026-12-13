@@ -2,7 +2,7 @@
  "case_id": "case_225",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-19",
- "elapsed_s": 0.03,
+ "elapsed_s": 20.59,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": 8,
@@ -62,7 +62,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [],
   "unallocated_usd": 150.0,
@@ -84,7 +86,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.594,
+   "t": 1797155027.748,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -93,7 +95,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.594,
+   "t": 1797155027.748,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -105,7 +107,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.594,
+   "t": 1797155027.749,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -114,7 +116,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.6,
+   "t": 1797155027.749,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +125,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.604,
+   "t": 1797155027.749,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -132,7 +134,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.604,
+   "t": 1797155027.749,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -141,7 +143,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.604,
+   "t": 1797155027.75,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.604,
+   "t": 1797155027.75,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -160,7 +162,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.604,
+   "t": 1797155027.75,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -169,7 +171,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.604,
+   "t": 1797155027.75,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -178,7 +180,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.609,
+   "t": 1797155027.75,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -187,7 +189,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_432\",\"reason\":\"The ad creative for Nashik displays an address in Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136), which does not match the target market of Nashik.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Nashik_Parbhani_Allocation\",\"lines\":[{\"ad_id\":\"ad_72\",\"scope_id\":\"scope_431\",\"amount_usd\":150.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request for remaining $150 budget allocation.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The client requires at least 8 confirmed outcomes before funding an unproven option. Ad 72 (Parbhani) currently has pending outcomes, so it is treated as unproven.\",\"Ad 71 is excluded due to a mismatch between the creative address (Sambhajinagar) and the target market (Nashik).\",\"The total budget requested is $150.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.61,
+   "t": 1797155027.75,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -196,7 +198,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.61,
+   "t": 1797155027.751,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -204,7 +206,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.61,
+   "t": 1797155027.751,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -214,7 +216,7 @@
    "unallocated": 150.0
   },
   {
-   "t": 1797124729.61,
+   "t": 1797155027.751,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -224,7 +226,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.61,
+   "t": 1797155027.751,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -233,7 +235,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.617,
+   "t": 1797155027.751,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -242,12 +244,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_432\",\"detail\":\"Nashik scope cap is $150.0 with ad_71 delivering 10 confirmed outcomes at $6.79 per outcome.\"},{\"source_id\":\"scope_431\",\"detail\":\"Parbhani scope has ad_72 with pending qualifying outcomes at the cutoff.\"}],\"rationale\":\"We cannot commit the last $150 today because the solver plan leaves $150.0 unallocated. In Nashik, ad_71 is blocked because its creative displays an address in Sambhajinagar rather than Nashik. In Parbhani, ad_72 is blocked because its qualifying outcomes are pending at the cutoff. There are no feasible allocations to fund today while meeting the requirement of at least 8 confirmed outcomes per unproven option.\"}"
   },
   {
-   "t": 1797124729.62,
+   "t": 1797155028.883,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific requirement to count exactly one eligible paid parlour purchase per campaign code as the verification metric.\",\"The draft does not confirm if the current plan meets the secondary limit of invalid_campaign_code_rate <= 10%.\"]}"
+  },
+  {
+   "t": 1797155048.335,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_432\",\"detail\":\"Nashik scope ad_71 achieved 10 confirmed qualifying outcomes with an invalid campaign code rate of 7.96% under secondary-report_1040.\"},{\"source_id\":\"scope_431\",\"detail\":\"Parbhani scope ad_72 has pending qualifying outcomes under outcome-report_1989 with an invalid campaign code rate of 7.56% under secondary-report_1039.\"}],\"rationale\":\"We cannot commit the last $150 today because the solver plan leaves $150.0 unallocated. In Nashik, ad_71 is blocked because its creative displays an address in Sambhajinagar rather than Nashik, despite generating 10 confirmed outcomes and meeting the secondary limit with an invalid campaign code rate of 7.96% under secondary-report_1040. In Parbhani, ad_72 is blocked because its qualifying outcomes are pending at the cutoff under outcome-report_1989, though it met the secondary limit with an invalid campaign code rate of 7.56% under secondary-report_1039. Each verified in-store purchase counts as one eligible paid parlour purchase per campaign code.\"}"
+  },
+  {
+   "t": 1797155048.338,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

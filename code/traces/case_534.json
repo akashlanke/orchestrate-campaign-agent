@@ -2,7 +2,7 @@
  "case_id": "case_534",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-29",
- "elapsed_s": 0.02,
+ "elapsed_s": 21.48,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.769,
+   "t": 1797155654.199,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124730.769,
+   "t": 1797155654.199,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.769,
+   "t": 1797155654.199,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.776,
+   "t": 1797155654.2,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.782,
+   "t": 1797155654.2,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2308\",\"detail\":\"Delivery 2308 ran ad_131 in scope_1330 on 2026-07-28 for $641.20 with 57,505 impressions and 1,090 clicks, but has unavailable outcomes because that scope is ineligible.\"},{\"source_id\":\"delivery_2305\",\"detail\":\"Delivery 2305 ran ad_131 in scope_1331 on 2026-08-18 for $678.90, delivering 90 qualifying outcomes at $7.54 each and an 8.33% secondary failure rate.\"}],\"rationale\":\"Spend $120.00 on ad_131 in scope_1331 in Texas. Delivery 2308 is not a valid benchmark because its scope is ineligible and its outcome status is unavailable. In contrast, scope_1331 is eligible and ad_131 achieved 90 qualifying outcomes at a cost per outcome of $7.54 with an 8.33% secondary failure rate, meeting the 10% limit. The alternative ad_132 in Texas is blocked from today's plan due to the solver allocation limiting spend to ad_131 based on historical cost efficiency. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.784,
+   "t": 1797155660.262,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of eligible organizations that have verified their first campaign as published in the sandbox.\",\"The draft does not explicitly state what can go live today with the required timestamp, image detail, or copy line.\"]}"
+  },
+  {
+   "t": 1797155675.676,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2308\",\"detail\":\"Delivery 2308 ran ad_131 in scope_1330 on 2026-07-28 for $641.20 with unavailable outcomes because that scope is ineligible.\"},{\"source_id\":\"outcome-report_4842\",\"detail\":\"Outcome report 4842 confirms 90 qualifying outcomes for ad_131 in scope_1331 at a cost of $7.54 per outcome.\"}],\"rationale\":\"Spend $120.00 on ad_131 in scope_1331 in Texas today, 2026-08-29. Delivery 2308 is not a valid benchmark because it measured engaged sessions on an ineligible scope rather than verified first sandbox campaign publishes. Exactly 90 eligible organizations achieved 90 qualifying outcomes via outcome-report_4842 for ad_131 in scope_1331. The alternative ad_132 in Texas is blocked from today's plan by the solver allocation prioritizing ad_131's lower cost per outcome of $7.54. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155675.679,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

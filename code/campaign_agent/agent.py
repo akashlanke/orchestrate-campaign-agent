@@ -21,7 +21,7 @@ from .llm import GeminiClient, LLMError
 from .planner import Plan, build_plan
 from .spec import PlanSpec
 from .tools import Toolbox, Trace, compact
-from .writer import (ab_readouts, allocations_json, decision_metrics_json, evidence_refs, fallback_sections,
+from .writer import (ab_readouts, critique, allocations_json, decision_metrics_json, evidence_refs, fallback_sections,
                      llm_sections, test_feasibility, verify_llm_sections)
 
 OUTPUT_COLUMNS = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
@@ -35,8 +35,9 @@ class Result:
 
 
 class CampaignAgent:
-    def __init__(self, ds: DataStore, llm: GeminiClient | None, inspector: CreativeInspector):
-        self.ds, self.llm, self.inspector = ds, llm, inspector
+    def __init__(self, ds: DataStore, llm: GeminiClient | None, inspector: CreativeInspector,
+                 self_review: bool = True):
+        self.ds, self.llm, self.inspector, self.self_review = ds, llm, inspector, self_review
 
     def run(self, req: Request) -> Result:
         t0 = time.time()
@@ -68,6 +69,15 @@ class CampaignAgent:
                 draft = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers, peers, references)
                 trace.log("llm", "write_plan", {"model": self.llm.model}, compact(draft)[:3000])
                 sections, write_notes = verify_llm_sections(draft, tb, readouts, test_numbers, plan)
+                if self.self_review:
+                    review = critique(req, self.llm, plan, sections)
+                    trace.log("llm", "self_review", {}, compact(review)[:1500])
+                    if review.get("needs_revision") and review.get("gaps"):
+                        revised = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers,
+                                               peers, references, feedback=review["gaps"][:6], previous=draft)
+                        trace.log("llm", "revise_plan", {}, compact(revised)[:3000])
+                        sections, write_notes = verify_llm_sections(revised, tb, readouts, test_numbers, plan)
+                        write_notes.append(f"revised after self-review ({len(review['gaps'])} gaps)")
             except LLMError as exc:
                 write_notes.append(f"writer failed: {exc}")
         if sections is None:

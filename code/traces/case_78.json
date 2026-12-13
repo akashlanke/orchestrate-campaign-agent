@@ -2,7 +2,7 @@
  "case_id": "case_78",
  "campaign_id": "campaign_20",
  "as_of": "2026-09-25",
- "elapsed_s": 0.02,
+ "elapsed_s": 163.92,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -44,7 +44,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -64,7 +66,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.065,
+   "t": 1797154706.021,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -73,7 +75,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.065,
+   "t": 1797154706.021,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -85,7 +87,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.065,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -94,7 +96,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.067,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.067,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.071,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.071,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -130,7 +132,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.071,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -139,7 +141,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.071,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -149,7 +151,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.071,
+   "t": 1797154706.022,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -158,7 +160,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.071,
+   "t": 1797154706.023,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +169,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.075,
+   "t": 1797154706.023,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -176,7 +178,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_218\",\"scope_id\":\"scope_1104\",\"reason\":\"Ad ad_218 features an all-black sneaker (\\\"Single all-black sneaker with leather overlays...\\\"), but the effective ad-limit note ad-limit_928 states that the white SKU display is the only approved presentation and the still must visibly show a light upper and contrasting Swoosh.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose one follow-up A/B test on the rollout-ready creative.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed test readout: Arm 1 (ad_218) achieved 69 qualifying outcomes at $7.51 cost per outcome with a 7.14% return rate. Arm 2 (ad_219) achieved 93 qualifying outcomes at $5.57 cost per outcome with a 7.02% return rate.\",\"Ad ad_219 features the approved white and navy sneaker (\\\"white leather panels, navy blue swoosh logo\\\") which satisfies the creative requirement in ad-limit_928.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.075,
+   "t": 1797154706.023,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +187,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.075,
+   "t": 1797154706.023,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -193,7 +195,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.075,
+   "t": 1797154706.023,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -203,7 +205,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.075,
+   "t": 1797154706.023,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -213,7 +215,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.075,
+   "t": 1797154706.023,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -222,7 +224,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.08,
+   "t": 1797154706.024,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -231,7 +233,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.084,
+   "t": 1797154706.024,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -240,7 +242,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.085,
+   "t": 1797154706.024,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -249,12 +251,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_219\",\"element\":\"image\",\"proposed_change\":\"Test an alternative product angle focusing on the heel pull tab and tongue tag branding.\",\"reason\":\"Ad ad_219 successfully drove 93 outcomes at a lower cost per outcome of $5.57 compared to ad_218.\",\"reference\":\"A side profile view of a white leather athletic shoe with navy accents positioned centrally on a seamless white background.\",\"source_id\":\"ad_219\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_78\",\"decision_rule\":null,\"finding\":\"Arm arm_01 (ad_218) spent $518.14, achieved 69 qualifying outcomes, cost $7.51 per outcome, and recorded a secondary return rate of 7.14% (23/322), which passes the <= 10% limit. Arm arm_02 (ad_219) spent $518.14, achieved 93 qualifying outcomes, cost $5.57 per outcome, and recorded a secondary return rate of 7.02% (28/399), which passes the <= 10% limit. No metrics are pending. Arm_02 changes today's plan because ad_218 is blocked by ad-limit_928 requiring the white SKU display.\"},{\"status\":\"proposed\",\"arms\":[\"White SKU Studio Shot\",\"White SKU Action Shot\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if White SKU Action Shot lowers cost per retained_eligible_air_monarch_iv_order and eligible_air_monarch_iv_return_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_219\",\"detail\":\"Ad ad_219 features the white and navy Nike Air Monarch sneaker which complies with the white SKU display requirement.\"},{\"source_id\":\"ad_218\",\"detail\":\"Ad ad_218 features an all-black sneaker and is blocked for California placement by ad-limit_928.\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed test comparing ad_218 and ad_219 in scope_1104.\"}],\"rationale\":\"Go live today with ad_219 in California under scope_1104 with a budget of $125.00. The completed test ab-test_78 compared ad_218 (arm_01) and ad_219 (arm_02) while holding audience, placement, delivery dates, qualifying cohort, offer, and destination fixed. Arm_01 spent $518.14 for 69 outcomes at $7.51 per outcome with a 7.14% return rate passing the limit, while arm_02 spent $518.14 for 93 outcomes at $5.57 per outcome with a 7.02% return rate passing the limit. Ad_218 is blocked by ad-limit_928 because the reservation requires the white SKU display, whereas ad_219 matches the approved white shoe presentation. There is $0.00 unallocated money remaining. The proposed test on ad_219 evaluates a new image angle while keeping the approved white SKU presentation.\"}"
   },
   {
-   "t": 1797124729.087,
+   "t": 1797154719.264,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to count one paid and fulfilled eligible Air Monarch IV order retained after the returns window as requested.\",\"The draft fails to cite the specific timestamp, image detail, or line of copy for what can go live today.\",\"The comparison section incorrectly claims that the test held everything fixed while simultaneously noting that ad_218 is blocked because it does not match the required white SKU display, implying the creative elements were not identical.\"]}"
+  },
+  {
+   "t": 1797154869.942,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_219\",\"element\":\"image\",\"proposed_change\":\"Test an alternative product angle focusing on the heel pull tab and tongue tag branding.\",\"reason\":\"Ad ad_219 successfully drove 93 qualifying outcomes at a lower cost per outcome of $5.57 compared to ad_218.\",\"reference\":\"A side profile view of a white leather athletic shoe with navy accents positioned centrally on a seamless white background.\",\"source_id\":\"ad_219\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_78\",\"decision_rule\":null,\"finding\":\"Arm arm_01 (ad_218) spent $518.14, achieved 69 qualifying outcomes under outcome-report_5271, cost $7.51 per outcome, and recorded a secondary return rate of 7.14% (23/322), which passes the <= 10% limit under secondary-report_2057. Arm arm_02 (ad_219) spent $518.14, achieved 93 qualifying outcomes under outcome-report_5270, cost $5.57 per outcome, and recorded a secondary return rate of 7.02% (28/399), which passes the <= 10% limit under secondary-report_2056. No metrics are pending. Because ad_218 is blocked by ad-limit_928 requiring the white SKU display while ad_218 featured an all-black shoe, the test cannot isolate a single element, and arm_02 changes today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"White SKU Studio Shot\",\"White SKU Action Shot\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if White SKU Action Shot lowers cost per retained_eligible_air_monarch_iv_order and eligible_air_monarch_iv_return_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_219\",\"detail\":\"Ad ad_219 features the white and navy Nike Air Monarch sneaker which complies with the white SKU display requirement.\"},{\"source_id\":\"ad_218\",\"detail\":\"Ad ad_218 features an all-black sneaker and is blocked for California placement by ad-limit_928.\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed test comparing ad_218 and ad_219 in scope_1104.\"}],\"rationale\":\"Go live today with ad_219 in California under scope_1104 with a budget of $125.00, counting one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window, verified by 93 qualifying outcomes in outcome-report_5270. The completed test ab-test_78 compared ad_218 and ad_219, where arm_01 spent $518.14 for 69 outcomes at $7.51 per outcome with a 7.14% return rate passing the limit, and arm_02 spent $518.14 for 93 outcomes at $5.57 per outcome with a 7.02% return rate passing the limit. The test cannot isolate a single element because ad_218 used an all-black shoe while ad_219 used a white shoe. Ad_218 is blocked by ad-lim"
+  },
+  {
+   "t": 1797154869.945,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

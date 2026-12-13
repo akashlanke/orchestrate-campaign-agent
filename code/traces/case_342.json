@@ -2,7 +2,7 @@
  "case_id": "case_342",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-25",
- "elapsed_s": 0.01,
+ "elapsed_s": 44.86,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.037,
+   "t": 1797155258.264,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.037,
+   "t": 1797155258.264,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797124730.041,
+   "t": 1797155258.265,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.043,
+   "t": 1797155258.265,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.043,
+   "t": 1797155258.265,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.043,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.043,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.043,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.043,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.044,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.044,
+   "t": 1797155258.266,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +162,7 @@
    ]
   },
   {
-   "t": 1797124730.044,
+   "t": 1797155258.266,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.044,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.044,
+   "t": 1797155258.266,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.044,
+   "t": 1797155258.267,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -198,12 +200,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1633\",\"detail\":\"Ad ad_101 in scope_860 achieved a cost per outcome of $6.62 with a secondary cancellation rate of 5.58%.\"}],\"rationale\":\"Allocate the next spend of $135 to ad_101 on scope_860 in Los Angeles. This delivery generated qualified fulfilled paid featured-drink orders at $6.62 per outcome, meeting the cancellation rate limit of 5.58% against the 8% maximum. The breakdown by device matters because desktop web traffic on scope_860 yielded this efficient $6.62 cost per outcome, whereas mobile iOS traffic on scope_859 for the same ad reached $17.97. There is no unallocated money left in the $135 budget as it is fully assigned to scope_860.\"}"
   },
   {
-   "t": 1797124730.046,
+   "t": 1797155259.386,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of fulfilled paid featured-drink orders as requested in the prompt.\",\"The draft attributes the efficiency solely to the device breakdown, but the comparison between scope_860 and scope_859 involves different locations (Los Angeles vs unspecified), which constitutes a multi-variable change rather than a single-variable device comparison.\"]}"
+  },
+  {
+   "t": 1797155303.12,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1633\",\"detail\":\"Ad ad_101 on scope_860 delivered 152 qualifying outcomes via outcome-report_3435 at $6.62 per outcome.\"}],\"rationale\":\"Allocate the next spend of $135 to ad_101 on scope_860 in Los Angeles. This delivery achieved 152 qualifying outcomes via outcome-report_3435 at $6.62 per outcome, meeting the cancellation limit with a secondary rate of 5.58%. The breakdown by scope and device matters because scope_860 desktop traffic reached $6.62 per outcome, whereas scope_859 mobile traffic reached $17.97 per outcome with 56 qualifying outcomes via outcome-report_3431, though this comparison involves multiple variables and cannot isolate device alone. There is $0.0 unallocated money remaining in the $135 budget.\"}"
+  },
+  {
+   "t": 1797155303.123,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

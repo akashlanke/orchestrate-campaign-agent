@@ -2,7 +2,7 @@
  "case_id": "case_71",
  "campaign_id": "campaign_25",
  "as_of": "2026-07-16",
- "elapsed_s": 0.12,
+ "elapsed_s": 103.52,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -48,7 +48,9 @@
  "interpreter_notes": [
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -68,7 +70,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.038,
+   "t": 1797154680.527,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -77,7 +79,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797124729.038,
+   "t": 1797154680.528,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -89,7 +91,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.076,
+   "t": 1797154680.538,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -98,7 +100,7 @@
    "result": "2 played windows"
   },
   {
-   "t": 1797124729.083,
+   "t": 1797154680.542,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.091,
+   "t": 1797154680.545,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -116,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.1,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -125,7 +127,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.1,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -134,7 +136,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.101,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -143,7 +145,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.101,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -153,7 +155,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.101,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -162,7 +164,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797124729.101,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -171,7 +173,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.109,
+   "t": 1797154680.548,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -180,7 +182,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_201\",\"scope_id\":\"scope_1094\",\"reason\":\"The played window (31.7s-35.8s) is a POV selfie without the required forward-facing outdoor running footage or training caption, failing the signed trafficking handoff requirement for this placement.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Rollout_Ready_Ad_200\",\"lines\":[{\"ad_id\":\"ad_200\",\"scope_id\":\"scope_1094\",\"amount_usd\":150.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request to proceed with the ad that satisfies the signed trafficking handoff (forward-facing outdoor running footage with training caption).\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1094\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 200 is the only eligible ad as it contains the required forward-facing outdoor running footage (0.4s-4.4s) and training caption.\",\"Ad 201 is excluded because its played window (31.7s-35.8s) lacks the product visibility and training context required by the signed handoff.\",\"The trial established that Ad 200 (cost per outcome 13.45) and Ad 201 (cost per outcome 9.94) were tested, but Ad 201 failed the creative requirement for the specific placement.\",\"Proposed A/B test: Test a variation of Ad 200 that keeps the training footage but changes the on-screen text to a direct benefit-led hook (e.g., 'Secure fit for 5K runs') to see if it improves conversion over the current 'accident"
   },
   {
-   "t": 1797124729.109,
+   "t": 1797154680.548,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -189,7 +191,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124729.109,
+   "t": 1797154680.549,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -199,7 +201,7 @@
    ]
   },
   {
-   "t": 1797124729.109,
+   "t": 1797154680.549,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -209,7 +211,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.109,
+   "t": 1797154680.549,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -219,7 +221,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.109,
+   "t": 1797154680.549,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -228,7 +230,7 @@
    "result": "6 segments"
   },
   {
-   "t": 1797124729.12,
+   "t": 1797154680.549,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -237,7 +239,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.127,
+   "t": 1797154680.549,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -246,7 +248,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.142,
+   "t": 1797154680.549,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -255,7 +257,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.142,
+   "t": 1797154680.55,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -264,7 +266,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.156,
+   "t": 1797154680.55,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -273,12 +275,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_200\",\"element\":\"video opening\",\"proposed_change\":\"Open with the running footage and on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' from the window 00:03.2-00:04.4.\",\"reason\":\"The strongest CTA segment generated 0.79 clicks per 100 starts compared with 0.36 for the opening segment.\",\"reference\":\"00:03.2-00:04.4\",\"source_id\":\"video-segment_557\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation and footage played in delivery.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_71\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_200) spent $685.71, had 51 qualifying outcomes, cost $13.45 per outcome, and a secondary rate of 6.67% passing the 10% limit. Arm 02 (ad_201) spent $685.71, had 69 qualifying outcomes, cost $9.94 per outcome, and a secondary rate of 6.35% passing the 10% limit. Neither outcome report is pending. Arm 02 is blocked from today's plan due to a signed trafficking handoff restriction.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if opening with the 00:03.2-00:04.4 running window lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1978\",\"detail\":\"Delivered ad_200 in California showing a jogger on a suburban street.\"},{\"source_id\":\"delivery_1979\",\"detail\":\"Delivered ad_201 in California showing a POV selfie walking outdoors.\"}],\"rationale\":\"Use ad_200 in California for $150.00. The completed trial established that ad_201 achieved a lower cost per outcome of $9.94 versus $13.45 for ad_200, with both meeting the 10% return rate limit at 6.35% and 6.67% respectively. However, ad_201 is blocked from going live today because its played window failed the signed trafficking handoff requirement for this placement, which mandates the forward-facing outdoor running footage. Test moving the strongest CTA segment to the front of ad_200. There is no unallocated money.\"}"
   },
   {
-   "t": 1797124729.158,
+   "t": 1797154708.891,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly define the eligible Soundgear Clips order count as requested (paid, fulfilled, and kept through the return window).\",\"The draft does not explicitly state what can go live today with the required timestamp/image detail/copy line; it only proposes a test edit for the future.\",\"The comparison section attributes the performance difference to 'Presentation and footage' while the creative recommendation implies the change is solely the CTA segment, creating a contradiction in what was actually tested versus what is being recommended.\"]}"
+  },
+  {
+   "t": 1797154784.044,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_200\",\"element\":\"video opening\",\"proposed_change\":\"Open with the running footage and on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' from the window 00:03.2-00:04.4.\",\"reason\":\"The strongest CTA segment generated 0.79 clicks per 100 starts compared with 0.36 for the opening segment.\",\"reference\":\"00:03.2-00:04.4\",\"source_id\":\"video-segment_557\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The arm notes state that the planned comparison changed the presentation, though the test cannot isolate a single element.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_71\",\"finding\":\"Arm 01 (ad_200) spent $685.71, achieved 51 qualifying outcomes via outcome-report_5234 at $13.45 per outcome, and a secondary rate of 6.67% (passing the 10% limit); arm_02 (ad_201) spent $685.71, achieved 69 qualifying outcomes via outcome-report_5235 at $9.94 per outcome, and a secondary rate of 6.35% (passing the 10% limit). Neither outcome report is pending. Arm 02 is blocked from today's plan due to a signed trafficking handoff restriction.\"},{\"status\":\"proposed\",\"arms\":[\"Arm 1\",\"Arm 2\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if opening with the 00:03.2-00:04.4 running window lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_200\",\"detail\":\"Delivered in California via delivery_1978 showing a jogger on a suburban street.\"},{\"source_id\":\"ad_201\",\"detail\":\"Delivered in California via delivery_1979 showing a POV selfie walking outdoors.\"}],\"rationale\":\"Use ad_200 in California for $150.00, featuring the forward-facing outdoor running footage from window 00:00.4-00:04.4 with the training caption 'Signed up for a 5K with my runner sister... accidentally joined training camp'. The completed trial established 51 qualifying paid, fulfilled, and kept Soundgear Clips orders for ad_200 via outcome-report_5234 at $13.45 per outcome, and 69 qualifying orders for ad_201 via outcome-report_5235 at $9.94 per outcome, with both meeting the 10% return rate limit at 6.67% and 6.35% respectively. Ad_201 is blocked from going live today because its played window failed the signed trafficking handoff requirement for this placement, which mandates forward-facing outdoor running footage rather than a POV selfie. Test moving the strongest CTA segment to the front of ad_200. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797154784.047,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_155",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-19",
- "elapsed_s": 0.02,
+ "elapsed_s": 30.11,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.333,
+   "t": 1797154865.464,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124729.333,
+   "t": 1797154865.465,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.333,
+   "t": 1797154865.465,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.338,
+   "t": 1797154865.465,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.34,
+   "t": 1797154865.466,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.349,
+   "t": 1797154865.467,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -197,12 +199,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_920\",\"detail\":\"Ad ad_123 in New York generated 488 orders and 160 qualifying outcomes at $5.36 per outcome.\"}],\"rationale\":\"Place the next $155 on ad_123 in New York. The initial order count and the final fulfilled result disagree because orders placed total 488, whereas qualifying outcomes after returns are 160. Ad ad_123 achieved a cost per outcome of $5.36 and a return rate of 5.74%, comfortably meeting the 8% limit. Ad ad_124 performed worse with a cost per outcome of $7.65 and 190 orders placed against 112 qualifying outcomes. Osaka is ineligible for this request, and there is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.351,
+   "t": 1797154866.305,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale fails to explain why the order count and final result disagree; it only states that they do, without identifying the specific cause (e.g., return volume, cancellation rate, or data lag).\",\"The draft does not explicitly state why the next $155 should go to ad_123 beyond mentioning it performed better than ad_124; it lacks a clear justification for the allocation based on the specific budget constraint provided.\"]}"
+  },
+  {
+   "t": 1797154895.575,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_920\",\"detail\":\"Ad ad_123 in New York generated 488 orders and 160 qualifying outcomes at $5.36 per outcome.\"},{\"source_id\":\"delivery_921\",\"detail\":\"Ad ad_124 in New York generated 190 orders and 112 qualifying outcomes at $7.65 per outcome.\"}],\"rationale\":\"Place the next $155 on ad_123 in New York. The 488 coastal orders placed and the 160 qualifying outcomes disagree because 328 orders were lost to returns and unfulfilled status. Ad ad_123 delivered 160 qualifying outcomes via outcome-report_1872 at a cost of $5.36 per outcome and a 5.74% return rate, meeting the 8% limit. Ad ad_124 is blocked by a higher cost of $7.65 per outcome with only 112 qualifying outcomes. Osaka is ineligible for this request, and there is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797154895.578,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

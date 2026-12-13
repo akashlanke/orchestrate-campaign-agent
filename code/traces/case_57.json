@@ -2,7 +2,7 @@
  "case_id": "case_57",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-15",
- "elapsed_s": 0.06,
+ "elapsed_s": 51.23,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124728.984,
+   "t": 1797154671.04,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124728.985,
+   "t": 1797154671.04,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124728.985,
+   "t": 1797154671.04,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124728.993,
+   "t": 1797154671.041,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.007,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.007,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.007,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.007,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.007,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124729.008,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.016,
+   "t": 1797154671.042,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -159,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1967\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.016,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -168,7 +170,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.016,
+   "t": 1797154671.042,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -176,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.017,
+   "t": 1797154671.042,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -186,7 +188,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.017,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -196,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.017,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -205,7 +207,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.017,
+   "t": 1797154671.042,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -214,7 +216,7 @@
    "result": "found"
   },
   {
-   "t": 1797124729.04,
+   "t": 1797154671.043,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -223,12 +225,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1967\",\"detail\":\"Reference delivery 1967 tracks outbound clicks in an ineligible scope and does not measure completed four-line switches.\"}],\"rationale\":\"Spend the full $145.00 budget on ad_28 in scope_1085 in Dallas–Fort Worth, where it achieved a cost per outcome of $5.10 with a secondary failure rate of 6.67% meeting the 10% limit. Delivery_1967 is not a valid benchmark for this client because it measures outbound clicks in an ineligible scope rather than completed four-line switches. Alternative ad_29 in scope_1085 costs $6.30 per outcome and is blocked from receiving today's unallocated funds due to the strict $145.00 scope cap. There is $0.00 unallocated money left in the plan.\"}"
   },
   {
-   "t": 1797124729.043,
+   "t": 1797154705.605,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify where to spend for households with four active lines and completed ports, as it only mentions the scope but not the specific targeting or segment strategy for this requirement.\",\"The draft does not explicitly confirm if the delivery_1967 reference extract is a valid benchmark for this specific client, only stating why it is not valid for the current campaign, leaving the user's question about the benchmark's general usability unanswered.\"]}"
+  },
+  {
+   "t": 1797154722.122,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1967\",\"detail\":\"Reference delivery 1967 is not a valid benchmark because it measures outbound clicks in an ineligible scope rather than completed four-line switches.\"}],\"rationale\":\"Spend the $145.00 budget on ad_28 in scope_1085 in Dallas–Fort Worth, where it delivered 84 qualifying outcomes via outcome-report_4128 at $5.10 per outcome with a 6.67% secondary failure rate meeting the 10% limit. Delivery_1967 is not a valid benchmark for this client because it records outbound clicks in an ineligible scope instead of measuring completed four-line household switches. Alternative ad_29 in scope_1085 costs $6.30 per outcome and is blocked from receiving today's funds due to the strict $145.00 scope cap. There is $0.00 unallocated money left in the plan.\"}"
+  },
+  {
+   "t": 1797154722.126,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

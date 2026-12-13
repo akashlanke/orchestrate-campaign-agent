@@ -2,7 +2,7 @@
  "case_id": "case_332",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-19",
- "elapsed_s": 0.04,
+ "elapsed_s": 7.5,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -48,7 +48,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -72,7 +74,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.0,
+   "t": 1797155238.576,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +83,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797124730.0,
+   "t": 1797155238.576,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +95,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.004,
+   "t": 1797155238.576,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +104,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.009,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.011,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +122,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.011,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +131,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.011,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +140,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.011,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.011,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +159,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797124730.011,
+   "t": 1797155238.577,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.014,
+   "t": 1797155238.578,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +177,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_46\",\"ad_47\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the sizing guide show its audience more explicitly?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $105 is effective as of 2026-08-18.\",\"The client has $120 total budget remaining for the current period.\",\"The test is awaiting approval and concerns the sizing guide creative.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.014,
+   "t": 1797155238.578,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +186,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.014,
+   "t": 1797155238.578,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +194,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.014,
+   "t": 1797155238.578,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +204,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797124730.014,
+   "t": 1797155238.578,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +214,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.014,
+   "t": 1797155238.578,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,7 +223,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.035,
+   "t": 1797155238.579,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -230,12 +232,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Include a person interacting with the server rack to match ad_46.\",\"reason\":\"ad_47 costs $6.45 per outcome while ad_46 costs $4.83, and featuring a person may improve engagement.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46\",\"ad_47\"],\"varied\":[\"creative imagery showing people versus empty server racks\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_47 lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad 46 achieved 96 qualifying outcomes at a cost per outcome of $4.83 and a secondary rate of 3.03%.\"},{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 achieved 72 qualifying outcomes at a cost per outcome of $6.45 and a secondary rate of 5.26%.\"}],\"rationale\":\"Put $70 into ad_46 and $35 into ad_47 today based on the solver plan, leaving $15 unallocated out of the $120 budget. The remaining $15 can go into next week’s budget once the current booking closes and the next allocation window opens on 2026-08-23 under ad-limit_548. To test ad_47 later, run a controlled test varying only the creative imagery between human-focused and server-focused shots while keeping spend, audience, and offer fixed.\"}"
   },
   {
-   "t": 1797124730.037,
+   "t": 1797155239.795,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's question regarding the shared cap discrepancy between the $128 limit on 2026-08-12 and the $105 limit on 2026-08-18, which impacts the feasibility of the current $105 total allocation.\",\"The draft attributes the performance difference between ad_46 and ad_47 solely to the image, but the comparison proposal acknowledges that ad_46 and ad_47 currently differ in multiple ways (spend, creative, etc.), contradicting the requirement to not credit one element when multiple things changed.\",\"The draft does not explicitly state what can go live today with the required timestamp/image detail/copy line for the AI factory guide.\"]}"
+  },
+  {
+   "t": 1797155246.072,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Include a person interacting with the server rack to match ad_46.\",\"reason\":\"ad_47 costs $6.45 per outcome while ad_46 costs $4.83, but multiple elements differ so this test cannot isolate the image.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46\",\"ad_47\"],\"varied\":[\"creative imagery, copy, and CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_47 lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad 46 achieved 96 qualifying outcomes via outcome-report_5068 at a cost per outcome of $4.83 and a secondary rate of 3.03%.\"},{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 achieved 72 qualifying outcomes via outcome-report_5070 at a cost per outcome of $6.45 and a secondary rate of 5.26%.\"}],\"rationale\":\"Put $70 into ad_46 and $35 into ad_47 today based on the solver plan, leaving $15 unallocated out of the $120 budget. The shared cap decreased from $128 on 2026-08-12 to $105 on 2026-08-18, restricting total active spend to $105 and leaving $15 for next week under ad-limit_548 starting on 2026-08-23. To test the second variant later, run a test varying multiple elements since ad_46 and ad_47 differ across copy and CTA as well as imagery. Ad 46 delivered 96 qualifying outcomes via outcome-report_5068, while ad_47 delivered 72 qualifying outcomes via outcome-report_5070.\"}"
+  },
+  {
+   "t": 1797155246.074,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

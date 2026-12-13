@@ -2,7 +2,7 @@
  "case_id": "case_517",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-17",
- "elapsed_s": 0.02,
+ "elapsed_s": 55.91,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (1 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.708,
+   "t": 1797155632.459,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797124730.709,
+   "t": 1797155632.459,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.709,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.709,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.718,
+   "t": 1797155632.46,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.726,
+   "t": 1797155632.461,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2304\",\"detail\":\"Delivery_2304 is not a valid benchmark because it ran on scope_1327, which is ineligible for this request, and tracked engaged sessions rather than retained eligible case orders.\"}],\"rationale\":\"Spend $150.00 on ad_33 in Mumbai scope_1328, which yields a cost per outcome of $3.66 and meets the secondary return rate limit at 6.06%. Reference delivery_2304 is not a valid benchmark because it measured engaged sessions on an ineligible scope rather than retained eligible case orders. Ad_34 in Mumbai is blocked because its cost per outcome of $4.57 is higher, and Delhi NCR scope is excluded as ineligible. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.728,
+   "t": 1797155636.014,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft failed to provide the requested count of eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\"]}"
+  },
+  {
+   "t": 1797155688.365,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2304\",\"detail\":\"Delivery_2304 is not a valid benchmark because it ran on an ineligible scope and measured engaged sessions rather than retained eligible case orders.\"},{\"source_id\":\"delivery_2301\",\"detail\":\"Delivery_2301 achieved 180 qualifying outcomes confirmed by outcome-report_4833.\"}],\"rationale\":\"Spend $150.00 on ad_33 in Mumbai scope_1328, which yields 180 qualifying outcomes confirmed by outcome-report_4833 at a cost per outcome of $3.66 and meets the secondary return rate limit at 6.06%. Reference delivery_2304 is not a valid benchmark as it measured engaged sessions on an ineligible scope rather than retained eligible case orders. Ad_34 in Mumbai is blocked by a higher cost per outcome of $4.57, and Delhi NCR scope is excluded as ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155688.368,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (1 gaps)"
+   ]
   }
  ]
 }

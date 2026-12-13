@@ -2,7 +2,7 @@
  "case_id": "case_543",
  "campaign_id": "campaign_19",
  "as_of": "2026-11-20",
- "elapsed_s": 0.01,
+ "elapsed_s": 43.07,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.801,
+   "t": 1797155675.397,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.801,
+   "t": 1797155675.397,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.803,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.807,
+   "t": 1797155675.398,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.81,
+   "t": 1797155675.399,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1841\",\"detail\":\"ad_85 delivered in scope_1003 with $761.2 spend and 152 qualifying outcomes.\"}],\"rationale\":\"Allocate the $120.0 budget to ad_85 in Hyderabad on scope_1003. This configuration achieves a cost per outcome of $5.01 while maintaining a delivery failure rate of 7.38%, which meets the 10% limit. The device and OS breakdown matters because eligibility and efficiency vary significantly across platforms, restricting valid delivery to the eligible iOS mobile scope. Alternative scopes such as scope_1004 and scope_1005 are blocked because those scopes are not eligible for this request. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.812,
+   "t": 1797155678.874,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific device and OS breakdown requested to explain why the chosen allocation is the most efficient.\",\"The draft does not explicitly state the count of first paid delivered eligible app orders expected from the $120.0 spend.\"]}"
+  },
+  {
+   "t": 1797155718.462,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1841\",\"detail\":\"ad_85 delivered in scope_1003 with $761.2 spend, 152 qualifying outcomes, and a cost per outcome of $5.01.\"},{\"source_id\":\"scope_1003\",\"detail\":\"Eligible scope for mobile iOS in Hyderabad with max spend of $120.0.\"}],\"rationale\":\"Allocate the $120.0 budget to ad_85 in Hyderabad on scope_1003. This configuration achieves a cost per outcome of $5.01 with a delivery failure rate of 7.38%, meeting the 10% limit, and yields 152 qualifying outcomes reported via outcome-report_3870. The device and OS breakdown matters because eligibility and efficiency vary across platforms, restricting valid delivery to the eligible mobile iOS scope_1003 while Android and Pune scopes are ineligible. Alternative scopes like scope_1004 and scope_1005 are blocked because those scopes are not eligible for this request. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155718.464,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

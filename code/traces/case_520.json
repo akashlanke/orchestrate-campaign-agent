@@ -2,7 +2,7 @@
  "case_id": "case_520",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-04",
- "elapsed_s": 0.05,
+ "elapsed_s": 102.53,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -107,7 +109,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.721,
+   "t": 1797155637.412,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +118,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797124730.721,
+   "t": 1797155637.412,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +130,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.735,
+   "t": 1797155637.412,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +139,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.735,
+   "t": 1797155637.412,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +148,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +157,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +166,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +175,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +185,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +194,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +203,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.745,
+   "t": 1797155637.413,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +212,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.752,
+   "t": 1797155637.414,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +221,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block ad_12 Seattle ($60)\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_596\",\"amount_usd\":60.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":35,\"projected_secondary_denominator\":490}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_722\"},{\"name\":\"Block ad_13 Seattle ($123)\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_596\",\"amount_usd\":123.0,\"projected_outcomes\":13,\"projected_secondary_numerator\":63,\"projected_secondary_denominator\":798}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_724\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1221\",\"delivery_1222\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible.\",\"Book at most one complete block at its signed amount. No partial blocks.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.752,
+   "t": 1797155637.414,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +230,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.752,
+   "t": 1797155637.414,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -236,7 +238,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.752,
+   "t": 1797155637.414,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -246,7 +248,7 @@
    "unallocated": 7.0
   },
   {
-   "t": 1797124730.752,
+   "t": 1797155637.414,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -256,7 +258,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.752,
+   "t": 1797155637.414,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -265,7 +267,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.771,
+   "t": 1797155637.414,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -274,7 +276,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.771,
+   "t": 1797155637.415,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -283,7 +285,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.771,
+   "t": 1797155637.415,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -292,7 +294,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.771,
+   "t": 1797155637.415,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -301,7 +303,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.771,
+   "t": 1797155637.415,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -310,12 +312,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1221\",\"detail\":\"Delivery_1221 for ad_13 in scope_596 recorded $811.30 spend, 798 attributed new installs, and 91 qualifying outcomes.\"},{\"source_id\":\"delivery_1222\",\"detail\":\"Delivery_1222 for ad_12 in scope_596 recorded $811.30 spend, 490 attributed new installs, and 119 qualifying outcomes.\"}],\"rationale\":\"Book the ad_13 block in Seattle for $123.00, yielding 13 projected outcomes based on the solver plan. The main alternative ad_12 requires a $60.00 block for 8 projected outcomes, but ad_13 delivers higher total projected outcomes while meeting the secondary seven-day uninstall limit of 7.89% against the 10% maximum. Vancouver scope_597 is excluded as it is not eligible for this request. There is $7.00 in unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797124730.773,
+   "t": 1797155643.247,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the calculation for the projected outcomes for ad_13 as requested in the prompt.\",\"The draft does not explicitly state the historical spend and qualifying outcomes used to derive the 13 projected outcomes.\",\"The draft mentions ad_12 as an alternative but does not confirm if it was excluded due to the 'one complete block' constraint or budget limitations.\"]}"
+  },
+  {
+   "t": 1797155739.942,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1221\",\"detail\":\"Delivery_1221 for ad_13 in scope_596 recorded $811.30 historical spend and 91 qualifying outcomes.\"},{\"source_id\":\"delivery_1222\",\"detail\":\"Delivery_1222 for ad_12 in scope_596 recorded $811.30 historical spend and 119 qualifying outcomes.\"}],\"rationale\":\"Book the ad_13 block in Seattle for $123.00, yielding 13 projected outcomes calculated by dividing $123.00 by $811.30 historical spend and multiplying by 91 qualifying outcomes from delivery_1221. The main alternative ad_12 is excluded from selection because ad_13 delivers higher total projected outcomes within the signed indivisible booking constraint, and both meet the secondary seven-day uninstall limit of 7.89% and 7.14% respectively against the 10% maximum. Vancouver scope_597 is excluded as it is not eligible for this request. There is $7.00 in unallocated money remaining in the budget.\"}"
+  },
+  {
+   "t": 1797155739.945,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

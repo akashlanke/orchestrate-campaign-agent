@@ -2,7 +2,7 @@
  "case_id": "case_235",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-13",
- "elapsed_s": 0.03,
+ "elapsed_s": 74.75,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.637,
+   "t": 1797155057.675,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124729.638,
+   "t": 1797155057.675,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.641,
+   "t": 1797155057.675,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.642,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +162,7 @@
    ]
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +172,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.663,
+   "t": 1797155057.676,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.666,
+   "t": 1797155057.677,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -198,12 +200,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_54\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize token tracking metrics and cost ownership explicitly as seen in ad_55.\",\"reason\":\"Ad_54 has a pending outcome count and cost per outcome is blocked, whereas ad_55 achieved $9.86 per outcome with 50 confirmed qualifying outcomes.\",\"reference\":\"Need to know which teams own your AI spend?\",\"source_id\":\"ad_54\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_54_variant_a\",\"ad_54_variant_b\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if variant b lowers cost per attended_qualified_token_spend_demo and qualified_demo_no_show_rate stays at or below 20% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_987\",\"detail\":\"Ad_55 spent $493.10 and generated 50 confirmed qualifying outcomes at $9.86 each.\"},{\"source_id\":\"delivery_986\",\"detail\":\"Ad_54 spent $415.25 with qualifying outcomes pending at the cutoff.\"}],\"rationale\":\"Commit $65.00 to ad_55 in the Northeast scope based on the current solver plan, achieving a cost per outcome of $9.86 and a secondary no-show rate of 18.06% which meets the 20% limit. Ad_54 cannot be committed today because its qualifying outcome is pending at the cutoff. There is $65.00 in unallocated money that cannot be deployed due to the ad limit on ad_55. A follow-up creative test for ad_54 should be proposed once the current cohort settles.\"}"
   },
   {
-   "t": 1797124729.669,
+   "t": 1797155059.538,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state whether the current cohort for ad_54 has a settled count of zero, which is the mandatory condition for recommending the follow-up test.\",\"The creative recommendation attributes the success of ad_55 to the primary copy, but the rationale does not account for the fact that ad_55 and ad_54 are different ads with potentially different variables, violating the requirement to avoid crediting one element when multiple things differ.\",\"The draft does not answer what can be committed today regarding the unallocated $65.00 beyond stating it cannot be deployed, failing to address the client's request for a commitment strategy.\"]}"
+  },
+  {
+   "t": 1797155132.423,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_54_variant_a\",\"ad_54_variant_b\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if variant b lowers cost per attended_qualified_token_spend_demo and qualified_demo_no_show_rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_987\",\"detail\":\"Ad_55 spent $493.10 and generated 50 confirmed qualifying outcomes at $9.86 each.\"},{\"source_id\":\"delivery_986\",\"detail\":\"Ad_54 spent $415.25 with qualifying outcomes pending at the cutoff in outcome-report_2026.\"}],\"rationale\":\"Commit $65.00 to ad_55 in the Northeast scope under ad-limit_94, achieving a cost per outcome of $9.86 and a secondary no-show rate of 18.06% against the 20.00% limit. Ad_54 cannot be committed today because its qualifying outcome is pending in outcome-report_2026. There is $65.00 in unallocated money remaining which cannot be deployed due to the ad limit on ad_55. A follow-up creative test for ad_54 should not be recommended yet because the current cohort count is pending rather than settled at zero. No creative changes or comparative tests can isolate a single element today since ad_54 and ad_55 differ across multiple attributes.\"}"
+  },
+  {
+   "t": 1797155132.426,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

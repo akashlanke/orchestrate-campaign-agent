@@ -2,7 +2,7 @@
  "case_id": "case_171",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-18",
- "elapsed_s": 0.04,
+ "elapsed_s": 190.78,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -50,7 +50,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [],
   "unallocated_usd": 145.0,
@@ -63,7 +65,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.391,
+   "t": 1797154898.15,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -72,7 +74,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.391,
+   "t": 1797154898.15,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -84,7 +86,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.392,
+   "t": 1797154898.15,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -93,7 +95,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.403,
+   "t": 1797154898.152,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.152,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.153,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +122,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.153,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +131,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.153,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +140,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.153,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.153,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +159,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.409,
+   "t": 1797154898.153,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.416,
+   "t": 1797154898.154,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +177,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_67\",\"scope_id\":\"scope_1151\",\"reason\":\"The creative does not contain the required weekend retailer availability messaging.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_68\",\"scope_id\":\"scope_1151\",\"reason\":\"The creative does not contain the required weekend retailer availability messaging.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use weekend retailer availability multipack video. None of the available ads (ad_67, ad_68) meet this requirement based on their creative summaries.\",\"The request asks for guidance on what to keep visible and whether retailer availability should appear before the festive montage.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.416,
+   "t": 1797154898.154,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +186,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.416,
+   "t": 1797154898.154,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +194,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.416,
+   "t": 1797154898.154,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +204,7 @@
    "unallocated": 145.0
   },
   {
-   "t": 1797124729.416,
+   "t": 1797154898.154,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +214,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.416,
+   "t": 1797154898.154,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,7 +223,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.425,
+   "t": 1797154898.154,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -230,12 +232,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_68\",\"element\":\"primary copy\",\"proposed_change\":\"Update ad copy to mention weekend retailer availability as required for placement approval.\",\"reason\":\"Placement approval requires the shipped creative to use weekend retailer availability messaging.\",\"reference\":\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\"source_id\":\"ad_68\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_1151\",\"detail\":\"Greater London scope is eligible for funding up to $145.0.\"}],\"rationale\":\"No existing ad can go live today because both eligible ads in Greater London are blocked due to missing the required weekend retailer availability messaging. Ad 67 cost $4.60 per outcome with a 5.00% cancellation rate, and ad 68 cost $4.60 per outcome with a 6.00% cancellation rate, but both lack the mandatory retailer availability copy. Ad 70 is excluded because its scope in West Midlands is ineligible. There is $145.0 in unallocated money remaining, which would change the plan once creative requirements are met.\"}"
   },
   {
-   "t": 1797124729.428,
+   "t": 1797154903.09,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer whether retailer availability should appear before the festive montage.\",\"The draft does not address the specific instruction to count each paid order for the featured multipack once it is fulfilled.\",\"The draft does not specify what exactly should be kept visible for the ad that is currently blocked.\"]}"
+  },
+  {
+   "t": 1797155088.924,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_68\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy and place retailer availability before the festive montage to meet placement approval.\",\"reason\":\"Placement approval requires the shipped creative to use weekend retailer availability messaging.\",\"reference\":\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\"source_id\":\"ad_68\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_1151\",\"detail\":\"Greater London scope is eligible for funding up to $145.0.\"}],\"rationale\":\"No existing ad can go live today because ad_67 and ad_68 are blocked due to lacking required weekend retailer availability messaging. Retailer availability should appear before the festive montage to satisfy placement approval. Each paid order for the featured multipack is counted once it is fulfilled, as shown by outcome-report_4325 for 119 qualifying outcomes on ad_67 and outcome-report_4327 for 119 qualifying outcomes on ad_68. Ad_70 is excluded because its West Midlands scope is ineligible. There is $145.0 in unallocated money remaining, which would change the plan once creative requirements are met.\"}"
+  },
+  {
+   "t": 1797155088.927,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

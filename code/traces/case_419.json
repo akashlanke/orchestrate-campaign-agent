@@ -2,7 +2,7 @@
  "case_id": "case_419",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-28",
- "elapsed_s": 0.04,
+ "elapsed_s": 42.8,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -60,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.336,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +71,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124730.337,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +83,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124730.337,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.348,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.351,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.351,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +119,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.351,
+   "t": 1797155444.619,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +128,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.351,
+   "t": 1797155444.62,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +138,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.351,
+   "t": 1797155444.62,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +147,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124730.351,
+   "t": 1797155444.62,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +156,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.36,
+   "t": 1797155444.62,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +165,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks which creative version to fund, where, and how much based on the performance deck which credits ad_05 for verified eligible kit requests.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.36,
+   "t": 1797155444.62,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +174,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.36,
+   "t": 1797155444.62,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +182,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.36,
+   "t": 1797155444.62,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +192,7 @@
    "unallocated": 25.0
   },
   {
-   "t": 1797124730.36,
+   "t": 1797155444.62,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.36,
+   "t": 1797155444.62,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,7 +211,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.375,
+   "t": 1797155444.621,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -218,12 +220,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"image\",\"proposed_change\":\"Highlight the safety drill and family context clearly in the foreground.\",\"reason\":\"ad_01 achieved a lower cost per outcome of $3.56 in New York City compared to ad_05's $4.98.\",\"reference\":\"An older woman holding a power drill with a child playing nearby in a studio setting\",\"source_id\":\"ad_01\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_906\",\"detail\":\"New York City scope cap is $60.00, fully allocated to ad_01.\"},{\"source_id\":\"scope_907\",\"detail\":\"Chicago scope cap is $35.00, fully allocated to ad_05.\"}],\"rationale\":\"Fund ad_01 in New York City with $60.00 and ad_05 in Chicago with $35.00. Ad_01 delivered a lower cost per outcome of $3.56 in New York City while meeting the secondary rejection rate limit at 9.46%. Ad_05 is funded up to its $35.00 cap in Chicago with a cost per outcome of $6.62 and a 9.73% rejection rate. There is $25.00 unallocated across the approved markets due to strict scope spending caps. No alternative variants are available for live deployment today due to regional budget limits.\"}"
   },
   {
-   "t": 1797124730.377,
+   "t": 1797155448.069,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale credits ad_01's performance superiority to the image element, but the comparison fails to account for the fact that ad_01 and ad_05 are different creative variants, not just different image treatments.\",\"The draft does not explicitly define the counting methodology for eligible wall-anchoring kit requests as requested (counting only after fulfillment confirms it).\",\"The draft does not address the specific question of which version to fund for the remaining $25.00 unallocated budget, only stating that it is unallocated due to scope caps without confirming if any other market or variant could utilize these funds.\"]}"
+  },
+  {
+   "t": 1797155487.418,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"image\",\"proposed_change\":\"Highlight the safety drill and family context clearly in the foreground.\",\"reason\":\"ad_01 achieved a lower cost per outcome of $3.56 in New York City with 63 confirmed qualifying outcomes compared to ad_05's $4.98.\",\"reference\":\"An older woman holding a power drill with a child playing nearby in a studio setting\",\"source_id\":\"ad_01\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_906\",\"detail\":\"New York City scope cap is $60.00, fully allocated to ad_01.\"},{\"source_id\":\"scope_907\",\"detail\":\"Chicago scope cap is $35.00, fully allocated to ad_05.\"}],\"rationale\":\"Fund ad_01 in New York City with $60.00, generating 63 confirmed qualifying outcomes via outcome-report_3577 at a cost of $3.56 each, and fund ad_05 in Chicago with $35.00, generating 36 confirmed qualifying outcomes via outcome-report_3581 at $6.62 each. Each eligible wall-anchoring kit request is counted once after fulfillment confirms it. There is $25.00 unallocated money remaining because both approved market scope caps are fully reached and no other market delivery results support additional spend. No other versions can be funded today as regional caps block further allocation.\"}"
+  },
+  {
+   "t": 1797155487.42,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

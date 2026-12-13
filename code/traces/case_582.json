@@ -2,7 +2,7 @@
  "case_id": "case_582",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-23",
- "elapsed_s": 0.02,
+ "elapsed_s": 191.7,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.944,
+   "t": 1797155758.061,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.944,
+   "t": 1797155758.061,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.95,
+   "t": 1797155758.061,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.951,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.956,
+   "t": 1797155758.062,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.957,
+   "t": 1797155758.062,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.957,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.957,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.957,
+   "t": 1797155758.062,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.961,
+   "t": 1797155758.063,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2331\",\"detail\":\"Delivery 2331 is from an ineligible scope in Parbhani and lacks outcome data, making it an invalid benchmark.\"}],\"rationale\":\"Spend $150.0 on scope_1347 using ad_72 for receipt-verified eligible in-store purchases in Parbhani, achieving a cost per outcome of $5.63 and a secondary invalid campaign code rate of 7.50%, which meets the 10% limit. Delivery 2331 is not a valid benchmark because its scope is ineligible for this request and it lacks outcome data. Scope_1348 has $150.0 of unallocated money and room left, but its ad_71 delivery in Nashik costs $7.68 per outcome, which is higher than Parbhani. There is $0.0 unallocated money remaining after the solver plan.\"}"
   },
   {
-   "t": 1797124730.963,
+   "t": 1797155761.499,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of eligible paid parlour purchases per campaign code.\",\"The draft does not explicitly state whether delivery_2331 is a valid benchmark, only that it is not; it fails to address the client's specific question regarding the usability of the benchmark based on the provided reference extract.\",\"The draft mentions unallocated money in scope_1348, which contradicts the provided budget data showing $0.0 unallocated.\"]}"
+  },
+  {
+   "t": 1797155949.759,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2331\",\"detail\":\"Delivery 2331 is from an ineligible scope in Parbhani and lacks outcome data, making it an invalid benchmark.\"}],\"rationale\":\"Spend $150.0 on scope_1347 using ad_72 for receipt-verified eligible in-store purchases in Parbhani, achieving a cost per outcome of $5.63 and a secondary invalid campaign code rate of 7.50%, which meets the 10% limit. Delivery 2331 is not a valid benchmark for this review because it comes from an ineligible scope and lacks qualifying outcome data. The count of eligible paid parlour purchases per campaign code for the valid Parbhani delivery is 60 confirmed via outcome-report_4889. Scope_1348 in Nashik achieved 44 qualifying outcomes via outcome-report_4891 at a higher cost per outcome of $7.68. There is $0.0 unallocated money remaining after the solver plan.\"}"
+  },
+  {
+   "t": 1797155949.762,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

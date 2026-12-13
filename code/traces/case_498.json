@@ -2,7 +2,7 @@
  "case_id": "case_498",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-16",
- "elapsed_s": 0.03,
+ "elapsed_s": 38.76,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 11,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -53,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.644,
+   "t": 1797155602.9,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +64,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.644,
+   "t": 1797155602.9,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +76,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.644,
+   "t": 1797155602.901,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.649,
+   "t": 1797155602.901,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.663,
+   "t": 1797155602.902,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.663,
+   "t": 1797155602.902,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +112,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124730.663,
+   "t": 1797155602.902,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +121,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.663,
+   "t": 1797155602.902,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.663,
+   "t": 1797155602.902,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +140,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.663,
+   "t": 1797155602.902,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +149,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155602.903,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +158,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155602.903,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +167,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155602.903,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +175,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155602.903,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +185,7 @@
    "unallocated": 73.0
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155602.903,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +195,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155602.903,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,7 +204,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.676,
+   "t": 1797155602.903,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,12 +213,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_115\",\"detail\":\"Ad ad_68 is capped at $72.00 max spend by ad-limit_115.\"},{\"source_id\":\"outcome-report_2513\",\"detail\":\"Ad ad_68 delivered 13 confirmed qualifying outcomes at an $8.60 cost per outcome.\"}],\"rationale\":\"No, we cannot commit the full $145 today because ad_68 is constrained by a $72.00 ad limit under ad-limit_115 and ad_67 has a pending outcome report that blocks further spending. Ad ad_68 is the only viable option today, producing 13 confirmed qualifying outcomes at $8.60 per outcome with a 5.41% cancellation rate that passes the 8% limit. Ad ad_67 remains blocked because its qualifying outcome is pending at cutoff. This leaves $73.00 unallocated, which cannot fund ad_67 because it lacks the required 11 confirmed outcomes before funding an unproven option.\"}"
   },
   {
-   "t": 1797124730.679,
+   "t": 1797155603.637,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific request to provide a plan for the remaining $73.00 before the booking deadline, instead only stating it cannot be spent.\",\"The draft does not explicitly confirm if the 13 outcomes from ad_68 meet the requirement of counting each paid order for the featured multipack once fulfilled.\"]}"
+  },
+  {
+   "t": 1797155641.659,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_115\",\"detail\":\"Ad ad_68 is capped at $72.00 max spend by ad-limit_115.\"},{\"source_id\":\"outcome-report_2513\",\"detail\":\"Ad ad_68 delivered 13 confirmed qualifying outcomes at an $8.60 cost per outcome.\"}],\"rationale\":\"No, we cannot commit the full $145 today because ad_68 is constrained by a $72.00 cap under ad-limit_115 and ad_67 has a pending outcome report. Ad ad_68 successfully generated 13 confirmed qualifying outcomes via outcome-report_2513 meeting the requirement of 11 confirmed outcomes, with a 5.41% cancellation rate that passes the 8% limit. Ad ad_67 remains blocked because its qualifying outcome is pending at cutoff. The remaining $73.00 unallocated budget cannot be deployed today because ad_68 is capped and ad_67 is unproven with pending outcomes.\"}"
+  },
+  {
+   "t": 1797155641.662,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

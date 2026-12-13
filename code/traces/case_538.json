@@ -2,7 +2,7 @@
  "case_id": "case_538",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-12",
- "elapsed_s": 0.04,
+ "elapsed_s": 43.22,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.787,
+   "t": 1797155667.069,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.787,
+   "t": 1797155667.07,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797124730.788,
+   "t": 1797155667.07,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.813,
+   "t": 1797155667.07,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.07,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.07,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.07,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +162,7 @@
    ]
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.824,
+   "t": 1797155667.071,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.826,
+   "t": 1797155667.071,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -198,12 +200,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1835\",\"detail\":\"ad_23 in scope_999 delivered $533.84 in spend and achieved 168 qualifying outcomes at $3.18 per outcome with a 3.51% secondary rate.\"}],\"rationale\":\"Allocate the next spend to ad_23 on scope_999 in Greater London desktop, which is backed by the most efficient qualified delivery at $3.18 per confirmed free-gift claim and a 3.51% secondary rate meeting the 8% limit. The breakdown that matters is by scope and ad variant, isolating eligible geographic and platform segments. Other scopes like Greater London mobile and West Midlands are either exhausted by their $0.00 cap or ineligible. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.828,
+   "t": 1797155668.719,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the calculation or data comparison showing why ad_23 is the most efficient compared to other active or potential scopes, specifically missing the cost-per-claim figures for the other segments mentioned.\",\"The draft does not explicitly address the user's request to explain why the specific breakdown (scope and ad variant) is the one that matters for determining efficiency.\"]}"
+  },
+  {
+   "t": 1797155710.281,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1835\",\"detail\":\"ad_23 in scope_999 achieved 168 qualifying outcomes at $3.18 per outcome with a 3.51% secondary rate.\"},{\"source_id\":\"delivery_1834\",\"detail\":\"ad_21 in scope_999 achieved 64 qualifying outcomes at $8.34 per outcome.\"},{\"source_id\":\"delivery_1832\",\"detail\":\"ad_21 in scope_998 achieved 136 qualifying outcomes at $3.93 per outcome.\"},{\"source_id\":\"delivery_1833\",\"detail\":\"ad_23 in scope_998 achieved 72 qualifying outcomes at $7.41 per outcome.\"}],\"rationale\":\"Allocate the next spend to ad_23 on scope_999 in Greater London desktop, backed by the most efficient qualified delivery at $3.18 per confirmed free-gift claim with 168 qualifying outcomes (outcome-report_3857) and a 3.51% secondary rate meeting the 8% limit. The breakdown by scope and ad variant matters because efficiency varies widely across platforms and creatives, as seen when ad_21 cost $8.34 on scope_999, $3.93 on scope_998 (delivery_1832), and ad_23 cost $7.41 on scope_998 (delivery_1833). Other options like West Midlands are ineligible and Greater London mobile has a $0.00 cap. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155710.285,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

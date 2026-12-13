@@ -2,7 +2,7 @@
  "case_id": "case_568",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-16",
- "elapsed_s": 0.03,
+ "elapsed_s": 132.98,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -37,7 +37,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -54,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.888,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +65,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124730.888,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +77,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.888,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +113,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.108,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.109,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.109,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +141,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124730.889,
+   "t": 1797155719.109,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.9,
+   "t": 1797155719.109,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Commit the last $125 today.\",\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.9,
+   "t": 1797155719.109,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.901,
+   "t": 1797155719.109,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.901,
+   "t": 1797155719.109,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.901,
+   "t": 1797155719.109,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.901,
+   "t": 1797155719.109,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,7 +205,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.919,
+   "t": 1797155719.11,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -212,12 +214,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 achieved 21 qualifying outcomes at a cost per outcome of $4.53 and a secondary rate of 2.96%.\"},{\"source_id\":\"ad_11\",\"detail\":\"Ad 11 achieved 12 qualifying outcomes at a cost per outcome of $7.92 with an ad limit ceiling of $62.00.\"}],\"rationale\":\"Commit the last $125 today to ad_09 in scope_627. Ad_09 generated 21 confirmed outcomes at $4.53 per outcome, meeting the secondary late gift fulfillment rate limit of 2.96% against the 6% maximum and exceeding the required 10 confirmed outcomes. Ad_11 is blocked from taking the full budget due to an active ad limit ceiling of $62.00 and a higher cost per outcome of $7.92. There is no unallocated money remaining, as the entire $125 budget is fully allocated to ad_09.\"}"
   },
   {
-   "t": 1797124730.921,
+   "t": 1797155723.07,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of net fulfilled featured Apple units as requested by the client.\",\"The draft does not explicitly confirm if the plan can go live today as requested.\"]}"
+  },
+  {
+   "t": 1797155852.083,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 achieved 21 qualifying outcomes at a cost per outcome of $4.53 and a secondary rate of 2.96%.\"},{\"source_id\":\"ad_11\",\"detail\":\"Ad 11 achieved 12 qualifying outcomes at a cost per outcome of $7.92 with an ad limit ceiling of $62.00.\"}],\"rationale\":\"Yes, we can commit the last $125 today. The plan can go live today, allocating the full budget to ad_09 in scope_627, which generated 21 net fulfilled featured Apple units under outcome-report_2669. Ad_09 achieved a cost per outcome of $4.53 and met the secondary late gift fulfillment rate limit at 2.96% against the 6% maximum, exceeding the required 10 confirmed outcomes. Ad_11 is blocked from taking the full budget due to an active ad limit ceiling of $62.00 and a higher cost per outcome of $7.92. There is no unallocated money remaining, as the entire $125 budget is fully allocated to ad_09.\"}"
+  },
+  {
+   "t": 1797155852.085,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

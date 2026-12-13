@@ -2,7 +2,7 @@
  "case_id": "case_173",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-19",
- "elapsed_s": 0.04,
+ "elapsed_s": 35.43,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.399,
+   "t": 1797154902.873,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.399,
+   "t": 1797154902.874,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.399,
+   "t": 1797154902.874,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.405,
+   "t": 1797154902.875,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.875,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.875,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.875,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.418,
+   "t": 1797154902.876,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.436,
+   "t": 1797154902.876,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1437\",\"detail\":\"Ad 68 generated 210 qualifying outcomes at $4.43 per outcome in Greater London desktop scope_736.\"}],\"rationale\":\"The next spend should be backed by ad_68 in scope_736 for Greater London desktop, where delivery_1437 achieved 210 qualifying outcomes at $4.43 per outcome with a 5.38% cancellation rate, which meets the 8% limit. The device breakdown matters because mobile scopes like scope_735 and scope_737 are ineligible for this request, leaving desktop as the only eligible placement. Ad_67 in scope_736 is blocked by higher cost at $11.62 per outcome. There is $0.00 unallocated money remaining from the $145.00 budget. No money is left unallocated to change the plan.\"}"
   },
   {
-   "t": 1797124729.438,
+   "t": 1797154907.487,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of each paid order for the featured multipack once fulfilled.\",\"The draft does not explicitly explain why the device breakdown is the specific metric that matters for determining the most efficient qualified delivery.\"]}"
+  },
+  {
+   "t": 1797154938.302,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1437\",\"detail\":\"Ad 68 generated 210 qualifying outcomes at $4.43 per outcome in Greater London desktop scope_736.\"},{\"source_id\":\"outcome-report_3025\",\"detail\":\"Outcome report confirming 210 fulfilled featured multipack orders for ad_68 in scope_736.\"}],\"rationale\":\"Allocate the next spend to ad_68 in scope_736 for Greater London desktop, where delivery_1437 achieved 210 qualifying outcomes at $4.43 per outcome with a 5.38% cancellation rate meeting the 8% limit. The device breakdown is the specific breakdown that matters because eligibility restricts the campaign exclusively to desktop scope_736 with a $145.00 cap, while mobile scopes scope_735 and scope_737 are ineligible. Ad_67 in scope_736 is blocked by a higher cost of $11.62 per outcome delivering 80 outcomes. There is $0.00 unallocated money remaining. Each paid order for the featured multipack is counted 210 times once fulfilled according to outcome-report_3025.\"}"
+  },
+  {
+   "t": 1797154938.305,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

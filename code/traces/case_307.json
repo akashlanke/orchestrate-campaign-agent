@@ -2,7 +2,7 @@
  "case_id": "case_307",
  "campaign_id": "campaign_09",
  "as_of": "2026-03-26",
- "elapsed_s": 0.03,
+ "elapsed_s": 17.65,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "dropped rationale sentence contradicting the plan: The alternative ad_41 block costs $75 and projects 13 outcomes, but ad_42 yields"
+  "revised after self-review (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -107,7 +107,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.901,
+   "t": 1797155193.124,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +116,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797124729.901,
+   "t": 1797155193.125,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +128,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.902,
+   "t": 1797155193.125,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +137,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155193.125,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +146,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +155,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +164,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +173,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +183,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +192,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +201,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.927,
+   "t": 1797155193.126,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +210,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.931,
+   "t": 1797155193.127,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +219,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1: ad_41\",\"lines\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_480\",\"amount_usd\":75.0,\"projected_outcomes\":13,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_716\"},{\"name\":\"Option 2: ad_42\",\"lines\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_480\",\"amount_usd\":151.0,\"projected_outcomes\":18,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_718\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"ad_41: (75 / 1041.5) * 190 = 13.68 -> 13\",\"ad_42: (151 / 1041.5) * 130 = 18.85 -> 18\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.931,
+   "t": 1797155193.127,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +228,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.931,
+   "t": 1797155193.127,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -236,7 +236,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.931,
+   "t": 1797155193.127,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -246,7 +246,7 @@
    "unallocated": 9.0
   },
   {
-   "t": 1797124729.931,
+   "t": 1797155193.127,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -256,7 +256,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.931,
+   "t": 1797155193.127,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -265,7 +265,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.932,
+   "t": 1797155193.128,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -274,13 +274,27 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_716\",\"detail\":\"Signed indivisible booking for ad_41 in California for $75 total.\"},{\"source_id\":\"ad-limit_718\",\"detail\":\"Signed indivisible booking for ad_42 in California for $151 total.\"}],\"rationale\":\"Choose the ad_42 block in California for $151, which can deliver 18 projected kept orders. The alternative ad_41 block costs $75 and projects 13 outcomes, but ad_42 yields a higher total volume while fully utilizing the available fixed booking. There is $9 remaining unallocated from the $160 total budget. The California scope is eligible under scope_480, and both bookings meet the secondary return rate limit of 10% with confirmed historical rates of 7.63% and 7.41% respectively.\"}"
   },
   {
-   "t": 1797124729.934,
+   "t": 1797155195.284,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested estimate of the number of kept orders for the chosen booking.\",\"The draft does not show the calculation for the projected count as requested in the prompt.\"]}"
+  },
+  {
+   "t": 1797155210.776,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_716\",\"detail\":\"Signed indivisible booking for ad_41 in California for $75 total.\"},{\"source_id\":\"ad-limit_718\",\"detail\":\"Signed indivisible booking for ad_42 in California for $151 total.\"},{\"source_id\":\"delivery_1045\",\"detail\":\"Historical spend of $1041.50 and 190 qualifying outcomes for ad_41 in California.\"},{\"source_id\":\"delivery_1046\",\"detail\":\"Historical spend of $1041.50 and 130 qualifying outcomes for ad_42 in California.\"}],\"rationale\":\"Choose the ad_42 block in California for $151.00. Dividing its quoted budget of $151.00 by the historical spend of $1041.50 and multiplying by the 130 historical qualifying outcomes from delivery_1046 yields a projected count of 18 kept orders. The alternative ad_41 block costs $75.00, and dividing $75.00 by $1041.50 and multiplying by the 190 outcomes from delivery_1045 yields 13 projected kept orders. Both bookings meet the 10% secondary return rate limit with confirmed rates of 7.41% and 7.63% from outcome-report_2163 and outcome-report_2161 respectively. There is $9.00 remaining unallocated from the $160.00 total budget.\"}"
+  },
+  {
+   "t": 1797155210.778,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "dropped rationale sentence contradicting the plan: The alternative ad_41 block costs $75 and projects 13 outcomes, but ad_42 yields"
+    "revised after self-review (2 gaps)"
    ]
   }
  ]

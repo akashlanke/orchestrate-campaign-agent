@@ -2,7 +2,7 @@
  "case_id": "case_358",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-13",
- "elapsed_s": 0.04,
+ "elapsed_s": 113.69,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -43,7 +43,9 @@
  "interpreter_notes": [
   "dropped solver-known exclusion ad_139@None"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -63,7 +65,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.083,
+   "t": 1797155292.452,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -72,7 +74,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797124730.083,
+   "t": 1797155292.452,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -84,7 +86,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.083,
+   "t": 1797155292.452,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -93,7 +95,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.085,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.089,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.089,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -120,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.089,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -129,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.089,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -139,7 +141,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.089,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -148,7 +150,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797124730.089,
+   "t": 1797155292.453,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -157,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -166,7 +168,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_139\",\"scope_id\":null,\"reason\":\"secondary metric misses the client limit (78.16% < 82%)\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":82.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1089\",\"delivery_1090\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"case_358\",\"objective: cost_per_outcome\",\"secondary: correct_practice_org_share_of_workflow_starts >= 82%\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -175,7 +177,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -185,7 +187,7 @@
    ]
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -195,7 +197,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -205,7 +207,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -214,7 +216,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -223,7 +225,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.109,
+   "t": 1797155292.454,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -232,7 +234,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.117,
+   "t": 1797155292.455,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -241,12 +243,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_140\",\"element\":\"headline\",\"proposed_change\":\"Extend ad_140 for developers in the Northeast by featuring the verified practice organization setup in the primary copy and retaining the compliance-approved video.\",\"reason\":\"ad_140 meets the quality floor with an 84.44% correct practice org share while ad_139 fails at 78.16%.\",\"reference\":\"GITHUB COPILOT APP\",\"source_id\":\"delivery_1090\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1090\",\"detail\":\"ad_140 achieved 90 qualifying outcomes at $5.51 per outcome with an 84.44% correct practice org share in scope_509.\"},{\"source_id\":\"delivery_1089\",\"detail\":\"ad_139 achieved 120 qualifying outcomes at $4.13 per outcome but missed the secondary limit with a 78.16% share.\"}],\"rationale\":\"Allocate the $130 budget entirely to ad_140 in scope_509. ad_140 is the only eligible creative meeting the practice workspace quality floor with an audited correct practice organization share of 84.44%, which exceeds the 82% client limit. Although ad_139 is cheaper at $4.13 per outcome compared to ad_140 at $5.51, ad_139 is blocked because its secondary rate of 78.16% misses the limit. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.119,
+   "t": 1797155296.142,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested ranking of creatives based on cost per verified first assigned workflow after an attributed install.\",\"The draft does not explicitly confirm which specific GitHub creative is being extended for the Northeast region beyond just mentioning ad_140.\"]}"
+  },
+  {
+   "t": 1797155406.139,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_140\",\"element\":\"headline\",\"proposed_change\":\"Extend ad_140 for developers in the Northeast by featuring the verified practice organization setup in the primary copy and retaining the compliance-approved video.\",\"reason\":\"ad_140 meets the quality floor with an 84.44% correct practice org share while ad_139 fails at 78.16%.\",\"reference\":\"GITHUB COPILOT APP\",\"source_id\":\"delivery_1090\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1090\",\"detail\":\"ad_140 achieved 90 qualifying outcomes at $5.51 per outcome with an 84.44% correct practice org share in scope_509.\"},{\"source_id\":\"delivery_1089\",\"detail\":\"ad_139 achieved 120 qualifying outcomes at $4.13 per outcome but missed the secondary limit with a 78.16% share.\"}],\"rationale\":\"Allocate the $130 budget entirely to ad_140 in scope_509. Ranking creatives by cost per verified first assigned workflow after an attributed install places ad_139 first at $4.13 per outcome via outcome-report_2263, and ad_140 second at $5.51 per outcome via outcome-report_2265. We extend ad_140 because ad_139 is blocked by its secondary rate of 78.16% missing the 82% limit under secondary-report_2520. Meanwhile, ad_140 meets the quality floor with an audited correct practice organization share of 84.44% under secondary-report_2521. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155406.142,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

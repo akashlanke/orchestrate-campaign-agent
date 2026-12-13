@@ -2,7 +2,7 @@
  "case_id": "case_232",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-22",
- "elapsed_s": 0.01,
+ "elapsed_s": 13.15,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.623,
+   "t": 1797155048.338,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124729.623,
+   "t": 1797155048.339,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.623,
+   "t": 1797155048.339,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.625,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.625,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.625,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +162,7 @@
    ]
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +172,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.34,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.341,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +200,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.341,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,7 +209,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.626,
+   "t": 1797155048.341,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -216,12 +218,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"CTA\",\"proposed_change\":\"Add an explicit pickup call-to-action button and text to the image layout.\",\"reason\":\"ad_102 has zero settled qualifying outcomes at cutoff and lacks any call-to-action moment.\",\"reference\":\"No call to action or app screen appears.\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_101\",\"ad_102\"],\"varied\":[\"creative product focus\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_102 lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"ad_101 achieved 48 qualifying outcomes at $10.01 cost per outcome with a 5.94% cancellation rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 is blocked because its qualifying outcome is pending at cutoff.\"}],\"rationale\":\"Commit $67 to ad_101 in Los Angeles under scope_440, as scheduled by the solver plan. ad_102 cannot go live today because its qualifying outcome is pending at cutoff with a settled count of zero. We recommend a follow-abond creative test for ad_102 once its cohort settles. There is $68 in unallocated money remaining in scope_440 that cannot be spent until ad_102 clears its pending status. ad_101 successfully meets the secondary limit with a 5.94% cancellation rate against the 8% threshold.\"}"
   },
   {
-   "t": 1797124729.628,
+   "t": 1797155051.5,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today regarding the timestamp, image detail, or copy line for ad_101.\",\"The comparison section claims the arms have a fixed CTA, but the creative recommendation for ad_102 proposes adding a CTA, which contradicts the comparison's fixed parameters.\",\"The draft does not provide the specific calculation or confirmation of the settled count of zero for ad_102 as requested by the client's logic for the follow-up test.\"]}"
+  },
+  {
+   "t": 1797155061.488,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"CTA\",\"proposed_change\":\"Add an explicit pickup call-to-action button and text to the image layout.\",\"reason\":\"ad_102 has zero settled qualifying outcomes at cutoff and lacks any call-to-action moment.\",\"reference\":\"No call to action or app screen appears.\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_101\",\"ad_102\"],\"varied\":[\"creative product focus and CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_102 lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"ad_101 achieved 48 qualifying outcomes at $10.01 cost per outcome with a 5.94% cancellation rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 has a settled qualifying outcome count of zero because its outcome report outcome-report_2018 is pending at cutoff.\"}],\"rationale\":\"Commit $67 to ad_101 in Los Angeles under scope_440, as scheduled by the solver plan. ad_102 cannot go live today because its qualifying outcome is pending at cutoff, confirming a settled count of zero in outcome-report_2018. We recommend a follow-up creative test for ad_102 given its settled count of zero. There is $68 in unallocated money remaining in scope_440 that cannot be spent until ad_102 clears its pending status. ad_101 successfully meets the secondary limit with a 5.94% cancellation rate against the 8% threshold.\"}"
+  },
+  {
+   "t": 1797155061.491,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_639",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-22",
- "elapsed_s": 0.04,
+ "elapsed_s": 68.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -53,7 +53,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [],
   "unallocated_usd": 150.0,
@@ -66,7 +68,7 @@
  },
  "steps": [
   {
-   "t": 1797124731.156,
+   "t": 1797155869.5,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -75,7 +77,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124731.156,
+   "t": 1797155869.5,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -87,7 +89,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124731.156,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -96,7 +98,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124731.165,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.176,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +116,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +125,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -132,7 +134,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -141,7 +143,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -151,7 +153,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -160,7 +162,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.501,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +171,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -178,7 +180,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":null,\"reason\":\"The ad asset shows the address for Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136) instead of Panchvati, Nashik.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_188\",\"scope_id\":null,\"reason\":\"The ad asset shows the address for Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136) instead of Panchvati, Nashik.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-05-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend.\"},\"reference_delivery_ids\":[\"delivery_2472\",\"delivery_2473\",\"delivery_2475\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Both ad_71 and ad_188 share media_path media/amul/nashik-scooping-parlour-1931441694681199.jpg which displays the wrong store address (Sambhajinagar) for a Nashik Panchvati parlour rollout, violating the requirement that the creative shows the correct location or displays no other store address.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -187,7 +189,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +197,7 @@
    "notes": []
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +207,7 @@
    "unallocated": 150.0
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +217,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,7 +226,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -233,7 +235,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -242,7 +244,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.189,
+   "t": 1797155869.502,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -251,7 +253,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.19,
+   "t": 1797155869.503,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -260,12 +262,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language from English to Marathi.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_639\",\"decision_rule\":null,\"finding\":\"Arm A (ad_71) spent $115.62, achieved 16 qualifying outcomes at $7.23 per outcome, and recorded a secondary rate of 9.17% (10/109) passing the 10.00% limit. Arm B (ad_188) spent $115.62, achieved 27 qualifying outcomes at $4.28 per outcome, and recorded a secondary rate of 8.41% (9/107) passing the 10.00% limit. No metrics are pending, and Arm B's lower cost per outcome changes today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2472\",\"detail\":\"Control delivery in scope_1455 using ad_71 spent $115.62 for 16 qualifying outcomes.\"},{\"source_id\":\"delivery_2473\",\"detail\":\"Treatment delivery in scope_1455 using ad_188 spent $69.37 for 8 qualifying outcomes.\"},{\"source_id\":\"delivery_2475\",\"detail\":\"Treatment delivery in scope_1455 using ad_188 spent $46.25 for 19 qualifying outcomes.\"}],\"rationale\":\"Nothing can go live today because the available ads ad_71 and ad_188 display the incorrect address for Sambhajinagar instead of Panchvati, Nashik, violating the production rule. The historical test in ab-test_639 isolated the primary ad copy language change from English to Marathi, showing that Marathi copy in arm_02 reduced the cost per outcome from $7.23 to $4.28 while maintaining a valid secondary rate of 8.41%. There is $150.0 unallocated money in scope_1455, but deployment remains blocked pending asset correction.\"}"
   },
   {
-   "t": 1797124731.192,
+   "t": 1797155873.253,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the required count of eligible paid parlour purchases per campaign code as requested in the prompt.\",\"The draft attributes the performance improvement solely to the primary ad copy language change, but the comparison data shows that the secondary rate (a key performance indicator) also shifted, which is not addressed as a potential confounding factor in the isolation of the creative element.\"]}"
+  },
+  {
+   "t": 1797155937.7,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language from English to Marathi.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_639\",\"decision_rule\":null,\"finding\":\"Arm A spent $115.62, achieved 16 qualifying outcomes at $7.23 per outcome, and recorded a secondary rate of 9.17% (10/109) passing the 10.00% limit. Arm B spent $115.62, achieved 27 qualifying outcomes at $4.28 per outcome, and recorded a secondary rate of 8.41% (9/107) passing the 10.00% limit. Nothing is pending. The test isolated the primary ad copy language change, though the shift in secondary rate indicates potential confounding that limits strict isolation of the creative element.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_5180\",\"detail\":\"Ad_71 achieved 16 verified eligible in-store purchases in scope_1455.\"},{\"source_id\":\"outcome-report_5186\",\"detail\":\"Ad_188 achieved 27 verified eligible in-store purchases in scope_1455.\"}],\"rationale\":\"Nothing can go live today because both ad_71 and ad_188 display the incorrect address for Sambhajinagar instead of Panchvati, Nashik, violating the production rule. The historical test isolated the primary ad copy language change, with Marathi copy in arm_02 achieving 27 qualifying outcomes verified by outcome-report_5186 at $4.28 per outcome and an 8.41% secondary rate. Meanwhile, English copy in arm_01 achieved 16 qualifying outcomes verified by outcome-report_5180 at $7.23 per outcome and a 9.17% secondary rate. There is $150.0 unallocated money in scope_1455, but rollout is blocked until asset correction.\"}"
+  },
+  {
+   "t": 1797155937.703,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

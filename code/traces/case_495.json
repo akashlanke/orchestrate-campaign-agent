@@ -2,7 +2,7 @@
  "case_id": "case_495",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-25",
- "elapsed_s": 0.05,
+ "elapsed_s": 51.79,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -47,7 +47,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -71,7 +73,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.636,
+   "t": 1797155594.746,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -80,7 +82,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124730.636,
+   "t": 1797155594.746,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -92,7 +94,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.636,
+   "t": 1797155594.746,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -101,7 +103,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.637,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.65,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -119,7 +121,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.65,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -128,7 +130,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.65,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -137,7 +139,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.65,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -147,7 +149,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.65,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -156,7 +158,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124730.65,
+   "t": 1797155594.747,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +167,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155594.748,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -174,7 +176,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_131\",\"ad_132\"],\"cap_usd\":120.0,\"scope_ids\":[],\"source\":\"The shared cap published and effective on 2026-08-24 is $120.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the draft-to-publish step appear before the high-level benefit?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $120 left to support verified first sandbox campaigns published.\",\"The shared cap covering ad_131 and ad_132 effective on 2026-08-24 is $120.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155594.748,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -183,7 +185,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155594.748,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -191,7 +193,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155594.748,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -201,7 +203,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155594.748,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -211,7 +213,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.664,
+   "t": 1797155594.748,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -220,7 +222,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.679,
+   "t": 1797155594.748,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -229,12 +231,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate the draft-to-publish step before introducing the high-level benefit.\",\"reason\":\"ad_131 achieved a lower cost per outcome at $6.50 compared to ad_132 at $9.10 while meeting the secondary failure rate limit at 8.33%.\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_131\",\"ad_132\"],\"varied\":[\"primary copy order\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if draft-to-publish first lowers cost per verified first campaign published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"ad_131 generated 84 qualifying outcomes at $6.50 each with an 8.33% secondary rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"ad_132 generated 60 qualifying outcomes at $9.10 each with a 6.94% secondary rate.\"}],\"rationale\":\"Use ad_131 in Texas with $70.00 and ad_132 in New York with $50.00 to fully allocate the $120.00 shared cap. The next allocation window provides $120.00 under ad-limit_592 effective on 2026-08-29 to support future verified first sandbox campaigns published. ad_131 achieved a lower cost per outcome of $6.50 versus $9.10 for ad_132, while both ads met the 10% secondary failure rate limit. Alternative spending is blocked by current signed spend clearance caps of $70.00 for ad_131 and $50.00 for ad_132 under the $120.00 shared cap effective on 2026-08-24. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.681,
+   "t": 1797155595.706,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer how many dollars can go into next week's budget, as it only mentions the total available under ad-limit_592 without specifying the portion allocated to support verified first sandbox campaigns.\",\"The draft fails to provide a count of eligible organizations whose first campaign is verified as published in the sandbox.\",\"The creative recommendation attributes the performance difference to the primary copy order, but the comparison table indicates that ad_131 and ad_132 differ in multiple ways (e.g., location: Texas vs New York), making the attribution to copy order invalid.\"]}"
+  },
+  {
+   "t": 1797155646.535,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"primary copy\",\"proposed_change\":\"Test putting the draft-to-publish step before the high-level benefit.\",\"reason\":\"The current test cannot isolate copy order because multiple elements vary between ad_131 and ad_132.\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_131\",\"ad_132\"],\"varied\":[\"primary copy order\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if draft-to-publish first lowers cost per verified first campaign published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_592\",\"detail\":\"ad-limit_592 provides $120.00 effective on 2026-08-29 for ad_131 in the next allocation window.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"outcome-report_5118 confirmed 84 qualifying outcomes for ad_131 in Texas.\"}],\"rationale\":\"Use ad_131 in Texas with $70.00 and ad_132 in New York with $50.00 to fully allocate the $120.00 shared cap. For next week's budget, $120.00 can go into ad-limit_592 effective on 2026-08-29 to support verified first sandbox campaigns published. Exactly 84 eligible organizations had their first campaign verified as published in Texas via outcome-report_5118, and 60 in New York via outcome-report_5120. ad_131 achieved a lower cost per outcome of $6.50 versus $9.10 for ad_132, while both met the 10% secondary failure rate limit. Alternative spending is blocked by current signed spend clearance caps of $70.00 for ad_131 and $50.00 for ad_132 under the $120.00 shared cap effective on 2026-08-24. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155646.537,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

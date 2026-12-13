@@ -2,7 +2,7 @@
  "case_id": "case_244",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-21",
- "elapsed_s": 0.03,
+ "elapsed_s": 6.86,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.673,
+   "t": 1797155080.438,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.673,
+   "t": 1797155080.438,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.679,
+   "t": 1797155080.438,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.685,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.688,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +151,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +170,7 @@
    ]
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.692,
+   "t": 1797155080.439,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.698,
+   "t": 1797155080.44,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -206,12 +208,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_150\",\"element\":\"primary copy\",\"proposed_change\":\"Use the opening line 'Find out who owns each API before your next platform review.' combined with the CTA 'Learn More'.\",\"reason\":\"This edit improved unique intended PDF downloads, achieving a lower cost per outcome of $3.10 compared to $6.73 for ad_24 while keeping the failed delivery rate at 6.84% below the 8% limit.\",\"reference\":\"Find out who owns each API before your next platform review.\",\"source_id\":\"ad_150\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from Download to Learn More\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_244\",\"decision_rule\":null,\"finding\":\"Arm A (ad_24) spent $484.32, yielded 72 qualifying outcomes at $6.73 per outcome, with a secondary rate of 7.45% passing the limit. Arm B (ad_150) spent $484.32, yielded 156 qualifying outcomes at $3.10 per outcome, with a secondary rate of 6.84% passing the limit. There are no pending reports, and this result directly supports today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_244\",\"detail\":\"Completed test comparing ad_24 and ad_150 in scope_146 on 2026-01-16.\"}],\"rationale\":\"We can claim that adding the opening hook 'Find out who owns each API before your next platform review.' and changing the CTA to 'Learn More' successfully reduced the cost per confirmed download to $3.10 in the United States. Repeat this winning variant, ad_150, for today's $140.00 budget allocation in scope_146. The main alternative, ad_24, is blocked by its higher cost per outcome of $6.73. Ad_25 is excluded because its scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.7,
+   "t": 1797155081.23,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale credits a single creative edit for the performance improvement, but the comparison section explicitly states that two variables were changed (opening line and CTA), which contradicts the claim that a single edit is responsible.\",\"The draft fails to answer the client's question regarding what can be claimed, as it attributes the success to a single edit while the test design changed two elements simultaneously.\"]}"
+  },
+  {
+   "t": 1797155087.291,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_150\",\"element\":\"primary copy\",\"proposed_change\":\"Use the opening line 'Find out who owns each API before your next platform review.' combined with the CTA 'Learn More'.\",\"reason\":\"This edit improved unique intended PDF downloads, achieving a lower cost per outcome of $3.10 compared to $6.73 for ad_24 while keeping the failed delivery rate at 6.84% below the 8% limit.\",\"reference\":\"Find out who owns each API before your next platform review.\",\"source_id\":\"ad_150\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from Download to Learn More\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_244\",\"finding\":\"Arm A (ad_24) spent $484.32, yielded 72 qualifying outcomes at $6.73 per outcome, with a secondary rate of 7.45% passing the limit. Arm B (ad_150) spent $484.32, yielded 156 qualifying outcomes at $3.10 per outcome, with a secondary rate of 6.84% passing the limit. Because two elements changed simultaneously, the test cannot isolate a single element. There are no pending reports, and this result updates today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_244\",\"detail\":\"Completed test comparing ad_24 and ad_150 in scope_146 on 2026-01-16.\"}],\"rationale\":\"We can claim 156 qualifying outcomes via outcome-report_1162 for ad_150 under scope_146 at $3.10 per outcome with a 6.84% failed delivery rate passing the 8.00% limit. However, we cannot credit a single creative edit because the test varied both the opening line and the CTA simultaneously. Repeat winning variant ad_150 for today's $140.00 budget in scope_146. Alternative ad_24 yielded 72 outcomes via outcome-report_1160 at a higher cost per outcome of $6.73. Ad_25 is excluded because its scope is not eligible. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797155087.293,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

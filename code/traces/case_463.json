@@ -2,7 +2,7 @@
  "case_id": "case_463",
  "campaign_id": "campaign_20",
  "as_of": "2026-09-24",
- "elapsed_s": 0.06,
+ "elapsed_s": 58.48,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.515,
+   "t": 1797155526.595,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.515,
+   "t": 1797155526.595,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124730.515,
+   "t": 1797155526.595,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.528,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.535,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.535,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.535,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.535,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.535,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.535,
+   "t": 1797155526.596,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.541,
+   "t": 1797155526.597,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.541,
+   "t": 1797155526.598,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +172,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.541,
+   "t": 1797155526.598,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +180,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.541,
+   "t": 1797155526.598,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +190,7 @@
    "unallocated": 28.0
   },
   {
-   "t": 1797124730.541,
+   "t": 1797155526.598,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.541,
+   "t": 1797155526.598,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,7 +209,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.554,
+   "t": 1797155526.598,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -216,7 +218,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.558,
+   "t": 1797155526.598,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -225,7 +227,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.569,
+   "t": 1797155526.598,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -234,12 +236,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"image\",\"proposed_change\":\"Maintain the white and navy Nike Air Monarch side-profile studio shot against a plain white background.\",\"reason\":\"Ad_92 delivered a lower cost per outcome at $3.31 compared to ad_93's $4.73 in California.\",\"reference\":\"A single side-profile view of a white and navy Nike Air Monarch sneaker against a plain white background.\",\"source_id\":\"ad_92\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1753\",\"detail\":\"Ad_92 achieved 200 qualifying outcomes at $3.31 per outcome in California under scope_940.\"},{\"source_id\":\"delivery_1755\",\"detail\":\"Ad_93 achieved 110 qualifying outcomes at $6.40 per outcome in New York under scope_941.\"}],\"rationale\":\"Fund ad_92 in California for $62.00 and ad_93 in New York for $35.00, leaving $28.00 unallocated due to scope caps. In California, ad_92 achieved a lower cost per outcome of $3.31 with a 6.67% secondary return rate, outperforming ad_93 which cost $4.73 per outcome. In New York, ad_93 is funded up to its $35.00 scope cap with a cost of $6.40 per outcome and a 4.76% secondary return rate. Both ads met the secondary return rate limit of 10% or below. There are no completed comparisons or pending blocks preventing these allocations.\"}"
   },
   {
-   "t": 1797124730.571,
+   "t": 1797155527.765,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's question regarding which version should be funded by not explicitly recommending a winner between ad_92 and ad_93 for the remaining unallocated budget, despite the prompt asking for a recommendation on where to fund.\",\"The rationale credits ad_92's performance solely to the image element in the creative recommendations, but the comparison between ad_92 and ad_93 involves multiple variables (different ads/scopes) without isolating the creative element's impact.\"]}"
+  },
+  {
+   "t": 1797155585.076,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1753\",\"detail\":\"Ad_92 delivered 200 qualifying outcomes under outcome-report_3684 at $3.31 per outcome in California.\"},{\"source_id\":\"delivery_1755\",\"detail\":\"Ad_93 delivered 110 qualifying outcomes under outcome-report_3688 at $6.40 per outcome in New York.\"}],\"rationale\":\"Fund ad_92 in California for $62.00 and ad_93 in New York for $35.00, leaving $28.00 unallocated due to strict scope caps. In California, ad_92 achieved 200 qualifying outcomes at $3.31 per outcome with a 6.67% return rate under secondary-report_1822, outperforming ad_93's 140 outcomes at $4.73 per outcome under outcome-report_3686. In New York, ad_93 is funded up to its $35.00 scope cap with 110 qualifying outcomes at $6.40 per outcome and a 4.76% return rate under secondary-report_1824. Both variants met the 10% return rate limit. The available evidence cannot isolate the creative element impact between the two ads since they ran across different product visuals and scopes.\"}"
+  },
+  {
+   "t": 1797155585.078,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

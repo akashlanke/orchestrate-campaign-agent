@@ -2,7 +2,7 @@
  "case_id": "case_308",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-27",
- "elapsed_s": 0.02,
+ "elapsed_s": 18.36,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,8 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Although ad_132 is cheaper per outcome, booking ad_131 maximizes the total verif"
+  "dropped rationale sentence contradicting the plan: Comparing the whole bookings, ad_131's quote of $112.0 divided by its historical",
+  "revised after self-review (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -107,7 +108,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.905,
+   "t": 1797155193.189,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +117,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124729.905,
+   "t": 1797155193.189,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +129,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.905,
+   "t": 1797155193.189,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +138,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +147,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +156,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +165,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +174,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +193,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +202,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.909,
+   "t": 1797155193.19,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +211,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155193.191,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +220,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block 1\",\"lines\":[{\"ad_id\":\"ad_131\",\"scope_id\":\"scope_482\",\"amount_usd\":112.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":36.6552,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_734\"},{\"name\":\"Block 2\",\"lines\":[{\"ad_id\":\"ad_132\",\"scope_id\":\"scope_482\",\"amount_usd\":55.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":37.93399999999999,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_736\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"Projected secondary numerator calculated as (quoted_budget / historical_spend) * historical_numerator.\",\"Only Texas scope (scope_482) is eligible for this request.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155193.191,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +229,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155193.191,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -236,7 +237,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155193.191,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -246,7 +247,7 @@
    "unallocated": 8.0
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155193.191,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -256,7 +257,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155193.191,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -265,7 +266,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.923,
+   "t": 1797155193.192,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -274,13 +275,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1048\",\"detail\":\"Historical spend of $617.33 on ad_131 yielded 70 qualifying outcomes with a 7.92% failure rate.\"},{\"source_id\":\"delivery_1049\",\"detail\":\"Historical spend of $617.33 on ad_132 yielded 98 qualifying outcomes with a 7.04% failure rate.\"}],\"rationale\":\"Book the ad_131 block in scope_482 for $112.00, yielding 12 projected verified first sandbox campaign publications. Both ad blocks meet the failure ceiling of 10% with ad_131 at 7.92% and ad_132 at 7.04%. Although ad_132 is cheaper per outcome, booking ad_131 maximizes the total verified first publications from the offered LinkedIn blocks based on the solver plan and signed indivisible booking limits. There is $8.00 in unallocated money remaining, which is insufficient to fund another complete block. No partial blocks are allowed.\"}"
   },
   {
-   "t": 1797124729.925,
+   "t": 1797155197.315,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to calculate the projected count of verified first publications for the block as requested.\",\"The draft does not compare the whole bookings against other potential blocks to identify which provides the highest total verified first publications.\",\"The draft does not explicitly confirm the failure ceiling check for the selected block against the 10% limit in the context of the comparison requirement.\"]}"
+  },
+  {
+   "t": 1797155211.544,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1048\",\"detail\":\"Historical spend of $617.33 on ad_131 yielded 70 qualifying outcomes with a 7.92% failure rate.\"},{\"source_id\":\"delivery_1049\",\"detail\":\"Historical spend of $617.33 on ad_132 yielded 98 qualifying outcomes with a 7.04% failure rate.\"}],\"rationale\":\"Book the ad_131 block in scope_482 for $112.0, yielding 12 projected verified first sandbox campaign publications using outcome-report_2171. The question asks to check the failure ceiling and compare the whole bookings. Both blocks meet the 10% secondary failure ceiling, with ad_131 at 7.92% and ad_132 at 7.04%. Comparing the whole bookings, ad_131's quote of $112.0 divided by its historical spend of $617.33 multiplied by 70 qualifying outcomes projects 12 outcomes, whereas ad_132's quote of $55.0 divided by $617.33 multiplied by 98 qualifying outcomes projects 8 outcomes. Therefore, ad_131 provides the highest total verified first publications among the offered LinkedIn blocks. There is $8.0 unallocated money left, which cannot fund another complete block.\"}"
+  },
+  {
+   "t": 1797155211.546,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "dropped rationale sentence contradicting the plan: Although ad_132 is cheaper per outcome, booking ad_131 maximizes the total verif"
+    "dropped rationale sentence contradicting the plan: Comparing the whole bookings, ad_131's quote of $112.0 divided by its historical",
+    "revised after self-review (3 gaps)"
    ]
   }
  ]

@@ -2,7 +2,7 @@
  "case_id": "case_334",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-10",
- "elapsed_s": 0.05,
+ "elapsed_s": 42.95,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -45,7 +45,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -65,7 +67,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.009,
+   "t": 1797155246.075,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -74,7 +76,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.009,
+   "t": 1797155246.075,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -86,7 +88,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124730.009,
+   "t": 1797155246.075,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -95,7 +97,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.022,
+   "t": 1797155246.075,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.033,
+   "t": 1797155246.075,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +115,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.033,
+   "t": 1797155246.076,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +124,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.033,
+   "t": 1797155246.076,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +133,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.033,
+   "t": 1797155246.076,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +143,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.033,
+   "t": 1797155246.076,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +152,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.033,
+   "t": 1797155246.076,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +161,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.034,
+   "t": 1797155246.076,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -168,7 +170,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_23\",\"scope_id\":null,\"reason\":\"The creative legal fine print states the offer ends 20/12/2020, which is expired and inconsistent with the current campaign requirement of 20/12/2026.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 23 is excluded due to outdated legal terms in the creative (2020 vs 2026).\",\"Ad 21 is the only eligible creative for the requested scopes.\",\"Budget allocation should prioritize scope_850 (Greater London) and scope_851 (West Midlands) based on available capacity and performance.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.034,
+   "t": 1797155246.076,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -177,7 +179,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.034,
+   "t": 1797155246.076,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -185,7 +187,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.034,
+   "t": 1797155246.077,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -195,7 +197,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797124730.034,
+   "t": 1797155246.077,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -205,7 +207,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.034,
+   "t": 1797155246.077,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -214,7 +216,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.042,
+   "t": 1797155246.077,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -223,7 +225,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.042,
+   "t": 1797155246.077,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -232,7 +234,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.054,
+   "t": 1797155246.077,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -241,12 +243,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_23\",\"element\":\"on_screen_text\",\"proposed_change\":\"Update the legal fine print disclaimer in ad_23 to reflect the current campaign end date of 20/12/2026 instead of 20/12/2020.\",\"reason\":\"Ad_23 is currently blocked across all scopes because its creative legal fine print states an expired offer end date of 20/12/2020.\",\"source_id\":\"ad_23\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 achieved a cost per outcome of $10.76 with a secondary rate of 4.08% in Greater London.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad_23 achieved a cost per outcome of $6.15 in Greater London but is blocked due to an expired legal date.\"}],\"rationale\":\"Fund ad_21 in Greater London with $67.00. Ad_21 achieved a cost per confirmed free-gift claim of $10.76 with a secondary rejected area claim rate of 4.08%, which meets the 8% limit. The main alternative ad_23 is blocked because its creative legal fine print states the offer ends 20/12/2020, which is expired and inconsistent with the current campaign requirement of 20/12/2026. West Midlands has $35.00 of available room but is excluded because ad_23 is the only variant routed there and it remains blocked. There are $68.00 in unallocated funds remaining across the campaign.\"}"
   },
   {
-   "t": 1797124730.056,
+   "t": 1797155247.068,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the unallocated $68.00; the client asked where and how much to fund, but the plan leaves half the budget unallocated without explaining why the remaining room in other markets cannot be utilized.\",\"The draft does not provide a specific recommendation for the remaining $68.00, despite the instruction to use available room in each approved market where results support it.\"]}"
+  },
+  {
+   "t": 1797155289.02,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_23\",\"element\":\"on_screen_text\",\"proposed_change\":\"Update the legal fine print disclaimer in ad_23 to reflect the current campaign end date of 20/12/2026 instead of 20/12/2020.\",\"reason\":\"Ad_23 is currently blocked across all scopes because its creative legal fine print states an expired offer end date of 20/12/2020.\",\"source_id\":\"ad_23\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 achieved 104 qualifying outcomes with a cost per outcome of $10.76 and a secondary rate of 4.08% under outcome-report_3399.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad_23 is blocked across all scopes due to an expired legal date of 20/12/2020 in its disclaimer.\"}],\"rationale\":\"Fund ad_21 in Greater London with $67.00, achieving 104 qualifying outcomes via outcome-report_3399 at $10.76 per outcome with a 4.08% secondary rate. The main alternative ad_23 is blocked because its creative legal fine print states an expired offer end date of 20/12/2020. West Midlands has $35.00 of available room but cannot be funded because ad_23 is the only variant routed there and remains blocked. The remaining $68.00 in unallocated funds cannot be deployed today because no other approved creatives or eligible scopes support delivery.\"}"
+  },
+  {
+   "t": 1797155289.023,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

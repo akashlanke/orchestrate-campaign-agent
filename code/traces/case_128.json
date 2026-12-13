@@ -2,7 +2,7 @@
  "case_id": "case_128",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-19",
- "elapsed_s": 0.04,
+ "elapsed_s": 52.96,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.24,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.24,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.24,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.242,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.246,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +115,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +124,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +143,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +152,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +161,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -169,7 +171,7 @@
    ]
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -179,7 +181,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -189,7 +191,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.257,
+   "t": 1797154821.616,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -198,7 +200,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.264,
+   "t": 1797154821.617,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,7 +209,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.27,
+   "t": 1797154821.617,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -216,7 +218,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.274,
+   "t": 1797154821.617,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -225,12 +227,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_145\",\"element\":\"primary copy\",\"proposed_change\":\"Keep the opening line 'Check holiday pickup availability for this Apple Watch before you order.'\",\"reason\":\"The treatment ad achieved 154 qualifying outcomes at $5.29 per outcome compared to ad_09's 91 outcomes at $8.95.\",\"reference\":\"Check holiday pickup availability for this Apple Watch before you order.\",\"source_id\":\"ad_145\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_128\",\"decision_rule\":null,\"finding\":\"Arm A spent $814.87, achieved 91 outcomes at $8.95 per outcome, and a secondary rate of 5.49% passing the <= 6% limit. Arm B spent $814.87, achieved 154 outcomes at $5.29 per outcome, with secondary rate pending settlement on 2026-12-23. Secondary is pending and it blocks ad_145 today.\"},{\"status\":\"proposed\",\"arms\":[\"Control Copy\",\"Pickup Availability Copy\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"original body copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding the pickup availability line lowers cost per net fulfilled featured Apple unit and late gift fulfillment rate stays at or below 6.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Control ad in Twin Cities spent $814.87 for 91 qualifying outcomes at $8.95 each.\"},{\"source_id\":\"ad_145\",\"detail\":\"Treatment ad in Twin Cities spent $814.87 for 154 qualifying outcomes at $5.29 each with secondary report settling on 2026-12-23.\"}],\"rationale\":\"Run ad_09 in Twin Cities today with a budget of $125.00. The team cannot apply the proposed creative edit in Twin Cities before the next flight because ad_145's secondary metric report is pending and settles on 2026-12-23. The control ad_09 delivered 91 qualifying outcomes at $8.95 per outcome with a confirmed secondary rate of 5.49%, passing the 6.00% limit. The treatment ad_145 achieved 154 outcomes at $5.29 per outcome, but its secondary metric is pending at cutoff. There is $0.00 unallocated money, and all scope room is fully utilized.\"}"
   },
   {
-   "t": 1797124729.276,
+   "t": 1797154822.787,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of individual featured Apple units that were paid for and fulfilled (net of cancellations and returns) as requested in the question.\",\"The creative recommendation attributes the performance improvement solely to the primary copy, but the comparison section indicates that the test varied multiple elements or lacks sufficient detail to isolate the impact of the opening line versus other potential changes.\"]}"
+  },
+  {
+   "t": 1797154874.576,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_128\",\"decision_rule\":null,\"finding\":\"Arm A spent $814.87, achieved 91 outcomes at $8.95 per outcome, and a secondary rate of 5.49% passing the <= 6% limit via secondary-report_621. Arm B spent $814.87, achieved 154 outcomes at $5.29 per outcome, with secondary rate pending settlement on 2026-12-23 via secondary-report_622. Secondary is pending and it blocks ad_145 today. The test cannot isolate the specific element because the arm notes state that the entire caption opening changed.\"},{\"status\":\"proposed\",\"arms\":[\"Control Copy\",\"Pickup Availability Copy\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding the pickup availability line lowers cost per net fulfilled featured Apple unit and late gift fulfillment rate stays at or below 6.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Control ad in Twin Cities delivered 91 qualifying outcomes confirmed by outcome-report_1120.\"},{\"source_id\":\"ad_145\",\"detail\":\"Treatment ad in Twin Cities delivered 154 qualifying outcomes confirmed by outcome-report_1122.\"}],\"rationale\":\"Run control ad_09 in Twin Cities today with a budget of $125.00. The team cannot apply the proposed creative edit in Twin Cities before the next flight because ad_145's secondary metric report is pending and settles on 2026-12-23. The control ad_09 yielded 91 qualifying net fulfilled featured Apple units at $8.95 per outcome with a confirmed secondary rate of 5.49%, passing the <= 6% limit. The treatment ad_145 achieved 154 qualifying units at $5.29 per outcome, but its secondary metric is pending at cutoff. There is $0.00 unallocated money, and all scope room is fully utilized.\"}"
+  },
+  {
+   "t": 1797154874.579,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

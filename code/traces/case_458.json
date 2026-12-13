@@ -2,7 +2,7 @@
  "case_id": "case_458",
  "campaign_id": "campaign_11",
  "as_of": "2026-12-19",
- "elapsed_s": 0.02,
+ "elapsed_s": 3.98,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.489,
+   "t": 1797155518.807,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797124730.489,
+   "t": 1797155518.807,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.489,
+   "t": 1797155518.807,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.499,
+   "t": 1797155518.808,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.503,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.504,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +117,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.504,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +126,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.504,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +135,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.504,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +145,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.504,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +154,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797124730.504,
+   "t": 1797155518.809,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +163,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -170,7 +172,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_169\",\"result_needed_by\":\"2026-12-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the team apply the proposed creative edit in Northeast before the next flight?\"},\"reference_delivery_ids\":[\"delivery_587\",\"delivery_588\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Review the A/B report for net contribution from retained eligible playsets in Northeast.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -187,7 +189,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -197,7 +199,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -207,7 +209,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -216,7 +218,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -225,7 +227,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -234,7 +236,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.505,
+   "t": 1797155518.81,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -243,12 +245,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_159\",\"element\":\"primary copy\",\"proposed_change\":\"Use the copy line 'Check when the Cozy Cottage playset can arrive before ordering.' at the opening.\",\"reason\":\"Ad ad_159 achieved a lower cost per qualifying outcome of $4.52 compared to ad_50 at $7.43 while meeting the secondary limit.\",\"reference\":\"Check when the Cozy Cottage playset can arrive before ordering.\",\"source_id\":\"ad_159\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_458\",\"decision_rule\":null,\"finding\":\"Arm A (ad_50) spent $728.28, achieved 98 qualifying outcomes, cost $7.43 per outcome, and recorded a 7.14% secondary rate, passing the 8.00% limit. Arm B (ad_159) spent $728.28, achieved 161 qualifying outcomes, cost $4.52 per outcome, and recorded a 7.08% secondary rate, passing the 8.00% limit. Nothing is pending, and this result shifts the plan to favor ad_159.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_03\"],\"varied\":[\"primary copy headline variation\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if alternative headline lowers cost per retained_eligible_playset_order and late_gift_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_159\",\"detail\":\"Ad ad_159 generated 161 qualifying outcomes at $4.52 per outcome with a 7.08% late gift delivery rate.\"},{\"source_id\":\"ad_50\",\"detail\":\"Ad ad_50 generated 98 qualifying outcomes at $7.43 per outcome with a 7.14% late gift delivery rate.\"}],\"rationale\":\"Run ad_159 in Northeast for $125.00 today. The A/B test confirms that adding the delivery-check opening line to ad_159 lowers the cost per outcome to $4.52 from $7.43 on ad_50, while keeping the late gift delivery rate at 7.08%, well below the 8.00% limit. Alternative ad_51 in Midwest is blocked because its scope is not eligible for this request. There is no unallocated money remaining, and all $125.00 is assigned to scope_169.\"}"
   },
   {
-   "t": 1797124730.507,
+   "t": 1797155520.51,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled orders for eligible playsets that customers keep through the return window as requested.\",\"The draft does not explicitly confirm if the proposed creative edit can go live today with the specific timestamp or image detail required for the Northeast flight.\"]}"
+  },
+  {
+   "t": 1797155522.789,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_159\",\"element\":\"primary copy\",\"proposed_change\":\"Use the copy line 'Check when the Cozy Cottage playset can arrive before ordering.' at the opening.\",\"reason\":\"Ad ad_159 achieved a lower cost per qualifying outcome of $4.52 compared to ad_50 at $7.43 while meeting the secondary limit.\",\"reference\":\"Check when the Cozy Cottage playset can arrive before ordering.\",\"source_id\":\"ad_159\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_458\",\"finding\":\"Arm A (ad_50) spent $728.28, achieved 98 qualifying outcomes, cost $7.43 per outcome, and recorded a 7.14% secondary rate, passing the 8.00% limit. Arm B (ad_159) spent $728.28, achieved 161 qualifying outcomes, cost $4.52 per outcome, and recorded a 7.08% secondary rate, passing the 8.00% limit. Nothing is pending, and this result shifts the plan to favor ad_159.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_03\"],\"varied\":[\"primary copy headline variation\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if alternative headline lowers cost per retained_eligible_playset_order and late_gift_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_159\",\"detail\":\"Ad ad_159 generated 161 qualifying outcomes at $4.52 per outcome with a 7.08% late gift delivery rate.\"},{\"source_id\":\"ad_50\",\"detail\":\"Ad ad_50 generated 98 qualifying outcomes at $7.43 per outcome with a 7.14% late gift delivery rate.\"}],\"rationale\":\"Run ad_159 in Northeast for $125.00 today. The team can apply the proposed creative edit in Northeast immediately because ad_159 already recorded 161 paid, fulfilled qualifying outcomes under outcome-report_1232. The A/B test confirms that adding the delivery-check opening line lowers the cost per outcome to $4.52 from $7.43 on ad_50, while keeping the late gift delivery rate at 7.08% under secondary-report_679, meeting the 8.00% limit. Alternative ad_51 in Midwest is blocked because its scope is not eligible for this request. There is no unallocated money remaining, and all $125.00 is assigned to scope_169.\"}"
+  },
+  {
+   "t": 1797155522.792,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

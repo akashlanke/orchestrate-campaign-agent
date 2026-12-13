@@ -2,7 +2,7 @@
  "case_id": "case_285",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-21",
- "elapsed_s": 0.04,
+ "elapsed_s": 21.32,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -46,7 +46,9 @@
   "dropped ungrounded unit value ad_123=42.0",
   "dropped ungrounded unit value ad_124=42.0"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -66,7 +68,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.815,
+   "t": 1797155151.609,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -75,7 +77,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124729.815,
+   "t": 1797155151.609,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -87,7 +89,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.815,
+   "t": 1797155151.609,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -96,7 +98,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.833,
+   "t": 1797155151.61,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.837,
+   "t": 1797155151.61,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +116,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.837,
+   "t": 1797155151.611,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +125,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.837,
+   "t": 1797155151.611,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.837,
+   "t": 1797155151.611,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +144,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.837,
+   "t": 1797155151.611,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +153,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124729.837,
+   "t": 1797155151.611,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +162,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.611,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -169,7 +171,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":42.0,\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1212\",\"reason\":\"scope_1212 is not eligible for this request\",\"basis\":\"market_closed\"},{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1214\",\"reason\":\"scope_1214 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2147\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The objective is to maximize net contribution from retained Coastal Collection orders.\",\"The primary metric is net contribution = (qualifying_outcomes * 42.0) - spend_usd.\",\"The secondary metric is coastal_collection_return_rate <= 8%.\",\"The solver should use the provided performance data for ad_123 and ad_124 in scope_1213 to inform the allocation.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.612,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -178,7 +180,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.612,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -191,7 +193,7 @@
    ]
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.612,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -201,7 +203,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.612,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -211,7 +213,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.612,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -220,7 +222,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.845,
+   "t": 1797155151.612,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -229,7 +231,7 @@
    "result": "found"
   },
   {
-   "t": 1797124729.849,
+   "t": 1797155151.612,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -238,12 +240,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2147\",\"detail\":\"Delivery 2147 measured outbound clicks rather than retained Coastal Collection orders, making it an invalid benchmark for our net contribution goal.\"}],\"rationale\":\"Delivery 2147 is not a valid benchmark because it measures outbound clicks rather than paid, fulfilled Coastal Collection orders after returns. Spend the entire $155 budget on ad_123 in scope_1213 in New York. Ad_123 achieved a cost per outcome of $4.30 and a return rate of 4.55%, satisfying the secondary limit of 8%. The main alternative ad_124 is blocked in scope_1213 because its budget cap is fully allocated to ad_123. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.851,
+   "t": 1797155152.392,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer where to spend for net contribution from retained Coastal Collection orders, as it only specifies a location (New York) rather than a strategy or breakdown for maximizing net contribution.\",\"The draft does not provide the requested calculation for net contribution based on the provided budget and the performance metrics of ad_123.\"]}"
+  },
+  {
+   "t": 1797155172.922,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2147\",\"detail\":\"Delivery 2147 measured outbound clicks rather than retained Coastal Collection orders, making it an invalid benchmark for our net contribution goal.\"},{\"source_id\":\"scope_1213\",\"detail\":\"Scope 1213 holds the $155 budget and allocated it entirely to ad_123, which achieved 190 qualifying outcomes via outcome-report_4503.\"}],\"rationale\":\"Delivery 2147 is not a valid benchmark because it measures outbound clicks rather than paid, fulfilled Coastal Collection orders after returns. Spend the entire $155 budget on ad_123 in scope_1213 in New York to maximize net contribution. Ad_123 delivered 190 qualifying outcomes under outcome-report_4503 with a cost per outcome of $4.30 and a return rate of 4.55%, satisfying the secondary limit of 8%. The main alternative ad_124 is blocked in scope_1213 because its budget cap is fully allocated to ad_123. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155172.925,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

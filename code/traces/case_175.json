@@ -2,7 +2,7 @@
  "case_id": "case_175",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-14",
- "elapsed_s": 0.02,
+ "elapsed_s": 12.25,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.402,
+   "t": 1797154906.973,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797124729.402,
+   "t": 1797154906.973,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.404,
+   "t": 1797154906.974,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.405,
+   "t": 1797154906.974,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.975,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.975,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.408,
+   "t": 1797154906.976,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.423,
+   "t": 1797154906.977,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1449\",\"detail\":\"Ad ad_140 spent $604.10 on scope_742 with 182 qualifying outcomes and a cost per outcome of $3.32.\"}],\"rationale\":\"Allocate the next spend to ad_140 in scope_742, backed by $130.00 in budget and achieving a cost per outcome of $3.32 with a 10.00% secondary failure rate. This scope is the only eligible option under Android mobile in the US Northeast for this request. Other scopes such as scope_741 and scope_743 are blocked because they are not eligible for this request. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797124729.425,
+   "t": 1797154908.456,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to identify which breakdown matters for the efficiency analysis.\",\"The draft does not provide the requested count of the first assigned workflow after an attributed new install.\",\"The draft does not explain why ad_140 is the most efficient choice relative to other potential workflows.\"]}"
+  },
+  {
+   "t": 1797154919.223,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1449\",\"detail\":\"Ad ad_140 spent $604.10 on scope_742 with 182 qualifying outcomes, 560 attributed new installs, and a cost per outcome of $3.32.\"},{\"source_id\":\"delivery_1448\",\"detail\":\"Ad ad_139 spent $604.10 on scope_742 with 91 qualifying outcomes and a cost per outcome of $6.64.\"}],\"rationale\":\"Allocate the next spend to ad_140 in scope_742, backed by $130.00 in budget and achieving a cost per outcome of $3.32 with a 10.00% secondary failure rate. The device and OS breakdown matters most here because eligibility is restricted to Android mobile on scope_742 in the US Northeast, where ad_140 recorded 182 qualifying outcomes via outcome-report_3049. This makes ad_140 twice as efficient as ad_139 in the same scope, which only delivered 91 qualifying outcomes at a cost per outcome of $6.64. Other scopes such as scope_741 and scope_743 are blocked because they are not eligible for this request. There is no unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797154919.226,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

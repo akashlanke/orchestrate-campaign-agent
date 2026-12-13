@@ -2,7 +2,7 @@
  "case_id": "case_272",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-18",
- "elapsed_s": 0.02,
+ "elapsed_s": 138.26,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.775,
+   "t": 1797155125.755,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.775,
+   "t": 1797155125.755,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.775,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.778,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.783,
+   "t": 1797155125.756,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.791,
+   "t": 1797155125.757,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -197,12 +199,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1020\",\"detail\":\"Ad ad_11 delivered 3,755 clicks and 936 gross featured units ordered in Twin Cities.\"}],\"rationale\":\"Checkout starts and gross orders count initial intent and cart adds, whereas the final result measures net fulfilled featured Apple units after deducting cancellations and returns. Put the next $125 into ad_11 in Twin Cities, which achieved 195 qualifying outcomes at $8.81 per outcome. Ad_09 is more expensive at $12.02 per outcome and is less efficient. Monterrey is blocked because that scope is not eligible for this request. There is no unallocated money left in the solver plan.\"}"
   },
   {
-   "t": 1797124729.793,
+   "t": 1797155128.739,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of individual featured Apple units that were paid for and fulfilled as requested.\",\"The draft mentions there is no unallocated money left, which contradicts the user prompt stating there is $125 to allocate.\"]}"
+  },
+  {
+   "t": 1797155264.017,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1020\",\"detail\":\"Ad ad_11 in Twin Cities achieved 195 qualifying outcomes via outcome-report_2104.\"}],\"rationale\":\"Checkout starts and gross orders count initial intent and cart adds, whereas the final result measures net fulfilled featured Apple units after deducting cancellations and returns. Put the next $125 into ad_11 in Twin Cities, which achieved 195 qualifying outcomes under outcome-report_2104 at $8.81 per outcome. Ad_09 is more expensive at $12.02 per outcome and is less efficient. Monterrey is blocked because that scope is not eligible for this request. There is $125 available to allocate into ad_11.\"}"
+  },
+  {
+   "t": 1797155264.02,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

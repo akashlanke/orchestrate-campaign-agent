@@ -2,7 +2,7 @@
  "case_id": "case_182",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-13",
- "elapsed_s": 0.02,
+ "elapsed_s": 39.59,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -53,7 +53,9 @@
  "interpreter_notes": [
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -73,7 +75,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.431,
+   "t": 1797154921.219,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +84,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124729.431,
+   "t": 1797154921.219,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +96,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.431,
+   "t": 1797154921.219,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +105,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.44,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.44,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.44,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -130,7 +132,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.441,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -139,7 +141,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.441,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.441,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -158,7 +160,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797124729.441,
+   "t": 1797154921.22,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -167,7 +169,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.441,
+   "t": 1797154921.221,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -176,7 +178,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.446,
+   "t": 1797154921.222,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -185,7 +187,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_307\",\"reason\":\"The ad creative lacks the required 'cost-ownership' example requested for the test comparison.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_308\",\"reason\":\"The ad creative lacks the required 'cost-ownership' example requested for the test comparison.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Rollout and Test\",\"lines\":[{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_307\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_308\",\"amount_usd\":73.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_307\",\"amount_usd\":63.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":12.0,\"slot_scope_id\":\"scope_307\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a concrete cost-ownership example make the offer clearer for finance teams?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout placements in Northeast and West Coast are funded up to their applicable caps.\",\"Test slot in Northeast uses the remaining budget balance.\",\"Comparison requires at least $24 per arm plus $12 setup fee.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.446,
+   "t": 1797154921.222,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -194,7 +196,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.446,
+   "t": 1797154921.222,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -204,7 +206,7 @@
    ]
   },
   {
-   "t": 1797124729.446,
+   "t": 1797154921.222,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -214,7 +216,7 @@
    "unallocated": 136.0
   },
   {
-   "t": 1797124729.446,
+   "t": 1797154921.222,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -224,7 +226,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.446,
+   "t": 1797154921.222,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -233,7 +235,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.452,
+   "t": 1797154921.223,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -242,12 +244,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: ad_54 (Cost-ownership example)\",\"Arm 2: ad_55 (General visibility)\"],\"varied\":[\"Primary copy and creative asset regarding cost-ownership example\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_55 lowers cost per attended_qualified_token_spend_demo and qualified_demo_no_show_rate stays at or below 20% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"scope_307\",\"detail\":\"Northeast scope allows up to $98.0 in spend and hosts ad_54.\"},{\"source_id\":\"scope_308\",\"detail\":\"West Coast scope allows up to $73.0 in spend.\"}],\"rationale\":\"Roll out ad_54 in the Northeast up to its $60.0 cap under ad-limit_40, while ad_55 is blocked because its secondary rate of 23.33% misses the 20.00% limit in the Northeast and lacks the requested cost-ownership example on the West Coast. The proposed test in the Northeast is affordable with $136.0 unallocated money, exceeding the $60.0 estimated cost for two $24.0 arms plus a $12.0 setup fee. Review date support and budget fit the comparison, but no completed test is available yet to change today's plan.\"}"
   },
   {
-   "t": 1797124729.454,
+   "t": 1797154922.709,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft attributes the failure of ad_55 to both the secondary rate and the lack of a cost-ownership example, but the comparison design lists both primary copy and creative asset as varied, making it impossible to isolate the impact of the cost-ownership example.\",\"The draft does not explicitly state how many attended Token Spend Management demos are expected or required to validate the test results.\",\"The draft fails to specify what can go live today regarding the timestamp, image detail, or copy line for the proposed test.\"]}"
+  },
+  {
+   "t": 1797154960.81,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_54\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate the exact phrase 'See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'\",\"reason\":\"This specific cost-ownership phrasing clarifies the offer and matches the requirement for testing concrete cost attribution.\",\"reference\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"source_id\":\"ad_54\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: ad_54 (Cost-ownership example)\",\"Arm 2: ad_55 (General visibility)\"],\"varied\":[\"Primary copy\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_55 lowers cost per attended_qualified_token_spend_demo and qualified_demo_no_show_rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 generated 25 qualifying outcomes in Northeast under outcome-report_1559.\"},{\"source_id\":\"ad_55\",\"detail\":\"Ad 55 is excluded in West Coast because it lacks the required cost-ownership example.\"}],\"rationale\":\"Roll out ad_54 in the Northeast up to its $60.0 cap under ad-limit_40, delivering 25 qualifying outcomes under outcome-report_1559. Ad 55 is blocked in the Northeast because its secondary no-show rate of 23.33% misses the 20.00% limit under secondary-report_851, and it is excluded on the West Coast because it lacks the required cost-ownership example. The test cannot isolate the creative asset because multiple elements varied across the copy. The test slot in the Northeast is affordable using the $136.0 unallocated budget, covering the $60.0 estimated cost for two $24.0 arms plus the $12.0 setup fee. Validate the test results once each arm achieves at least one attended Token Spend Management demo per qualifying company.\"}"
+  },
+  {
+   "t": 1797154960.813,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

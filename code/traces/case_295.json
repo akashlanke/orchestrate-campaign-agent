@@ -2,7 +2,7 @@
  "case_id": "case_295",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-30",
- "elapsed_s": 0.03,
+ "elapsed_s": 29.97,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.848,
+   "t": 1797155165.701,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124729.848,
+   "t": 1797155165.701,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.851,
+   "t": 1797155165.701,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.86,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.865,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.865,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.865,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.865,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.865,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124729.866,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.866,
+   "t": 1797155165.702,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124729.866,
+   "t": 1797155165.702,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.866,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.866,
+   "t": 1797155165.702,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.872,
+   "t": 1797155165.703,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1586\",\"detail\":\"ad_01 on scope_828 delivered 119 qualifying outcomes at a cost per outcome of $3.71 and a secondary rejection rate of 9.24%.\"}],\"rationale\":\"Place the next spend on ad_01 in New York City mobile scope_828, which yields verified eligible kit requests at a cost-efficient $3.71 per outcome and a secondary rejection rate of 9.24%, successfully meeting the 12% limit. The ad breakdown matters because ad_05 in the same scope costs $7.00 per outcome, making ad_01 the superior choice. Alternative scopes such as scope_829 and scope_830 are blocked because they are not eligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.874,
+   "t": 1797155167.979,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of eligible wall-anchoring kit requests as explicitly requested in the prompt.\",\"The rationale mentions ad_05 for comparison, but the creative_recommendations and comparisons sections are empty, failing to document the comparison logic.\"]}"
+  },
+  {
+   "t": 1797155195.671,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1586\",\"detail\":\"ad_01 on scope_828 delivered 119 qualifying outcomes at $3.71 per outcome with a 9.24% secondary rejection rate.\"},{\"source_id\":\"delivery_1587\",\"detail\":\"ad_05 on scope_828 delivered 63 qualifying outcomes at $7.00 per outcome with a 9.59% secondary rejection rate.\"}],\"rationale\":\"Place the next spend on ad_01 in New York City mobile scope_828, which yields 119 verified eligible kit requests reported in outcome-report_3337 at a cost-efficient $3.71 per outcome and a secondary rejection rate of 9.24%, successfully meeting the 12% limit. The ad breakdown matters because ad_05 in the same scope costs $7.00 per outcome with 63 qualifying outcomes in outcome-report_3339, making ad_01 the superior choice. Alternative scopes such as scope_829 and scope_830 are blocked because they are not eligible for this request. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155195.674,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

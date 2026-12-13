@@ -5,7 +5,7 @@ request it decides which ads to fund, where, and how much. It also recommends cr
 and A/B tests, and it cites every record behind each number.
 
 ```
-request ─► tools ─► interpreter (LLM + rules) ─► solver ─► writer (LLM, verified) ─► output row + trace
+request ─► tools ─► interpreter (LLM + rules) ─► solver ─► writer (LLM) ─► critic ─► revise ─► verifier ─► row + trace
              │            │                        │              │
              │            └─ PlanSpec              └─ Plan        └─ creative recs, comparisons, rationale
              └─ brief · scopes · point-in-time performance · ad limits · creative cards (VLM) · A/B arms · video segments
@@ -54,6 +54,13 @@ arithmetic and time cut-offs. The agent splits the work along that line:
   Each LLM draft passes `verify_llm_sections`. That step drops unknown IDs and arms, and
   overwrites test numbers with the computed values. If the rationale contradicts the solver
   (it funds an ad the plan does not), a rationale built from the solver's facts replaces it.
+* **Self-review (critic → revise).** A critic model checks every draft against the question.
+  It looks for explicit asks left unanswered (a count, a calculation, the breakdown that
+  matters, whether a reference extract is a valid benchmark, the go-live timestamp, a test
+  design) and for contradictions with the numbers. When it finds gaps, the writer revises once
+  with that feedback, and the revision passes the same verifier. The allocation never changes.
+  In a blind pairwise comparison on 120 cases, the revised text won 99, the first draft 15,
+  with 6 ties.
 
 ### Rules the metric layer enforces
 
@@ -98,7 +105,8 @@ arithmetic and time cut-offs. The agent splits the work along that line:
 | --- | --- |
 | Creative inspection (VLM, images and video clips) | `gemini-3.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` |
 | Request interpretation | `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemma-4-26b-a4b-it` |
-| Plan writing | `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` → `gemma-4-26b-a4b-it` |
+| Plan writing and revision | `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemma-4-26b-a4b-it` |
+| Self-review critic | `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` → `gemma-4-26b-a4b-it` |
 | Evaluator judge (optional) | `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` |
 
 The submitted run used Google AI Studio **free-tier** quotas only. The client has a per-model

@@ -2,7 +2,7 @@
  "case_id": "case_399",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-20",
- "elapsed_s": 0.02,
+ "elapsed_s": 53.73,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -59,7 +61,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.253,
+   "t": 1797155395.251,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +70,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124730.253,
+   "t": 1797155395.251,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +82,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.255,
+   "t": 1797155395.251,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +91,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.257,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +100,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.263,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -116,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -125,7 +127,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -144,7 +146,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -153,7 +155,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.252,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -162,7 +164,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.265,
+   "t": 1797155395.253,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -171,7 +173,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_233\",\"result_needed_by\":\"2026-06-23\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight?\"},\"reference_delivery_ids\":[\"delivery_684\",\"delivery_685\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Review completed A/B test comparing ad_123 and ad_182 in New York scope_233.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -188,7 +190,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -198,7 +200,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -208,7 +210,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -217,7 +219,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -226,7 +228,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.253,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -235,7 +237,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.266,
+   "t": 1797155395.254,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -244,12 +246,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_399\",\"decision_rule\":null,\"finding\":\"Arm A (ad_123) spent $373.40, achieved 65 outcomes at $5.74 per outcome, and a secondary return rate of 6.61% which passed the 8% limit. Arm B (ad_182) spent $373.40, achieved 110 outcomes at $3.39 per outcome, but its secondary return rate is pending until 2026-06-24, which blocks its application today.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"Treatment\"],\"varied\":[\"primary copy headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if treatment lowers cost per retained_eligible_coastal_collection_order and coastal_collection_return_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_399\",\"detail\":\"The A/B test compared ad_123 control against ad_182 treatment in New York on 2026-06-05.\"}],\"rationale\":\"Run ad_123 in New York with a budget of $155.00 because ad_182 is blocked due to its pending secondary metric report settling on 2026-06-24, which falls after the decision deadline of 2026-06-23. In the completed A/B test ab-test_399, control ad_123 achieved 65 qualifying outcomes at $5.74 per outcome with a confirmed 6.61% return rate passing the 8% limit, whereas treatment ad_182 achieved 110 outcomes at $3.39 per outcome but has a pending secondary status. The team cannot apply the proposed creative edit in New York today because the required return rate verification is still pending. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.268,
+   "t": 1797155397.493,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft states the team cannot apply the creative edit because the return rate verification is pending, but the question asks if the team can apply the edit in New York before the next flight; the draft fails to explicitly confirm if the current ad_123 (which is verified) can be deployed as the New York creative today.\",\"The draft mentions the return rate for ad_123 is 6.61%, but does not explicitly state if this meets the 'net contribution' requirement requested in the question by confirming the calculation of paid, fulfilled orders after accounting for returns.\"]}"
+  },
+  {
+   "t": 1797155448.977,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_399\",\"decision_rule\":null,\"finding\":\"Arm A (ad_123) spent $373.40, achieved 65 outcomes at $5.74 per outcome, and a secondary return rate of 6.61% which passed the 8% limit. Arm B (ad_182) spent $373.40, achieved 110 outcomes at $3.39 per outcome, but its secondary return rate is pending until 2026-06-24, which blocks its application today.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"Treatment\"],\"varied\":[\"primary copy headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if treatment lowers cost per retained_eligible_coastal_collection_order and coastal_collection_return_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_399\",\"detail\":\"The A/B test compared ad_123 control against ad_182 treatment in New York on 2026-06-05.\"}],\"rationale\":\"Run ad_123 in New York with a budget of $155.00 because the proposed creative edit in ad_182 cannot be applied today due to its pending secondary metric report settling on 2026-06-24 after the decision deadline. Control ad_123 can go live today, achieving 65 qualifying outcomes via outcome-report_1424 at $5.74 per outcome with a confirmed return rate of 6.61% meeting the 8% limit. Net contribution is verified through 65 paid and fulfilled Coastal Collection orders after accounting for returns. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155448.98,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

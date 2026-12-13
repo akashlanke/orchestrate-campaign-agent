@@ -2,7 +2,7 @@
  "case_id": "case_386",
  "campaign_id": "campaign_23",
  "as_of": "2026-10-21",
- "elapsed_s": 0.05,
+ "elapsed_s": 44.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -49,7 +49,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -73,7 +75,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.191,
+   "t": 1797155353.513,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +84,7 @@
    "result": "692 chars"
   },
   {
-   "t": 1797124730.191,
+   "t": 1797155353.513,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +96,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.202,
+   "t": 1797155353.513,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +105,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.205,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.22,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.22,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -130,7 +132,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.22,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -139,7 +141,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.22,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.22,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -158,7 +160,7 @@
    "result": "692 chars"
   },
   {
-   "t": 1797124730.22,
+   "t": 1797155353.515,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +169,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.226,
+   "t": 1797155353.516,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -176,7 +178,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_107\",\"ad_108\"],\"cap_usd\":140.0,\"scope_ids\":[],\"source\":\"Client request and active shared cap effective on 2026-10-20\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should test mode be shown before the first payment interaction?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Client has $140 left for the current allocation window ending before 2026-10-25.\",\"Ad limit for ad_107 is $80 effective 2026-10-20.\",\"Ad limit for ad_108 is $60 effective 2026-10-20.\",\"Shared cap for ad_107 and ad_108 is $140 effective 2026-10-20.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.226,
+   "t": 1797155353.516,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +187,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.226,
+   "t": 1797155353.516,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -193,7 +195,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.226,
+   "t": 1797155353.516,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -203,7 +205,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.226,
+   "t": 1797155353.516,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -213,7 +215,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.226,
+   "t": 1797155353.516,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -222,7 +224,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.235,
+   "t": 1797155353.517,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -231,12 +233,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_107\",\"ad_108\"],\"varied\":[\"test mode visibility before first payment interaction\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing test mode earlier lowers cost per first_completed_assigned_test_mode_checkout and live_mode_misrouting_rate stays at or below 2.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_564\",\"detail\":\"Next allocation window limit of $140.0 current signed spend clearance for ad_107 starting on 2026-10-25.\"}],\"rationale\":\"With a current shared cap of $140.0, exactly $140 can go into next week's budget under ad-limit_564 for ad_107 starting on 2026-10-25. The rollout allocation places $80.0 into ad_107 and $60.0 into ad_108 to support first completed assigned test-mode checkouts. There is $0.0 unallocated money remaining today because the $140 shared cap is fully utilized by the current limits. The proposed test evaluates whether showing test mode before the first payment interaction improves conversion while keeping the misrouting rate at or below 2%. No completed comparisons exist yet to alter today's plan.\"}"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155354.502,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer how to test the second variant later, as it only proposes a single comparison.\",\"The draft contradicts the budget reality by stating $140 can go into next week's budget while simultaneously stating the current $140 cap is fully utilized by today's allocations.\",\"The draft claims the comparison holds 'spend per arm' fixed, which contradicts the provided allocation of $80 for ad_107 and $60 for ad_108.\"]}"
+  },
+  {
+   "t": 1797155397.715,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_107\",\"ad_108\"],\"varied\":[\"test mode visibility before first payment interaction\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing test mode earlier lowers cost per first_completed_assigned_test_mode_checkout and live_mode_misrouting_rate stays at or below 2.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_564\",\"detail\":\"Next allocation window limit of $140.0 for ad_107 starting on 2026-10-25.\"}],\"rationale\":\"With the shared cap at $140.0 fully utilized by today's $140.0 budget, $0.0 can go into next week's budget, though ad-limit_564 clears $140.0 for ad_107 starting on 2026-10-25. The current rollout allocates $80.0 to ad_107 in scope_1419 and $60.0 to ad_108 in scope_1420, delivering 125 qualifying outcomes under outcome-report_5084 and 95 qualifying outcomes under outcome-report_5086 respectively. There is $0.0 unallocated money remaining today. To test the second variant later, run a controlled test between ad_107 and ad_108 varying only the test-mode visibility before the first payment interaction while holding audience, placement, offer, CTA, and copy fixed.\"}"
+  },
+  {
+   "t": 1797155397.717,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

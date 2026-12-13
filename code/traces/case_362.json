@@ -2,7 +2,7 @@
  "case_id": "case_362",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-07",
- "elapsed_s": 0.03,
+ "elapsed_s": 14.87,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.103,
+   "t": 1797155303.124,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124730.104,
+   "t": 1797155303.124,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.105,
+   "t": 1797155303.124,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.113,
+   "t": 1797155303.124,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.12,
+   "t": 1797155303.124,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.12,
+   "t": 1797155303.124,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.12,
+   "t": 1797155303.125,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.12,
+   "t": 1797155303.125,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.12,
+   "t": 1797155303.125,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124730.121,
+   "t": 1797155303.125,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.121,
+   "t": 1797155303.125,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.121,
+   "t": 1797155303.125,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.121,
+   "t": 1797155303.125,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.121,
+   "t": 1797155303.125,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.127,
+   "t": 1797155303.125,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1656\",\"detail\":\"Ad ad_37 in scope_874 delivered 120 qualifying outcomes at $5.70 per outcome with a 5.67% invalid estimate rate.\"}],\"rationale\":\"Allocate the next spend to ad_37 in scope_874 in California for mobile iOS users. This choice is backed by the most efficient qualified delivery, achieving a cost per outcome of $5.70 with 120 qualifying outcomes and an invalid estimate rate of 5.67%, which meets the 8% limit. The device breakdown matters because ad_37 performs best on mobile devices in scope_874 while other scopes are ineligible for this request. Alternative ad_38 in scope_874 is blocked by a higher cost per outcome of $12.22. There is no unallocated money remaining from the $155.00 budget.\"}"
   },
   {
-   "t": 1797124730.128,
+   "t": 1797155305.419,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of the first completed trade-in estimate for a supported device and condition as requested in the prompt.\",\"The rationale mentions 120 qualifying outcomes but does not explicitly state if this figure represents the count of first completed trade-in estimates for a supported device and condition.\"]}"
+  },
+  {
+   "t": 1797155317.992,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_3483\",\"detail\":\"Ad ad_37 recorded 120 qualifying first completed trade-in estimates for a supported device and condition in scope_874.\"}],\"rationale\":\"Allocate the next spend to ad_37 in scope_874 in California for mobile iOS users. This choice is backed by the most efficient qualified delivery, achieving a cost per outcome of $5.70 with 120 qualifying outcomes and an invalid estimate rate of 5.67%, which meets the 8% limit. The device breakdown matters because ad_37 performs best on mobile devices in scope_874 while other scopes are ineligible for this request. Alternative ad_38 in scope_874 is blocked by a higher cost per outcome of $12.22. There is no unallocated money remaining from the $155.00 budget.\"}"
+  },
+  {
+   "t": 1797155317.995,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

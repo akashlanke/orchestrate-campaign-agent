@@ -277,6 +277,38 @@ def segment_insights(segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+# ------------------------------------------------------------ self review
+CRITIC_SYSTEM = """You are the reviewing partner at the agency. Check a draft plan against the client's
+question before it is sent. The allocation and metrics are final and verified: do NOT ask to change
+amounts or to fund blocked options. Review only the written parts (rationale, creative
+recommendations, comparisons). List concrete gaps:
+- an explicit ask in the question that is not answered (a count such as "how many ...", a
+  calculation, which breakdown matters, whether a reference extract is a valid benchmark, what can go
+  live today with the timestamp/image detail/copy line, a test design or whether it fits the budget,
+  why two numbers disagree, what would change the plan);
+- a statement that contradicts the allocations or the case-file numbers;
+- credit given to one creative element when the comparison changed several things.
+Return needs_revision=false when the draft already answers everything."""
+
+# The critic runs on the other free model so its quota lanes are separate from the writer's.
+CRITIC_CHAIN = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"]
+
+CRITIC_SCHEMA: dict[str, Any] = {"type": "OBJECT", "properties": {
+    "needs_revision": {"type": "BOOLEAN"},
+    "gaps": {"type": "ARRAY", "items": {"type": "STRING"}}}, "required": ["needs_revision", "gaps"]}
+
+
+def critique(req: Request, llm: GeminiClient, plan: Plan, sections: dict[str, Any]) -> dict[str, Any]:
+    payload = {"question": req.question, "budget_usd": req.budget_usd,
+               "secondary_limit": f"{req.secondary_metric} {req.secondary_operator} {req.secondary_limit_pct:g}%",
+               "allocations": [{"ad_id": a.candidate.ad_id, "scope_id": a.candidate.scope_id,
+                                "amount_usd": a.amount_usd} for a in plan.allocations],
+               "unallocated_usd": plan.unallocated_usd,
+               "draft": {k: sections[k] for k in ("rationale", "creative_recommendations", "comparisons")}}
+    return llm.generate_json(purpose="self_review", system=CRITIC_SYSTEM, prompt=compact(payload),
+                             schema=CRITIC_SCHEMA, chain=CRITIC_CHAIN)
+
+
 # -------------------------------------------------------------- LLM writer
 WRITER_SYSTEM = """You are a senior performance-marketing strategist writing the client-facing parts of a
 campaign plan. The budget allocation and all metrics were already computed by a verified solver
@@ -382,7 +414,8 @@ def plan_summary(req: Request, plan: Plan, spec: PlanSpec) -> dict[str, Any]:
 
 def llm_sections(req: Request, llm: GeminiClient, pack: dict[str, Any], plan: Plan, spec: PlanSpec,
                  readouts: list[dict[str, Any]], segments: list[dict[str, Any]], test_numbers: dict[str, Any] | None,
-                 peers: list[dict[str, Any]], references: list[dict[str, Any]]) -> dict[str, Any]:
+                 peers: list[dict[str, Any]], references: list[dict[str, Any]],
+                 feedback: list[str] | None = None, previous: dict[str, Any] | None = None) -> dict[str, Any]:
     payload = {
         **pack,
         "solver_plan": plan_summary(req, plan, spec),
@@ -396,8 +429,17 @@ def llm_sections(req: Request, llm: GeminiClient, pack: dict[str, Any], plan: Pl
                          "proposed_test": spec.wants_proposed_test or spec.test.requested,
                          "completed_test_readout": spec.wants_completed_test_readout},
     }
-    return llm.generate_json(purpose="write_plan", system=WRITER_SYSTEM,
-                             prompt="CASE FILE (JSON):\n" + compact(payload), schema=WRITER_SCHEMA,
+    prompt = "CASE FILE (JSON):\n" + compact(payload)
+    purpose = "write_plan"
+    if feedback:
+        purpose = "revise_plan"
+        prompt += ("\n\nYOUR PREVIOUS DRAFT (JSON):\n" + compact(previous or {}) +
+                   "\n\nREVIEWER FEEDBACK - fix every gap that the case file supports. If a gap asks for "
+                   "something the evidence cannot support, say so briefly in the rationale instead of inventing "
+                   "it. When asked 'how many', answer with the qualifying outcome count of the relevant ad and "
+                   "scope and its report. Keep the allocation unchanged:\n- " + "\n- ".join(feedback))
+    return llm.generate_json(purpose=purpose, system=WRITER_SYSTEM,
+                             prompt=prompt, schema=WRITER_SCHEMA,
                              chain=WRITER_CHAIN if llm.writer_chain is None else llm.writer_chain)
 
 

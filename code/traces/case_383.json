@@ -2,7 +2,7 @@
  "case_id": "case_383",
  "campaign_id": "campaign_19",
  "as_of": "2026-11-17",
- "elapsed_s": 0.07,
+ "elapsed_s": 48.25,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -48,7 +48,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -72,7 +74,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.178,
+   "t": 1797155346.325,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +83,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.178,
+   "t": 1797155346.325,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +95,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.178,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +104,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.184,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +122,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +131,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +140,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +159,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155346.326,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.198,
+   "t": 1797155346.327,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +177,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_85\",\"ad_86\"],\"cap_usd\":120.0,\"scope_ids\":[],\"source\":\"Request and ad limits effective on or before 2026-11-17\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-20\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would stating PIN-code eligibility reduce mismatched clicks?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap published and effective on 2026-11-16 is $120.\",\"Ad 85 has an effective spend limit of $70 under ad-limit_558.\",\"Ad 86 has an effective spend limit of $50 under ad-limit_559.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.198,
+   "t": 1797155346.327,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +186,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.198,
+   "t": 1797155346.328,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +194,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.199,
+   "t": 1797155346.328,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +204,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.199,
+   "t": 1797155346.328,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +214,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.199,
+   "t": 1797155346.328,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,7 +223,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.203,
+   "t": 1797155346.328,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -230,7 +232,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.228,
+   "t": 1797155346.328,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -239,7 +241,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155346.328,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -248,7 +250,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.242,
+   "t": 1797155346.328,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -257,7 +259,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.245,
+   "t": 1797155346.33,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -266,12 +268,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_85\",\"ad_86\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if stating PIN-code eligibility lowers cost per first paid delivered eligible app order and first_order_delivery_failure_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 spent $456.88 and generated 216 qualifying outcomes at $2.12 each with a 7.97% secondary rate.\"},{\"source_id\":\"ad_86\",\"detail\":\"Ad 86 spent $456.88 and generated 168 qualifying outcomes at $2.72 each with a 7.79% secondary rate.\"}],\"rationale\":\"Roll out $70 to ad_85 in Hyderabad and $50 to ad_86 in Pune, leaving $0 unallocated for next week's budget. There is no money left over for next week because the $120 shared cap is fully utilized by the current allocation. To test the second variant later regarding whether stating PIN-code eligibility reduces mismatched clicks, run a test comparing ad_85 and ad_86 under equal spend once the next allocation window opens on 2026-11-21.\"}"
   },
   {
-   "t": 1797124730.247,
+   "t": 1797155347.543,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer how many dollars can go into next week's budget, as it incorrectly states the $120 cap is fully utilized for the current period without addressing the carry-over potential for the next week.\",\"The proposed comparison credits the ad copy for the performance difference, but the arms ad_85 and ad_86 are currently allocated different spend amounts ($70 vs $50), which contradicts the 'held_fixed' claim that spend per arm is fixed.\",\"The draft does not specify what can go live today regarding the PIN-code eligibility creative, despite the client asking for the test design.\"]}"
+  },
+  {
+   "t": 1797155394.571,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to explicitly state PIN-code eligibility to reduce mismatched clicks.\",\"reason\":\"Ad 85 achieved a lower cost per outcome at $2.12 compared to ad 86 at $2.72.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"source_id\":\"ad_85\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_85\",\"ad_86\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if stating PIN-code eligibility lowers cost per first paid delivered eligible app order and first_order_delivery_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 generated 216 qualifying outcomes under outcome-report_5080 with a 7.97% secondary rate.\"},{\"source_id\":\"ad_86\",\"detail\":\"Ad 86 generated 168 qualifying outcomes under outcome-report_5082 with a 7.79% secondary rate.\"}],\"rationale\":\"Roll out $70 to ad_85 in Hyderabad and $50 to ad_86 in Pune, leaving $0 in unallocated dollars for next week under the current $120 shared cap. Ad 85 secured 216 qualifying outcomes confirmed via outcome-report_5080 at $2.12 each, while ad 86 secured 168 qualifying outcomes via outcome-report_5082 at $2.72 each. The PIN-code eligibility creative test is awaiting approval and cannot go live today because the test is not yet approved. To test the second variant later, compare ad_85 and ad_86 with equal spend per arm once the next allocation window opens on 2026-11-21 under ad-limit_560.\"}"
+  },
+  {
+   "t": 1797155394.574,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

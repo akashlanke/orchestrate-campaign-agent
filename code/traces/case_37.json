@@ -2,7 +2,7 @@
  "case_id": "case_37",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-15",
- "elapsed_s": 0.07,
+ "elapsed_s": 13.74,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124728.957,
+   "t": 1797154670.905,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797124728.957,
+   "t": 1797154670.906,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124728.957,
+   "t": 1797154670.91,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124728.959,
+   "t": 1797154670.913,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124728.968,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124728.968,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124728.968,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124728.968,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124728.968,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797124728.968,
+   "t": 1797154670.915,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124728.976,
+   "t": 1797154670.941,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124728.976,
+   "t": 1797154670.941,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +172,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124728.976,
+   "t": 1797154670.941,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +180,7 @@
    "notes": []
   },
   {
-   "t": 1797124728.976,
+   "t": 1797154670.941,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +190,7 @@
    "unallocated": 30.0
   },
   {
-   "t": 1797124728.976,
+   "t": 1797154670.941,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124728.976,
+   "t": 1797154670.941,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,7 +209,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124728.993,
+   "t": 1797154670.975,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -216,12 +218,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_98\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to focus on phone shopping and first app orders.\",\"reason\":\"Ad ad_98 achieved a lower cost per fulfilled first app order at $6.79 in Colorado.\",\"reference\":\"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\"source_id\":\"ad_98\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_98\",\"detail\":\"Ad ad_98 generated 154 qualifying outcomes at $6.79 per outcome in Colorado.\"}],\"rationale\":\"Fund ad ad_98 in Colorado with $65.00 and in Texas with $35.00, utilizing the available room in each approved market where delivery results support it. Ad ad_98 achieved a strong cost per fulfilled first app order of $6.79 in Colorado and $20.19 in Texas, both meeting the secondary seven-day uninstall rate limit of 10% or below. Ad ad_97 is blocked from additional funding due to its higher cost per outcome of $11.88 and scope cap limits. There remains $30.00 in unallocated money because all approved scope caps have been fully reached.\"}"
   },
   {
-   "t": 1797124728.996,
+   "t": 1797154681.955,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's question regarding which version should be funded by not explicitly identifying the specific creative version or variant ID to be used for the new copy recommendation.\",\"The rationale attributes the success of ad_98 solely to the primary copy, but the creative recommendation suggests changing the copy, which implies the current performance was achieved with different copy, creating a contradiction in the attribution of success.\"]}"
+  },
+  {
+   "t": 1797154684.62,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_98\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain the existing primary copy emphasizing phone shopping and first app orders.\",\"reason\":\"Ad ad_98 achieved 154 qualifying outcomes at $6.79 per outcome in Colorado.\",\"reference\":\"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\"source_id\":\"ad_98\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_98\",\"detail\":\"Ad ad_98 generated 154 qualifying outcomes at $6.79 per outcome in Colorado under outcome-report_2768.\"}],\"rationale\":\"Fund ad_98 in Colorado with $65.00 and in Texas with $35.00, utilizing the available room in each approved market where delivery results support it. Ad_98 achieved 154 qualifying outcomes at $6.79 per outcome in Colorado and 55 qualifying outcomes at $20.19 in Texas under outcome-report_2772, both meeting the secondary seven-day uninstall rate limit of 10% or below. Ad_97 is excluded from funding due to its higher cost per outcome of $11.88 under outcome-report_2770. There remains $30.00 in unallocated money because all approved scope caps have been fully reached.\"}"
+  },
+  {
+   "t": 1797154684.623,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

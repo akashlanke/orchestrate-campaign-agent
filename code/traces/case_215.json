@@ -2,7 +2,7 @@
  "case_id": "case_215",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-04",
- "elapsed_s": 0.03,
+ "elapsed_s": 85.25,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.556,
+   "t": 1797155002.443,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797124729.556,
+   "t": 1797155002.444,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.557,
+   "t": 1797155002.444,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.559,
+   "t": 1797155002.444,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.565,
+   "t": 1797155002.445,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.58,
+   "t": 1797155002.446,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1514\",\"detail\":\"Ad ad_82 in scope_781 generated 115 qualifying outcomes at $4.17 per outcome with a 7.55% substitution rate.\"}],\"rationale\":\"Allocate the next spend to ad_82 in scope_781 in Atlanta with a budget of $160.00, which delivers the most efficient qualified delivery at $4.17 per fulfilled first grocery order while keeping the substitution rate at 7.55%, comfortably below the 10.00% limit. The breakdown that matters is by scope and ad variant, identifying eligible desktop users in Atlanta where ad_82 outperforms ad_81 ($9.60 per outcome). Other scopes such as scope_780 and scope_782 are excluded because those regions are not eligible for this request. There is $0.00 unallocated money remaining, so the plan is fully deployed.\"}"
   },
   {
-   "t": 1797124729.582,
+   "t": 1797155004.809,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of fulfilled first grocery orders as requested in the prompt.\",\"The draft attributes the performance difference to ad_82 versus ad_81, but fails to clarify if the comparison is valid given that the scope (Atlanta) is the primary driver of efficiency, potentially conflating creative performance with regional performance.\"]}"
+  },
+  {
+   "t": 1797155087.689,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1514\",\"detail\":\"Ad ad_82 in scope_781 generated 115 qualifying outcomes at $4.17 per outcome with a 7.55% substitution rate supported by outcome-report_3184.\"}],\"rationale\":\"Allocate the next spend of $160.0 to ad_82 in scope_781 in Atlanta, which is backed by the most efficient qualified delivery yielding 115 fulfilled first grocery orders at $4.17 per outcome and a 7.55% substitution rate below the 10.00% limit. The breakdown that matters is by scope and ad variant, identifying eligible desktop users in Atlanta where ad_82 outperforms ad_81 at $9.60 per outcome, though the comparison does not isolate creative performance from regional differences. Other scopes are blocked because they are not eligible for this request. There is $0.0 unallocated money remaining, so the plan is fully deployed.\"}"
+  },
+  {
+   "t": 1797155087.692,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

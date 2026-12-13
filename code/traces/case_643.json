@@ -2,7 +2,7 @@
  "case_id": "case_643",
  "campaign_id": "campaign_23",
  "as_of": "2026-10-24",
- "elapsed_s": 0.03,
+ "elapsed_s": 28.0,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -59,7 +61,7 @@
  },
  "steps": [
   {
-   "t": 1797124731.175,
+   "t": 1797155884.137,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +70,7 @@
    "result": "692 chars"
   },
   {
-   "t": 1797124731.175,
+   "t": 1797155884.137,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +82,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124731.176,
+   "t": 1797155884.138,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +91,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124731.18,
+   "t": 1797155884.139,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +100,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.193,
+   "t": 1797155884.14,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.194,
+   "t": 1797155884.141,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -116,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.194,
+   "t": 1797155884.141,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -125,7 +127,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124731.194,
+   "t": 1797155884.141,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.194,
+   "t": 1797155884.141,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -144,7 +146,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124731.194,
+   "t": 1797155884.141,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -153,7 +155,7 @@
    "result": "692 chars"
   },
   {
-   "t": 1797124731.194,
+   "t": 1797155884.141,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -162,7 +164,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -171,7 +173,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1464\",\"result_needed_by\":\"2026-10-27\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 1 misroutes among the 98 adjudicated checkouts. Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today. For today’s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.\"},\"reference_delivery_ids\":[\"delivery_2485\",\"delivery_2486\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Spanish variant worst-case misroute rate calculation: 1 confirmed misroute + 2 unresolved = 3 out of 100 = 3.0%, which exceeds the 2% limit.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -188,7 +190,7 @@
    "notes": []
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -198,7 +200,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -208,7 +210,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -217,7 +219,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -226,7 +228,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -235,7 +237,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -244,7 +246,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -253,7 +255,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -262,7 +264,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -271,7 +273,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.199,
+   "t": 1797155884.142,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -280,12 +282,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language from English to Spanish\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_643\",\"decision_rule\":null,\"finding\":\"Arm A (ad_107) spent $112.70 with 14 qualifying outcomes, a cost per outcome of $8.05, and a secondary rate of 0.99% (1/101), passing the 2% limit. Arm B (ad_191) spent $112.70 with 28 qualifying outcomes, a cost per outcome of $4.03, and a pending secondary rate. Arm B's secondary report settles on 2026-10-26, which changes today's plan by blocking ad_191.\"},{\"status\":\"proposed\",\"arms\":[\"English Copy Arm\",\"Spanish Copy Arm\"],\"varied\":[\"primary ad copy language\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Spanish copy lowers cost per first completed test checkout and live mode misrouting rate stays at or below 2.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2485\",\"detail\":\"Delivery 2485 for ad_107 in US Eastern recorded 112.70 USD spend and 14 qualifying outcomes.\"},{\"source_id\":\"delivery_2486\",\"detail\":\"Delivery 2486 for ad_191 in US Eastern recorded 112.70 USD spend and 28 qualifying outcomes with a pending secondary report.\"}],\"rationale\":\"Use ad_107 in US Eastern with a budget allocation of $140.00. For the Spanish delivery, the best-case misrouting rate is 1.00% (1/100) and the worst-case rate is 3.00% (3/100), meaning the option can tolerate at most 1 additional misroute before breaching the 2% limit. Ad_191 is blocked because its secondary metric is pending at cutoff and settles on 2026-10-26. A settled secondary report and a confirmed secondary rate at or below 2% would change the decision to allow ad_191.\"}"
   },
   {
-   "t": 1797124731.201,
+   "t": 1797155887.338,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to credit the merchant's first completed checkout on the assigned Payment Link in test mode as requested.\",\"The draft rationale states the worst-case rate is 3.00% (3/100), but the audit shows 1 misroute in 98 adjudicated checkouts plus 2 unresolved checkouts, which equals 3/100; however, the draft does not explicitly confirm if this meets the 'at or below 2%' requirement for authorization today.\",\"The draft does not explicitly state whether the plan is authorized for spending today based on the calculated worst-case rate.\"]}"
+  },
+  {
+   "t": 1797155912.138,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language from English to Spanish\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_643\",\"finding\":\"Arm A (ad_107) spent $112.70 with 14 qualifying outcomes via outcome-report_5206, a cost per outcome of $8.05, and a secondary rate of 0.99% (1/101), passing the 2% limit. Arm B (ad_191) spent $112.70 with 28 qualifying outcomes via outcome-report_5208, a cost per outcome of $4.03, and a pending secondary rate. Arm B's secondary report settles on 2026-10-26, which changes today's plan by blocking ad_191.\"},{\"status\":\"proposed\",\"arms\":[\"English Copy Arm\",\"Spanish Copy Arm\"],\"varied\":[\"primary ad copy language\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Spanish copy lowers cost per first completed test checkout and live mode misrouting rate stays at or below 2.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2485\",\"detail\":\"Delivery 2485 for ad_107 in US Eastern recorded $112.70 spend and 14 qualifying outcomes.\"},{\"source_id\":\"delivery_2486\",\"detail\":\"Delivery 2486 for ad_191 in US Eastern recorded $112.70 spend and 28 qualifying outcomes with a pending secondary report.\"}],\"rationale\":\"Use ad_107 in US Eastern with $140.00 to credit the merchant's first completed checkout on the assigned Payment Link in test mode. For the Spanish delivery, the best-case rate is 1.00% (1/100) and the worst-case rate is 3.00% (3/100), meaning the option can tolerate at most 1 additional misroute. Because the worst-case rate exceeds the 2% limit, spending today is not authorized for the Spanish variant. Ad_191 is blocked because its secondary metric is pending at cutoff and settles on 2026-10-26. A settled secondary report showing a confirmed rate at or below 2% would change the decision to allow ad_191.\"}"
+  },
+  {
+   "t": 1797155912.141,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

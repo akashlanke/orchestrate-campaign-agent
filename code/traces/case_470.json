@@ -2,7 +2,7 @@
  "case_id": "case_470",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-24",
- "elapsed_s": 0.04,
+ "elapsed_s": 111.95,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -77,7 +77,10 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Both options use a settled historical secondary rate of 6.19% for ad_101 and 5.8",
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [],
   "unallocated_usd": 135.0,
@@ -109,7 +112,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.55,
+   "t": 1797155547.159,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -118,7 +121,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.55,
+   "t": 1797155547.159,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -130,7 +133,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.55,
+   "t": 1797155547.159,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -139,7 +142,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.565,
+   "t": 1797155547.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -148,7 +151,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.572,
+   "t": 1797155547.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -157,7 +160,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.572,
+   "t": 1797155547.16,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -166,7 +169,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.572,
+   "t": 1797155547.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -175,7 +178,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.572,
+   "t": 1797155547.16,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -185,7 +188,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.573,
+   "t": 1797155547.16,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -194,7 +197,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.573,
+   "t": 1797155547.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -203,7 +206,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.573,
+   "t": 1797155547.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -212,7 +215,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.582,
+   "t": 1797155547.161,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -221,7 +224,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_101\":5.85,\"ad_102\":7.1},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1: Ad 101 Booking\",\"lines\":[{\"ad_id\":\"ad_101\",\"scope_id\":\"scope_564\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fixed reservation alternative 1\"},{\"name\":\"Option 2: Ad 102 Booking\",\"lines\":[{\"ad_id\":\"ad_102\",\"scope_id\":\"scope_564\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fixed reservation alternative 2\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1173\",\"delivery_1172\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The Los Angeles CHAGEE pickup campaign is evaluated via two full-budget $135 alternatives.\",\"Contribution values are $5.85 for ad_101 and $7.10 for ad_102 before subtracting the $0.60 per-order incentive.\",\"Projections use historical outcomes per dollar with rounding down.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.582,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -230,7 +233,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.582,
+   "t": 1797155547.161,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -238,7 +241,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.582,
+   "t": 1797155547.161,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -248,7 +251,7 @@
    "unallocated": 135.0
   },
   {
-   "t": 1797124730.582,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -258,7 +261,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.582,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -267,7 +270,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.583,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -276,7 +279,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.583,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -285,7 +288,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.583,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -294,7 +297,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.583,
+   "t": 1797155547.161,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -303,7 +306,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.583,
+   "t": 1797155547.162,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -312,12 +315,29 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 achieved 144 qualifying outcomes on $988.47 spend with a 6.19% secondary rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 achieved 108 qualifying outcomes on $988.47 spend with a 5.88% secondary rate.\"}],\"rationale\":\"Leave the budget unallocated at $135.0 as neither approved booking offers positive net value. For ad_101, projected outcomes are 19 with a net value of -$35.25. For ad_102, projected outcomes are 14 with a net value of -$44.00. Both options fail to pay back their media cost under the signed account finance terms, resulting in non-positive net value. Consequently, no bookings are worth reserving today.\"}"
   },
   {
-   "t": 1797124730.585,
+   "t": 1797155553.935,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the calculation for the projected qualifying outcomes for each booking as requested.\",\"The draft does not explicitly state the settled historical secondary rate used to check eligibility for each booking.\",\"The draft does not provide the signed contribution per qualifying order before incentives or the per-order incentive values used to arrive at the net value figures.\"]}"
+  },
+  {
+   "t": 1797155659.105,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 generated 144 qualifying outcomes on $988.47 spend, resulting in historical outcomes per dollar of 0.14567 and a settled historical secondary rate of 6.19%.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 generated 108 qualifying outcomes on $988.47 spend, resulting in historical outcomes per dollar of 0.10926 and a settled historical secondary rate of 5.88%.\"}],\"rationale\":\"Leave the budget unallocated at $135.0 as neither approved booking offers positive net value. For ad_101, multiplying the reservation price of $135.0 by 0.14567 historical outcomes per dollar projects 19 qualifying outcomes, yielding a signed contribution of $5.85 per order before incentives, minus the $0.60 per-order incentive, resulting in a net value of -$35.25. For ad_102, multiplying the reservation price of $135.0 by 0.10926 projects 14 qualifying outcomes, yielding a signed contribution of $7.10 per order before incentives, minus the $0.60 incentive, resulting in a net value of -$44.00. Both options use a settled historical secondary rate of 6.19% for ad_101 and 5.88% for ad_102, which meet the 8% limit, but neither booking offers positive net value.\"}"
+  },
+  {
+   "t": 1797155659.108,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Both options use a settled historical secondary rate of 6.19% for ad_101 and 5.8",
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

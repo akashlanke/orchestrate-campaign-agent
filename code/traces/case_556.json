@@ -2,7 +2,7 @@
  "case_id": "case_556",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-12",
- "elapsed_s": 0.04,
+ "elapsed_s": 35.17,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -43,7 +43,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -69,7 +71,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.858,
+   "t": 1797155709.762,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -78,7 +80,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124730.859,
+   "t": 1797155709.762,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -90,7 +92,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124730.859,
+   "t": 1797155709.762,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -99,7 +101,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.862,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.863,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -117,7 +119,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.863,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -126,7 +128,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.863,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -135,7 +137,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.863,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -145,7 +147,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.863,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -154,7 +156,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124730.863,
+   "t": 1797155709.763,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +165,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.885,
+   "t": 1797155709.764,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -172,7 +174,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_1015\",\"reason\":\"The request asks to fund the version credited in the latest performance deck, which performance data (planning_deck_credited_outcomes) attributes specifically to ad_29 in scope_1015.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Fund ad_29 across available scopes (scope_1015 and scope_1016) using available room based on delivery-level results supporting four active lines and completed ports.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.885,
+   "t": 1797155709.764,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -181,7 +183,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124730.885,
+   "t": 1797155709.764,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -189,7 +191,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.885,
+   "t": 1797155709.764,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -199,7 +201,7 @@
    "unallocated": 38.0
   },
   {
-   "t": 1797124730.885,
+   "t": 1797155709.764,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -209,7 +211,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.885,
+   "t": 1797155709.764,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -218,7 +220,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.893,
+   "t": 1797155709.765,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -227,12 +229,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_29\",\"element\":\"video opening\",\"proposed_change\":\"Open with the product visible immediately from 00:00 using the hand holding four fanned-out smartphones.\",\"reason\":\"The latest performance deck credits ad_29, and showing the phones earlier improves engagement.\",\"reference\":\"00:00-00:01\",\"source_id\":\"ad_29\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"Video ad featuring an unlimited data plan starting at $25 per month per line for 4 lines.\"},{\"source_id\":\"scope_1015\",\"detail\":\"Dallas-Fort Worth mobile iOS audience with a max spend cap of $72.00.\"},{\"source_id\":\"scope_1016\",\"detail\":\"Houston mobile Android audience with a max spend cap of $35.00.\"}],\"rationale\":\"Fund ad_29 in Dallas-Fort Worth (scope_1015) with $72.00 and in Houston (scope_1016) with $35.00, as specified by the solver plan and the latest performance deck. Ad_29 achieved a cost per outcome of $5.77 in Dallas-Fort Worth with an 8.51% secondary rate and $7.55 in Houston with a 5.88% secondary rate, both safely meeting the 10% limit. Ad_28 is blocked because the performance deck specifically attributes the credited outcomes to ad_29. There is $38.00 in unallocated money remaining, but scope caps prevent further spending in these approved markets. All allocations fully adhere to the delivery results and scope limits.\"}"
   },
   {
-   "t": 1797124730.895,
+   "t": 1797155711.928,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's explicit request to specify which version of the creative should be funded, as it only references ad_29 generally without distinguishing between potential variants or confirming if the proposed change is the version to be funded.\",\"The creative recommendation attributes the performance success to the video opening change, but the draft does not clarify if this change is already part of the ad_29 version that achieved the cited performance metrics or if it is a new modification.\"]}"
+  },
+  {
+   "t": 1797155744.934,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"Video ad variant featuring an unlimited data plan starting at $25 per month per line for 4 lines.\"},{\"source_id\":\"scope_1015\",\"detail\":\"Dallas-Fort Worth mobile iOS audience with 88 planning deck credited outcomes via outcome-report_3914.\"},{\"source_id\":\"scope_1016\",\"detail\":\"Houston mobile Android audience with 52 qualifying outcomes via outcome-report_3916.\"}],\"rationale\":\"Fund video version ad_29 in Dallas-Fort Worth (scope_1015) with $72.00 and in Houston (scope_1016) with $35.00, matching the solver plan and latest performance deck. In Dallas-Fort Worth, ad_29 delivered 64 qualifying outcomes with 88 planning deck credited outcomes reported in outcome-report_3914 at a cost of $5.77 per outcome and an 8.51% secondary rate. In Houston, ad_29 delivered 52 qualifying outcomes reported in outcome-report_3916 at a cost of $7.55 per outcome and a 5.88% secondary rate, both meeting the 10% limit. Ad_28 is blocked because planning_deck_credited_outcomes attributes the credited outcomes specifically to ad_29 in scope_1015. There is $38.00 in unallocated money remaining, but scope caps prevent further spending in these approved markets.\"}"
+  },
+  {
+   "t": 1797155744.937,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

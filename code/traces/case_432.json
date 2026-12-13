@@ -2,7 +2,7 @@
  "case_id": "case_432",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-09",
- "elapsed_s": 0.03,
+ "elapsed_s": 4.57,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.38,
+   "t": 1797155465.973,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.38,
+   "t": 1797155465.973,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.38,
+   "t": 1797155465.973,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.391,
+   "t": 1797155465.973,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +162,7 @@
    ]
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +172,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.392,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.403,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +200,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.406,
+   "t": 1797155465.974,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,7 +209,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.41,
+   "t": 1797155465.975,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -216,12 +218,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative_variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_21 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad 21 spend was $342.35 with 40 confirmed secondary events out of 670 starts, but qualifying outcomes are pending.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad 23 spend was $406.60 with 50 qualifying outcomes at $8.13 per outcome and a 6.06% secondary rate.\"}],\"rationale\":\"Commit $67.00 to ad_23 in Greater London as specified by the solver plan, achieving a cost per outcome of $8.13 with a 6.06% secondary rate that meets the 8% limit. Do not commit budget to ad_21 yet because its qualifying outcomes are pending at the cutoff with report outcome-report_2411. A follow-up creative test for ad_21 should wait because its settled cohort count is not zero (numerator is 40). There is $68.00 in unallocated money remaining, which cannot change the plan due to active ad limits and pending reports. The proposed test will evaluate ad_21 against ad_23 once ad_21 settles.\"}"
   },
   {
-   "t": 1797124730.412,
+   "t": 1797155468.404,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can be committed now regarding the test design, specifically whether the proposed test for ad_21 vs ad_23 fits within the remaining unallocated budget of $68.00.\",\"The draft does not address the client's specific question on whether to revise the next creative, only stating that the test should wait.\"]}"
+  },
+  {
+   "t": 1797155470.54,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative_variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_21 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad 21 spend was $342.35 with 40 confirmed secondary events out of 670 starts, but qualifying outcomes are pending.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad 23 spend was $406.60 with 50 qualifying outcomes at $8.13 per outcome and a 6.06% secondary rate.\"}],\"rationale\":\"Commit $67.00 to ad_23 in Greater London as specified by the solver plan, achieving 50 qualifying outcomes at $8.13 per outcome via outcome-report_2410 with a 6.06% secondary rate that meets the 8% limit. Do not revise or commit budget to ad_21 yet because its qualifying outcomes are pending under outcome-report_2411. A follow-up creative test for ad_21 must wait because its settled cohort count is not zero, having 40 confirmed secondary events. The proposed test is affordable within the remaining $68.00 unallocated money, but can only launch after ad_21 fully settles. There is no need to revise the next creative proactively until ad_21 settles and can be fairly evaluated.\"}"
+  },
+  {
+   "t": 1797155470.543,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

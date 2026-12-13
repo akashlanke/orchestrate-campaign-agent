@@ -2,7 +2,7 @@
  "case_id": "case_586",
  "campaign_id": "campaign_17",
  "as_of": "2026-04-24",
- "elapsed_s": 0.08,
+ "elapsed_s": 94.08,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,10 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Ad 75 yields 29 projected outcomes derived from dividing its $139 quoted budget ",
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -107,7 +110,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.96,
+   "t": 1797155766.083,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +119,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797124730.96,
+   "t": 1797155766.083,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +131,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.961,
+   "t": 1797155766.083,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +140,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.965,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +149,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +158,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +167,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +176,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +186,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +195,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797124730.972,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +204,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.973,
+   "t": 1797155766.084,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +213,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155766.085,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +222,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block ad_75\",\"lines\":[{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_638\",\"amount_usd\":139.0,\"projected_outcomes\":29,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Ad limit ad-limit_728\"},{\"name\":\"Block ad_76\",\"lines\":[{\"ad_id\":\"ad_76\",\"scope_id\":\"scope_638\",\"amount_usd\":73.0,\"projected_outcomes\":19,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Ad limit ad-limit_730\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":18.0,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1287\",\"delivery_1288\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Fixed options extracted from ad_limit quotes for ad_75 ($139) and ad_76 ($73) in scope_638.\",\"Projected outcomes calculated per instructions: (quoted_budget / historical_spend) * historical_outcomes, rounded down.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155766.085,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +231,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155766.085,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -236,7 +239,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155766.085,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -246,7 +249,7 @@
    "unallocated": 16.0
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155766.085,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -256,7 +259,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155766.085,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -265,7 +268,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.991,
+   "t": 1797155766.085,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -274,7 +277,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.008,
+   "t": 1797155766.085,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -283,7 +286,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.018,
+   "t": 1797155766.085,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -292,7 +295,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.021,
+   "t": 1797155766.086,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -301,7 +304,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.021,
+   "t": 1797155766.086,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -310,7 +313,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.021,
+   "t": 1797155766.086,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -319,7 +322,7 @@
    "result": "found"
   },
   {
-   "t": 1797124731.035,
+   "t": 1797155766.086,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -328,12 +331,29 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 yields 29 projected outcomes for $139 with a confirmed secondary no-show rate of 15.66%.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 yields 19 projected outcomes for $73 with a confirmed secondary no-show rate of 15.31%.\"}],\"rationale\":\"Book the ad_75 block in scope_638. Ad 75 yields 29 projected outcomes for $139, outperforming ad_76 which yields 19 outcomes for $73. Both options respect the dealer no-show ceiling of 18.00% with confirmed rates of 15.66% for ad_75 and 15.31% for ad_76. Ad 75 delivers the larger qualifying count within the $155 budget.\"}"
   },
   {
-   "t": 1797124731.037,
+   "t": 1797155768.886,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the calculation for the projected qualifying count for ad_76 as requested in the prompt.\",\"The draft does not explicitly state the historical spend and historical qualifying outcomes used to derive the projected counts for either ad_75 or ad_76.\",\"The draft does not confirm if the secondary rate for ad_75 is settled or if it meets the eligibility criteria based on the provided limit.\"]}"
+  },
+  {
+   "t": 1797155860.156,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 historical spend is $454.80 with 96 qualifying outcomes, resulting in 29 projected outcomes for the $139 block and a settled secondary no-show rate of 15.66% from secondary-report_1356.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 historical spend is $454.80 with 120 qualifying outcomes, resulting in 19 projected outcomes for the $73 block and a settled secondary no-show rate of 15.31% from secondary-report_1357.\"}],\"rationale\":\"Book the ad_75 block in scope_638. Ad 75 yields 29 projected outcomes derived from dividing its $139 quoted budget by the $454.80 historical spend and multiplying by the 96 historical qualifying outcomes from delivery_1287, outperforming ad_76 which yields 19 projected outcomes based on its $73 budget, $454.80 spend, and 120 qualifying outcomes from delivery_1288. Both options respect the dealer no-show ceiling of 18% with confirmed and settled rates of 15.66% for ad_75 and 15.31% for ad_76. Ad 75 delivers the larger qualifying count while staying within the $155 budget.\"}"
+  },
+  {
+   "t": 1797155860.159,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Ad 75 yields 29 projected outcomes derived from dividing its $139 quoted budget ",
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

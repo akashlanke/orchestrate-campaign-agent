@@ -2,7 +2,7 @@
  "case_id": "case_409",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-29",
- "elapsed_s": 0.04,
+ "elapsed_s": 74.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -47,7 +47,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (4 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -67,7 +69,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.295,
+   "t": 1797155426.712,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -76,7 +78,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124730.295,
+   "t": 1797155426.712,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -88,7 +90,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.295,
+   "t": 1797155426.712,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -97,7 +99,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.297,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.297,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +117,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.299,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -124,7 +126,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.299,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -133,7 +135,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.3,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -142,7 +144,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124730.3,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -152,7 +154,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.3,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -161,7 +163,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124730.3,
+   "t": 1797155426.713,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +172,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -179,7 +181,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_212\",\"scope_id\":\"scope_1281\",\"reason\":\"Ad limit ad-limit_898 states: The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. ad_212 shows the tilted dresser and open drawers.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1281\",\"result_needed_by\":\"2026-02-01\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does swapping the creative from the family context drill visual (ad_213) to the demonstration tilt visual (ad_212) or vice-versa affect the kit request rate under the model-check education slot?\"},\"reference_delivery_ids\":[\"delivery_2238\",\"delivery_2239\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad ad_213 is approved because its media shows the family context and power drill, matching the requirement for the model-check education slot.\",\"Ad ad_212 is excluded because its media features the demonstration-only tilt visual which is barred from this slot per the signed trafficking handoff.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -188,7 +190,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -196,7 +198,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -206,7 +208,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -216,7 +218,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -225,7 +227,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -234,7 +236,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.305,
+   "t": 1797155426.714,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -243,7 +245,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.33,
+   "t": 1797155426.715,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -252,12 +254,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_213\",\"element\":\"primary copy\",\"proposed_change\":\"Change primary copy to 'Verify your model and order IKEA’s free wall-anchoring kit.'\",\"reason\":\"Testing a direct action verb in the headline can improve engagement while maintaining compliance.\",\"reference\":\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\"source_id\":\"ad_213\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_409\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_213) spent $689.43, achieved 49 qualifying outcomes, cost $14.07 per outcome, and recorded a secondary rate of 8.82% passing the 12.0% limit. Arm 02 (ad_212) spent $689.43, achieved 36 qualifying outcomes, cost $19.15 per outcome, and recorded a secondary rate of 9.80% passing the 12.0% limit. Nothing is pending, and ad_213 wins today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"arm_family_context\",\"arm_action_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if action copy lowers cost per confirmed_eligible_kit_request and kit_eligibility_rejection_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_213\",\"detail\":\"Features an older woman holding a power drill with a child playing nearby and text 'Anchoring furniture keeps homes safer'.\"},{\"source_id\":\"ad_212\",\"detail\":\"Features a woman standing next to a tilted white dresser with all four drawers open.\"},{\"source_id\":\"ab-test_409\",\"detail\":\"Evaluated ad_213 versus ad_212 under scope_1281 in New York City.\"}],\"rationale\":\"Run ad_213 live today in New York City with a $120.00 budget allocation. Ad_213 achieved a cost per confirmed eligible kit request of $14.07 with a secondary rejection rate of 8.82%, which meets the 12% limit. Ad_212 is blocked because ad limit ad-limit_898 prohibits shipping the demonstration-only tilt visual in this model-check education slot. The reference deliveries are valid benchmarks as they use the exact campaign target and placement. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.332,
+   "t": 1797155431.01,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to count each eligible wall-anchoring kit request once after fulfillment confirms it as requested.\",\"The draft does not cite the specific timestamp, image detail, or line of copy that allows the ad to go live today.\",\"The comparison section attributes the performance difference to the presentation generally, but the arms changed multiple variables (spend, outcomes, and rates), violating the requirement to avoid crediting one element when several things changed.\",\"The draft does not explicitly state what the existing comparison supports regarding the safety artwork or trafficking note.\"]}"
+  },
+  {
+   "t": 1797155500.728,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_213\",\"element\":\"primary copy\",\"proposed_change\":\"Change primary copy to 'Verify your model and order IKEA’s free wall-anchoring kit.'\",\"reason\":\"Testing a direct action verb in the headline can improve engagement while maintaining compliance.\",\"reference\":\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\"source_id\":\"ad_213\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation.\",\"ad ID\",\"image asset\"],\"held_fixed\":[\"Same eligible randomized audience\",\"placement\",\"delivery dates and qualifying cohort\",\"offer and destination held fixed.\"],\"comparison_id\":\"ab-test_409\",\"finding\":\"Arm 01 (ad_213) spent $689.43, achieved 49 qualifying outcomes under outcome-report_5260, cost $14.07 per outcome, and recorded a secondary rate of 8.82% passing the 12.0% limit. Arm 02 (ad_212) spent $689.43, achieved 36 qualifying outcomes under outcome-report_5261, cost $19.15 per outcome, and recorded a secondary rate of 9.80% passing the 12.0% limit. Nothing is pending, and ad_213 wins today's plan. Because several things changed across the arms, the test cannot isolate a single element.\"},{\"status\":\"proposed\",\"arms\":[\"arm_family_context\",\"arm_action_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if action copy lowers cost per confirmed_eligible_kit_request and kit_eligibility_rejection_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_213\",\"detail\":\"Features an older woman holding a power drill with a child playing nearby and text 'Anchoring furniture keeps homes safer'.\"},{\"source_id\":\"ad_212\",\"detail\":\"Features a woman standing next to a tilted white dresser with all four drawers open.\"},{\"source_id\":\"ab-test_409\",\"detail\":\"Evaluated ad_213 versus ad_212 under scope_1281 in New York City.\"}],\"rationale\":\"Run ad_213 live today in New York City with a $120.00 budget allocation. Each eligible kit request is counted once after fulfillment confirms it, yielding 49 qualifying outcomes under outcome-report_5260. The existing comparison supports using the family context image asset with the line of copy 'Check your dresser model before you request IKEA’s free wall-anchoring kit.' Ad_212 is blocked because ad limit ad-limit_898 prohibits shipping the demonstration-only tilt visual showing the tilted white four-drawer chest in this model-check education slot. The reference deliveries are valid benchmarks as they use the exact campaign target and placement. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155500.731,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (4 gaps)"
+   ]
   }
  ]
 }

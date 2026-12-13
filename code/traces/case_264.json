@@ -2,7 +2,7 @@
  "case_id": "case_264",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-18",
- "elapsed_s": 0.03,
+ "elapsed_s": 80.37,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -49,7 +49,9 @@
  "interpreter_notes": [
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -73,7 +75,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.751,
+   "t": 1797155111.507,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +84,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.751,
+   "t": 1797155111.507,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +96,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.753,
+   "t": 1797155111.507,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +105,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155111.507,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.761,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.761,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -130,7 +132,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.761,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -139,7 +141,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.761,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.761,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -158,7 +160,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124729.762,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +169,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155111.508,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -176,7 +178,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_24\",\"ad_25\"],\"cap_usd\":140.0,\"scope_ids\":[],\"source\":\"\"}],\"exclusions\":[],\"options\":[{\"name\":\"Current Rollout Allocation\",\"lines\":[{\"ad_id\":\"ad_24\",\"scope_id\":\"scope_1400\",\"amount_usd\":80.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_25\",\"scope_id\":\"scope_1401\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Current signed spend clearance\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1400\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $140 applies to ad_24 and ad_25 combined as of 2026-02-17.\",\"The test question is whether finance-specific examples (ad_25) improve recognition compared to the general guide (ad_24).\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155111.508,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +187,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155111.509,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +197,7 @@
    ]
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155111.509,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +207,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155111.509,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +217,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155111.509,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,7 +226,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.776,
+   "t": 1797155111.509,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -233,12 +235,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to incorporate finance-specific examples like those in ad_25 to make the right guide easier to recognize.\",\"reason\":\"Ad_25 uses finance-specific messaging in its copy to target specialized segments.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"source_id\":\"ad_25\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_24\",\"ad_25\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if finance-specific copy lowers cost per unique_confirmed_intended_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_25\",\"detail\":\"Ad_25 targets financial services API builders with customized copy and a FinServ edition guide.\"}],\"rationale\":\"With the current $140 budget fully allocated across ad_24 at $80 and ad_25 at $60 under the shared cap, zero dollars remain for next week's budget. Ad_24 achieved a cost per outcome of $5.60 with a secondary failed guide delivery rate of 4.6%, while ad_25 recorded an 8.00 cost per outcome and a 5.68% secondary rate, both meeting the 8% limit. Next week's budget is blocked because the current booking utilizes all available funds up to the $140 shared cap. To test finance-specific examples, run a future test comparing ad_24 and ad_25 holding placement and offer fixed.\"}"
   },
   {
-   "t": 1797124729.778,
+   "t": 1797155112.37,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of dollars available for next week's budget, stating only that zero dollars remain, which contradicts the client's request for a calculation of how many dollars can go into next week's budget.\",\"The creative recommendation credits the finance-specific examples for the performance of ad_25, but the comparison proposal lists multiple varied elements (primary copy) without acknowledging that the current ad_25 also differs from ad_24 in its cost per outcome and delivery rate, failing to isolate the impact of the finance-specific examples.\",\"The draft does not explicitly state what can go live today regarding the test design or the specific copy line for the finance-specific examples.\"]}"
+  },
+  {
+   "t": 1797155191.872,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate finance-specific examples into primary copy to help the right guide stand out.\",\"reason\":\"Ad_25 uses finance-specific copy and achieved 42 qualifying outcomes under outcome-report_5038.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"source_id\":\"ad_25\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_24\",\"ad_25\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if finance-specific examples lowers cost per unique_confirmed_intended_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_25\",\"detail\":\"Ad_25 features finance-specific copy targeting financial services API builders.\"},{\"source_id\":\"ad_24\",\"detail\":\"Ad_24 delivers US traffic with 60 qualifying outcomes under outcome-report_5036.\"}],\"rationale\":\"With the $140 shared cap fully allocated across ad_24 at $80 and ad_25 at $60, exactly $0 can go into next week's budget until the current booking closes and the next allocation of $140 takes effect on 2026-02-22 under ad-limit_528. Ad_24 achieved 60 qualifying outcomes at $5.60 per outcome via outcome-report_5036, and ad_25 achieved 42 qualifying outcomes at $8.00 per outcome via outcome-report_5038, with both ads meeting the 8% secondary delivery limit. Nothing can go live today regarding the draft creative test because it is currently awaiting approval. To test finance-specific examples later, compare ad_24 and ad_25 holding audience and placement fixed.\"}"
+  },
+  {
+   "t": 1797155191.875,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

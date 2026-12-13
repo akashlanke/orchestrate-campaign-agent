@@ -2,7 +2,7 @@
  "case_id": "case_372",
  "campaign_id": "campaign_25",
  "as_of": "2026-07-17",
- "elapsed_s": 0.04,
+ "elapsed_s": 54.82,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (1 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.137,
+   "t": 1797155325.058,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797124730.137,
+   "t": 1797155325.058,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.145,
+   "t": 1797155325.058,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.153,
+   "t": 1797155325.061,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.163,
+   "t": 1797155325.065,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.173,
+   "t": 1797155325.066,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_886\",\"detail\":\"Scope 886 is the only eligible scope for this request with a max spend of $150.0.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad 118 on scope_886 achieved a cost per outcome of $4.69 with a 6.00% return rate.\"}],\"rationale\":\"Allocate the next spend to ad_118 on scope_886 for $150.0 as computed by the solver plan. This delivery yields retained Soundgear Clips orders at $4.69 per outcome while maintaining a 6.00% return rate, comfortably below the 10% limit. All other scopes are blocked because they are not eligible for this request. The geographic and device breakdown matters most here because eligibility and cost efficiency vary strictly across state and device combinations. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.175,
+   "t": 1797155326.941,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft failed to provide the specific count of paid, fulfilled Soundgear Clips orders that customers kept through the return window as requested in the prompt.\"]}"
+  },
+  {
+   "t": 1797155379.875,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_886\",\"detail\":\"Scope 886 is the only eligible scope for this request with a max spend of $150.0.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad 118 on scope_886 achieved 209 qualifying outcomes via outcome-report_3517 with a cost per outcome of $4.69 and a 6.00% return rate.\"}],\"rationale\":\"Allocate the next spend to ad_118 on scope_886 for $150.0 as computed by the solver plan. This delivery yields 209 paid, fulfilled Soundgear Clips orders that customers kept through the return window, documented in outcome-report_3517. It achieves an efficient cost per outcome of $4.69 while maintaining a 6.00% return rate, which is below the 10% limit. All other scopes are blocked because they are not eligible for this request. The geographic and device breakdown matters most here because eligibility and cost efficiency vary strictly across state and device combinations. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155379.878,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (1 gaps)"
+   ]
   }
  ]
 }

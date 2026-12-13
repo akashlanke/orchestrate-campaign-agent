@@ -2,7 +2,7 @@
  "case_id": "case_251",
  "campaign_id": "campaign_27",
  "as_of": "2026-05-08",
- "elapsed_s": 0.03,
+ "elapsed_s": 28.89,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.7,
+   "t": 1797155088.927,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797124729.701,
+   "t": 1797155088.927,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.701,
+   "t": 1797155088.927,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.712,
+   "t": 1797155088.928,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.713,
+   "t": 1797155088.928,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +151,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +170,7 @@
    ]
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124729.728,
+   "t": 1797155088.929,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.729,
+   "t": 1797155088.93,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -206,12 +208,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_183\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"reason\":\"Adding this opening line successfully lowered the cost per qualifying outcome from $6.09 to $3.70 while keeping substitution rates well below the 10.00% limit at 8.77%.\",\"reference\":\"Look for the Affogato Creme Bar in your retailer’s current stock.\",\"source_id\":\"ad_183\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_251\",\"decision_rule\":null,\"finding\":\"Arm A (ad_127) spent $596.40, generated 98 qualifying outcomes at $6.09 each, and achieved an 8.79% secondary rate (pass). Arm B (ad_183) spent $596.40, generated 161 qualifying outcomes at $3.70 each, and achieved an 8.77% secondary rate (pass). Nothing is pending. This changes today's plan by validating the creative edit for live deployment.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"Variant\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per retained_order_with_featured_creme_bar and featured_bar_substitution_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ab-test_251\",\"detail\":\"A/B test comparing ad_127 control and ad_183 treatment in Northeast scope_235.\"}],\"rationale\":\"Yes, the team can apply the proposed creative edit in Northeast today. Allocate the full $160.00 budget to ad_183 in scope_235, as it achieved a cost per outcome of $3.70 with a substitution rate of 8.77%, passing the 10.00% limit. The alternative control ad_127 is blocked from deployment allocations because its cost per outcome was higher at $6.09. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797124729.731,
+   "t": 1797155091.738,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid and fulfilled orders that retained a featured Creme Bar as requested in the question.\",\"The creative recommendation attributes the performance improvement solely to the primary copy change, but the comparison table indicates that the comparison changed multiple elements (media asset, body copy, CTA label) in addition to the opening line.\",\"The draft does not address the proposed CTA label change mentioned in the second comparison block, leaving it unclear if this is part of the plan or an error.\"]}"
+  },
+  {
+   "t": 1797155117.813,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_183\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"reason\":\"The test cannot isolate the copy change because multiple elements varied across the arms, but ad_183 generated 161 qualifying outcomes at $3.70 each with an 8.77% substitution rate.\",\"reference\":\"Look for the Affogato Creme Bar in your retailer’s current stock.\",\"source_id\":\"ad_183\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"media asset\",\"body copy\",\"CTA label\",\"opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"offer\",\"total arm spend\"],\"comparison_id\":\"ab-test_251\",\"decision_rule\":null,\"finding\":\"Arm A (ad_127) spent $596.40, generated 98 qualifying outcomes at $6.09 each under outcome-report_1430, and achieved an 8.79% secondary rate that passed the 10% limit. Arm B (ad_183) spent $596.40, generated 161 qualifying outcomes at $3.70 each under outcome-report_1432, and achieved an 8.77% secondary rate that passed the 10% limit. Nothing is pending, and this result supports running ad_183 today.\"},{\"status\":\"proposed\",\"arms\":[\"Shop Now Control\",\"Alternative CTA Variant\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per retained_order_with_featured_creme_bar and featured_bar_substitution_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_251\",\"detail\":\"A/B test comparing ad_127 and ad_183 in Northeast scope_235.\"}],\"rationale\":\"Yes, the team can apply the proposed creative edit in Northeast today. Allocate the full $160.00 budget to ad_183 in scope_235, which yielded 161 qualifying outcomes under outcome-report_1432 at $3.70 per outcome with an 8.77% secondary substitution rate, meeting the 10.00% limit. The alternative control ad_127 generated 98 qualifying outcomes under outcome-report_1430 at a higher cost of $6.09 per outcome. The test cannot strictly isolate the copy change because multiple elements varied across the arms. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155117.816,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

@@ -39,6 +39,7 @@ def parse_args() -> argparse.Namespace:
                    help="comma-separated fallback chain for creative inspection")
     p.add_argument("--writer-model", default=None,
                    help="comma-separated chain for the plan writer (default: start on a second free model)")
+    p.add_argument("--no-self-review", action="store_true", help="skip the critic -> revise pass")
     p.add_argument("--no-warm", action="store_true", help="inspect creatives lazily instead of up front")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--cases", nargs="*", help="only run these case_ids")
@@ -66,7 +67,7 @@ def main() -> int:
     if vlm is not None and not args.no_warm:
         n = inspector.warm(workers=min(args.workers, 6))
         print(f"creative cards ready: {n}", file=sys.stderr)
-    agent = CampaignAgent(ds, llm, inspector)
+    agent = CampaignAgent(ds, llm, inspector, self_review=not args.no_self_review)
 
     t0 = time.time()
     rows: dict[str, dict[str, str]] = {}

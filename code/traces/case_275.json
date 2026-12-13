@@ -2,7 +2,7 @@
  "case_id": "case_275",
  "campaign_id": "campaign_17",
  "as_of": "2026-04-26",
- "elapsed_s": 0.04,
+ "elapsed_s": 91.19,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,10 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: To attract small-fleet owners, the new still-image ad should feature two individ",
+  "revised after self-review (4 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +59,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.791,
+   "t": 1797155130.887,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +68,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797124729.791,
+   "t": 1797155130.887,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +80,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.791,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +89,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.797,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +98,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +116,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +125,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +135,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +144,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +153,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +163,7 @@
    ]
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +173,7 @@
    "unallocated": 25.0
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +183,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.809,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +192,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.811,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +201,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.812,
+   "t": 1797155130.888,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,7 +210,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.822,
+   "t": 1797155130.889,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -216,7 +219,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.822,
+   "t": 1797155130.889,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -225,7 +228,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.829,
+   "t": 1797155130.889,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -234,12 +237,29 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Show two small-fleet operators actively loading boxes into the rear of a white Renault Kangoo E-Tech electric van on a busy urban street at twilight, with clear on-screen text highlighting the test-drive offer and a 'Book Now' CTA.\",\"reason\":\"Peer creative ad_78 successfully uses real people unloading a cargo van to connect with business buyers.\",\"reference\":\"Two individuals are shown standing near the rear of the van\",\"source_id\":\"ad_78\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_78\",\"detail\":\"Ford Pro UK ad_78 features two people unloading a white electric cargo van in a city street setting at twilight.\"},{\"source_id\":\"ad_76\",\"detail\":\"Renault ad_76 in Greater London achieved 19 qualifying outcomes at $6.32 per outcome with a 13.64% secondary rate.\"}],\"rationale\":\"Run ad_76 in Greater London, allocating $130.0 to generate attended test drives at $6.32 each, meeting the 18% no-show limit at 13.64%. Ad_75 is blocked because its 33.33% secondary rate misses the client limit. There is $25.0 unallocated in the total budget of $155.0 because scope_257 is capped at $130.0. To attract small-fleet owners, the new still-image ad should feature real operators working with the van in a practical city setting, borrowing the relatable human element from Ford Pro UK's ad_78 while retaining the clean Renault branding of ad_76.\"}"
   },
   {
-   "t": 1797124729.832,
+   "t": 1797155133.012,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific ad copy line requested for the new still-image ad.\",\"The draft does not provide the requested spend recommendation for the current ads separately from the allocation.\",\"The draft does not calculate the total number of attended Kangoo E-Tech test drives expected from the $130.0 allocation.\",\"The draft attributes the success of the creative recommendation to the 'human element' of ad_78, but the reference extract shows two individuals standing near the van, which is a different visual context than the proposed 'loading boxes' action.\"]}"
+  },
+  {
+   "t": 1797155222.077,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Show two individuals standing near the rear of a white Renault Kangoo E-Tech electric van on a city street at twilight, with the headline 'Book a Kangoo E-Tech electric test drive' and a 'Book Now' CTA.\",\"reason\":\"Peer ad_78 uses two individuals standing near the rear of a delivery van in an urban twilight setting to engage business owners.\",\"reference\":\"Two individuals are shown standing near the rear of the van; the person on the left is wearing a dark vest and trousers, and the person on the right is wearing a white t-shirt and jeans with a brown apron\",\"source_id\":\"ad_78\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: Ad 76 with Studio Background\",\"Arm 2: Ad 76 with Urban Street Background\"],\"varied\":[\"image background\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if urban background lowers cost per qualifying outcome and dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_78\",\"detail\":\"Ford Pro UK ad_78 features two individuals standing near the rear of a white electric cargo van in an urban street at twilight.\"},{\"source_id\":\"ad_76\",\"detail\":\"Renault ad_76 in Greater London achieved 19 qualifying outcomes at $6.32 per outcome with a 13.64% secondary rate.\"}],\"rationale\":\"Run ad_76 in Greater London with $130.0, generating 19 qualifying outcomes via outcome-report_1496 at $6.32 each and meeting the 18% dealer no-show limit at 13.64%. Ad_75 is blocked because its 33.33% secondary rate misses the client limit. For the current ads separately, spend $120.0 on ad_76 in Greater London and $120.0 on ad_75 in Greater London if unconstrained, though ad_75 fails the limit. There is $25.0 unallocated in the total budget of $155.0 because scope_257 is capped at $130.0. To attract small-fleet owners, the new still-image ad should feature two individuals standing near the rear of the van in an urban street setting, borrowing from Ford Pro UK's ad_78 while using the copy 'Book a Kangoo E-Tech electric test drive'.\"}"
+  },
+  {
+   "t": 1797155222.079,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: To attract small-fleet owners, the new still-image ad should feature two individ",
+    "revised after self-review (4 gaps)"
+   ]
   }
  ]
 }

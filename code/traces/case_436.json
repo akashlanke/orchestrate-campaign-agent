@@ -2,7 +2,7 @@
  "case_id": "case_436",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-17",
- "elapsed_s": 0.05,
+ "elapsed_s": 98.39,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -51,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.401,
+   "t": 1797155474.451,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +62,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.401,
+   "t": 1797155474.451,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.403,
+   "t": 1797155474.451,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.422,
+   "t": 1797155474.452,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.428,
+   "t": 1797155474.453,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.428,
+   "t": 1797155474.453,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +110,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.428,
+   "t": 1797155474.453,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +119,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.428,
+   "t": 1797155474.453,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.428,
+   "t": 1797155474.453,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +138,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124730.428,
+   "t": 1797155474.453,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +147,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.448,
+   "t": 1797155474.454,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.448,
+   "t": 1797155474.454,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.449,
+   "t": 1797155474.454,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.449,
+   "t": 1797155474.454,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +183,7 @@
    "unallocated": 73.0
   },
   {
-   "t": 1797124730.449,
+   "t": 1797155474.454,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.449,
+   "t": 1797155474.454,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.452,
+   "t": 1797155474.454,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_341\",\"detail\":\"Ad ad_67 has a max spend limit of $0.0 due to updated operations approval for local fulfillment.\"},{\"source_id\":\"ad-limit_343\",\"detail\":\"Ad ad_68 has an approved local backup capacity max spend of $72.0.\"}],\"rationale\":\"We can allocate $72.0 in additional spend to ad_68 in the West Midlands before the next operating cutoff. Ad_67 in Greater London is blocked because its cap was reduced to $0.0 due to updated local fulfillment availability. Ad_68 delivered qualifying outcomes at a cost of $8.62 each while meeting the secondary cancellation rate limit of 6.35%. There remains $73.0 in unallocated money that cannot be used due to local scope limits. This $72.0 spend maximizes our fulfilled featured multipack orders under current operational constraints.\"}"
   },
   {
-   "t": 1797124730.454,
+   "t": 1797155477.008,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of fulfilled featured multipack orders that can be supported by the $72.0 allocation as requested in the prompt.\",\"The draft does not explicitly state the calculation used to arrive at the $72.0 figure based on the cost per outcome.\"]}"
+  },
+  {
+   "t": 1797155572.837,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_341\",\"detail\":\"Ad ad_67 has a max spend limit of $0.0 due to updated operations approval for local fulfillment.\"},{\"source_id\":\"ad-limit_343\",\"detail\":\"Ad ad_68 has an approved local backup capacity max spend of $72.0.\"}],\"rationale\":\"We can allocate $72.0 in additional spend to ad_68 in the West Midlands before the next operating cutoff, which supports approximately 8 qualifying outcomes based on its cost of $8.62 per outcome from outcome-report_3617. Ad_67 in Greater London is blocked because its cap was reduced to $0.0 due to updated local fulfillment availability under ad-limit_341. Ad_68 met the secondary cancellation rate limit with 6.35% against the 8% maximum. There remains $73.0 in unallocated money that cannot be used due to local scope limits. This $72.0 spend maximizes our fulfilled featured multipack orders under current operational constraints.\"}"
+  },
+  {
+   "t": 1797155572.84,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

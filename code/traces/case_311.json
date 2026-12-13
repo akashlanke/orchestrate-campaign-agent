@@ -2,7 +2,7 @@
  "case_id": "case_311",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-25",
- "elapsed_s": 0.03,
+ "elapsed_s": 38.9,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 8,
@@ -41,7 +41,9 @@
   "dropped solver-known exclusion ad_131@scope_486",
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -60,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.913,
+   "t": 1797155195.674,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +71,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155195.674,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +83,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124729.913,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.917,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +119,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +128,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +138,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +147,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124729.922,
+   "t": 1797155195.675,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +156,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.936,
+   "t": 1797155195.676,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +165,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_131\",\"scope_id\":\"scope_486\",\"reason\":\"Qualifying outcome is pending at cutoff, preventing verification of success criteria.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"ad_132_option\",\"lines\":[{\"ad_id\":\"ad_132\",\"scope_id\":\"scope_486\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_102\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 132 is limited to $60.00 by ad-limit_102.\",\"Ad 131 is excluded due to pending qualifying outcomes.\",\"Minimum of 8 confirmed outcomes required before funding unproven options.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.936,
+   "t": 1797155195.676,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +174,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.936,
+   "t": 1797155195.676,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -183,7 +185,7 @@
    ]
   },
   {
-   "t": 1797124729.936,
+   "t": 1797155195.676,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -193,7 +195,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797124729.937,
+   "t": 1797155195.676,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -203,7 +205,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.937,
+   "t": 1797155195.676,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -212,7 +214,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.941,
+   "t": 1797155195.677,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -221,12 +223,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_102\",\"detail\":\"Ad ad_132 is capped at $60.00 by its current approved ceiling.\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad ad_131 has a pending outcome report and is blocked from funding.\"}],\"rationale\":\"No, we cannot commit the full $120 today because ad ad_132 is blocked by a $60 ad limit and ad ad_131 has pending outcomes at the cutoff. We can commit $60.00 to ad_132, which achieved 10 confirmed outcomes at $10.47 per outcome with an 8.14% failure rate meeting the 10% limit. The main alternative ad_131 is blocked because its qualifying outcome is pending at cutoff. There is $60.00 in unallocated money remaining in the scope that cannot be spent due to the ad limit. Removing the ad limit would allow us to fund the remaining budget on ad_132.\"}"
   },
   {
-   "t": 1797124729.943,
+   "t": 1797155201.358,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's explicit request to count each eligible organization once when its first campaign is verified as published in the sandbox.\",\"The draft contradicts the budget status by stating the remaining $60.00 cannot be spent due to an ad limit, while the provided budget data shows $60.00 is unallocated and the prompt explicitly instructs not to ask to change amounts or fund blocked options.\"]}"
+  },
+  {
+   "t": 1797155234.575,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_102\",\"detail\":\"Ad ad_132 is capped at $60.00 by its current approved ceiling.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad ad_132 generated 10 confirmed qualifying outcomes via outcome-report_2182.\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad ad_131 has a pending outcome report and is blocked from funding.\"}],\"rationale\":\"No, we cannot commit the full $120 today because ad_132 is capped at $60.00 by ad-limit_102 and ad_131 has a pending outcome report at the cutoff. We can commit $60.00 to ad_132, which achieved 10 confirmed outcomes from outcome-report_2182 at $10.47 per outcome with an 8.14% failure rate meeting the 10% limit, counting each eligible organization once when its first campaign is verified as published in the sandbox. The main alternative ad_131 is blocked because its qualifying outcome is pending at cutoff. There is $60.00 in unallocated money remaining in the scope that cannot be spent today due to the active ad limit.\"}"
+  },
+  {
+   "t": 1797155234.578,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

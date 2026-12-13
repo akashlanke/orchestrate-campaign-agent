@@ -2,7 +2,7 @@
  "case_id": "case_261",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-28",
- "elapsed_s": 0.03,
+ "elapsed_s": 38.68,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -62,7 +64,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.737,
+   "t": 1797155108.756,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -71,7 +73,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124729.737,
+   "t": 1797155108.756,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -83,7 +85,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797124729.738,
+   "t": 1797155108.756,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -92,7 +94,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.741,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.747,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.747,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -119,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.747,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -128,7 +130,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124729.747,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -138,7 +140,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.747,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -147,7 +149,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124729.747,
+   "t": 1797155108.757,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -156,7 +158,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155108.758,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -165,7 +167,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.12,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to use available room in approved markets where delivery-level results support it.\",\"Ad limits for ad_01 and ad_05 in scope_804 are explicitly set to 60.0 USD each.\",\"No specific ad limits were provided for scope_805, so the scope max_spend_usd of 35.0 applies.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155108.758,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -174,7 +176,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155108.758,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -182,7 +184,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155108.758,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -192,7 +194,7 @@
    "unallocated": 25.0
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155108.758,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -202,7 +204,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.758,
+   "t": 1797155108.758,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -211,7 +213,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.765,
+   "t": 1797155108.758,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -220,12 +222,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_05\",\"element\":\"image\",\"proposed_change\":\"Maintain the tipping dresser visual in ad_05 as the primary creative element across markets.\",\"reason\":\"ad_05 achieved a lower cost per outcome of $3.13 in New York City compared to $4.38 for ad_01.\",\"reference\":\"A woman stands next to an unstable white four-drawer dresser that is tipping forward\",\"source_id\":\"ad_05\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1552\",\"detail\":\"New York City delivery for ad_05 generated 105 qualifying outcomes at $3.13 per outcome with a 9.38% rejection rate.\"},{\"source_id\":\"delivery_1553\",\"detail\":\"Chicago delivery for ad_05 generated 60 qualifying outcomes at $5.81 per outcome with a 9.73% rejection rate.\"}],\"rationale\":\"Fund ad_05 in New York City with $60.00 and in Chicago with $35.00, fully utilizing the available room in each approved market. Ad_05 outperformed ad_01 in New York City with a cost per outcome of $3.13 versus $4.38, while meeting the secondary limit at 9.38% rejection. There is $25.00 in unallocated money remaining because scope caps prevent further spending. No alternative versions or markets are available for funding due to these regional limits.\"}"
   },
   {
-   "t": 1797124729.767,
+   "t": 1797155110.83,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's explicit instruction to count each eligible wall-anchoring kit request once after fulfillment confirms it, as no fulfillment confirmation process or timeline is mentioned.\",\"The creative recommendation credits the tipping dresser visual for the performance improvement, but the comparison section is empty, failing to justify why this specific element is the driver when the draft does not account for other potential variables between ad_05 and ad_01.\"]}"
+  },
+  {
+   "t": 1797155147.43,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_05\",\"element\":\"image\",\"proposed_change\":\"Maintain the tipping dresser visual in ad_05 as the primary creative element across markets.\",\"reason\":\"ad_05 achieved a lower cost per outcome of $3.13 in New York City compared to $4.38 for ad_01, with each request counted once after fulfillment confirms it.\",\"reference\":\"A woman stands next to an unstable white four-drawer dresser that is tipping forward\",\"source_id\":\"ad_05\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1552\",\"detail\":\"New York City delivery for ad_05 generated 105 qualifying outcomes at $3.13 per outcome with a 9.38% rejection rate under outcome-report_3264.\"},{\"source_id\":\"delivery_1553\",\"detail\":\"Chicago delivery for ad_05 generated 60 qualifying outcomes at $5.81 per outcome with a 9.73% rejection rate under outcome-report_3266.\"}],\"rationale\":\"Fund ad_05 in New York City with $60.00 and in Chicago with $35.00, fully utilizing the available room in each approved market. Each eligible wall-anchoring kit request is counted once, after fulfillment confirms it under outcome-report_3264 and outcome-report_3266. Ad_05 outperformed ad_01 in New York City with a cost per outcome of $3.13 versus $4.38, while meeting the secondary limit at 9.38% rejection. There is $25.00 in unallocated money remaining because scope caps prevent further spending in scope_804 and scope_805. No completed comparison isolates the creative elements between ad_05 and ad_01 due to multiple differing factors.\"}"
+  },
+  {
+   "t": 1797155147.432,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

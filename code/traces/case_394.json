@@ -2,7 +2,7 @@
  "case_id": "case_394",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-05",
- "elapsed_s": 0.05,
+ "elapsed_s": 48.71,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -54,7 +54,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -77,7 +79,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.231,
+   "t": 1797155379.878,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -86,7 +88,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797124730.231,
+   "t": 1797155379.878,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -98,7 +100,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -107,7 +109,7 @@
    "result": "2 played windows"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -116,7 +118,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.243,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -125,7 +127,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.244,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -134,7 +136,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.254,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -143,7 +145,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.254,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -152,7 +154,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.254,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +163,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124730.254,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -171,7 +173,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.254,
+   "t": 1797155379.879,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -180,7 +182,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797124730.254,
+   "t": 1797155379.88,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -189,7 +191,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124730.259,
+   "t": 1797155379.88,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -198,7 +200,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_12\",\"scope_id\":null,\"reason\":\"ad_12 has media_path set to null, lacking the required video asset with the visible working pickup-time selector.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_192\",\"scope_id\":null,\"reason\":\"ad_192 played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff and publisher clearance requiring the full-length presentation and visible working pickup-time selector (which appears between 00:04 and 00:06).\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_896\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?\"},\"reference_delivery_ids\":[\"delivery_1689\",\"delivery_1690\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Seattle pickup placement is reopening.\",\"Budget cap for scope_896 is USD 130.0.\",\"ad_193 successfully delivered the full-length presentation showing the pickup-time selector.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.259,
+   "t": 1797155379.88,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -207,7 +209,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797124730.259,
+   "t": 1797155379.881,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -215,7 +217,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.259,
+   "t": 1797155379.881,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -225,7 +227,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.259,
+   "t": 1797155379.881,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -235,7 +237,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.259,
+   "t": 1797155379.881,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -244,7 +246,7 @@
    "result": "6 segments"
   },
   {
-   "t": 1797124730.262,
+   "t": 1797155379.881,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -253,7 +255,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.278,
+   "t": 1797155379.881,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -262,7 +264,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.278,
+   "t": 1797155379.881,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -271,7 +273,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.278,
+   "t": 1797155379.881,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -280,7 +282,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.28,
+   "t": 1797155379.882,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -289,12 +291,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_193\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro shot of coffee swirling with creamer and the app pickup time scheduling graphic overlay from 00:03.5 to 00:07.5.\",\"reason\":\"The strongest CTA segment generated 0.95 clicks per 100 starts compared to the opening's 0.44 clicks per 100 starts.\",\"reference\":\"00:03.5-00:07.5\",\"source_id\":\"video-segment_515\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_394\",\"decision_rule\":null,\"finding\":\"Arm 01 spent $593.44, achieved 38 qualifying outcomes at $15.62 per outcome, and a secondary rate of 6.54% passing the limit. Arm 02 spent $593.44, achieved 28 qualifying outcomes at $21.19 per outcome, and a secondary rate of 5.13% passing the limit. Nothing is pending, and this changes today's plan by selecting ad_193.\"},{\"status\":\"proposed\",\"arms\":[\"Install Now CTA\",\"Learn More CTA\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Destination\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Learn More lowers cost per first fulfilled app order and seven day uninstall rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_193\",\"detail\":\"Ad 193 used media path media/starbucks/scheduled-pickup-1094349916323568.mp4 and delivered 38 qualifying outcomes at $15.62 cost per outcome.\"},{\"source_id\":\"video-segment_513\",\"detail\":\"Video segment 513 showed 10505 playbacks at start and 0.44 CTA clicks per 100 starts for ad_193.\"},{\"source_id\":\"ab-test_394\",\"detail\":\"Comparison ab-test_394 evaluated ad_193 versus ad_192 on scope_896 in Seattle.\"},{\"source_id\":\"delivery_1690\",\"detail\":\"Reference delivery 1690 for ad_193 achieved 45672 impressions and 1561 clicks.\"}],\"rationale\":\"Run ad_193 in Seattle on Instagram feed today with a budget of $130.0, as solver_plan allocates $130.0 to ad_193 with a cost per outcome of $15.62 and a passing seven-day uninstall rate of 6.54%. Ad_192 is blocked because it played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff requiring the full-length presentation and visible working pickup-time selector. Completed comparison ab-test_394 established that ad_193 achieved 38 outcomes at $15.62 each while ad_192 achieved 28 outcomes at $21.19 each, with both passing the 10% uninstall limit. Reference delivery 1690 serves as a valid benchmark since it shares the same campaign goal, audience, and measurement window. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.283,
+   "t": 1797155388.104,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale credits the performance difference solely to the creative, but the comparison section admits the traffic handoff also reported a CTA difference, violating the requirement to not credit one element when multiple things changed.\",\"The draft fails to explicitly state what can go live today with the required timestamp, image detail, or line of copy; it only provides a recommendation for a video opening change rather than confirming the specific asset ready for immediate launch.\",\"The draft does not explicitly answer the question of what the comparison actually established regarding the specific creative elements, as it conflates the outcome of the test with the traffic handoff differences.\"]}"
+  },
+  {
+   "t": 1797155428.59,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_193\",\"element\":\"video opening\",\"proposed_change\":\"Move the macro shot of coffee swirling with creamer and the app pickup time scheduling graphic overlay to the front.\",\"reason\":\"The strongest CTA segment generated 0.95 clicks per 100 starts compared to the opening's 0.44 clicks per 100 starts.\",\"reference\":\"07:01-10:00\",\"source_id\":\"video-segment_515\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_394\",\"decision_rule\":null,\"finding\":\"Arm 01 spent $593.44, achieved 38 qualifying outcomes at $15.62 per outcome, and a secondary rate of 6.54% passing the limit. Arm 02 spent $593.44, achieved 28 qualifying outcomes at $21.19 per outcome, and a secondary rate of 5.13% passing the limit. Nothing is pending, and because multiple things changed between the presentation and CTA, the test cannot isolate the element. This changes today's plan by selecting ad_193.\"},{\"status\":\"proposed\",\"arms\":[\"Install Now CTA\",\"Learn More CTA\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Destination\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Learn More lowers cost per first fulfilled app order and seven day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_193\",\"detail\":\"Ad 193 used media path media/starbucks/scheduled-pickup-1094349916323568.mp4 and delivered 38 qualifying outcomes under report outcome-report_5221.\"},{\"source_id\":\"video-segment_513\",\"detail\":\"Video segment 513 showed 10505 playbacks at start and 0.44 CTA clicks per 100 starts for ad_193.\"},{\"source_id\":\"ab-test_394\",\"detail\":\"Comparison ab-test_394 evaluated ad_193 versus ad_192 on scope_896 in Seattle.\"},{\"source_id\":\"delivery_1690\",\"detail\":\"Reference delivery 1690 for ad_193 achieved 45672 impressions and 1561 clicks.\"}],\"rationale\":\"Run ad_193 in Seattle on Instagram feed today with a budget of $130.0. Solver_plan allocates $130.0 to ad_193, delivering 38 qualifying outcomes via outcome-report_5221 at $15.62 per outcome with a passing seven-day uninstall rate of 6.54%. Ad_192 is blocked because it played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff requiring the full-length presentation and visible working pickup-time selector. Completed comparison ab-test_394 established that ad_193 achieved 38 outcomes at $15.62 each while ad_192 achieved 28 outcomes at $21.19 each with both passing the 10% limit, but because both the presentation and CTA changed, the test cannot isolate a single element. Ad_193 can go live today featuring the copy 'Order in the Starbucks app and choose a pickup time at a participating store.' with the 'Install Now' CTA an"
+  },
+  {
+   "t": 1797155428.593,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

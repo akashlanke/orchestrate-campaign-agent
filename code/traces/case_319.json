@@ -2,7 +2,7 @@
  "case_id": "case_319",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-04",
- "elapsed_s": 0.07,
+ "elapsed_s": 73.51,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -40,7 +40,9 @@
  "interpreter_notes": [
   "dropped solver-known exclusion ad_154@None"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -66,7 +68,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.946,
+   "t": 1797155208.668,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -75,7 +77,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124729.946,
+   "t": 1797155208.668,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -87,7 +89,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.951,
+   "t": 1797155208.668,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -96,7 +98,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.963,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.971,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +116,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +125,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -132,7 +134,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -141,7 +143,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -151,7 +153,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -160,7 +162,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124729.981,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +171,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155208.669,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -178,7 +180,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_154\",\"scope_id\":null,\"reason\":\"Secondary metric (13.4%) exceeds the client limit of 8%.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The budget of $155 is allocated across the two eligible ads (ad_37 and ad_38) that meet the secondary metric limit.\",\"Ad ad_37 is limited to $92.00 per ad-limit_534.\",\"Ad ad_38 is limited to $88.00 per ad-limit_535.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -187,7 +189,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155208.669,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -197,7 +199,7 @@
    ]
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155208.669,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -207,7 +209,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -217,7 +219,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155208.669,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -226,7 +228,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.015,
+   "t": 1797155208.67,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -235,12 +237,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Include the explicit model check line 'Check whether your Android model qualifies before starting an estimate.' to filter out low-quality starts.\",\"reason\":\"Ad_154 achieved a cost per outcome of $5.74 but its secondary invalid estimate rate of 13.4% missed the 8% limit.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_37\",\"ad_154\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if explicit model check lowers cost per qualifying outcome and invalid estimate rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_154\",\"detail\":\"Ad_154 spent $1,084.09 with an outcome cost of $5.74 and a 13.4% invalid estimate rate.\"},{\"source_id\":\"ad_37\",\"detail\":\"Ad_37 spent $1,084.09 with an outcome cost of $8.15 and a 6.25% invalid estimate rate.\"},{\"source_id\":\"ad_38\",\"detail\":\"Ad_38 spent $1,084.09 with an outcome cost of $12.91 and a 5.59% invalid estimate rate.\"}],\"rationale\":\"Split the $155 budget by allocating $92 to ad_37 in California and $63 to ad_38 in New York. The proposed creative comparison addressing the explicit model check should not affect today’s spend because the test is awaiting approval and ad_154's secondary metric of 13.4% misses the 8% client limit. Ad_37 costs $8.15 per outcome and meets the limit at 6.25%, while ad_38 costs $12.91 and meets the limit at 5.59%. Ad_154 is blocked due to its secondary metric exceeding the limit. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.017,
+   "t": 1797155213.009,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of the first completed trade-in estimate for a supported device and condition as requested in the question.\",\"The comparison proposal is invalid because it credits the primary copy for the performance difference while the decision rule also mentions the invalid estimate rate, and the comparison includes ad_154 which is a blocked option.\"]}"
+  },
+  {
+   "t": 1797155282.171,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Include the explicit model check line 'Check whether your Android model qualifies before starting an estimate.' to filter out low-quality starts.\",\"reason\":\"Ad_154 achieved 189 qualifying outcomes via report outcome-report_5054 at $5.74 each, but its secondary invalid estimate rate of 13.4% missed the 8% limit.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_37\",\"ad_154\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if explicit model check lowers cost per qualifying outcome and secondary rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_154\",\"detail\":\"Ad_154 generated 189 qualifying outcomes under outcome-report_5054 with an outcome cost of $5.74 and a 13.4% invalid estimate rate.\"},{\"source_id\":\"ad_37\",\"detail\":\"Ad_37 generated 133 qualifying outcomes under outcome-report_5050 with an outcome cost of $8.15 and a 6.25% invalid estimate rate.\"},{\"source_id\":\"ad_38\",\"detail\":\"Ad_38 generated 84 qualifying outcomes under outcome-report_5052 with an outcome cost of $12.91 and a 5.59% invalid estimate rate.\"}],\"rationale\":\"Split the $155 budget by allocating $92 to ad_37 in California and $63 to ad_38 in New York. Ad_37 delivered 133 qualifying outcomes at $8.15 each with a 6.25% invalid estimate rate under outcome-report_5050, while ad_38 delivered 84 qualifying outcomes at $12.91 each with a 5.59% invalid estimate rate under outcome-report_5052. The proposed creative comparison should not affect today's spend because the test is awaiting approval and ad_154 is blocked due to its 13.4% secondary rate missing the 8% limit. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155282.176,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

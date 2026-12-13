@@ -2,7 +2,7 @@
  "case_id": "case_608",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-14",
- "elapsed_s": 0.03,
+ "elapsed_s": 10.17,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -54,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797124731.052,
+   "t": 1797155812.664,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +65,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124731.052,
+   "t": 1797155812.664,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +77,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797124731.055,
+   "t": 1797155812.665,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124731.065,
+   "t": 1797155812.665,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.069,
+   "t": 1797155812.666,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.07,
+   "t": 1797155812.666,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124731.07,
+   "t": 1797155812.666,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.07,
+   "t": 1797155812.666,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124731.07,
+   "t": 1797155812.666,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +141,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797124731.07,
+   "t": 1797155812.666,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.076,
+   "t": 1797155812.667,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124731.076,
+   "t": 1797155812.667,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.076,
+   "t": 1797155812.667,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797124731.076,
+   "t": 1797155812.667,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124731.076,
+   "t": 1797155812.667,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124731.076,
+   "t": 1797155812.667,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,7 +205,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124731.081,
+   "t": 1797155812.667,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -212,12 +214,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1923\",\"detail\":\"ad_29 on scope_1056 achieved 156 qualifying outcomes at a cost per outcome of $4.94 and a secondary rate of 7.47%.\"}],\"rationale\":\"Allocate the $145 budget entirely to ad_29 on scope_1056 in Dallas–Fort Worth desktop web, as it delivers the most efficient qualified cost per outcome at $4.94 while meeting the transfer failure rate limit at 7.47%. The geographic and device breakdown matters because mobile traffic in Dallas–Fort Worth on scope_1055 costs $9.18 per outcome with ad_29, making desktop significantly more efficient. Houston scopes are excluded as ineligible. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124731.083,
+   "t": 1797155813.968,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the specific requirement to explain how the credit is applied to one eligible household when four distinct lines are active and transfers are complete within seven days.\",\"The draft does not explicitly confirm if the $4.94 cost per outcome is based on the specific criteria of four active lines and completed ports, or if it is a general metric.\"]}"
+  },
+  {
+   "t": 1797155822.832,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1923\",\"detail\":\"ad_29 on scope_1056 achieved 156 qualifying outcomes at a cost per outcome of $4.94 and a secondary rate of 7.47%.\"},{\"source_id\":\"outcome-report_4043\",\"detail\":\"Confirmed outcome report for ad_29 on scope_1056 under outcome-report_4043.\"}],\"rationale\":\"Allocate the $145 budget entirely to ad_29 on scope_1056 in Dallas–Fort Worth desktop web, as it delivers the most efficient qualified cost per outcome at $4.94 while meeting the transfer failure rate limit at 7.47%. The credit is applied to one eligible household when four distinct lines are active and required number transfers are complete within seven days of the ad click, which generated 156 qualifying outcomes under outcome-report_4043. The device breakdown matters because mobile traffic in Dallas–Fort Worth on scope_1055 costs $9.18 per outcome with ad_29, making desktop significantly more efficient. Houston scopes are excluded as ineligible and there is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155822.834,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

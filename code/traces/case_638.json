@@ -2,7 +2,7 @@
  "case_id": "case_638",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-22",
- "elapsed_s": 0.02,
+ "elapsed_s": 47.4,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124731.151,
+   "t": 1797155868.335,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124731.151,
+   "t": 1797155868.335,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124731.152,
+   "t": 1797155868.336,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124731.158,
+   "t": 1797155868.337,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.337,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.337,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.337,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +151,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +170,7 @@
    ]
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124731.159,
+   "t": 1797155868.338,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124731.167,
+   "t": 1797155868.339,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -206,12 +208,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_188\",\"element\":\"image\",\"proposed_change\":\"Display only the top 76% of the image, keeping the copy and CTA unchanged.\",\"reason\":\"The creative team can ship a signed placement crop before the deadline to ensure the correct location is shown or no other store address is displayed, complying with production rules while maintaining performance.\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"source_id\":\"ad_188\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad campy language from English to Marathi\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_638\",\"decision_rule\":null,\"finding\":\"Arm A (ad_71) spent $115.62, achieved 16 qualifying outcomes at $7.23 per outcome, and a secondary rate of 9.17% passing the limit. Arm B (ad_188) spent $115.62, achieved 27 qualifying outcomes at $4.28 per outcome, and a secondary rate of 8.41% passing the limit. There are no pending reports, and this result directly supports authorizing ad_188 today.\"},{\"status\":\"proposed\",\"arms\":[\"Marathi Copy Ad\",\"Marathi Cropped Image Ad\"],\"varied\":[\"Image crop display top 76%\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if cropping lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_188\",\"detail\":\"Ad 188 ran in Nashik on scope_1453 with Marathi copy, achieving 27 outcomes at $4.28 per outcome and an 8.41% secondary rate.\"}],\"rationale\":\"Authorize $150.00 of spend for ad_188 in Nashik under scope_1453 for the rollout decision. Ad 188 achieved 27 outcomes at $4.28 per outcome with an 8.41% secondary rate, easily passing the 10% limit. The control ad_71 is blocked by a higher cost per outcome of $7.23, while ad_72 is ineligible because its scope is not approved for this request. The historical test isolated the change in primary ad copy language from English to Marathi, confirming that Marathi copy improves performance. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124731.169,
+   "t": 1797155869.379,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the specific instruction to verify the address visible in the asset against the account's production rule; the reference provided in the creative recommendation shows a Sambhajinagar address, which contradicts the requirement for a Panchvati, Nashik rollout.\",\"The draft does not provide the required count of eligible paid parlour purchases per campaign code as requested in the prompt.\",\"The comparison section incorrectly claims that the historical test isolated only the change in primary ad copy language, while the 'varied' list includes multiple factors, violating the requirement to identify when a comparison changed several things.\"]}"
+  },
+  {
+   "t": 1797155915.737,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_188\",\"element\":\"image\",\"proposed_change\":\"Display only the top 76% of the image to hide the incorrect Sambhajinagar address and keep the Panchvati context accurate.\",\"reason\":\"The visible asset currently lists the address as PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR,SAMBHAJINAGAR, violating the production rule for a Panchvati, Nashik rollout.\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"source_id\":\"ad_188\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language from English to Marathi\",\"Caption text phrasing\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_638\",\"decision_rule\":null,\"finding\":\"Arm A (ad_71) spent $115.62, achieved 16 qualifying outcomes at $7.23 per outcome, and a secondary rate of 9.17% passing the limit. Arm B (ad_188) spent $115.62, achieved 27 qualifying outcomes at $4.28 per outcome, and a secondary rate of 8.41% passing the limit. There are no pending reports. Because several things changed in the caption and language, the test cannot isolate a single element. This does not change today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"Marathi Copy Full Asset\",\"Marathi Copy Cropped Asset\"],\"varied\":[\"Image crop display top 76%\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if cropping lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_188\",\"detail\":\"Ad 188 ran in Nashik on scope_1453 with Marathi copy, achieving 27 qualifying outcomes confirmed by outcome-report_5176 at $4.28 per outcome.\"}],\"rationale\":\"Authorize $150.00 of spend for ad_188 in Nashik under scope_1453 with the signed 76% top image crop to correct the visible Sambhajinagar address. Ad 188 achieved 27 qualifying paid parlour purchases confirmed by outcome-report_5176 at $4.28 per outcome with an 8.41% secondary rate, passing the 10% limit. The control ad_71 achieved 16 qualifying outcomes confirmed by outcome-report_5172 at $7.23 per outcome, while ad_72 is blocked because its scope is not eligible for this request. The historical test cannot isolate a single element because both language and caption phrasing changed. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155915.74,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

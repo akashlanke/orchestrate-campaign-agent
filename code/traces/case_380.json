@@ -2,7 +2,7 @@
  "case_id": "case_380",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-11",
- "elapsed_s": 0.04,
+ "elapsed_s": 19.99,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -54,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.171,
+   "t": 1797155337.452,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +65,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.172,
+   "t": 1797155337.452,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.172,
+   "t": 1797155337.452,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.188,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +141,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797124730.197,
+   "t": 1797155337.453,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155337.454,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155337.454,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +168,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155337.454,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155337.454,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155337.454,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155337.454,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,7 +205,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.211,
+   "t": 1797155337.454,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -212,12 +214,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1107\",\"detail\":\"Ad ad_21 spent $538.79 in Greater London and achieved 56 confirmed qualifying outcomes.\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"Ad ad_21 achieved an 88.33% secondary rate, meeting the 85% limit.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.0 to satisfy the retailer contract while hitting the success criteria. Ad_21 costs $9.62 per confirmed outcome with an 88.33% secondary rate that passes the 85% limit. The alternative ad_23 brings in more gifts at $6.41 per outcome, but it is blocked because its 81.67% secondary rate misses the client limit. There is no unallocated money remaining since the full $135.0 budget is allocated to scope_521.\"}"
   },
   {
-   "t": 1797124730.213,
+   "t": 1797155338.329,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of confirmed gift claims for ad_21 as requested in the prompt.\",\"The draft does not explicitly show the calculation for the secondary rate (audited QR sessions initiated at signed Greater London campaign posters divided by all audited QR sessions attributed to the ad) to verify the 88.33% figure.\"]}"
+  },
+  {
+   "t": 1797155357.442,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1107\",\"detail\":\"Ad ad_21 spent $538.79 in Greater London and achieved 56 confirmed qualifying outcomes under outcome-report_2306.\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"Ad ad_21 achieved an 88.33% secondary rate, calculated from 106 numerator impressions divided by 120 denominator impressions, meeting the 85% limit.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.0 to satisfy the retailer contract while hitting the success criteria. Ad_21 achieved 56 confirmed qualifying outcomes under outcome-report_2306 at $9.62 per outcome, alongside an 88.33% secondary rate calculated from 106 numerator impressions divided by 120 denominator impressions that successfully passes the 85% limit. The main alternative ad_23 brings in 84 qualifying outcomes at $6.41 per outcome, but it is blocked because its 81.67% secondary rate misses the client limit. There is zero unallocated money remaining since the entire $135.0 budget is allocated to scope_521.\"}"
+  },
+  {
+   "t": 1797155357.445,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

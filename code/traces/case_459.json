@@ -2,7 +2,7 @@
  "case_id": "case_459",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-22",
- "elapsed_s": 0.02,
+ "elapsed_s": 116.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -56,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.493,
+   "t": 1797155521.868,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +67,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124730.493,
+   "t": 1797155521.868,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.497,
+   "t": 1797155521.868,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.498,
+   "t": 1797155521.868,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.868,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.868,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +124,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +143,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +152,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +162,7 @@
    ]
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +172,7 @@
    "unallocated": 30.0
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.501,
+   "t": 1797155521.869,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.508,
+   "t": 1797155521.87,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -198,12 +200,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard Slot\",\"Accelerated Slot\"],\"varied\":[\"delivery speed\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Standard lowers cost per unique_confirmed_intended_guide_download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_701\",\"detail\":\"Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day, while Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot.\"}],\"rationale\":\"The team cannot run a meaningful opening-copy test by the February 25 readout because the accelerated slot has only 13 approved unique users per arm in total, which falls short of the 16 needed, and the standard slot needs 24 assigned users per arm with 30 available but results on February 26, missing the February 25 deadline. The solver plan allocates $110.00 to ad_24 on scope_1306, leaving $30.00 unallocated. Ad_24 achieved a cost per outcome of $5.29 and a secondary failed guide delivery rate of 4.65%, meeting the 8.00% limit. The alternative test is blocked because neither slot can fit the timeline and user minimums simultaneously by February 25.\"}"
   },
   {
-   "t": 1797124730.51,
+   "t": 1797155522.648,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of successfully delivered intended guides per eligible downloader as requested in the prompt.\",\"The draft does not explicitly state whether the proposed test design fits the $140.00 budget constraint.\",\"The draft does not confirm what can go live today with the required timestamp, image detail, and copy line.\"]}"
+  },
+  {
+   "t": 1797155637.895,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"primary copy\",\"proposed_change\":\"Highlight platform engineering leads for API ownership and governance.\",\"reason\":\"Ad_24 achieved 14 qualifying outcomes at a cost per outcome of $5.29 and a secondary failure rate of 4.65% under outcome-report_4771.\",\"reference\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\"source_id\":\"ad_24\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard Slot\",\"Accelerated Slot\"],\"varied\":[\"delivery speed\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Standard lowers cost per unique_confirmed_intended_guide_download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_701\",\"detail\":\"Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day, while Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot.\"},{\"source_id\":\"outcome-report_4771\",\"detail\":\"Ad_24 on scope_1306 recorded 14 qualifying outcomes with a cost per outcome of $5.29.\"}],\"rationale\":\"The Postman team cannot run a meaningful opening-copy test by the February 25 readout because the accelerated slot has only 13 approved unique users per arm in total, falling short of the 16 needed, while the standard slot needs 24 assigned users per arm and results on February 26, missing the deadline. The test design does not fit the $140.00 budget constraint reliably alongside the main allocation. Ad_24 can go live today on scope_1306 with spend up to $110.00 using image copy 'A faster way to tame API sprawl.' and the 'Download' CTA. Under outcome-report_4771, ad_24 delivered 14 qualifying outcomes. There remains $30.00 unallocated which cannot bridge the slot user deficits.\"}"
+  },
+  {
+   "t": 1797155637.898,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

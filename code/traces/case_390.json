@@ -2,7 +2,7 @@
  "case_id": "case_390",
  "campaign_id": "campaign_25",
  "as_of": "2026-07-14",
- "elapsed_s": 0.04,
+ "elapsed_s": 42.66,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 9,
@@ -36,7 +36,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.213,
+   "t": 1797155362.925,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797124730.213,
+   "t": 1797155362.925,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797124730.221,
+   "t": 1797155362.926,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.228,
+   "t": 1797155362.929,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155362.932,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155362.932,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155362.932,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155362.932,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155362.932,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797124730.238,
+   "t": 1797155362.932,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155362.933,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -158,7 +160,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 9 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155362.933,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +169,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155362.933,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -175,7 +177,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155362.933,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -185,7 +187,7 @@
    "unallocated": 75.0
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155362.933,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -195,7 +197,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.24,
+   "t": 1797155362.933,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -204,7 +206,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.248,
+   "t": 1797155362.933,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -213,12 +215,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_118\",\"detail\":\"ad_118 generated 11 confirmed qualifying outcomes at $7.46 per outcome with an 8.00% return rate.\"},{\"source_id\":\"ad_117\",\"detail\":\"ad_117 has a pending qualifying outcome status at the reporting cutoff.\"}],\"rationale\":\"Commit $75 to ad_118 on scope_529 today, as it is the only eligible option with confirmed outcomes and a cost of $7.46 per retained order while meeting the 8.00% return rate limit. We cannot fund ad_117 because its qualifying outcomes are pending at the cutoff. There is $75 in unallocated money remaining on scope_529 due to ad_118 hitting its $75 spend limit, which leaves unallocated budget unspent since no other ad qualifies.\"}"
   },
   {
-   "t": 1797124730.25,
+   "t": 1797155364.906,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's requirement of at least 9 confirmed outcomes before funding an unproven option, as it does not state how many retained orders ad_118 has generated to date.\",\"The draft does not explicitly confirm if the remaining $75 can be committed today as requested, or if it must remain unallocated due to the lack of qualifying options.\",\"The draft does not provide the specific count of paid, fulfilled Soundgear Clips orders that customers kept through the return window for ad_118.\"]}"
+  },
+  {
+   "t": 1797155405.584,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_118\",\"detail\":\"ad_118 generated 11 confirmed qualifying outcomes via outcome-report_2332 at $7.46 per outcome with an 8.00% return rate.\"},{\"source_id\":\"ad_117\",\"detail\":\"ad_117 has a pending qualifying outcome status at the reporting cutoff under outcome-report_2333.\"}],\"rationale\":\"Commit $75 to ad_118 on scope_529 today, achieving 11 confirmed qualifying outcomes under outcome-report_2332 at $7.46 per outcome while meeting the 8.00% return rate limit. We cannot commit the last $75 of the $150 budget today because ad_118 reached its $75 spend limit under ad-limit_107 and ad_117 is blocked by a pending qualifying outcome status at the cutoff. Therefore, the remaining $75 must stay unallocated since no other ad qualifies to satisfy the requirement of at least 9 confirmed outcomes.\"}"
+  },
+  {
+   "t": 1797155405.587,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

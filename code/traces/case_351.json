@@ -2,7 +2,7 @@
  "case_id": "case_351",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-07",
- "elapsed_s": 0.01,
+ "elapsed_s": 8.43,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.065,
+   "t": 1797155284.02,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124730.065,
+   "t": 1797155284.02,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.066,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.07,
+   "t": 1797155284.021,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.074,
+   "t": 1797155284.022,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1642\",\"detail\":\"Ad ad_38 delivered in scope_865 with a cost per qualifying outcome of $3.91 and a secondary invalid estimate rate of 6.06%.\"}],\"rationale\":\"Allocate the next spend to ad_38 in scope_865 for $155.00, yielding qualifying outcomes at $3.91 each with a secondary invalid estimate rate of 6.06% that meets the 8% limit. The device breakdown matters because performance varies by operating system and hardware context, making desktop users in California the only eligible target. Other scopes are blocked as not eligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.076,
+   "t": 1797155285.633,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of the first completed trade-in estimate for a supported device and condition as requested.\",\"The rationale mentions that desktop users in California are the only eligible target, but does not explain why this specific breakdown is the most efficient compared to other segments.\"]}"
+  },
+  {
+   "t": 1797155292.45,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1642\",\"detail\":\"Ad ad_38 delivered in scope_865 with 190 qualifying outcomes, confirming 190 first completed trade-in estimates under outcome-report_3454 at $3.91 per outcome and a 6.06% secondary rate.\"}],\"rationale\":\"Allocate the next spend of $155.0 to ad_38 in scope_865, which yields 190 qualifying outcomes confirmed in outcome-report_3454 at a cost of $3.91 per outcome and a secondary invalid estimate rate of 6.06%, meeting the 8% limit. The device breakdown matters because desktop web users in California on scope_865 are the only eligible scope for this request, whereas mobile iOS and Android scopes are blocked as ineligible. Other scopes are blocked as not eligible for this request. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155292.452,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

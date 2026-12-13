@@ -2,7 +2,7 @@
  "case_id": "case_59",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-24",
- "elapsed_s": 0.04,
+ "elapsed_s": 56.28,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -107,7 +109,7 @@
  },
  "steps": [
   {
-   "t": 1797124728.992,
+   "t": 1797154670.913,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +118,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124728.992,
+   "t": 1797154670.913,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +130,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124728.993,
+   "t": 1797154670.914,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +139,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124728.997,
+   "t": 1797154670.936,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +148,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +157,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +166,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +175,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +185,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +194,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +203,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.009,
+   "t": 1797154670.945,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +212,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.022,
+   "t": 1797154670.98,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +221,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_101\":9.2,\"ad_102\":6.3},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_101_full_budget\",\"lines\":[{\"ad_id\":\"ad_101\",\"scope_id\":\"scope_340\",\"amount_usd\":135.0,\"projected_outcomes\":21,\"projected_secondary_numerator\":60.000000000000014,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"fixed_options_request\"},{\"name\":\"ad_102_full_budget\",\"lines\":[{\"ad_id\":\"ad_102\",\"scope_id\":\"scope_340\",\"amount_usd\":135.0,\"projected_outcomes\":28,\"projected_secondary_numerator\":47.00000000000001,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"fixed_options_request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Using signed contribution terms for each ad inside the cancellation ceiling.\",\"Projections computed by multiplying reservation price by historical outcomes per historical ad dollar and rounding down.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.022,
+   "t": 1797154670.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +230,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.022,
+   "t": 1797154670.98,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -236,7 +238,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.022,
+   "t": 1797154670.98,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -246,7 +248,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.022,
+   "t": 1797154670.98,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -256,7 +258,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.022,
+   "t": 1797154670.98,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -265,7 +267,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.032,
+   "t": 1797154670.999,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -274,12 +276,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 generated 160 qualifying outcomes on $1,024.20 spend with a 6.19% secondary cancellation rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 generated 220 qualifying outcomes on $1,024.20 spend with a 5.88% secondary cancellation rate.\"}],\"rationale\":\"Book ad_101 for $135.00 in Los Angeles. Ad 101 projects 21 qualifying outcomes at a contribution of $9.20 per order minus the $0.55 incentive, yielding $46.65 in net value after subtracting the $135.00 reservation price. Ad 102 projects 28 qualifying outcomes at a lower contribution of $6.30 per order minus $0.55, resulting in $26.00 in net value. Both ads satisfy the cancellation ceiling limit of 8% with settled rates of 6.19% and 5.88% respectively. Ad 101 delivers the higher economic booking within the ceiling, leaving $0.00 unallocated.\"}"
   },
   {
-   "t": 1797124729.034,
+   "t": 1797154684.782,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale claims ad_101 yields $46.65 in net value, but 21 outcomes * ($9.20 - $0.55) - $135.00 equals $38.65, not $46.65.\",\"The rationale claims ad_102 yields $26.00 in net value, but 28 outcomes * ($6.30 - $0.55) - $135.00 equals $26.00, which is correct, but the calculation for ad_101 is inconsistent.\",\"The draft fails to explicitly state the historical outcomes per dollar used to calculate the projected outcomes for each ad.\"]}"
+  },
+  {
+   "t": 1797154727.179,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 generated 160 qualifying outcomes on $1,024.20 spend, achieving 0.1562 historical outcomes per dollar with a 6.19% secondary cancellation rate in outcome-report_1668.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 generated 220 qualifying outcomes on $1,024.20 spend, achieving 0.2148 historical outcomes per dollar with a 5.88% secondary cancellation rate in outcome-report_1666.\"}],\"rationale\":\"Book ad_101 for $135.00 in Los Angeles. Ad 101 uses 0.1562 historical outcomes per dollar to project 21 qualifying outcomes, yielding $38.65 in net value after a $9.20 contribution minus the $0.55 incentive and the $135.00 reservation price. Ad 102 uses 0.2148 historical outcomes per dollar to project 28 qualifying outcomes, yielding $26.00 in net value after a $6.30 contribution minus $0.55 and $135.00. Both ads satisfy the 8% cancellation ceiling with settled rates of 6.19% and 5.88% respectively. Ad 101 provides the superior economic booking within the ceiling, leaving $0.00 unallocated.\"}"
+  },
+  {
+   "t": 1797154727.182,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

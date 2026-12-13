@@ -2,7 +2,7 @@
  "case_id": "case_378",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-25",
- "elapsed_s": 0.05,
+ "elapsed_s": 20.58,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.161,
+   "t": 1797155332.93,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.161,
+   "t": 1797155332.93,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.161,
+   "t": 1797155332.93,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.164,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.178,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +151,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +170,7 @@
    ]
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797124730.196,
+   "t": 1797155332.931,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.202,
+   "t": 1797155332.932,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -206,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.206,
+   "t": 1797155332.932,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -215,7 +217,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.208,
+   "t": 1797155332.932,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -224,12 +226,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_175\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the opening question 'Picking up one tiramisu tea? Check which drinks your shop has available.'\",\"reason\":\"Adding this opening line successfully lowered the cost per outcome to $3.93 compared to $8.17 for ad_102, while keeping cancellations at 7.41% against the 8% limit.\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"source_id\":\"ad_175\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_378\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_102) spend was $637.14 with 78 outcomes, cost per outcome of $8.17, and secondary rate of 6.60% (pass). Arm 02 (ad_175) spend was $637.14 with 162 outcomes, cost per outcome of $3.93, and secondary rate of 7.41% (pass). Nothing is pending, and this result changes today's plan by validating ad_175 for deployment.\"}],\"extra_evidence\":[{\"source_id\":\"ad_175\",\"detail\":\"Ad 175 uses the updated primary copy opening and achieved 162 outcomes at $3.93 per outcome.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 uses the control copy and yielded 78 outcomes at $8.17 per outcome.\"}],\"rationale\":\"Deploy $135.00 to ad_175 in Los Angeles scope_215 based on the solver plan. We can claim that prepending the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' drove the improvement, dropping the cost per outcome from $8.17 to $3.93 while keeping the cancellation rate at 7.41%, which meets the 8% limit. We can repeat this copy edit across other eligible placements in Los Angeles. The alternative ad_102 is blocked by higher costs. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797124730.21,
+   "t": 1797155334.414,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of fulfilled paid featured-drink orders for ad_175.\",\"The draft fails to provide the requested count of fulfilled paid featured-drink orders for ad_102.\",\"The draft fails to provide the calculation or count of unique order IDs as requested.\"]}"
+  },
+  {
+   "t": 1797155353.51,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_175\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the opening question 'Picking up one tiramisu tea? Check which drinks your shop has available.'\",\"reason\":\"Adding this opening line successfully improved performance, generating 162 qualifying outcomes via outcome-report_1372 at $3.93 per outcome compared to 78 qualifying outcomes via outcome-report_1370 at $8.17 per outcome for ad_102, while keeping cancellations at 7.41% against the 8% limit.\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"source_id\":\"ad_175\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_378\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_102) spend was $637.14 with 78 qualifying outcomes via outcome-report_1370, cost per outcome of $8.17, and secondary rate of 6.60% passing the limit. Arm 02 (ad_175) spend was $637.14 with 162 qualifying outcomes via outcome-report_1372, cost per outcome of $3.93, and secondary rate of 7.41% passing the limit. Nothing is pending, and this result changes today's plan by validating ad_175 for deployment.\"}],\"extra_evidence\":[{\"source_id\":\"ad_175\",\"detail\":\"Ad 175 uses the updated primary copy opening and achieved 162 deduplicated fulfilled paid featured-drink orders via outcome-report_1372 at $3.93 per outcome.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 uses the control copy and yielded 78 deduplicated fulfilled paid featured-drink orders via outcome-report_1370 at $8.17 per outcome.\"}],\"rationale\":\"Deploy $135.00 to ad_175 in Los Angeles scope_215 based on the solver plan. We can claim that prepending the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' drove the improvement, yielding 162 deduplicated fulfilled paid featured-drink orders via outcome-report_1372 at $3.93 per outcome, compared to 78 deduplicated fulfilled paid featured-drink orders via outcome-report_1370 at $8.17 per outcome for ad_102. The secondary cancellation rate was 7.41% via secondary-report_753, meeting the 8% limit. We can repeat this copy edit across other eligible placements in Los Angeles. The alternative ad_102 is blocked by higher costs. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797155353.513,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

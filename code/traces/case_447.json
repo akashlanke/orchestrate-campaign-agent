@@ -2,7 +2,7 @@
  "case_id": "case_447",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-30",
- "elapsed_s": 0.03,
+ "elapsed_s": 3.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -58,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.438,
+   "t": 1797155498.103,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +69,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124730.438,
+   "t": 1797155498.103,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.448,
+   "t": 1797155498.103,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.103,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +145,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +164,7 @@
    ]
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.451,
+   "t": 1797155498.104,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.461,
+   "t": 1797155498.105,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,12 +202,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1736\",\"detail\":\"Ad ad_05 in scope_930 generated 84 qualifying outcomes at $3.09 per outcome with a secondary rate of 10.47%.\"}],\"rationale\":\"Allocate the next spend to ad_05 in New York City desktop scope_930, backed by the most efficient qualified delivery yielding 84 confirmed kit requests at $3.09 each and a secondary rejection rate of 10.47%, which meets the 12% limit. The breakdown that matters is by scope and ad variant, as only scope_930 is eligible for this request, with other scopes blocked. There is $0.0 unallocated money remaining from the $120.0 budget cap. Ad ad_01 in scope_930 is less efficient at $8.12 per outcome.\"}"
   },
   {
-   "t": 1797124730.463,
+   "t": 1797155499.893,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of eligible wall-anchoring kit requests as requested in the prompt.\",\"The draft mentions ad_01 in the rationale but does not include it in the provided allocations or comparisons, creating a discrepancy regarding the available options.\"]}"
+  },
+  {
+   "t": 1797155501.147,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1736\",\"detail\":\"Ad ad_05 in scope_930 generated 84 qualifying outcomes at $3.09 per outcome with a secondary rate of 10.47% reported in outcome-report_3650.\"}],\"rationale\":\"Allocate the next spend to ad_05 in New York City desktop scope_930, backed by the most efficient qualified delivery yielding 84 confirmed kit requests under outcome-report_3650 at $3.09 each and a secondary rejection rate of 10.47%, which meets the 12% limit. The breakdown that matters is by scope and ad variant, as only scope_930 is eligible for this request, with other scopes blocked. There is $0.0 unallocated money remaining from the $120.0 budget cap. Ad ad_01 in scope_930 is less efficient at $8.12 per outcome and produced 32 qualifying outcomes under outcome-report_3648.\"}"
+  },
+  {
+   "t": 1797155501.15,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

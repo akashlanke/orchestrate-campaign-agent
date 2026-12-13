@@ -2,7 +2,7 @@
  "case_id": "case_331",
  "campaign_id": "campaign_19",
  "as_of": "2026-11-21",
- "elapsed_s": 0.02,
+ "elapsed_s": 38.5,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -57,7 +59,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.998,
+   "t": 1797155234.578,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +68,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.998,
+   "t": 1797155234.578,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +80,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.006,
+   "t": 1797155234.578,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +89,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.013,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +98,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +116,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +125,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +135,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +144,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +153,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +163,7 @@
    ]
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +173,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +183,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +192,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +201,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.579,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +210,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.58,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -217,7 +219,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.58,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -226,7 +228,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.58,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -235,7 +237,7 @@
    "result": "found"
   },
   {
-   "t": 1797124730.019,
+   "t": 1797155234.58,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -244,12 +246,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate product ID codes directly into the primary copy similar to peer ads.\",\"reason\":\"Peer ad ad_91 successfully highlights specific items with product code text s-10022669 while driving 44 outcomes in delivery_2187.\",\"reference\":\"Product code text 's-10022669' is visible in the bottom left corner.\",\"source_id\":\"ad_91\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_85\",\"ad_85_with_product_code\"],\"varied\":[\"primary copy including item ID\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding product codes lowers cost per first paid delivered eligible app order and failure rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2187\",\"detail\":\"Meesho peer ad ad_91 generated 44 qualifying outcomes at a spend of $438.52.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad ad_85 achieved a cost per outcome of $5.30 with a 6.25% failure rate in scope_1243.\"}],\"rationale\":\"Use ad_85 in scope_1243 for $120.00 to drive first paid delivered eligible app orders. Ad_85 delivered a cost per outcome of $5.30 and a 6.25% failure rate, which meets the 10% limit. We cannot use Meesho (ad_91) to set an engagement target because delivery_2187 reflects a different brand scope and tracking setup. Ad_86 in scope_1244 is blocked as the scope is not eligible for this request. There is no unallocated money. A creative test incorporating peer product codes is proposed to refine future messaging.\"}"
   },
   {
-   "t": 1797124730.021,
+   "t": 1797155236.583,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer which client spend makes sense for first paid delivered eligible app orders, as it only states the cost per outcome of the existing ad rather than providing a target or threshold for future spend.\",\"The draft does not explicitly state how many first paid delivered eligible app orders are expected or targeted for the $120.00 budget.\"]}"
+  },
+  {
+   "t": 1797155273.072,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate product ID codes directly into the primary copy similar to peer ads.\",\"reason\":\"Peer ad ad_91 successfully highlights specific items with product code text s-10022669 while driving 44 outcomes in delivery_2187.\",\"reference\":\"Product code text 's-10022669' is visible in the bottom left corner.\",\"source_id\":\"ad_91\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_85\",\"ad_85_with_product_code\"],\"varied\":[\"primary copy including item ID\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding product codes lowers cost per first paid delivered eligible app order and failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2187\",\"detail\":\"Meesho peer ad ad_91 generated 44 qualifying outcomes at a spend of $438.52.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad ad_85 achieved 147 qualifying outcomes at a cost of $5.30 per outcome with a 6.25% failure rate in scope_1243.\"}],\"rationale\":\"Use ad_85 in scope_1243 for the full $120.00 client spend to drive first paid delivered eligible app orders at a confirmed cost of $5.30 per outcome and a 6.25% secondary failure rate, meeting the 10% limit. Based on this historical efficiency, the $120.00 budget targets approximately 22 qualifying outcomes. We cannot use Meesho delivery_2187 to set an engagement target because it represents a different brand scope and tracking setup. Ad_86 in scope_1244 is blocked because the scope is not eligible for this request. There is no unallocated money. A creative test incorporating peer product codes is proposed.\"}"
+  },
+  {
+   "t": 1797155273.075,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

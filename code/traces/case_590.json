@@ -2,7 +2,7 @@
  "case_id": "case_590",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-29",
- "elapsed_s": 0.02,
+ "elapsed_s": 42.99,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.976,
+   "t": 1797155774.413,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124730.976,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.98,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.989,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.414,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.415,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.415,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.415,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.995,
+   "t": 1797155774.415,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.997,
+   "t": 1797155774.415,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -197,12 +199,28 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"image\",\"proposed_change\":\"Incorporate a clear product UI screenshot next to the lounge chair imagery to reinforce the sandbox exercise.\",\"reason\":\"ad_131 achieves the target cost per outcome at $4.96 while meeting the failure rate limit of 10.0%, and visual UI proof will further drive first sandbox publications.\",\"reference\":\"An image ad for LinkedIn showing a man reclining in an unconventional green lounge chair\",\"source_id\":\"ad_131\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Delivered in Texas under scope_640 with 80 qualifying outcomes at a $4.96 cost per outcome and a 10.0% failure rate.\"}],\"rationale\":\"Use ad_131 in Texas for the next $120 budget allocation. ad_131 achieved 80 qualifying outcomes at $4.96 per outcome with a 10.0% secondary failure rate, meeting the 10% limit. The alternative ad_132 is blocked from this budget because its cost per outcome is higher at $6.62. Furthermore, delivery of ad_131 in New York is excluded because scope_641 is not eligible for this request. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797124730.999,
+   "t": 1797155775.219,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of eligible organizations as requested in the prompt.\",\"The draft does not explicitly confirm if the 10% failure rate is calculated based on the specific count of organizations required by the prompt.\"]}"
+  },
+  {
+   "t": 1797155817.397,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"image\",\"proposed_change\":\"Incorporate a clear product UI screenshot next to the lounge chair imagery to reinforce the sandbox exercise.\",\"reason\":\"ad_131 achieves a $4.96 cost per outcome with 80 qualifying outcomes and meets the 10.0% failure rate limit based on 21 failures out of 210 in secondary-report_1359.\",\"reference\":\"An image ad for LinkedIn showing a man reclining in an unconventional green lounge chair\",\"source_id\":\"ad_131\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Delivered in Texas under scope_640 with 80 qualifying outcomes via outcome-report_2712 at a $4.96 cost per outcome and a 10.0% failure rate.\"}],\"rationale\":\"Use ad_131 in Texas for the next $120 budget allocation, counting each eligible organization once for 80 qualifying outcomes confirmed in outcome-report_2712. ad_131 achieved an efficient $4.96 cost per outcome and met the 10.0% failure rate limit, backed by 21 failures out of 210 in secondary-report_1359. The alternative ad_132 is blocked by a higher cost per outcome of $6.62. Delivery in New York is excluded because scope_641 is not eligible for this request. There is zero unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797155817.399,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

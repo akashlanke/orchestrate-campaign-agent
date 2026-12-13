@@ -2,7 +2,7 @@
  "case_id": "case_197",
  "campaign_id": "campaign_17",
  "as_of": "2026-04-24",
- "elapsed_s": 0.05,
+ "elapsed_s": 46.88,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,9 @@
  "interpreter_notes": [
   "dropped solver-known exclusion ad_75@scope_418"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -107,7 +109,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.487,
+   "t": 1797154954.979,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +118,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797124729.487,
+   "t": 1797154954.979,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +130,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.487,
+   "t": 1797154954.979,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +139,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.499,
+   "t": 1797154954.979,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +148,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.979,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +157,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.979,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +166,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +175,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.98,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +185,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.98,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +194,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +203,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.515,
+   "t": 1797154954.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +212,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.53,
+   "t": 1797154954.98,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +221,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_418\",\"reason\":\"scope_418 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[{\"name\":\"Option 1: ad_75\",\"lines\":[{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_417\",\"amount_usd\":69.0,\"projected_outcomes\":20,\"projected_secondary_numerator\":39,\"projected_secondary_denominator\":249}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_725\"},{\"name\":\"Option 2: ad_76\",\"lines\":[{\"ad_id\":\"ad_76\",\"scope_id\":\"scope_417\",\"amount_usd\":142.0,\"projected_outcomes\":32,\"projected_secondary_numerator\":30,\"projected_secondary_denominator\":196}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_727\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"Option 1: (69 / 432.6) * 130 = 20.73 -> 20.\",\"Option 2: (142 / 432.6) * 100 = 32.82 -> 32.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.53,
+   "t": 1797154954.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +230,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797124729.531,
+   "t": 1797154954.981,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -238,7 +240,7 @@
    ]
   },
   {
-   "t": 1797124729.531,
+   "t": 1797154954.981,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -248,7 +250,7 @@
    "unallocated": 13.0
   },
   {
-   "t": 1797124729.531,
+   "t": 1797154954.981,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -258,7 +260,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.531,
+   "t": 1797154954.981,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -267,7 +269,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.537,
+   "t": 1797154954.981,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -276,12 +278,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_950\",\"detail\":\"Ad ad_76 spent $432.60 and produced 100 qualifying outcomes with a secondary rate of 15.31%.\"},{\"source_id\":\"delivery_949\",\"detail\":\"Ad ad_75 spent $432.60 and produced 130 qualifying outcomes with a secondary rate of 15.66%.\"}],\"rationale\":\"Book ad_76 in Greater London using the signed $142 block. Ad_76 projects 32 outcomes based on historical delivery of $432.60 yielding 100 qualifying outcomes, meeting the secondary limit of 15.31% against the 18% threshold. Ad_75's block costs $69 and projects 20 outcomes, which is fewer than ad_76 despite a lower cost per outcome. There is $13 in unallocated money left over, which is insufficient to fund another full block. No other options are available for booking.\"}"
   },
   {
-   "t": 1797124729.539,
+   "t": 1797154957.428,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to perform the required calculation for ad_75 to verify the projected outcome count, as it only provides the final result without showing the division of the quoted budget by historical spend multiplied by qualifying outcomes.\",\"The draft does not explicitly state the calculation result for ad_76 (142 / 432.60 * 100 = 32.82, rounded down to 32) to confirm the math matches the provided projection.\",\"The draft fails to confirm if ad_75 meets the secondary limit of 18% eligibility, which is a required check for the comparison.\"]}"
+  },
+  {
+   "t": 1797155001.858,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_950\",\"detail\":\"Ad ad_76 spent $432.60 and produced 100 qualifying outcomes with a secondary rate of 15.31%.\"},{\"source_id\":\"delivery_949\",\"detail\":\"Ad ad_75 spent $432.60 and produced 130 qualifying outcomes with a secondary rate of 15.66%.\"}],\"rationale\":\"Book ad_76 in Greater London using the signed $142 block. Ad_76 projects 32 outcomes based on the calculation of 142 divided by 432.60 multiplied by 100, which equals 32.82 and rounds down to 32, meeting the secondary limit with a settled rate of 15.31% against the 18% maximum threshold from secondary-report_1019. Ad_75 is also eligible with a secondary rate of 15.66% from secondary-report_1018, projecting 20 outcomes using its $69 block calculated as 69 divided by 432.60 multiplied by 130, equaling 20.73 and rounding down to 20. Ad_76 brings more eligible businesses than ad_75. There is $13 in unallocated money left over, which is insufficient to fund another full block.\"}"
+  },
+  {
+   "t": 1797155001.861,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

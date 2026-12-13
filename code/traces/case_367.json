@@ -2,7 +2,7 @@
  "case_id": "case_367",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-03",
- "elapsed_s": 0.04,
+ "elapsed_s": 14.17,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (2 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -51,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797124730.123,
+   "t": 1797155317.096,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +62,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797124730.124,
+   "t": 1797155317.096,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124730.124,
+   "t": 1797155317.096,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124730.124,
+   "t": 1797155317.096,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +92,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797124730.133,
+   "t": 1797155317.097,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124730.133,
+   "t": 1797155317.097,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +110,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797124730.133,
+   "t": 1797155317.097,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +119,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.133,
+   "t": 1797155317.097,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.133,
+   "t": 1797155317.097,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +138,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797124730.133,
+   "t": 1797155317.097,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +147,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.152,
+   "t": 1797155317.098,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124730.152,
+   "t": 1797155317.098,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797124730.152,
+   "t": 1797155317.098,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797124730.152,
+   "t": 1797155317.098,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +183,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797124730.153,
+   "t": 1797155317.098,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124730.153,
+   "t": 1797155317.098,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124730.159,
+   "t": 1797155317.098,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -209,12 +211,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_301\",\"detail\":\"Ad ad_13 in Seattle has zero remaining capacity due to updated local operations approval for participating store pickup slots.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Ad ad_12 in Boston has an approved local backup capacity of $65.0.\"}],\"rationale\":\"Use Boston text ad ad_12 for $65.0 of additional spend because Seattle ad ad_13 has zero remaining capacity due to local operation restrictions. Ad ad_12 achieved 91 qualifying outcomes at a cost per outcome of $8.16 with a 6.45% secondary uninstall rate, which successfully meets the 10% limit. The Seattle ad ad_13 is blocked by a zero spend cap under ad-limit_301 due to updated operations approval for participating store pickup slots. There is $65.0 of unallocated money remaining in Boston that cannot be placed because of the $65.0 scope cap. Allocating this $65.0 in Boston maximizes the available budget before the next operating cutoff.\"}"
   },
   {
-   "t": 1797124730.161,
+   "t": 1797155318.771,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of additional first fulfilled orders that can be generated with the remaining $65.0 spend.\",\"The draft states there is $65.0 of unallocated money that cannot be placed due to a scope cap, yet the rationale simultaneously suggests allocating this same $65.0 to maximize budget, creating a contradiction regarding the feasibility of the spend.\"]}"
+  },
+  {
+   "t": 1797155331.265,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_301\",\"detail\":\"Ad ad_13 in Seattle has zero remaining capacity due to updated local operations approval for participating store pickup slots.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Ad ad_12 in Boston has an approved local backup capacity of $65.0 yielding 91 qualifying outcomes under outcome-report_3501.\"}],\"rationale\":\"Use Boston ad ad_12 for $65.0 of additional spend to generate approximately 7 additional first fulfilled orders based on its historical cost per outcome of $8.16. Ad ad_12 achieved 91 qualifying outcomes under outcome-report_3501 with a 6.45% secondary uninstall rate, meeting the 10% limit. Seattle ad ad_13 is blocked by ad-limit_301 with a zero spend cap due to updated local pickup slot approvals. There is $65.0 of unallocated money remaining in Boston that can be used up to its $65.0 scope cap, while Seattle has $130.0 of unallocated room that remains blocked by the zero cap. Deploying this $65.0 in Boston fully utilizes the available approved capacity before the next operating cutoff.\"}"
+  },
+  {
+   "t": 1797155331.267,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (2 gaps)"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_158",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-17",
- "elapsed_s": 0.05,
+ "elapsed_s": 10.71,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -75,7 +75,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "revised after self-review (3 gaps)"
+ ],
  "plan": {
   "allocations": [
    {
@@ -107,7 +109,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.346,
+   "t": 1797154874.579,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +118,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124729.346,
+   "t": 1797154874.579,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +130,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.346,
+   "t": 1797154874.579,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +139,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.359,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +148,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.371,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +157,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.371,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +166,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124729.371,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +175,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.371,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +185,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.371,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +194,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797124729.371,
+   "t": 1797154874.58,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +203,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.393,
+   "t": 1797154874.581,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -210,7 +212,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":22.0,\"ad_124\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Bose_Coastal_Option_123\",\"lines\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1387\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"},{\"name\":\"Bose_Coastal_Option_124\",\"lines\":[{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1387\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to maximize contribution from retained eligible units for a $155 block.\",\"Unit values provided are $22 for ad_123 and $25 for ad_124.\",\"Values already reflect returns and offer credits.\",\"Secondary limit of 8% return rate applies.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.393,
+   "t": 1797154874.581,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -219,7 +221,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797124729.393,
+   "t": 1797154874.581,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -227,7 +229,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.393,
+   "t": 1797154874.581,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -237,7 +239,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.393,
+   "t": 1797154874.581,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -247,7 +249,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.393,
+   "t": 1797154874.581,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -256,7 +258,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.397,
+   "t": 1797154874.582,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -265,12 +267,28 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad ad_123 achieved 220 qualifying outcomes at $4.53 cost per outcome with a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad ad_124 achieved 176 qualifying outcomes at $5.66 cost per outcome with a 4.17% return rate.\"}],\"rationale\":\"Use ad_123 for the $155 block to maximize net value. Ad ad_123 yields a signed contribution of $22 per qualifying unit with a cost of $4.53 per outcome, projecting $593 in net value. The alternative ad ad_124 offers $25 per unit but incurs a higher cost per outcome of $5.66, yielding $520 in net value. Both ads successfully meet the coastal collection return rate limit of 8% or less, with ad_123 at 5.13% and ad_124 at 4.17%. There is no unallocated money remaining in this plan.\"}"
   },
   {
-   "t": 1797124729.399,
+   "t": 1797154875.49,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale fails to calculate the number of qualifying units for each product as requested in the prompt.\",\"The rationale claims ad_123 maximizes net value but the calculation provided for ad_124 ($520) is lower than ad_123 ($593) without showing the math for the number of units supported by the $155 budget.\",\"The draft does not explicitly state which product should lead based on the calculated value per unit as requested.\"]}"
+  },
+  {
+   "t": 1797154885.284,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {},
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad ad_123 delivered 220 qualifying outcomes with a cost per outcome of $4.53 and a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad ad_124 delivered 176 qualifying outcomes with a cost per outcome of $5.66 and a 4.17% return rate.\"}],\"rationale\":\"Use ad_123 for the $155 block, as it should lead to maximize net contribution. Ad ad_123 projects 34 qualifying units at a cost of $4.53 per outcome, yielding a signed contribution of $22 per unit for a net value of $593. Ad_124 projects 27 qualifying units at a cost of $5.66 per outcome, yielding a signed contribution of $25 per unit for a net value of $520. Both options meet the coastal collection return rate limit of 8% or less, with ad_123 at 5.13% and ad_124 at 4.17%. There is zero unallocated money remaining in this plan.\"}"
+  },
+  {
+   "t": 1797154885.287,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "revised after self-review (3 gaps)"
+   ]
   }
  ]
 }

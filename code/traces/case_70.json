@@ -2,7 +2,7 @@
  "case_id": "case_70",
  "campaign_id": "campaign_20",
  "as_of": "2026-09-23",
- "elapsed_s": 0.02,
+ "elapsed_s": 28.99,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 8,
@@ -53,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797124729.034,
+   "t": 1797154679.854,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +62,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.034,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797124729.034,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797124729.035,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.039,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797124729.039,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +110,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797124729.039,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +119,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.039,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.039,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +138,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797124729.039,
+   "t": 1797154679.855,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +147,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154679.856,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 8 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154679.856,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154679.856,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154679.856,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +183,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154679.856,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797124729.047,
+   "t": 1797154679.856,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797124729.055,
+   "t": 1797154679.857,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,7 +211,14 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_92\",\"detail\":\"Ad ad_92 spent $79.45, achieved 19 qualifying outcomes at $4.18 each, and a 7.89% return rate.\"},{\"source_id\":\"ad_93\",\"detail\":\"Ad ad_93 spent $79.45, achieved 10 qualifying outcomes at $7.95 each, and a 7.69% return rate with a $62.00 spend cap.\"}],\"rationale\":\"Yes, we can commit the last $125 today by funding ad_92, which delivers the lowest cost per retained Air Monarch IV order at $4.18 with 19 confirmed outcomes, easily passing the 8-outcome minimum requirement and the 10% return limit at 7.89%. We cannot fund ad_93 because it is blocked by ad-limit_73 with a maximum spend of $62.00, and its cost per outcome is higher at $7.95. There is $0.00 unallocated money remaining. Both ads meet the return rate limit, but ad_92 is more efficient and lacks any spending cap restrictions.\"}"
   },
   {
-   "t": 1797124729.057,
+   "t": 1797154708.848,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {},
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797154708.848,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
