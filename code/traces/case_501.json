@@ -2,7 +2,7 @@
  "case_id": "case_501",
  "campaign_id": "campaign_14",
  "as_of": "2026-09-18",
- "elapsed_s": 25.89,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119371.714,
+   "t": 1797124730.658,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797119371.714,
+   "t": 1797124730.658,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119371.714,
+   "t": 1797124730.662,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.663,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.684,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119371.715,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119397.597,
+   "t": 1797124730.701,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_164\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line: 'Eligible adults can open the fantasy app to see the Battle Royale format.'\",\"reason\":\"This copy edit successfully lowered the cost per outcome to $3.19 compared to $6.63 for the control ad_63.\",\"reference\":\"Eligible adults can open the fantasy app to see the Battle Royale format.\",\"source_id\":\"ad_164\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_501\",\"finding\":\"Arm 02 (ad_164) achieved a cost per outcome of $3.19 with a 3.74% secondary rate, outperforming Arm 01 (ad_63) which cost $6.63 with a 3.66% secondary rate. Both arms met the 5% secondary limit. This result confirms the effectiveness of the copy change and supports the current allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_501\",\"detail\":\"The treatment ad_164 generated 162 outcomes compared to 78 for the control ad_63 under identical spend.\"}],\"rationale\":\"Use ad_164 for all remaining budget in scope_181. The copy edit in ad_164 reduced the cost per outcome by over 50% to $3.19 while maintaining a safe secondary rate of 3.74%. No further testing is required as the current allocation fully utilizes the available budget for this scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_164\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the standard ad copy.\",\"reason\":\"This single creative edit improved qualifying outcomes from 78 to 162 and lowered cost per eligible first app open from $6.63 to $3.19.\",\"reference\":\"Eligible adults can open the fantasy app to see the Battle Royale format.\",\"source_id\":\"ad_164\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_501\",\"decision_rule\":null,\"finding\":\"Arm A (ad_63) spent $516.84, achieved 78 qualifying outcomes at $6.63 per outcome, and recorded a secondary rate of 3.66% which passed the 5% limit. Arm B (ad_164) spent $516.84, achieved 162 qualifying outcomes at $3.19 per outcome, and recorded a secondary rate of 3.74% which passed the 5% limit. There are no pending reports, and this finding changes today's plan by validating ad_164 for deployment.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_501\",\"detail\":\"Comparison ab-test_501 isolated the added opening line in primary copy between ad_63 and ad_164.\"}],\"rationale\":\"We can claim that adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' successfully improved performance. Run ad_164 in designated area A with $140.00 as computed in the solver plan. Arm B achieved 162 qualifying outcomes at a cost of $3.19 per outcome, outperforming control ad_63 which cost $6.63 per outcome. Both ads met the secondary limit of 3.74% and 3.66% respectively against the 5% threshold. We can repeat this creative copy edit across eligible US fantasy football placements. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119397.6,
+   "t": 1797124730.703,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

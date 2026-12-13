@@ -399,7 +399,12 @@ def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) 
                   f"- Unallocated budget exact match: **{g['unalloc']}/{g['n']}**",
                   f"- Decision-metric rows matching (value and status): **{g['rows']}**"]
     if header.get("judge"):
-        lines += ["", f"LLM judge ({header['judge']}) reviewed request coverage, rationale consistency and claim support."]
+        judged = [r for r in reviews if r.judge]
+        ok = sum(1 for r in judged if r.judge.get("verdict") == "ok")
+        lines += ["", "## LLM judge", "",
+                  f"`{header['judge']}` reviewed {len(judged)} cases for request coverage, rationale consistency and "
+                  f"claim support: **{ok} ok, {len(judged) - ok} concern**. Judge notes are advisory and appear in "
+                  "the Notes column; they never change a deterministic verdict."]
     lines += ["", "## Verdicts by case", "",
               "| case_id | Verdict | Evidence | Reasoning | Decision | Notes |", "| --- | --- | --- | --- | --- | --- |"]
 
@@ -429,6 +434,8 @@ def main() -> int:
     p.add_argument("--gold", default=None, help="worked plans CSV (sample_output.csv) to compare against")
     p.add_argument("--report", default=str(HERE / "evaluation.md"))
     p.add_argument("--judge", action="store_true", help="add an LLM review of each plan")
+    p.add_argument("--judge-sample", type=int, default=0,
+                   help="judge only a seeded random sample of N cases (0 = all)")
     p.add_argument("--judge-model", default="gemini-3.1-flash-lite,gemini-3.5-flash-lite")
     p.add_argument("--json", default=str(HERE / "evaluation.json"))
     p.add_argument("--cache", default=str(HERE.parent / "cache"))
@@ -453,6 +460,10 @@ def main() -> int:
         if not llm.available:
             llm = None
 
+    judge_ids = set(reqs)
+    if args.judge_sample:
+        import random
+        judge_ids = set(random.Random(13).sample(sorted(reqs), min(args.judge_sample, len(reqs))))
     reviews: list[CaseReview] = []
     for cid, req in reqs.items():
         row = rows.get(cid)
@@ -468,7 +479,7 @@ def main() -> int:
             rv.reasoning.append("output header does not match the contract")
         if gold and cid in gold:
             compare_gold(rv, row, gold[cid])
-        if llm is not None:
+        if llm is not None and cid in judge_ids:
             try:
                 rv.judge = judge_case(llm, req, row)
             except Exception as exc:  # judge is advisory

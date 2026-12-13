@@ -2,7 +2,7 @@
  "case_id": "case_565",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-28",
- "elapsed_s": 26.87,
+ "elapsed_s": 0.0,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119593.828,
+   "t": 1797124730.881,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119593.828,
+   "t": 1797124730.881,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.881,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.881,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119593.829,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119593.83,
+   "t": 1797124730.882,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797119593.83,
+   "t": 1797124730.882,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119593.83,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119593.83,
+   "t": 1797124730.882,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119620.691,
+   "t": 1797124730.882,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_565\",\"finding\":\"Arm 02 (ad_184) outperformed arm 01 (ad_131) with a cost per outcome of $5.60 versus $11.20. Both arms passed the 10% failure rate limit, with arm 02 at 8.77% and arm 01 at 8.89%. This result confirms ad_184 as the superior creative for Texas.\"},{\"status\":\"proposed\",\"arms\":[\"ad_184_current\",\"ad_184_new_cta\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per outcome and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_565\",\"detail\":\"The comparison confirms ad_184 is significantly more efficient at driving sandbox campaign publications in Texas.\"}],\"rationale\":\"Finance ad_184 for the Texas enrollment as it achieved a $5.60 cost per outcome, half the cost of the incumbent ad_131. Both ads met the 10% failure rate limit. With no unallocated budget remaining, the plan is fully committed to ad_184.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_184\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added prefix 'Create a draft in the sandbox, then publish your first test campaign.'\",\"reason\":\"Ad_184 achieved a lower cost per outcome of $5.60 compared to ad_131 at $11.20 while meeting the secondary failure rate limit at 8.77%.\",\"reference\":\"Create a draft in the sandbox, then publish your first test campaign.\",\"source_id\":\"ad_184\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_565\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_131) spent $615.90 with 55 outcomes at $11.20 per outcome and 8.89% secondary rate, passing the <= 10% limit. Arm 02 (ad_184) spent $615.90 with 110 outcomes at $5.60 per outcome and 8.77% secondary rate, passing the <= 10% limit. Nothing is pending, and this result directly supports financing ad_184 today.\"},{\"status\":\"proposed\",\"arms\":[\"ad_184\",\"ad_new\"],\"varied\":[\"cta\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm as relevant\"],\"comparison_id\":null,\"decision_rule\":\"Switch if new CTA lowers cost per verified_first_sandbox_campaign_published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_693\",\"detail\":\"Delivery 693 for ad_131 recorded $615.90 in spend and 55 qualifying outcomes in Texas.\"},{\"source_id\":\"delivery_694\",\"detail\":\"Delivery 694 for ad_184 recorded part of the spend and outcomes for arm_02 in Texas.\"}],\"rationale\":\"Finance ad_184 for Texas with the full $120.00 budget as computed in the solver plan. Ad_184 delivered 110 qualifying outcomes at $5.60 per outcome with an 8.77% failure rate, which easily meets the 10% secondary limit and outperforms incumbent ad_131's cost of $11.20 per outcome. Ad_132 in New York is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797119620.695,
+   "t": 1797124730.884,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

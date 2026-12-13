@@ -2,7 +2,7 @@
  "case_id": "case_468",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-18",
- "elapsed_s": 25.22,
+ "elapsed_s": 0.06,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,9 +34,7 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Maintain the current spend of $155.00 for ad_123 in New York and $77.00 for ad_1"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -53,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797119217.312,
+   "t": 1797124730.539,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +60,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797119217.312,
+   "t": 1797124730.54,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.54,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.542,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +90,7 @@
    "result": "card"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.565,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.565,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +108,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.565,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +117,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.565,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.565,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +136,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797119217.313,
+   "t": 1797124730.565,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +145,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119218.503,
+   "t": 1797124730.574,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119218.503,
+   "t": 1797124730.574,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +163,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119218.503,
+   "t": 1797124730.574,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797119218.503,
+   "t": 1797124730.574,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +181,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119218.503,
+   "t": 1797124730.574,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119218.503,
+   "t": 1797124730.574,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,23 +200,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119242.525,
+   "t": 1797124730.597,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_365\",\"detail\":\"New York ad_123 is capped at $155.00 due to local stock availability.\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"Massachusetts ad_124 is capped at $77.00 due to local backup capacity.\"}],\"rationale\":\"Maintain the current spend of $155.00 for ad_123 in New York and $77.00 for ad_124 in Massachusetts. Both ads are currently constrained by local stock and backup capacity limits, leaving no additional room for spend. No further budget can be allocated until the next stock release on 2026-06-22.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_365\",\"detail\":\"Updated operations approval caps ad_123 in New York at $155.0.\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"Approved local backup capacity caps ad_124 in Massachusetts at $77.0.\"},{\"source_id\":\"scope_948\",\"detail\":\"Massachusetts scope has $125.0 max spend available but ad_124 is limited by ad-limit_367 to $77.0 and blocked by missing local stock capacity for the remainder.\"}],\"rationale\":\"We can allocate $155.0 to ad_123 in New York as established by solver_plan. Ad_123 achieved 253 qualifying outcomes at $3.18 cost per outcome and a 4.76% return rate, meeting the 8% limit. Ad_124 in Massachusetts cannot use additional spend because its ad limit is $77.0 and further capacity is blocked by local inventory restrictions. There is $0.0 unallocated money remaining. The Massachusetts alternative is blocked by stock limits and cannot go live today.\"}"
   },
   {
-   "t": 1797119242.528,
+   "t": 1797124730.599,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Maintain the current spend of $155.00 for ad_123 in New York and $77.00 for ad_1"
-   ]
+   "notes": []
   }
  ]
 }

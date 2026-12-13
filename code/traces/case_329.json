@@ -2,7 +2,7 @@
  "case_id": "case_329",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-21",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.143,
+   "t": 1797124729.987,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118672.143,
+   "t": 1797124729.987,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118672.143,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124729.995,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.144,
+   "t": 1797124730.004,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118672.145,
+   "t": 1797124730.004,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118672.145,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.145,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.145,
+   "t": 1797124730.006,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_72\",\"detail\":\"Ad ad_72 in Parbhani achieved a $2.80 cost per outcome with an 8.00% invalid campaign code rate.\"},{\"source_id\":\"ad_71\",\"detail\":\"Ad ad_71 in Nashik achieved a $4.00 cost per outcome with a 6.67% invalid campaign code rate.\"}],\"rationale\":\"Allocate the remaining $150 to ad_72 in Parbhani. This ad is significantly more efficient at $2.80 per outcome compared to $4.00 in Nashik. The discrepancy between taps and results is due to the conversion funnel, where not every direction tap leads to a verified purchase.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1066\",\"detail\":\"Ad ad_72 in Parbhani generated 325 parlour directions taps and 120 verified in-store purchases at $2.80 per outcome.\"}],\"rationale\":\"Parlour directions taps and the final results differ because a tap measures initial interest while final purchases require physical store visits and receipt verification. Put the next $150 into ad_72 in scope_493 in Parbhani, where the cost per outcome is $2.80 and the secondary invalid campaign code rate is 8.0%, meeting the 10% limit. Scope_494 in Nashik is blocked because ad_71 has a higher cost per outcome of $4.00, and scope_495 is ineligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118672.147,
+   "t": 1797124730.008,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

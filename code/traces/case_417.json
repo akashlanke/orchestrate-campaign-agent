@@ -2,7 +2,7 @@
  "case_id": "case_417",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-22",
- "elapsed_s": 24.97,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118934.045,
+   "t": 1797124730.328,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118934.045,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118934.046,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118934.046,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118934.046,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118934.046,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118934.047,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118959.011,
+   "t": 1797124730.338,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad ad_24 achieved a $4.00 cost per outcome with an 8.00% failed guide delivery rate in the US.\"}],\"rationale\":\"Allocate the full $140 to ad_24 for the US scope. It is the most efficient performer at $4.00 per outcome while remaining exactly at the 8.00% secondary limit. Ad_25 is less efficient at $5.25 per outcome, and no other eligible options exist.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"headline\",\"proposed_change\":\"Highlight 'Platform engineering tips for a growing API footprint' earlier in the primary copy or headline.\",\"reason\":\"ad_24 achieved a lower cost per outcome at $4.00 compared to ad_25 at $5.25 while maintaining the 8.00% secondary rate limit.\",\"reference\":\"Platform engineering tips for a growing API footprint.\",\"source_id\":\"ad_24\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1136\",\"detail\":\"ad_24 delivered US API owners spending $335.84 for 84 qualifying outcomes at $4.00 each.\"}],\"rationale\":\"Allocate the next $140 to ad_24 in scope_540. ad_24 achieves a cost per outcome of $4.00 with a secondary failed guide delivery rate of 8.00%, meeting the 8% limit. ad_25 is less efficient at $5.25 per outcome. Scope_541 is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118959.015,
+   "t": 1797124730.34,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

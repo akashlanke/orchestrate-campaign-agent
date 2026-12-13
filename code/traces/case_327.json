@@ -2,7 +2,7 @@
  "case_id": "case_327",
  "campaign_id": "campaign_19",
  "as_of": "2026-11-17",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 11,
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.12,
+   "t": 1797124729.979,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797118672.12,
+   "t": 1797124729.979,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118672.12,
+   "t": 1797124729.979,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.12,
+   "t": 1797124729.981,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.989,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.989,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.989,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.989,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.989,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.989,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.995,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -160,7 +160,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The client requires at least 11 confirmed outcomes before funding an unproven option.\",\"Ad ad_86 is limited to $60.00 spend by ad-limit_104.\",\"Ad ad_85 is excluded from consideration by the solver due to pending qualifying outcomes.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118672.121,
+   "t": 1797124729.995,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +169,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118672.122,
+   "t": 1797124729.995,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -177,7 +177,7 @@
    "notes": []
   },
   {
-   "t": 1797118672.122,
+   "t": 1797124729.995,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -187,7 +187,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797118672.122,
+   "t": 1797124729.995,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -197,7 +197,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.122,
+   "t": 1797124729.995,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -206,16 +206,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.122,
+   "t": 1797124729.998,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_85\",\"ad_86\"],\"varied\":[\"creative_content\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend_per_arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_85 lowers cost per first paid delivered eligible app order and secondary failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_86\",\"detail\":\"Confirmed 13 qualifying outcomes at $6.33 cost per outcome with an 8.22% failure rate.\"},{\"source_id\":\"ad_85\",\"detail\":\"Pending qualifying outcomes; currently shows 7.08% failure rate on 113 order starts.\"}],\"rationale\":\"Commit the remaining $60 to ad_86, as it is the only proven performer with 13 confirmed outcomes at $6.33. Ad_85 remains blocked due to pending outcome reports. The $60 unallocated balance should be held until ad_85 clears its pending status to validate its performance against the 11-outcome requirement.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_86\",\"element\":\"image\",\"proposed_change\":\"Maintain the clean product shot of the red plastic twisting disc against a white background.\",\"reason\":\"Ad 86 successfully achieved 13 confirmed outcomes at $6.33 per outcome.\",\"reference\":\"Angled studio view of a bright red circular waist-twisting disc\",\"source_id\":\"ad_86\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_86\",\"detail\":\"Spent $82.23 with 13 confirmed qualifying outcomes and a cost per outcome of $6.33.\"},{\"source_id\":\"ad_85\",\"detail\":\"Blocked from funding because qualifying outcomes are pending at the cutoff.\"}],\"rationale\":\"We cannot commit the last $120 today because ad_85 has pending outcomes and ad_86 is restricted by a $60 ad limit. Allocate the available $60 to ad_86 in Hyderabad, leaving $60 unallocated due to the spending ceiling. Ad_86 generated 13 confirmed outcomes at $6.33 each with an 8.22% failure rate, meeting the 10% limit. Ad_85 is blocked with outcome-report_2206 pending at cutoff.\"}"
   },
   {
-   "t": 1797118672.124,
+   "t": 1797124730.0,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

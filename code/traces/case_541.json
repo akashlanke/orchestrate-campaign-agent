@@ -2,7 +2,7 @@
  "case_id": "case_541",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-14",
- "elapsed_s": 26.83,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Use ad_187 for all Northeast GitHub exercise spend."
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -58,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119508.474,
+   "t": 1797124730.794,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +65,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119508.474,
+   "t": 1797124730.794,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +77,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119508.474,
+   "t": 1797124730.795,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119508.475,
+   "t": 1797124730.802,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119508.475,
+   "t": 1797124730.802,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +122,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +141,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +150,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +169,7 @@
    ]
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +179,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +189,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119508.476,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,23 +198,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119535.304,
+   "t": 1797124730.813,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_187\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added sentence 'Verify the assigned workflow result before finishing the exercise.' as the permanent opening line.\",\"reason\":\"The addition of this instruction in ad_187 improved the cost per outcome to $3.55 compared to $6.55 for the incumbent ad_139.\",\"reference\":\"Verify the assigned workflow result before finishing the exercise.\",\"source_id\":\"ad_187\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"comparison_id\":\"ab-test_541\",\"finding\":\"The treatment arm (ad_187) achieved a $3.55 cost per outcome with a 10.48% failure rate, outperforming the control (ad_139) at $6.55 and 10.87%. Both passed the 12% secondary limit. This result is conclusive and confirms the new copy should be used.\"},{\"status\":\"proposed\",\"arms\":[\"CTA-Button-Test\",\"CTA-Link-Test\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per outcome and secondary failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_541\",\"detail\":\"The treatment arm (ad_187) delivered 120 outcomes at a significantly lower cost per outcome than the control.\"}],\"rationale\":\"Use ad_187 for all Northeast GitHub exercise spend. The added instruction improved cost per outcome to $3.55, nearly half the cost of the incumbent. As there is no unallocated budget remaining for scope_250, we will maintain this configuration until the next budget cycle.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_187\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate the prefix sentence into a dynamic headline overlay or prompt intro during the opening seconds.\",\"reason\":\"The added caption in ad_187 raised qualifying outcomes, but cost increased to $8.52 per outcome in scope_250 compared to $6.55 for ad_139.\",\"reference\":\"Verify the assigned workflow result before finishing the exercise.\",\"source_id\":\"delivery_712\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"comparison_id\":\"ab-test_541\",\"decision_rule\":null,\"finding\":\"For arm_01 (ad_139), spend was $425.85, outcomes were 65, cost per outcome was $6.55, and secondary failure rate was 10.87% (passing the <= 12% limit). For arm_02 (ad_187 in scope_250), spend was $255.50, outcomes were 30, cost per outcome was $8.52, and secondary failure rate was 11.11% (passing the limit). Nothing is pending. The higher cost per outcome for ad_187 means we switch all $130.00 of today's plan to ad_139 in scope_250.\"},{\"status\":\"proposed\",\"arms\":[\"arm_control\",\"arm_treatment\"],\"varied\":[\"Primary copy framing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm as relevant\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding a direct verification prompt lowers cost per outcome and workflow_verification_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_711\",\"detail\":\"Ad_139 achieved 65 qualifying outcomes at $6.55 per outcome with a 10.87% secondary failure rate in scope_250.\"},{\"source_id\":\"delivery_712\",\"detail\":\"Ad_187 achieved 30 qualifying outcomes at $8.52 per outcome with an 11.11% secondary failure rate in scope_250.\"}],\"rationale\":\"Assign today's $130.00 budget entirely to ad_139 in scope_250. Ad_139 delivers a lower cost per outcome of $6.55 with a passing secondary failure rate of 10.87%. The opening-line experiment shows that adding the verification sentence in ad_187 increases the cost per outcome to $8.52, while its secondary failure rate is 11.11%, which also passes the 12% limit. Ad_187 is blocked from today's primary allocation because its cost per outcome is higher than ad_139. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119535.308,
+   "t": 1797124730.816,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Use ad_187 for all Northeast GitHub exercise spend."
-   ]
+   "notes": []
   }
  ]
 }

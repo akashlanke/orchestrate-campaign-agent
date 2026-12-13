@@ -2,7 +2,7 @@
  "case_id": "case_473",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-05",
- "elapsed_s": 60.04,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -51,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797119242.529,
+   "t": 1797124730.561,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +60,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797119242.529,
+   "t": 1797124730.561,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119242.529,
+   "t": 1797124730.561,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119242.529,
+   "t": 1797124730.568,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +90,7 @@
    "result": "card"
   },
   {
-   "t": 1797119242.529,
+   "t": 1797124730.58,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119242.529,
+   "t": 1797124730.58,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +108,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119242.53,
+   "t": 1797124730.58,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +117,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119242.53,
+   "t": 1797124730.58,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119242.53,
+   "t": 1797124730.58,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +136,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797119242.53,
+   "t": 1797124730.58,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119243.965,
+   "t": 1797124730.591,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119243.965,
+   "t": 1797124730.591,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +163,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119243.965,
+   "t": 1797124730.591,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797119243.965,
+   "t": 1797124730.591,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +181,7 @@
    "unallocated": 78.0
   },
   {
-   "t": 1797119243.965,
+   "t": 1797124730.591,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119243.965,
+   "t": 1797124730.591,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,16 +200,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119302.571,
+   "t": 1797124730.591,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_371\",\"detail\":\"Ad ad_37 in California is blocked with $0 remaining capacity due to updated operations approval.\"},{\"source_id\":\"ad-limit_373\",\"detail\":\"Ad ad_38 in New York has $77 in approved local backup capacity.\"}],\"rationale\":\"No additional spend is available for ad_37 in California due to a $0 limit. Ad_38 in New York is currently capped at $77 by its local backup limit. There is $78 in unallocated budget, but it cannot be deployed until the next release on 2026-11-10.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_371\",\"detail\":\"Ad ad_37 in California has a max spend of $0.0 due to updated operations approval.\"}],\"rationale\":\"We can allocate $77.0 of additional spend to ad_38 in New York before the next operating cutoff. California ad ad_37 is blocked with a $0 limit due to updated operations approval. There is also $78.0 in unallocated money that cannot be used because ad_37 is capped at zero and scope_951 has no remaining eligible spend capacity.\"}"
   },
   {
-   "t": 1797119302.573,
+   "t": 1797124730.593,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

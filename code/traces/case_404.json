@@ -2,7 +2,7 @@
  "case_id": "case_404",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-16",
- "elapsed_s": 25.13,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -63,7 +63,7 @@
  },
  "steps": [
   {
-   "t": 1797118887.714,
+   "t": 1797124730.275,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -72,7 +72,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118887.714,
+   "t": 1797124730.275,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -84,7 +84,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118887.714,
+   "t": 1797124730.275,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -93,7 +93,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118887.715,
+   "t": 1797124730.279,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797118887.715,
+   "t": 1797124730.286,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797118887.716,
+   "t": 1797124730.292,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797118887.716,
+   "t": 1797124730.292,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118887.716,
+   "t": 1797124730.292,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118887.716,
+   "t": 1797124730.292,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118887.716,
+   "t": 1797124730.292,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118887.716,
+   "t": 1797124730.292,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118888.948,
+   "t": 1797124730.297,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-19\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should retailer availability appear before the festive montage?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval.\",\"Give the current rollout allocation and recommend a comparison if it addresses the question.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118888.948,
+   "t": 1797124730.297,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118888.948,
+   "t": 1797124730.297,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797118888.948,
+   "t": 1797124730.297,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118888.948,
+   "t": 1797124730.297,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118888.948,
+   "t": 1797124730.297,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118912.837,
+   "t": 1797124730.314,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_68\",\"element\":\"video opening\",\"proposed_change\":\"Move the retailer availability call-to-action to the opening, preceding the festive montage.\",\"reason\":\"Testing the retailer availability prompt earlier may improve conversion intent for shoppers specifically looking for festive multipack stock.\",\"reference\":\"00:00-00:02\",\"source_id\":\"ad_68\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Retailer Availability First\",\"Festive Montage First\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if retailer availability first lowers cost per fulfilled multipack order and the stock-related cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_68\",\"detail\":\"Current performance shows a 4.88% cancellation rate, well within the 8% limit.\"},{\"source_id\":\"ad_70\",\"detail\":\"Ad 70 is excluded due to a 13.04% cancellation rate, exceeding the 8% limit.\"}],\"rationale\":\"Allocate $87 to ad_67 in Greater London and $58 to ad_68 in the West Midlands to exhaust the $145 budget. Ad 70 remains blocked due to a failed cancellation rate. The proposed creative test should wait until the current booking cycle concludes to avoid disrupting active spend limits.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Retailer availability lead\",\"Festive montage lead\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if retailer availability lead lowers cost per fulfilled_featured_multipack_order and stock_related_cancellation_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 achieved a cost per outcome of $6.77 with a secondary cancellation rate of 5.33% in Greater London.\"},{\"source_id\":\"ad_68\",\"detail\":\"Ad 68 achieved a cost per outcome of $10.16 with a secondary cancellation rate of 4.88% in West Midlands.\"},{\"source_id\":\"ad_70\",\"detail\":\"Ad 70 was blocked because its secondary cancellation rate of 13.04% missed the client limit of 8.00%.\"}],\"rationale\":\"Split the $145 budget by allocating $87 to ad_67 in Greater London and $58 to ad_68 in West Midlands. The proposed creative comparison asking whether retailer availability should appear before the festive montage addresses the draft question but is awaiting approval and should not affect today's spend. Ad_70 is blocked because its secondary cancellation rate of 13.04% exceeds the 8.00% limit. There is $0 unallocated money in the plan.\"}"
   },
   {
-   "t": 1797118912.84,
+   "t": 1797124730.316,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

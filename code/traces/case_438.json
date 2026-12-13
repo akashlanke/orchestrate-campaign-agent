@@ -2,7 +2,7 @@
  "case_id": "case_438",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-10",
- "elapsed_s": 25.31,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119058.959,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797119058.959,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119058.959,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.409,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.41,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.41,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.41,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119058.96,
+   "t": 1797124730.41,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119084.264,
+   "t": 1797124730.417,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_438\",\"finding\":\"The test cannot isolate the element because both the opening line and CTA were changed simultaneously. Arm 02 (ad_163) achieved a cost per outcome of $3.83 compared to $8.30 for Arm 01 (ad_58), while both met the 12% failure rate limit.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_438\",\"detail\":\"Ad_163 outperformed ad_58 by reducing the cost per outcome from $8.30 to $3.83.\"}],\"rationale\":\"Continue using ad_163 in US Eastern as it is the most efficient performer at $3.83 per outcome. The test cannot isolate whether the opening line or the CTA drove the improvement, so no further creative edits are recommended until a controlled test is run. All budget for scope_179 is fully allocated.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_163\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the preview and check both publishing destinations.' and set CTA to 'Learn More'.\",\"reason\":\"Ad_163 achieved a lower cost per outcome of $3.83 compared to ad_58 at $8.30 while meeting the secondary failure rate limit at 10.81%.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"delivery_603\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from “Schedule a test post” to “Learn More”\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_438\",\"decision_rule\":null,\"finding\":\"Arm A (ad_58) spent $597.90, yielded 72 qualifying outcomes at $8.30 per outcome, with an 11.24% secondary rate which passes the 12% limit. Arm B (ad_163) spent $597.90, yielded 156 qualifying outcomes at $3.83 per outcome, with a 10.81% secondary rate which passes the 12% limit. There are no pending reports, and this result confirms ad_163 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ad_163\",\"detail\":\"Ad_163 generated 156 confirmed qualifying outcomes in US Eastern with a cost per outcome of $3.83.\"}],\"rationale\":\"Run ad_163 in US Eastern up to the $135.00 budget limit, delivering a cost per outcome of $3.83 and a secondary failure rate of 10.81%, which passes the 12% limit. Ad_58 is blocked by its higher cost of $8.30 per outcome. Ad_61 in US Pacific is excluded because that scope is not eligible for this request. There is $0.00 unallocated money left in the solver plan. The account team can claim that adding the specific preview instruction line and changing the CTA improved performance.\"}"
   },
   {
-   "t": 1797119084.267,
+   "t": 1797124730.419,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

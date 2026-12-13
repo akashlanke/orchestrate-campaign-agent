@@ -2,7 +2,7 @@
  "case_id": "case_611",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-09",
- "elapsed_s": 25.93,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119778.518,
+   "t": 1797124731.064,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797119778.518,
+   "t": 1797124731.064,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797119778.518,
+   "t": 1797124731.064,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119778.519,
+   "t": 1797124731.08,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119778.519,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119778.519,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119778.52,
+   "t": 1797124731.086,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119804.45,
+   "t": 1797124731.087,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend_per_arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Currently delivering at $3.71 per outcome in scope_1058, which is the most efficient eligible option.\"}],\"rationale\":\"Allocate the remaining $125 budget to ad_135 in scope_1058, as it is the most efficient eligible ad at $3.71 per outcome. Scope_1059 is ineligible for further spend due to a $0 cap. The proposed test between ad_135 and ad_136 should wait until additional budget is available, as current scope caps are fully exhausted.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"headline\",\"proposed_change\":\"Highlight the review speed directly in the primary copy.\",\"reason\":\"Ad_135 achieves a lower cost per outcome of $3.71 in scope_1058 compared to ad_136's $6.19.\",\"reference\":\"Run one prompt across multiple models.\",\"source_id\":\"delivery_1926\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per qualifying outcome and secondary stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1926\",\"detail\":\"Ad_135 in scope_1058 produced 80 qualifying outcomes at $3.71 per outcome with a 10.34% secondary failure rate.\"}],\"rationale\":\"Allocate the next spend to ad_135 in scope_1058 backed by delivery_1926, which achieved the most efficient qualified delivery with 80 qualifying outcomes at $3.71 per outcome and a 10.34% secondary failure rate meeting the 12% limit. The mobile device breakdown for scope_1058 matters because desktop scopes_1059 and scope_1060 are either zero-capped or ineligible for this request. Alternative ad_136 is blocked by a higher cost per outcome of $6.19 in the same scope. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119804.452,
+   "t": 1797124731.089,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

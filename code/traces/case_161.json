@@ -2,7 +2,7 @@
  "case_id": "case_161",
  "campaign_id": "campaign_20",
  "as_of": "2026-09-26",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118570.293,
+   "t": 1797124729.354,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797118570.293,
+   "t": 1797124729.354,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118570.293,
+   "t": 1797124729.355,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118570.296,
+   "t": 1797124729.359,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.296,
+   "t": 1797124729.359,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.296,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.296,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +122,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +150,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -169,7 +169,7 @@
    ]
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -179,7 +179,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -189,7 +189,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118570.297,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,7 +207,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.298,
+   "t": 1797124729.371,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -216,16 +216,16 @@
    "result": "card"
   },
   {
-   "t": 1797118570.299,
+   "t": 1797124729.375,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"primary copy\",\"proposed_change\":\"Add 'Check available Air Monarch IV sizes before ordering.' to the start of the copy.\",\"reason\":\"While ad_173 with this copy improved cost per outcome to $5.65, it failed the 10% return rate limit at 10.46%; this change aims to qualify buyers better to lower returns.\",\"reference\":\"Check available Air Monarch IV sizes before ordering.\",\"source_id\":\"ad_173\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_161\",\"finding\":\"Arm 02 (ad_173) achieved a lower cost per outcome of $5.65 compared to $9.83 for Arm 01 (ad_92), but failed the secondary return rate limit at 10.46% (limit 10%). Arm 01 passed at 9.35%.\"},{\"status\":\"proposed\",\"arms\":[\"Size-Check Copy\",\"Original Copy\"],\"varied\":[\"Primary copy inclusion of size-check messaging\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the size-check copy lowers cost per outcome and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_161\",\"detail\":\"The test confirms that adding size-check copy significantly improves conversion efficiency but currently correlates with higher return rates.\"}],\"rationale\":\"Continue with ad_92 in California as it is the only eligible ad meeting the 10% return rate limit. Although ad_173 reduced cost per outcome to $5.65, its 10.46% return rate violates the secondary metric. The proposed test will determine if the size-check copy can be optimized to maintain lower costs without exceeding the return threshold.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_173\",\"element\":\"primary copy\",\"proposed_change\":\"Refine the size message prefix or test clearer size guidance to lower the return rate.\",\"reason\":\"ad_173 achieved a lower cost per outcome at $5.65 compared to $9.83 for ad_92, but its secondary return rate of 10.46% missed the 10% limit.\",\"reference\":\"Check available Air Monarch IV sizes before ordering.\",\"source_id\":\"ad_173\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_161\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_92) spent $638.85, achieved 65 outcomes at $9.83 per outcome, and a 9.35% secondary rate which passes the 10% limit. Arm 02 (ad_173) spent $638.85, achieved 113 outcomes at $5.65 per outcome, and a 10.46% secondary rate which fails the 10% limit. Nothing is pending, and this result blocks ad_173 from going live today.\"},{\"status\":\"proposed\",\"arms\":[\"Size-Prompt Control\",\"Size-Prompt Refined\"],\"varied\":[\"Size messaging phrasing\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"media\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if refined size messaging lowers cost per retained order and the return rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_173\",\"detail\":\"Ad 173 adds size pre-check copy and generated 113 outcomes at $5.65 each with a 10.46% return rate.\"},{\"source_id\":\"ad_92\",\"detail\":\"Ad 92 retains original copy and generated 65 outcomes at $9.83 each with a 9.35% return rate.\"},{\"source_id\":\"ab-test_161\",\"detail\":\"Completed test comparing size message addition in California on Instagram feed.\"}],\"rationale\":\"Run ad_92 in California for $125.00. The test supports that adding the size check to ad_173 improves sales efficiency to $5.65 per outcome compared to $9.83 for ad_92, but ad_173's 10.46% return rate misses the 10% client limit and blocks it from shipping today. Ad_92 passes the secondary limit with a 9.35% return rate. To reduce return risk in a follow-up, test a revised size prompt that preserves the sales lift without breaching the return threshold. There is $0.00 unallocated money.\"}"
   },
   {
-   "t": 1797118570.302,
+   "t": 1797124729.377,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

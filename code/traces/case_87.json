@@ -2,7 +2,7 @@
  "case_id": "case_87",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-02",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 11,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.792,
+   "t": 1797124729.1,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797118567.792,
+   "t": 1797124729.1,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.795,
+   "t": 1797124729.1,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.795,
+   "t": 1797124729.1,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.799,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.799,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118567.799,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.799,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.799,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797118567.799,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.801,
+   "t": 1797124729.125,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -158,7 +158,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 11 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118567.801,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +167,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.801,
+   "t": 1797124729.125,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -175,7 +175,7 @@
    "notes": []
   },
   {
-   "t": 1797118567.801,
+   "t": 1797124729.125,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -185,7 +185,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797118567.801,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -195,7 +195,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.801,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -204,16 +204,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.812,
+   "t": 1797124729.129,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_12\",\"detail\":\"Confirmed 13 outcomes at $5.99 per outcome with a 7.84% uninstall rate.\"},{\"source_id\":\"ad_13\",\"detail\":\"Pending qualifying outcomes prevent further funding at this time.\"}],\"rationale\":\"Continue with ad_12 for the remaining $65 in Seattle, as it has confirmed 13 outcomes and meets the 10% uninstall limit. Ad_13 is blocked from further funding due to pending outcome reports. The remaining $65 of the $130 budget is unallocated because no other eligible ads meet the 11-outcome threshold.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_862\",\"detail\":\"ad_12 spent $77.87 and achieved 13 confirmed outcomes at $5.99 per outcome with a 7.84% uninstall rate.\"},{\"source_id\":\"delivery_861\",\"detail\":\"ad_13 spent $77.87 and has 9 confirmed secondary uninstalls at a 7.38% rate, but its qualifying outcome report is pending.\"}],\"rationale\":\"No, we cannot commit the full $130 today because ad_13 has a pending qualifying outcome report at cutoff and cannot be funded. We can commit $65.00 to ad_12 under scope_360, which reached 13 confirmed outcomes at $5.99 per outcome and met the secondary uninstall rate limit of 7.84% against the 10% threshold. Ad_12 is capped at $65.00 by ad-limit_77, leaving $65.00 unallocated in the plan. Funding ad_13 is blocked because its qualifying outcomes are pending.\"}"
   },
   {
-   "t": 1797118567.816,
+   "t": 1797124729.131,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

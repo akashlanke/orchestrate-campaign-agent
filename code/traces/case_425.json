@@ -2,7 +2,7 @@
  "case_id": "case_425",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-18",
- "elapsed_s": 25.67,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118967.739,
+   "t": 1797124730.358,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797118967.739,
+   "t": 1797124730.359,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118967.74,
+   "t": 1797124730.359,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.363,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.363,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.363,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.363,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.363,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.363,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.364,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.364,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.364,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.364,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.364,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118967.741,
+   "t": 1797124730.364,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118993.406,
+   "t": 1797124730.368,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 achieved a cost per fulfilled first app order of $5.66 in Colorado (scope_1287) with an 8.51% uninstall rate.\"}],\"rationale\":\"Allocate the full $130 budget to ad_97 in Colorado (scope_1287). Ad 97 is the most efficient eligible option at $5.66 per outcome, comfortably meeting the 10% uninstall limit. Ad 98 is less efficient at $7.93, and other scopes are ineligible for this request. There is no unallocated money remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2248\",\"detail\":\"Delivery_2248 is not a valid benchmark because it measured landing sessions on an ineligible scope rather than fulfilled first app orders.\"}],\"rationale\":\"Spend $130 on ad_97 in scope_1287 in Colorado. Reference delivery_2248 is not a valid benchmark for this request because it measures landing sessions on an ineligible scope rather than fulfilled first app orders. Ad_97 delivers fulfilled first app orders at $5.66 each with an 8.51% uninstall rate, meeting the 10% limit. Ad_98 in Colorado is blocked because scope_1287 is fully allocated to ad_97 within the $130 budget. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118993.41,
+   "t": 1797124730.37,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

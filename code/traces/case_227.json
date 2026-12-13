@@ -2,7 +2,7 @@
  "case_id": "case_227",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-17",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -67,7 +67,7 @@
  },
  "steps": [
   {
-   "t": 1797118603.391,
+   "t": 1797124729.603,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -76,7 +76,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118603.391,
+   "t": 1797124729.603,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -88,7 +88,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.603,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -97,7 +97,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.606,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +115,7 @@
    "result": "card"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +124,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +133,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +143,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118603.392,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +152,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +161,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.617,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -170,7 +170,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":10,\"unit_values\":{\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_435\",\"reason\":\"Qualifying outcome is pending at cutoff; request requires at least 10 confirmed outcomes before funding.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Coastal Collection Booking\",\"lines\":[{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_435\",\"amount_usd\":77.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_92\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 124 is limited by ad-limit_92 to $77.00 spend.\",\"Ad 123 is excluded as it has 0 confirmed outcomes at the cutoff, failing the requirement for 10 confirmed outcomes.\",\"Net contribution calculated as (confirmed_outcomes * 42.0) - spend_usd.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.617,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -179,7 +179,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.617,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.617,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -200,7 +200,7 @@
    "unallocated": 78.0
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.617,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -210,7 +210,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118603.393,
+   "t": 1797124729.617,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -219,16 +219,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118603.394,
+   "t": 1797124729.621,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_124\",\"detail\":\"Confirmed 12 qualifying outcomes at $7.85 cost per outcome with a 5.83% return rate.\"},{\"source_id\":\"ad_123\",\"detail\":\"Qualifying outcomes are pending, failing the requirement of 10 confirmed outcomes for funding.\"}],\"rationale\":\"Continue funding ad_124 up to its $77 limit, as it is the only ad meeting the 10-confirmed-outcome threshold. Ad_123 remains blocked due to pending outcomes. The remaining $78 in the scope cannot be allocated to these ads under current constraints.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_124\",\"detail\":\"Spent $94.21 with 12 confirmed outcomes at $7.85 per outcome and a 5.83% return rate.\"},{\"source_id\":\"ad_123\",\"detail\":\"Spent $94.21 with outcomes pending at cutoff.\"}],\"rationale\":\"We cannot commit the full $155 today because ad_124 is capped at $77.00 by ad-limit_92 and ad_123 is blocked due to pending qualifying outcomes at the cutoff. Fund ad_124 for its approved ceiling of $77.00, which generated 12 confirmed outcomes at $7.85 each and a 5.83% return rate meeting the 8% limit. The remaining $78.00 in scope_435 cannot be deployed today as ad_123 has not reached the required 10 confirmed outcomes and ad_124 has hit its active spend cap. No completed comparisons or test proposals affect this decision.\"}"
   },
   {
-   "t": 1797118603.396,
+   "t": 1797124729.623,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_491",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-28",
- "elapsed_s": 25.43,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119337.071,
+   "t": 1797124730.619,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119337.071,
+   "t": 1797124730.62,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119337.071,
+   "t": 1797124730.62,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119337.072,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119337.073,
+   "t": 1797124730.638,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,16 +191,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119362.495,
+   "t": 1797124730.65,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_132\",\"detail\":\"Ad ad_132 achieved a cost per outcome of $3.56 in scope_964, significantly outperforming ad_131 at $7.13.\"}],\"rationale\":\"Allocate the full $120 budget to ad_132 within scope_964. This ad is the most efficient option, delivering outcomes at $3.56 compared to $7.13 for ad_131. No other scopes are eligible for this request, and the budget is fully exhausted.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1784\",\"detail\":\"Ad ad_132 in scope_964 achieved 182 qualifying outcomes at $3.56 per outcome with a 7.14% failure rate.\"}],\"rationale\":\"Allocate the next spend to ad_132 in the Texas desktop scope (scope_964), backed by a cost of $3.56 per outcome and a 7.14% failure rate that meets the 10% limit. The device breakdown matters because mobile delivery in Texas is ineligible, and desktop in New York is outside the eligible scope. There is zero unallocated money remaining after placing the full $120.0 budget on ad_132.\"}"
   },
   {
-   "t": 1797119362.499,
+   "t": 1797124730.652,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

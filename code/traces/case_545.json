@@ -2,7 +2,7 @@
  "case_id": "case_545",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-14",
- "elapsed_s": 25.72,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 9,
@@ -34,7 +34,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Funding ad_97 requires waiting for its outcome report since our rule demands at "
+ ],
  "plan": {
   "allocations": [
    {
@@ -53,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119525.365,
+   "t": 1797124730.816,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +64,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797119525.365,
+   "t": 1797124730.816,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +76,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119525.365,
+   "t": 1797124730.816,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.824,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +112,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +121,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +140,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797119525.366,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +149,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119526.545,
+   "t": 1797124730.84,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +158,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119526.545,
+   "t": 1797124730.84,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +167,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119526.545,
+   "t": 1797124730.84,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +175,7 @@
    "notes": []
   },
   {
-   "t": 1797119526.545,
+   "t": 1797124730.84,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +185,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797119526.545,
+   "t": 1797124730.84,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +195,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119526.545,
+   "t": 1797124730.84,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,21 +204,23 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119551.081,
+   "t": 1797124730.85,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_98\",\"detail\":\"Confirmed 11 qualifying outcomes at a cost of $10.79 per outcome with a 7.95% uninstall rate.\"},{\"source_id\":\"ad_97\",\"detail\":\"Pending outcome report prevents funding; 7.25% uninstall rate is currently within the 10% limit.\"}],\"rationale\":\"Commit the remaining $65 to ad_98, as it is the only ad with confirmed outcomes meeting the 9-order threshold. Ad_97 remains blocked due to pending outcome data. The remaining $65 is unallocated because ad_98 is restricted by a $65 ad-limit, preventing further spend today.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_97\",\"element\":\"image\",\"proposed_change\":\"Update the static image to feature a clear smartphone product showcase or active app UI overlay matching ad_98.\",\"reason\":\"Ad 97 has 69 installs but its qualifying outcome is pending at cutoff, whereas ad_98 achieved 11 confirmed outcomes at $10.79 per outcome.\",\"reference\":\"An ad image showing two models posing in a retro-themed room with Puma apparel and footwear.\",\"source_id\":\"ad_97\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_98\",\"detail\":\"Achieved 11 confirmed qualifying outcomes with $118.68 spend, a 7.95% secondary uninstall rate, and $10.79 cost per outcome.\"},{\"source_id\":\"ad_97\",\"detail\":\"Generated 69 attributed new app installs with $118.68 spend and a 7.25% secondary uninstall rate, but outcome status is pending.\"}],\"rationale\":\"Commit $65.00 today to ad_98, which generated 11 confirmed qualifying outcomes at $10.79 per outcome and a 7.95% secondary uninstall rate meeting the 10% limit. We cannot commit the last $130 because ad_97 has a pending qualifying outcome report at cutoff and ad_98 is capped at $65.00 by ad-limit_119. There is $65.00 left unallocated in scope_608. Funding ad_97 requires waiting for its outcome report since our rule demands at least 9 confirmed outcomes before funding unproven options.\"}"
   },
   {
-   "t": 1797119551.085,
+   "t": 1797124730.853,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Funding ad_97 requires waiting for its outcome report since our rule demands at "
+   ]
   }
  ]
 }

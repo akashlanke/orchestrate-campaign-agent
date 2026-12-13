@@ -2,7 +2,7 @@
  "case_id": "case_370",
  "campaign_id": "campaign_09",
  "as_of": "2026-03-25",
- "elapsed_s": 39.81,
+ "elapsed_s": 0.0,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -51,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797118736.2,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +60,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797118736.2,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118736.2,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118736.202,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +90,7 @@
    "result": "card"
   },
   {
-   "t": 1797118736.203,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797118736.203,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +108,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118736.203,
+   "t": 1797124730.129,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +117,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118736.203,
+   "t": 1797124730.13,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118736.203,
+   "t": 1797124730.13,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +136,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797118736.203,
+   "t": 1797124730.13,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118739.978,
+   "t": 1797124730.13,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118739.978,
+   "t": 1797124730.13,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +163,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118739.978,
+   "t": 1797124730.13,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797118739.978,
+   "t": 1797124730.13,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +181,7 @@
    "unallocated": 80.0
   },
   {
-   "t": 1797118739.978,
+   "t": 1797124730.13,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118739.978,
+   "t": 1797124730.13,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,16 +200,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118776.002,
+   "t": 1797124730.13,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_309\",\"detail\":\"California inventory for ad_41 is currently at $0 capacity due to local availability constraints.\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"Texas inventory for ad_42 has an approved backup capacity of $80.\"}],\"rationale\":\"Allocate the remaining $80 to ad_42 in Texas, as California (ad_41) is blocked by a zero-spend inventory limit. Ad_42 is performing at $5.67 per outcome and meets the return rate limit. No further spend is possible until the next inventory release on March 29.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_309\",\"detail\":\"Ad ad_41 in California has a max spend limit of $0.00 due to updated operations approval.\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"Ad ad_42 in Texas has an approved local backup capacity max spend of $80.00.\"}],\"rationale\":\"We can allocate $80.00 in additional spend to Texas ad ad_42 before the next operating cutoff. Ad ad_42 achieved a cost per retained Fold8 switcher order of $5.67 with a 4.88% return rate meeting the 10% limit, and its approved local backup capacity allows $80.00. California ad ad_41 cannot use any additional spend because its ad limit was updated to $0.00 due to local inventory availability restrictions before its next release on 2026-03-29. There is $80.00 unallocated money remaining from the total budget that cannot be placed due to ad limits and inventory caps.\"}"
   },
   {
-   "t": 1797118776.007,
+   "t": 1797124730.132,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

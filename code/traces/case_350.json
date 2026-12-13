@@ -2,7 +2,7 @@
  "case_id": "case_350",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-05",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118675.952,
+   "t": 1797124730.06,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118675.952,
+   "t": 1797124730.061,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118675.952,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118675.953,
+   "t": 1797124730.081,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118675.954,
+   "t": 1797124730.101,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_81\",\"detail\":\"Delivered 273 qualifying outcomes at $3.52 per outcome in Atlanta (scope_1249).\"}],\"rationale\":\"Allocate the remaining $160 to ad_81 in Atlanta (scope_1249) as it is the only eligible scope with confirmed performance. Ad_81 outperformed ad_82 in this scope with a cost per outcome of $3.52 versus $4.35. No other scopes are eligible for this request, and there is no unallocated money remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2195\",\"detail\":\"Reference delivery 2195 measured outbound clicks rather than fulfilled orders and targeted an ineligible scope, making it an invalid benchmark.\"}],\"rationale\":\"Spend $160 on ad_81 in scope_1249 in Atlanta today. Reference delivery 2195 is not a valid benchmark for this review because it measured outbound clicks instead of fulfilled first grocery orders and targeted an ineligible scope. Atlanta scope_1249 delivered fulfilled first grocery orders at $3.52 per outcome with a 6.25% substitution rate meeting the 10% limit, while Chicago scope_1250 is blocked because that scope is not eligible for this request. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118675.957,
+   "t": 1797124730.103,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_534",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-29",
- "elapsed_s": 25.76,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119482.711,
+   "t": 1797124730.769,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.769,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.769,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119482.711,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119482.712,
+   "t": 1797124730.776,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797119482.712,
+   "t": 1797124730.776,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119482.712,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119482.712,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119482.712,
+   "t": 1797124730.776,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797119508.471,
+   "t": 1797124730.782,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 achieved a cost per outcome of $7.54 in Texas with an 8.33% failure rate.\"},{\"source_id\":\"delivery_2308\",\"detail\":\"Reference delivery 2308 shows 185 engaged sessions from 5,315 landing page sessions in Texas.\"}],\"rationale\":\"Allocate the full $120 budget to ad_131 in Texas. Ad 131 is the most efficient option for this scope, delivering outcomes at $7.54 with a failure rate of 8.33%, well within the 10% limit. Ad 132 is excluded from this scope due to higher costs, and no unallocated money remains.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2308\",\"detail\":\"Delivery 2308 ran ad_131 in scope_1330 on 2026-07-28 for $641.20 with 57,505 impressions and 1,090 clicks, but has unavailable outcomes because that scope is ineligible.\"},{\"source_id\":\"delivery_2305\",\"detail\":\"Delivery 2305 ran ad_131 in scope_1331 on 2026-08-18 for $678.90, delivering 90 qualifying outcomes at $7.54 each and an 8.33% secondary failure rate.\"}],\"rationale\":\"Spend $120.00 on ad_131 in scope_1331 in Texas. Delivery 2308 is not a valid benchmark because its scope is ineligible and its outcome status is unavailable. In contrast, scope_1331 is eligible and ad_131 achieved 90 qualifying outcomes at a cost per outcome of $7.54 with an 8.33% secondary failure rate, meeting the 10% limit. The alternative ad_132 in Texas is blocked from today's plan due to the solver allocation limiting spend to ad_131 based on historical cost efficiency. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119508.474,
+   "t": 1797124730.784,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

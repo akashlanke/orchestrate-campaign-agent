@@ -2,7 +2,7 @@
  "case_id": "case_568",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-16",
- "elapsed_s": 25.66,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -54,7 +54,7 @@
  },
  "steps": [
   {
-   "t": 1797119602.883,
+   "t": 1797124730.888,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +63,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119602.883,
+   "t": 1797124730.888,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +75,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.888,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +84,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +93,7 @@
    "result": "card"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +111,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +120,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +139,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119602.884,
+   "t": 1797124730.889,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +148,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119604.133,
+   "t": 1797124730.9,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +157,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Commit the last $125 today.\",\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119604.133,
+   "t": 1797124730.9,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119604.133,
+   "t": 1797124730.901,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +174,7 @@
    "notes": []
   },
   {
-   "t": 1797119604.133,
+   "t": 1797124730.901,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +184,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119604.133,
+   "t": 1797124730.901,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +194,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119604.133,
+   "t": 1797124730.901,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,16 +203,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119628.539,
+   "t": 1797124730.919,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"CTA\",\"proposed_change\":\"Add a clear 'Shop Now' button overlay to the image.\",\"reason\":\"The current ad lacks a direct CTA button, yet it is the top performer with 21 confirmed outcomes at $4.53 per outcome.\",\"reference\":\"No direct call to action button or link text is present.\",\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"ad_09 achieved 21 confirmed outcomes at a $4.53 cost per outcome, well within the 6% secondary limit.\"},{\"source_id\":\"ad_11\",\"detail\":\"ad_11 is restricted by a $62.00 ad-limit, preventing further scaling despite 12 confirmed outcomes.\"}],\"rationale\":\"Allocate the full $125 to ad_09. It is the most efficient performer with 21 confirmed outcomes and a 2.96% fulfillment rate, comfortably meeting the 6% limit. ad_11 is blocked by a $62.00 spending ceiling, making it ineligible for additional funding.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 achieved 21 qualifying outcomes at a cost per outcome of $4.53 and a secondary rate of 2.96%.\"},{\"source_id\":\"ad_11\",\"detail\":\"Ad 11 achieved 12 qualifying outcomes at a cost per outcome of $7.92 with an ad limit ceiling of $62.00.\"}],\"rationale\":\"Commit the last $125 today to ad_09 in scope_627. Ad_09 generated 21 confirmed outcomes at $4.53 per outcome, meeting the secondary late gift fulfillment rate limit of 2.96% against the 6% maximum and exceeding the required 10 confirmed outcomes. Ad_11 is blocked from taking the full budget due to an active ad limit ceiling of $62.00 and a higher cost per outcome of $7.92. There is no unallocated money remaining, as the entire $125 budget is fully allocated to ad_09.\"}"
   },
   {
-   "t": 1797119628.543,
+   "t": 1797124730.921,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

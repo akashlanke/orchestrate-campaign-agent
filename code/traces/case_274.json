@@ -2,7 +2,7 @@
  "case_id": "case_274",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-31",
- "elapsed_s": 24.91,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118625.642,
+   "t": 1797124729.782,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.782,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.782,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.784,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118625.642,
+   "t": 1797124729.787,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118625.643,
+   "t": 1797124729.787,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118625.643,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118625.643,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118625.643,
+   "t": 1797124729.787,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118650.547,
+   "t": 1797124729.802,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad ad_01 achieved a cost per outcome of $6.30 in scope_1202, outperforming ad_05 which cost $8.40.\"}],\"rationale\":\"Continue spending the full $120 budget on ad_01 within scope_1202. Ad_01 is the most efficient performer at $6.30 per confirmed kit request, well below the cost of ad_05. There is no unallocated money remaining for this scope, and no further testing is feasible given the budget cap.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2132\",\"detail\":\"Delivery 2132 is from an ineligible scope and lacks outcome tracking, making it an invalid benchmark.\"}],\"rationale\":\"Spend $120 on ad_01 in scope_1202 in New York City as determined by the solver plan. Delivery_2132 is not a valid benchmark because it ran in scope_1201, which is not eligible for this request, and only tracked outbound clicks rather than confirmed eligible kit requests. The main alternative ad_05 is blocked because its scope_1203 in Chicago is ineligible for this campaign. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797118650.55,
+   "t": 1797124729.804,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

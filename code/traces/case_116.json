@@ -2,7 +2,7 @@
  "case_id": "case_116",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-23",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Allocate the remaining $150 to ad_71 in scope_374."
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -57,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.968,
+   "t": 1797124729.194,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +64,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.194,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.196,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.197,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.201,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.201,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +112,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.201,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.201,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.201,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +140,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118567.969,
+   "t": 1797124729.201,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.97,
+   "t": 1797124729.202,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118567.97,
+   "t": 1797124729.202,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.97,
+   "t": 1797124729.202,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.97,
+   "t": 1797124729.202,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,23 +188,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.971,
+   "t": 1797124729.223,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_71\",\"element\":\"image\",\"proposed_change\":\"Increase the prominence of the store address and add a clear map pin icon similar to the layout in ad_72.\",\"reason\":\"Ad_72 achieved a lower cost per outcome of $6.52 compared to ad_71's $9.78, likely due to the clearer location-based visual cues.\",\"source_id\":\"ad_72\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_72\",\"detail\":\"Ad_72 delivered a cost per outcome of $6.52 with a 10.0% invalid campaign-code rate, meeting the 10% limit.\"},{\"source_id\":\"ad_71\",\"detail\":\"Ad_71 delivered a cost per outcome of $9.78 with an 8.0% invalid campaign-code rate, meeting the 10% limit.\"}],\"rationale\":\"Allocate the remaining $150 to ad_71 in scope_374. While ad_71 has a higher cost per outcome of $9.78 compared to ad_72's $6.52, ad_72 is currently limited by budget in its eligible region. Ad_71 remains within the 10% invalid campaign-code limit, ensuring compliance while driving store visits in Nashik.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_882\",\"detail\":\"ad_72 in Parbhani delivered 90 qualifying outcomes at $6.52 per outcome with a 10.0% secondary rate.\"}],\"rationale\":\"Allocate the next $150 to ad_72 in Parbhani under scope_373, which achieved a cost per outcome of $6.52 and a 10.0% secondary rate meeting the 10% limit. Ad_71 in Nashik under scope_374 is blocked for this specific $150 allocation because its cost per outcome is higher at $9.78. Scope_375 is ineligible for this request and scope_374 has remaining budget room left of $150 but ad_72 is selected for the lowest cost per outcome. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.974,
+   "t": 1797124729.225,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Allocate the remaining $150 to ad_71 in scope_374."
-   ]
+   "notes": []
   }
  ]
 }

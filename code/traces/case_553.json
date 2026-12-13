@@ -2,7 +2,7 @@
  "case_id": "case_553",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-15",
- "elapsed_s": 24.99,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119556.013,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119556.013,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.863,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.867,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.867,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.867,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.867,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119556.014,
+   "t": 1797124730.867,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119556.015,
+   "t": 1797124730.868,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119556.015,
+   "t": 1797124730.868,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797119556.015,
+   "t": 1797124730.868,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119556.015,
+   "t": 1797124730.868,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119556.015,
+   "t": 1797124730.868,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119581.004,
+   "t": 1797124730.886,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved a cost per outcome of $4.60 in the Northeast scope, outperforming ad 140's $6.03.\"}],\"rationale\":\"Allocate the remaining $130 to ad_139 in the Northeast. It is the most efficient creative with a $4.60 cost per outcome while maintaining a 12.0% verification failure rate, exactly at the limit. No other options are available as scope_615 is fully funded and scope_616 is ineligible.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved a cost per outcome of $4.60 with a 12.0% verification failure rate in the Northeast.\"}],\"rationale\":\"Allocate the next $130 to ad_139 in scope_615 in the Northeast. Ad 139 delivered qualifying outcomes at $4.60 each, whereas ad_140 was more expensive at $6.03 per outcome. Both ads met the workflow verification failure rate limit of 12.0% or below, with ad_139 at 12.0% and ad_140 at 10.0%. Ad_139 on the West Coast is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797119581.008,
+   "t": 1797124730.888,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

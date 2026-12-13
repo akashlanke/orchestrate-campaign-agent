@@ -2,7 +2,7 @@
  "case_id": "case_571",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-09",
- "elapsed_s": 26.41,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119615.384,
+   "t": 1797124730.899,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797119615.384,
+   "t": 1797124730.899,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119615.384,
+   "t": 1797124730.9,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.904,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119615.385,
+   "t": 1797124730.924,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +189,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119615.386,
+   "t": 1797124730.934,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +198,7 @@
    "result": "card"
   },
   {
-   "t": 1797119615.386,
+   "t": 1797124730.934,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,16 +207,16 @@
    "result": "card"
   },
   {
-   "t": 1797119641.793,
+   "t": 1797124730.942,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Send a free gift secretly to someone special. Scan the QR code on the poster to claim your bar.'\",\"reason\":\"The current copy lacks a direct call to action, which may contribute to the zero confirmed claims despite 670 starts.\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"source_id\":\"ad_21\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21_original\",\"ad_21_revised_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_21_revised_copy lowers cost per confirmed free-gift claim and the rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 generated 670 gift claim starts but zero confirmed outcomes in Greater London.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad_23 is performing at $8.80 per confirmed outcome with a 6.06% rejection rate.\"}],\"rationale\":\"Continue with ad_23 in Greater London as it is the only ad delivering confirmed outcomes. Ad_21 is currently blocked due to zero confirmed claims; we will test revised copy for ad_21 to improve conversion. There is $68.00 in unallocated budget available to support this test once the current cohort settles.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to focus on direct postal worker interactions or simpler CTAs.\",\"reason\":\"ad_21 spent $444.60 with 0 confirmed qualifying outcomes.\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"source_id\":\"ad_21\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21 revised copy\",\"ad_21 baseline\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if revised copy lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"ad_21 in Greater London recorded $444.60 in spend and 0 confirmed qualifying outcomes.\"},{\"source_id\":\"ad_23\",\"detail\":\"ad_23 in Greater London achieved 60 confirmed outcomes at an 8.80 cost per outcome.\"}],\"rationale\":\"Commit $67.00 to ad_23 in Greater London as specified by the solver plan, yielding a cost per outcome of $8.80 with a secondary rate of 6.06% passing the 8.00% limit. We cannot run ad_21 because it has zero confirmed qualifying outcomes and is blocked. Account notes require recommending a follow-up creative test for ad_21 since the current cohort has a settled count of zero. There is $68.00 of unallocated money that cannot be deployed due to scoping and performance constraints.\"}"
   },
   {
-   "t": 1797119641.796,
+   "t": 1797124730.944,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

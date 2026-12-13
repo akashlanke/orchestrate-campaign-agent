@@ -2,7 +2,7 @@
  "case_id": "case_209",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-15",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -66,7 +66,7 @@
  },
  "steps": [
   {
-   "t": 1797118591.502,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -75,7 +75,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118591.502,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -87,7 +87,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -96,7 +96,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.541,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.551,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.551,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.551,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.551,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.551,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118591.503,
+   "t": 1797124729.552,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.564,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -169,7 +169,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_425\",\"reason\":\"The secondary metric (target_company_share_of_booked_demos) for ad_54 is 77.5%, which fails the client's minimum requirement of 80%.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Northeast_Demo_Booking\",\"lines\":[{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_425\",\"amount_usd\":130.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request for Northeast demo slots\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 54 excluded due to failing the 80% secondary metric threshold.\",\"Ad 55 is the only eligible ad meeting the secondary metric requirement for the Northeast scope.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.564,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -178,7 +178,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.564,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -188,7 +188,7 @@
    ]
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.564,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -198,7 +198,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.564,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -208,7 +208,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.564,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -217,16 +217,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118591.504,
+   "t": 1797124729.575,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad 55 achieved an 82.5% target company share of booked demos, successfully meeting the 80% requirement.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 failed the secondary metric limit with a 77.5% target company share.\"}],\"rationale\":\"Allocate the full $130 to ad_55. It is the only eligible creative that meets the 80% target company share requirement for booked demos. Ad 54 is blocked due to failing this secondary metric, and there is no unallocated budget remaining for the Northeast scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"secondary-report_2508\",\"detail\":\"Ad ad_55 achieved an 82.5% audited rate, meeting the 80% client minimum.\"},{\"source_id\":\"secondary-report_2506\",\"detail\":\"Ad ad_54 achieved a 77.5% audited rate, failing the 80% client minimum.\"}],\"rationale\":\"Reserve ad_55 for the Northeast team because it is the eligible ad that meets the 80% audited bookings requirement with an 82.5% rate. Ad_54 is blocked because its secondary metric is 77.5%, which misses the client limit of 80%. There is zero unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797118591.507,
+   "t": 1797124729.577,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

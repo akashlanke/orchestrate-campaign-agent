@@ -2,7 +2,7 @@
  "case_id": "case_497",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-08",
- "elapsed_s": 25.42,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119354.169,
+   "t": 1797124730.641,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119354.17,
+   "t": 1797124730.641,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119354.17,
+   "t": 1797124730.645,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.65,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119354.171,
+   "t": 1797124730.659,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797119354.172,
+   "t": 1797124730.659,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119354.172,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119354.172,
+   "t": 1797124730.659,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119379.583,
+   "t": 1797124730.672,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 achieved a cost per outcome of $4.48 in the Northeast scope while maintaining a 10.0% verification failure rate.\"}],\"rationale\":\"Allocate the full $145 to ad_113 in the Northeast scope. It is the most efficient eligible creative at $4.48 per outcome, meeting the 10% verification failure limit. Ad 114 is excluded due to its higher cost of $6.08 per outcome.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_113\",\"element\":\"primary copy\",\"proposed_change\":\"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\"reason\":\"ad_113 achieved the lowest cost per qualifying outcome at $4.48 while keeping the verification failure rate at the 10.0% limit.\",\"reference\":\"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\"source_id\":\"ad_113\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1198\",\"detail\":\"ad_113 spent $680.48 in the Northeast scope, delivering 152 qualifying outcomes at $4.48 each.\"}],\"rationale\":\"Allocate the next $145 to ad_113 in the Northeast scope. ad_113 delivered qualifying outcomes at $4.48 each, meeting the secondary limit with a 10.0% verification failure rate. ad_114 is blocked from receiving the funds due to its higher cost per outcome of $6.08. There is $0.0 unallocated money remaining in today's plan.\"}"
   },
   {
-   "t": 1797119379.587,
+   "t": 1797124730.674,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

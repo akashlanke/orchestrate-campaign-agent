@@ -2,7 +2,7 @@
  "case_id": "case_09",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-07",
- "elapsed_s": 11.7,
+ "elapsed_s": 12.87,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,7 @@
  },
  "steps": [
   {
-   "t": 1797120059.813,
+   "t": 1797124747.667,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +82,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797120059.814,
+   "t": 1797124747.668,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +94,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120059.814,
+   "t": 1797124747.668,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +103,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +121,7 @@
    "result": "card"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -130,7 +130,7 @@
    "result": "card"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -139,7 +139,7 @@
    "result": "card"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -148,7 +148,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -157,7 +157,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -167,7 +167,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -176,7 +176,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +185,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +205,7 @@
    "unallocated": 36.0
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +215,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120059.815,
+   "t": 1797124747.669,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,16 +224,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797120071.511,
+   "t": 1797124760.534,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_38\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain current copy: 'Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.'\",\"reason\":\"This copy emphasizes the ease of checking an estimate for existing iPhone owners and successfully met the 12% disqualification limit in both California (5.26%) and New York (7.14%).\",\"source_id\":\"ad_38\"},{\"ad_variant_id\":\"ad_40\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain current copy: 'Save on a new iPhone 18 Pro by trading in your current iPhone.'\",\"reason\":\"This copy focuses on the financial incentive of the upgrade and maintained a disqualification rate of 5.56% in New York, well within the 12% limit.\",\"source_id\":\"ad_40\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"Achieved a cost per outcome of $3.28 in California and $4.46 in New York while passing the disqualification limit.\"},{\"source_id\":\"ad_40\",\"detail\":\"Achieved a cost per outcome of $4.29 in New York with a 5.56% disqualification rate.\"}],\"rationale\":\"Use ad_38 for California and ad_40 for New York. These variants are the only eligible options that passed the 12% disqualification limit. Other ads were either ineligible, missed the secondary limit, or have pending reports. There is $36 in unallocated budget remaining.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_38\",\"element\":\"primary copy\",\"proposed_change\":\"Use ad_38 copy 'Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.' in California.\",\"reason\":\"Ad 38 met the disqualification rate limit at 5.26% with a cost per outcome of $3.28.\",\"reference\":\"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\",\"source_id\":\"ad_38\"},{\"ad_variant_id\":\"ad_40\",\"element\":\"primary copy\",\"proposed_change\":\"Use ad_40 copy 'Save on a new iPhone 18 Pro by trading in your current iPhone.' in New York.\",\"reason\":\"Ad 40 met the disqualification rate limit at 5.56% with a cost per outcome of $4.29.\",\"reference\":\"Save on a new iPhone 18 Pro by trading in your current iPhone.\",\"source_id\":\"ad_40\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"Ad 38 in scope_118 achieved a cost per outcome of $3.28 and a 5.26% secondary disqualification rate.\"},{\"source_id\":\"ad_40\",\"detail\":\"Ad 40 in scope_90 achieved a cost per outcome of $4.29 and a 5.56% secondary disqualification rate.\"}],\"rationale\":\"Run ad_38 in California on scope_118 with a booking of $98.0 and ad_40 in New York on scope_90 with a booking of $66.0. Ad 38 emphasizes checking the trade-in estimate for a current iPhone based on model and condition, costing $3.28 per outcome with a 5.26% disqualification rate. Ad 40 emphasizes saving on a new iPhone 18 Pro by trading in a current iPhone, costing $4.29 per outcome with a 5.56% disqualification rate. Other variants are blocked because ad_37 misses the client limit with a 20.0% secondary rate, ad_39 has a pending report settling on 2026-11-08, and unallocated money totals $36.0 due to scope caps.\"}"
   },
   {
-   "t": 1797120071.514,
+   "t": 1797124760.537,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

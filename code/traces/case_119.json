@@ -2,7 +2,7 @@
  "case_id": "case_119",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-13",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.985,
+   "t": 1797124729.212,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118567.985,
+   "t": 1797124729.212,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.985,
+   "t": 1797124729.212,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.233,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.234,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.234,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.234,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.234,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.234,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.234,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.235,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.235,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.235,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.986,
+   "t": 1797124729.235,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.988,
+   "t": 1797124729.254,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_54\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'AI spend changed. Know why. Trace changes by provider and model with Ramp Token Spend Management.'\",\"reason\":\"The current ad_54 copy lacks the specific 'know why' value proposition that drove a $10.63 cost per outcome in ad_55.\",\"reference\":\"AI spend changed. Know why.\",\"source_id\":\"ad_55\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_54_revised\",\"ad_55_control\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_54_revised lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Achieved 30 qualifying outcomes at a $10.63 cost per outcome with an 18.06% no-show rate.\"},{\"source_id\":\"ad_54\",\"detail\":\"Recorded 153 demo bookings but zero qualifying outcomes in the Northeast scope.\"}],\"rationale\":\"Focus on ad_55 while testing a copy revision for ad_54. Ad_55 is currently capped at $65, leaving $65 unallocated. A test for ad_54 is recommended because its qualifying outcome count is zero, meeting the account note criteria for a follow-up creative test.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_54\",\"element\":\"headline\",\"proposed_change\":\"Switch headline to 'AI spend changed. Know why.' and add provider cost breakdown cards.\",\"reason\":\"Ad_54 generated zero confirmed qualifying outcomes at $268.44 spend, whereas ad_55 achieved 30 qualifying outcomes at a cost per outcome of $10.63.\",\"reference\":\"AI spend changed. Know why.\",\"source_id\":\"ad_55\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_54\",\"ad_55\"],\"varied\":[\"creative headline and UI metrics\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_54 lowers cost per attended_qualified_token_spend_demo and qualified_demo_no_show_rate stays at or below 20% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_887\",\"detail\":\"Ad_54 spent $268.44 in the Northeast scope with zero qualifying outcomes.\"},{\"source_id\":\"delivery_888\",\"detail\":\"Ad_55 spent $318.78 in the Northeast scope with 30 qualifying outcomes at $10.63 per outcome.\"}],\"rationale\":\"Commit $65.00 to ad_55 in the Northeast scope under ad-limit_82, leaving $65.00 unallocated. Ad_54 is blocked by no confirmed qualifying outcomes after spending $268.44, while ad_55 delivered 30 outcomes at $10.63 each with a no-show rate of 18.06% meeting the 20% limit. Recommend a follow-up creative test for ad_54 since its current cohort has a settled count of zero. This test should compare ad_54 against ad_55 to evaluate if revised copy improves qualifying outcome generation.\"}"
   },
   {
-   "t": 1797118567.991,
+   "t": 1797124729.256,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

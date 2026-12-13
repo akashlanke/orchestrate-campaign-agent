@@ -2,7 +2,7 @@
  "case_id": "case_202",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-18",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118591.482,
+   "t": 1797124729.508,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.508,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.508,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.511,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.52,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.52,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118591.483,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.484,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118591.484,
+   "t": 1797124729.548,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad ad_09 achieved 105 confirmed outcomes at a cost of $5.62 per outcome, outperforming ad_11.\"},{\"source_id\":\"scope_421\",\"detail\":\"The Twin Cities scope is the only eligible region for the remaining $125 budget.\"}],\"rationale\":\"Allocate the remaining $125 to ad_09 in the Twin Cities. This ad is the most efficient performer with a cost per outcome of $5.62, compared to $7.87 for ad_11. The discrepancy between checkout starts and fulfilled units is due to cancellations and returns, which are deducted from the final net fulfilled unit count.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 in Twin Cities generated 520 featured units ordered, 1137 clicks, and 105 qualifying outcomes at a cost per outcome of $5.62.\"},{\"source_id\":\"ad_11\",\"detail\":\"Ad 11 in Twin Cities generated 360 featured units ordered, 1355 clicks, and 75 qualifying outcomes at a cost per outcome of $7.87.\"}],\"rationale\":\"Checkout starts, gross orders, and the final confirmed results disagree because checkouts measure initial intent, gross orders count items placed in cart before cancellations or returns, and qualifying outcomes count only paid, fulfilled units with those adjustments deducted. For the next $125, allocate the entire budget to ad_09 in the Twin Cities scope. Ad_09 achieved 105 qualifying outcomes at $5.62 per outcome, outperforming ad_11 which cost $7.87 per outcome. There is $0 unallocated money remaining and scope_421 is fully exhausted at its $125 cap.\"}"
   },
   {
-   "t": 1797118591.487,
+   "t": 1797124729.551,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -312,9 +312,15 @@ Produce:
    that it should wait.
 3. extra_evidence: source_id + one factual line for creatives, video segments, comparisons, peer
    ads or reference deliveries you relied on.
-4. rationale: at most 3 sentences and 70 words. Lead with the decision (which ad where), then the
-   key number, then why the main alternative is blocked (pending report, failed limit, ineligible
-   scope, zero cap). Mention unallocated money and what would change the plan when relevant.
+4. rationale: answer the client's question directly. First identify every explicit ask in the
+   question (e.g. "explain why X and Y disagree", "use delivery_N as the reference", "what can go
+   live today", "is the test affordable", "which breakdown matters", "what would change the plan")
+   and answer EACH one with the relevant number from the case file. Lead with the decision (which
+   ad where, from solver_plan), then the key numbers, then why the main alternative is blocked
+   (pending report with its settle date, failed limit, ineligible scope, zero cap, missing
+   requirement). When reference_deliveries are given, say whether that extract is a valid
+   benchmark (same goal, audience, measurement window?) and what it shows. Mention unallocated
+   money and what would change the plan. Use 3-6 sentences, at most 130 words, no bullet points.
 
 Example of the expected tone (different case):
 rationale: "Use Boston text. The video is cheaper per order but misses the uninstall limit. In
@@ -330,7 +336,7 @@ Return JSON matching the schema."""
 
 # The writer starts on a different model than the interpreter so the two
 # per-minute free-tier quotas are used in parallel.
-WRITER_CHAIN = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"]
+WRITER_CHAIN = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-26b-a4b-it"]
 
 WRITER_SCHEMA: dict[str, Any] = {
     "type": "OBJECT",
@@ -453,7 +459,7 @@ def reconcile_rationale(req: Request, plan: Plan, text: str) -> tuple[str, list[
         kept.append(sent)
     if notes:  # the draft contradicted the solver: fall back to the computed explanation
         return computed_rationale(req, plan), notes
-    body = " ".join(kept[:3]).strip()
+    body = " ".join(kept[:6]).strip()
     lead = decision_sentence(req, plan)
     if body and all(a in body for a in funded) and plan.allocations:
         return body, notes
@@ -511,6 +517,8 @@ def verify_llm_sections(draft: dict[str, Any], tb: Toolbox, readouts: list[dict[
     if len(extra) != len(draft.get("extra_evidence") or []):
         notes.append("dropped evidence refs with unknown IDs")
     rationale = (draft.get("rationale") or "").strip()
+    rationale = re.sub(r"\bthe solver('s)?\b", lambda m: "the plan" + ("'s" if m.group(1) else ""), rationale)
+    rationale = re.sub(r"\bsolver\b", "plan", rationale)
     if plan is not None:
         rationale, rnotes = reconcile_rationale(tb.req, plan, rationale)
         notes += rnotes

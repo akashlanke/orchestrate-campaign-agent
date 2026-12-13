@@ -2,7 +2,7 @@
  "case_id": "case_348",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-13",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": 11,
@@ -89,7 +89,7 @@
  },
  "steps": [
   {
-   "t": 1797118675.942,
+   "t": 1797124730.052,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -98,7 +98,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118675.942,
+   "t": 1797124730.052,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -110,7 +110,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118675.942,
+   "t": 1797124730.057,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -119,7 +119,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118675.942,
+   "t": 1797124730.057,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -128,7 +128,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118675.943,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -137,7 +137,7 @@
    "result": "card"
   },
   {
-   "t": 1797118675.943,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -146,7 +146,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118675.943,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -155,7 +155,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118675.943,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -165,7 +165,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118675.943,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -174,7 +174,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118675.943,
+   "t": 1797124730.066,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -183,7 +183,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.067,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -192,7 +192,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_34\",\"scope_id\":\"scope_506\",\"reason\":\"Ad 34 is limited to a $75 spend ceiling per ad-limit 105, which is insufficient to meet the minimum confirmed outcomes requirement of 11 given its historical cost per outcome of $10.43.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Full Budget Allocation\",\"lines\":[{\"ad_id\":\"ad_33\",\"scope_id\":\"scope_506\",\"amount_usd\":150.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request for $150 commitment\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Minimum of 11 confirmed outcomes required before funding.\",\"Ad 33 historical cost per outcome is $6.16, allowing for ~24 projected outcomes with $150 budget.\",\"Ad 34 excluded due to $75 spend cap preventing it from reliably meeting the 11 outcome minimum.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.067,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +201,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.067,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -209,7 +209,7 @@
    "notes": []
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.067,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -219,7 +219,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.067,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -229,7 +229,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.067,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -238,16 +238,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118675.944,
+   "t": 1797124730.072,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_33\",\"detail\":\"Delivered 22 confirmed outcomes at a $6.16 cost per outcome with a 7.41% return rate.\"},{\"source_id\":\"ad_34\",\"detail\":\"Limited by ad-limit_105 to $75, which prevents reaching the 11-outcome threshold at a $10.43 cost per outcome.\"}],\"rationale\":\"Commit the full $150 to ad_33. It is the only option that meets the 11-outcome requirement while maintaining a 7.41% return rate, well under the 10% limit. Ad_34 is blocked by a $75 spend ceiling, making it ineligible to meet the volume requirement.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1084\",\"detail\":\"Ad 33 delivered $135.61 in spend with 22 qualifying outcomes at a cost of $6.16 each.\"},{\"source_id\":\"ad-limit_105\",\"detail\":\"Ad 34 is restricted by a $75 spend ceiling which blocks it from meeting the 11 minimum outcome requirement.\"}],\"rationale\":\"Commit the last $150 today to ad_33 in Mumbai. Ad_33 achieved 22 confirmed qualifying outcomes at $6.16 per retained eligible case order with a secondary return rate of 7.41%, which successfully meets the 10% limit. Ad_34 is blocked because its ad-limit_105 ceiling of $75 is insufficient to fund the required minimum of 11 confirmed outcomes given its higher $10.43 cost per outcome. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797118675.947,
+   "t": 1797124730.074,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

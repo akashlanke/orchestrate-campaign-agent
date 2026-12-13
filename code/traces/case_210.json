@@ -2,7 +2,7 @@
  "case_id": "case_210",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-06",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: We have $63.00 in unallocated funds, which should be held until the ad_135 repor"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -58,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118591.507,
+   "t": 1797124729.536,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +65,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118591.507,
+   "t": 1797124729.536,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118591.508,
+   "t": 1797124729.536,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118591.508,
+   "t": 1797124729.56,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +141,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +170,7 @@
    "unallocated": 63.0
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.509,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,23 +189,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118591.51,
+   "t": 1797124729.582,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Review your agent’s work, faster. Check that the assigned change passes the exercise tests before submitting your first review.'\",\"reason\":\"The current copy for ad_135 lacks the explicit instruction to verify tests found in the higher-performing ad_136, which achieved a $12.69 cost per outcome.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135_original\",\"ad_135_revised_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135_revised_copy lowers cost per first submitted review and the first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 is currently the only ad delivering confirmed outcomes at $12.69 per review.\"}],\"rationale\":\"Continue running ad_136 until the $62.00 cap is reached, as it is the only ad with confirmed outcomes. Ad_135 remains blocked due to pending outcome reports. We have $63.00 in unallocated funds, which should be held until the ad_135 report settles to determine if a creative pivot is required.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the logo and the CTA 'Open the starter exercise' moved from the end screen to the first frame.\",\"reason\":\"Ad 135 has a pending outcome status at cutoff and cannot be committed today, so revising its opening will help prepare it for future tests.\",\"reference\":\"00:24.8-00:27.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"primary copy\",\"cta\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad 136 spent $698.05, delivered 55 qualifying outcomes at $12.69 per outcome, and achieved a secondary failure rate of 10.47%.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad 135 in scope_427 spent $587.85 with outcome status pending at cutoff.\"}],\"rationale\":\"Commit $62 to ad_136 in the Northeast scope, which costs $12.69 per qualifying outcome and meets the 10.47% secondary failure rate limit. Ad_135 is blocked because its qualifying outcome is pending at cutoff. There is $63 in unallocated money that cannot be deployed today due to ad limits. A follow-up creative test for ad_135 should wait because its current cohort has a settled count of zero outcomes due to the pending status.\"}"
   },
   {
-   "t": 1797118591.512,
+   "t": 1797124729.585,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: We have $63.00 in unallocated funds, which should be held until the ad_135 repor"
-   ]
+   "notes": []
   }
  ]
 }

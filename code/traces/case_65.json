@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Allocate the next $135 to ad_58 in scope_347 because it delivered qualifying out"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.681,
+   "t": 1797124729.02,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.02,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.02,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.02,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.02,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.02,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.681,
+   "t": 1797124729.021,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,21 +190,23 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.684,
+   "t": 1797124729.027,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Achieved a cost per outcome of $4.36 with a 9.38% failure rate in US Eastern.\"},{\"source_id\":\"ad_61\",\"detail\":\"Recorded a higher cost per outcome of $5.90 compared to ad_58.\"}],\"rationale\":\"Allocate the remaining $135 to ad_58 in scope_347. Ad_58 is the most efficient performer at $4.36 per outcome, well within the 12% failure rate limit. The discrepancy between scheduled announcements and confirmed results is typical of the funnel drop-off between scheduling and final cross-channel publication.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Ad ad_58 generated 288 scheduled announcements leading to 69 outcomes at $4.36 each with a 9.38% failure rate.\"},{\"source_id\":\"ad_61\",\"detail\":\"Ad ad_61 generated 258 scheduled announcements leading to 51 outcomes at $5.90 each with a 9.30% failure rate.\"}],\"rationale\":\"Announcements scheduled and the final result disagree because scheduling only starts the funnel, whereas the final result requires confirmed publication on both channels. Allocate the next $135 to ad_58 in scope_347 because it delivered qualifying outcomes at a lower cost of $4.36 compared to ad_61 at $5.90, while keeping its failure rate well within the 12% limit at 9.38%. Ad_61 is blocked by a higher cost per outcome. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.687,
+   "t": 1797124729.029,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Allocate the next $135 to ad_58 in scope_347 because it delivered qualifying out"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_638",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-22",
- "elapsed_s": 38.8,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119864.374,
+   "t": 1797124731.151,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.151,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.152,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.158,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119864.374,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119864.375,
+   "t": 1797124731.159,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119903.169,
+   "t": 1797124731.167,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_188\",\"element\":\"image\",\"proposed_change\":\"Apply a placement crop to display only the top 76% of the image.\",\"reason\":\"The current image displays an incorrect address for the Panchvati location; cropping the bottom 24% removes the inaccurate address while keeping the branding intact.\",\"source_id\":\"ad_188\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_638\",\"finding\":\"The Marathi copy (ad_188) outperformed the English control (ad_71) with a cost per outcome of $4.28 versus $7.23. Both arms met the 10% secondary limit, with Marathi at 8.41% and English at 9.17%.\"},{\"status\":\"proposed\",\"arms\":[\"Marathi Copy\",\"Marathi Copy + Cropped Image\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the cropped image maintains or lowers cost per outcome and the invalid campaign code rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_188\",\"detail\":\"The Marathi copy ad (ad_188) achieved 27 outcomes at a cost of $4.28 per outcome.\"}],\"rationale\":\"Authorize ad_188 for the Nashik rollout using the approved 76% vertical crop to hide the incorrect address. The Marathi copy is significantly more efficient than the English control, delivering outcomes at $4.28. No unallocated money remains for further testing beyond the current $150 budget.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_188\",\"element\":\"image\",\"proposed_change\":\"Display only the top 76% of the image, keeping the copy and CTA unchanged.\",\"reason\":\"The creative team can ship a signed placement crop before the deadline to ensure the correct location is shown or no other store address is displayed, complying with production rules while maintaining performance.\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"source_id\":\"ad_188\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad campy language from English to Marathi\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_638\",\"decision_rule\":null,\"finding\":\"Arm A (ad_71) spent $115.62, achieved 16 qualifying outcomes at $7.23 per outcome, and a secondary rate of 9.17% passing the limit. Arm B (ad_188) spent $115.62, achieved 27 qualifying outcomes at $4.28 per outcome, and a secondary rate of 8.41% passing the limit. There are no pending reports, and this result directly supports authorizing ad_188 today.\"},{\"status\":\"proposed\",\"arms\":[\"Marathi Copy Ad\",\"Marathi Cropped Image Ad\"],\"varied\":[\"Image crop display top 76%\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if cropping lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_188\",\"detail\":\"Ad 188 ran in Nashik on scope_1453 with Marathi copy, achieving 27 outcomes at $4.28 per outcome and an 8.41% secondary rate.\"}],\"rationale\":\"Authorize $150.00 of spend for ad_188 in Nashik under scope_1453 for the rollout decision. Ad 188 achieved 27 outcomes at $4.28 per outcome with an 8.41% secondary rate, easily passing the 10% limit. The control ad_71 is blocked by a higher cost per outcome of $7.23, while ad_72 is ineligible because its scope is not approved for this request. The historical test isolated the change in primary ad copy language from English to Marathi, confirming that Marathi copy improves performance. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119903.172,
+   "t": 1797124731.169,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

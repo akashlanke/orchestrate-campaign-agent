@@ -2,7 +2,7 @@
  "case_id": "case_427",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-09",
- "elapsed_s": 26.47,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118976.196,
+   "t": 1797124730.367,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118976.196,
+   "t": 1797124730.367,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118976.196,
+   "t": 1797124730.367,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118976.198,
+   "t": 1797124730.371,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118976.198,
+   "t": 1797124730.38,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.382,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.382,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118976.199,
+   "t": 1797124730.383,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119002.659,
+   "t": 1797124730.399,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_427\",\"finding\":\"Arm 02 (ad_185) outperformed the control with a cost per outcome of $2.72 versus $5.90, while maintaining a 10.87% failure rate, well within the 12% limit. This change is confirmed and drives the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"Headline Test A\",\"Headline Test B\"],\"varied\":[\"Headline copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"body copy\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_185\",\"detail\":\"The addition of the opening line 'Run the starter tests before submitting your first agent-change review' resulted in 78 qualifying outcomes.\"}],\"rationale\":\"We will continue to run ad_185 in the Northeast as it significantly reduced the cost per outcome to $2.72. The control ad_135 is no longer recommended due to its higher cost of $5.90. There is no unallocated budget remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_185\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Run the starter tests before submitting your first agent-change review.'\",\"reason\":\"Adding this opening line successfully lowered the cost per qualifying review to $2.72 compared to $5.90 for the control.\",\"reference\":\"Run the starter tests before submitting your first agent-change review.\",\"source_id\":\"ad_185\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_427\",\"decision_rule\":null,\"finding\":\"Arm A spent $212.49 with 36 outcomes at $5.90 per outcome and a 10.68% secondary rate, passing the limit. Arm B spent $212.49 with 78 outcomes at $2.72 per outcome and a 10.87% secondary rate, passing the limit. No outcomes are pending, and this result justifies deploying ad_185 today.\"},{\"status\":\"proposed\",\"arms\":[\"ad_185\",\"ad_136\"],\"varied\":[\"Call-to-action button label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if changing the CTA label lowers cost per first submitted review and the failure rate stays at or below 12.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_185\",\"detail\":\"Ad 185 includes the updated opening caption and achieved 78 qualifying outcomes at $2.72 each in scope_244.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad 135 served as the control variant in Northeast, yielding 36 outcomes at $5.90 per outcome.\"}],\"rationale\":\"Deploy ad_185 in scope_244 with a budget of $125.00, as supported by the completed test ab-test_427. We can claim that adding the opening line 'Run the starter tests before submitting your first agent-change review.' improves performance, dropping the cost per qualifying review from $5.90 down to $2.72 while keeping the secondary failure rate at 10.87%, which meets the 12% limit. We can repeat this messaging across developer-focused placements in eligible regions. Ad_136 is blocked because its scope is not eligible for this request. There is no unallocated money remaining in today's plan.\"}"
   },
   {
-   "t": 1797119002.662,
+   "t": 1797124730.401,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

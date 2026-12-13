@@ -2,7 +2,7 @@
  "case_id": "case_60",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-23",
- "elapsed_s": 0.03,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.655,
+   "t": 1797124728.996,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118567.655,
+   "t": 1797124728.996,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.656,
+   "t": 1797124728.996,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.67,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.671,
+   "t": 1797124729.006,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.677,
+   "t": 1797124729.018,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"ad_71 is an image-based ad with copy: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the flavour at the counter.'\"}],\"rationale\":\"Allocate $150 to ad_71 in Nashik (scope_343). It is the only eligible eligible in-store purchase optimization objective. ad_72 in Parbhani (scope_342) failed to meet the 10% invalid campaign-code rate limit (14.0% or 11.0% per secondary-report_903). ad_72 in Nashik (scope_344) is ineligible because the scope is not eligible for this request. All $140.00 is allocated. All $150.00 is allocated.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"Ad 71 in scope_343 achieved 40 qualifying outcomes at $9.34 per outcome with an 8.0% secondary rate.\"}],\"rationale\":\"Allocate the next $150 to ad_71 in scope_343 for Nashik. Ad 71 delivered 40 qualifying outcomes at $9.34 per outcome with an 8.0% secondary rate, meeting the 10% limit. Ad 72 in scope_342 is blocked because its 11.0% secondary rate misses the client limit. Ad 72 in scope_344 is also blocked because that scope is not eligible for this request. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.68,
+   "t": 1797124729.02,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

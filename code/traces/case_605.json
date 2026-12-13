@@ -2,7 +2,7 @@
  "case_id": "case_605",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-17",
- "elapsed_s": 25.78,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119752.734,
+   "t": 1797124731.037,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119752.735,
+   "t": 1797124731.037,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119752.735,
+   "t": 1797124731.041,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.042,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.049,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.049,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.049,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.049,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.049,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119752.736,
+   "t": 1797124731.049,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119754.033,
+   "t": 1797124731.06,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119754.033,
+   "t": 1797124731.06,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119754.033,
+   "t": 1797124731.06,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797119754.033,
+   "t": 1797124731.06,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 38.0
   },
   {
-   "t": 1797119754.033,
+   "t": 1797124731.06,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119754.033,
+   "t": 1797124731.06,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,16 +207,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119778.514,
+   "t": 1797124731.066,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_68\",\"detail\":\"Ad ad_68 achieved a cost per outcome of $4.73 in Greater London, significantly outperforming ad_67 at $7.57.\"}],\"rationale\":\"Prioritize ad_68 for all available budget in Greater London and the West Midlands. Ad_68 delivered a superior cost per outcome of $4.73 compared to $7.57 for ad_67, while maintaining a safe cancellation rate of 5.45%. All available scope capacity is currently utilized, leaving $38.00 unallocated due to strict placement caps.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_68\",\"detail\":\"Ad ad_68 achieved a cost per outcome of $4.73 in Greater London and $11.50 in West Midlands.\"}],\"rationale\":\"Fund ad_68 with $72.00 in Greater London and $35.00 in West Midlands based on the solver plan. Ad_68 delivered 224 qualifying outcomes at $4.73 per outcome in Greater London, while ad_67 in the same market cost $7.57 per outcome. In the West Midlands, ad_68 secured 98 outcomes at $11.50 per outcome. Both placements met the secondary cancellation rate limit of 8.00% or below. There is $38.00 of unallocated money left over because all approved scope caps were fully utilized.\"}"
   },
   {
-   "t": 1797119778.518,
+   "t": 1797124731.068,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

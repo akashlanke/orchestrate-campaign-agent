@@ -2,7 +2,7 @@
  "case_id": "case_580",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-05",
- "elapsed_s": 25.58,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119656.131,
+   "t": 1797124730.937,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797119656.131,
+   "t": 1797124730.937,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119656.132,
+   "t": 1797124730.941,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119656.133,
+   "t": 1797124730.952,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119656.133,
+   "t": 1797124730.965,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119656.133,
+   "t": 1797124730.965,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119656.133,
+   "t": 1797124730.965,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119656.133,
+   "t": 1797124730.965,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119656.133,
+   "t": 1797124730.965,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797119656.134,
+   "t": 1797124730.965,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119656.134,
+   "t": 1797124730.965,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119656.134,
+   "t": 1797124730.966,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119656.134,
+   "t": 1797124730.966,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119656.134,
+   "t": 1797124730.966,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119681.705,
+   "t": 1797124730.969,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize pantry restocking and staple availability, similar to the messaging in ad_82.\",\"reason\":\"Ad_81 currently exceeds the 10% substitution rate limit at 11.0%, while ad_82 maintains a compliant 8.0% rate.\",\"reference\":\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_81\",\"detail\":\"Ad_81 failed the substitution rate limit with 11.0% in Atlanta.\"},{\"source_id\":\"ad_82\",\"detail\":\"Ad_82 is the only compliant creative in Atlanta, maintaining an 8.0% substitution rate.\"}],\"rationale\":\"Allocate the remaining $160 to ad_82 in Atlanta. Ad_82 is the only eligible creative that meets the 10% substitution rate limit, as ad_81 failed at 11.0%. There is no unallocated budget remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app screen showing low prices as seen in ad_82 or test moving its app screen moment to the front.\",\"reason\":\"ad_81 achieved a strong $5.88 cost per outcome but failed the substitution rate limit at 11.0% versus the 10.0% cap.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_82\",\"detail\":\"ad_82 in scope_634 delivered 144 qualifying outcomes at $8.32 per outcome with a conforming substitution rate of 8.0%.\"},{\"source_id\":\"ad_81\",\"detail\":\"ad_81 in scope_634 delivered 204 qualifying outcomes at $5.88 per outcome but missed the substitution rate limit with an 11.0% rate.\"}],\"rationale\":\"Allocate the next $160 to ad_82 in scope_634 to optimize fulfilled first grocery orders while maintaining the substitution rate at 8.0%, which successfully meets the 10.0% client limit. Alternative ad_81 is blocked because its 11.0% substitution rate misses the client limit. There is $0 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797119681.708,
+   "t": 1797124730.971,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

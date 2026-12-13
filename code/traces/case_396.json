@@ -2,7 +2,7 @@
  "case_id": "case_396",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-20",
- "elapsed_s": 26.04,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -61,7 +61,7 @@
  },
  "steps": [
   {
-   "t": 1797118851.913,
+   "t": 1797124730.238,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -70,7 +70,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118851.913,
+   "t": 1797124730.238,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -82,7 +82,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797118851.913,
+   "t": 1797124730.238,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -91,7 +91,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118851.913,
+   "t": 1797124730.242,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -100,7 +100,7 @@
    "result": "card"
   },
   {
-   "t": 1797118851.914,
+   "t": 1797124730.255,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -109,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797118851.914,
+   "t": 1797124730.256,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -118,7 +118,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118851.914,
+   "t": 1797124730.256,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -127,7 +127,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797118851.914,
+   "t": 1797124730.256,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -137,7 +137,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118851.914,
+   "t": 1797124730.256,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -146,7 +146,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118851.914,
+   "t": 1797124730.256,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -155,7 +155,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797118853.413,
+   "t": 1797124730.263,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -164,7 +164,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_47\",\"scope_id\":null,\"reason\":\"The request states that the latest performance deck credits ad_46 (one creative) for unique confirmed AI factory guide downloads, so ad_47 is excluded.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118853.413,
+   "t": 1797124730.263,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +173,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797118853.413,
+   "t": 1797124730.263,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -181,7 +181,7 @@
    "notes": []
   },
   {
-   "t": 1797118853.413,
+   "t": 1797124730.263,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -191,7 +191,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797118853.413,
+   "t": 1797124730.263,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -201,7 +201,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118853.413,
+   "t": 1797124730.263,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -210,16 +210,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118877.954,
+   "t": 1797124730.273,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad 46 achieved a $3.60 cost per outcome in the Northeast, outperforming ad 47's $5.26 cost per outcome in the same region.\"}],\"rationale\":\"Prioritize ad_46 for the Northeast scope as it is the only creative credited for confirmed guide downloads. Ad_47 is excluded per the performance deck instructions. The remaining $60.00 budget is unallocated because the West Coast scope (scope_899) currently lacks a high-performing creative that meets the confirmed download criteria.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Retain the current data center image featuring a server room with an NVIDIA logo visible on the server unit.\",\"reason\":\"ad_46 achieved a lower cost per outcome of $3.60 compared to ad_47 at $5.26 in scope_898.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1693\",\"detail\":\"ad_46 delivered in Northeast scope_898 on 2026-08-05 with $478.38 spend and 133 qualifying outcomes.\"},{\"source_id\":\"delivery_1694\",\"detail\":\"ad_47 delivered in Northeast scope_898 on 2026-08-05 with $478.38 spend and 91 qualifying outcomes.\"}],\"rationale\":\"Fund ad_46 in scope_898 for $60.00, utilizing all available room in the Northeast market. ad_46 is credited in the performance deck and achieves a lower cost per outcome at $3.60 with a secondary rate of 6.06%, meeting the limit. ad_47 is excluded based on the performance deck instructions, and scope_899 is left with $35.00 unallocated because ad_47 is barred there and no other creative is approved. There is also an unallocated budget of $60.00 remaining overall which could fund new variants if tested.\"}"
   },
   {
-   "t": 1797118877.956,
+   "t": 1797124730.275,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

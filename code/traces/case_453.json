@@ -2,7 +2,7 @@
  "case_id": "case_453",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-18",
- "elapsed_s": 60.29,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119118.319,
+   "t": 1797124730.464,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.464,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.468,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.48,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119118.32,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797119118.321,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119118.321,
+   "t": 1797124730.482,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119118.321,
+   "t": 1797124730.482,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119118.321,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119118.321,
+   "t": 1797124730.482,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119178.602,
+   "t": 1797124730.491,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_98\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Shopping PUMA on your phone? Browse early-access drops and place your first app order today.'\",\"reason\":\"The current copy is performing well at an 8.0% uninstall rate, but refining the value proposition to explicitly mention 'early-access' may improve conversion efficiency while maintaining compliance with the 10% limit.\",\"reference\":\"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\"source_id\":\"ad_98\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_98\",\"detail\":\"Ad 98 achieved a 8.0% seven-day uninstall rate, successfully meeting the 10% limit.\"},{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 was excluded from the plan because its 11.0% uninstall rate exceeds the 10% limit.\"}],\"rationale\":\"Allocate the $130 to ad_98 for the Colorado scope. Ad 98 is the only eligible creative that meets the 10% seven-day uninstall limit, as ad_97 failed with an 11.0% rate. There is no unallocated money remaining for this campaign.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_98\",\"element\":\"image\",\"proposed_change\":\"Highlight the smartphone screen showcasing the app interface during the studio shot.\",\"reason\":\"Ad 98 is the winning variant fulfilling the 8.0% secondary limit, and emphasizing the smartphone screen can further improve the $5.10 cost per fulfilled order.\",\"reference\":\"A young woman looks towards the camera while holding a smartphone, leaning against a white block in a purple-lit studio.\",\"source_id\":\"ad_98\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_98\",\"detail\":\"Ad 98 achieved 128 qualifying outcomes at $5.10 per outcome with an 8.0% uninstall rate, meeting the 10% limit in Colorado.\"},{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 in Colorado missed the secondary limit with an 11.0% uninstall rate, and its Texas scope is ineligible.\"}],\"rationale\":\"Allocate the next $130 to ad_98 in scope_558 for mobile shoppers in Colorado. Ad 98 successfully meets the secondary limit with an 8.0% seven-day uninstall rate and a $5.10 cost per outcome. The primary alternative, ad_97, is blocked because its secondary metric reaches an 11.0% uninstall rate, missing the 10% client limit. Furthermore, ad_97 in Texas is excluded due to scope eligibility. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797119178.606,
+   "t": 1797124730.493,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

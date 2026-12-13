@@ -2,7 +2,7 @@
  "case_id": "case_13",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-19",
- "elapsed_s": 56.38,
+ "elapsed_s": 16.71,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence implying spend: Commit $0 today because all active ads are blocked by pending secondary metric r"
+ ],
  "plan": {
   "allocations": [],
   "unallocated_usd": 200.0,
@@ -65,7 +67,7 @@
  },
  "steps": [
   {
-   "t": 1797120084.627,
+   "t": 1797124760.538,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -74,7 +76,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797120084.627,
+   "t": 1797124760.538,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -86,7 +88,7 @@
    "result": "16 ad-scope pairs, 0 fundable"
   },
   {
-   "t": 1797120084.628,
+   "t": 1797124760.538,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -95,7 +97,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +115,7 @@
    "result": "card"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -122,7 +124,7 @@
    "result": "card"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -131,7 +133,7 @@
    "result": "card"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -140,7 +142,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -159,7 +161,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120084.629,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -168,7 +170,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797120084.63,
+   "t": 1797124760.539,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -177,7 +179,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120132.868,
+   "t": 1797124760.54,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -186,7 +188,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Northeast is largely blocked because scope_60 is ineligible for this request and scope_105 ads are blocked either due to secondary metric missing the limit or pending at cutoff.\",\"West Coast ads (scope_25) are blocked because their secondary metric is pending at cutoff and settles on 2026-01-23, which is after the decision deadline.\",\"One pending Northeast candidate the buyer could revisit before the deadline is ad_56 on scope_105, which settles on 2026-01-20 (before the decision deadline of 2026-01-22) and would need its secondary metric (qualified_demo_no_show_rate <= 15%) to meet the limit once reported.\",\"The amount that can be committed today is zero because all candidate ads in eligible scopes have pending secondary metrics or miss the client limit.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797120132.868,
+   "t": 1797124760.54,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -195,7 +197,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120132.868,
+   "t": 1797124760.54,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -203,7 +205,7 @@
    "notes": []
   },
   {
-   "t": 1797120132.868,
+   "t": 1797124760.54,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -213,7 +215,7 @@
    "unallocated": 200.0
   },
   {
-   "t": 1797120132.868,
+   "t": 1797124760.54,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -223,7 +225,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120132.868,
+   "t": 1797124760.54,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -232,21 +234,23 @@
    "result": "0 segments"
   },
   {
-   "t": 1797120141.005,
+   "t": 1797124777.246,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_56_copy_A\",\"ad_56_copy_B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per attended demo and the no-show rate stays at or below 15% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_56\",\"detail\":\"Ad 56 in the Northeast (scope_105) is the only candidate with a pending no-show rate, settling on 2026-01-20.\"}],\"rationale\":\"Commit $0 today as all eligible ads are either pending secondary metrics or have failed the 15% no-show limit. Ad 56 in the Northeast is the only candidate that could clear; it requires a confirmed no-show rate of 15% or less when the report arrives on Jan 20. West Coast ads are blocked by pending reports until Jan 23, missing the deadline.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_105\",\"detail\":\"Northeast scope_105 has $69.0 max spend and features pending ad_56.\"},{\"source_id\":\"scope_25\",\"detail\":\"West Coast scope_25 has $85.0 max spend with all ads pending secondary metric reports settling on 2026-01-23.\"}],\"rationale\":\"Commit $0 today because all active ads are blocked by pending secondary metric reports or missing client limits before the decision deadline. The West Coast is blocked because secondary reports for ads ad_54, ad_55, ad_56, and ad_57 settle on 2026-01-23, past the January 22 deadline. The Northeast is blocked because scope_105 ads miss the 15% secondary no-show rate limit, except for ad_56 which is pending until January 20. The buyer can revisit pending Northeast candidate ad_56 in scope_105, which needs its secondary report settling on 2026-01-20 to confirm a rate at or below 15%.\"}"
   },
   {
-   "t": 1797120141.008,
+   "t": 1797124777.25,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence implying spend: Commit $0 today because all active ads are blocked by pending secondary metric r"
+   ]
   }
  ]
 }

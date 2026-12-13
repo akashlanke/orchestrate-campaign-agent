@@ -2,7 +2,7 @@
  "case_id": "case_632",
  "campaign_id": "campaign_17",
  "as_of": "2026-04-25",
- "elapsed_s": 26.75,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: We can claim that adding the opening line 'Ask a participating dealer to book a "
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797119851.487,
+   "t": 1797124731.14,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797119851.487,
+   "t": 1797124731.14,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.14,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.141,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.152,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +151,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +170,7 @@
    ]
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119851.488,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119851.489,
+   "t": 1797124731.164,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -206,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797119851.489,
+   "t": 1797124731.166,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -215,7 +217,7 @@
    "result": "card"
   },
   {
-   "t": 1797119851.489,
+   "t": 1797124731.18,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -224,7 +226,7 @@
    "result": "card"
   },
   {
-   "t": 1797119851.489,
+   "t": 1797124731.183,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -233,21 +235,23 @@
    "result": "card"
   },
   {
-   "t": 1797119878.234,
+   "t": 1797124731.184,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_168\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'\",\"reason\":\"This specific copy addition drove a 53.80% reduction in cost per outcome compared to the control, successfully meeting the secondary dealer no-show rate limit.\",\"reference\":\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\"source_id\":\"ad_168\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_632\",\"finding\":\"Arm 02 (ad_168) outperformed Arm 01 (ad_75) with a cost per outcome of $4.44 versus $9.61. Both arms passed the 18% dealer no-show rate limit (17.14% vs 16.67%). This result confirms the copy edit is the primary driver of efficiency.\"},{\"status\":\"proposed\",\"arms\":[\"Direct CTA\",\"Benefit-led CTA\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per attended test drive and the dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_168\",\"detail\":\"The treatment ad achieved 104 outcomes at a $4.44 cost per outcome, significantly outperforming the control.\"}],\"rationale\":\"Use ad_168 for all Greater London traffic as it is the most efficient performer at $4.44 per outcome. The control ad_75 is blocked by its higher $9.61 cost per outcome. There is no unallocated money remaining to expand testing, so the proposed CTA test should wait for future budget cycles.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_168\",\"element\":\"primary copy\",\"proposed_change\":\"Lead the ad copy with the dealer call-to-action line: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'\",\"reason\":\"Adding this opening line lowered the cost per outcome from $9.61 to $4.44 while keeping the dealer no-show rate at 17.14%, well below the 18% limit.\",\"source_id\":\"ad_168\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_632\",\"decision_rule\":null,\"finding\":\"Arm A (ad_75) spent $461.32, generated 48 qualifying outcomes at $9.61 per outcome, with a secondary dealer no-show rate of 16.67% passing the 18% limit. Arm B (ad_168) spent $461.32, generated 104 qualifying outcomes at $4.44 per outcome, with a secondary rate of 17.14% passing the limit. Nothing is pending, and this result directly informs today's plan by validating the copy edit.\"},{\"status\":\"proposed\",\"arms\":[\"arm_control\",\"arm_treatment\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if changing the CTA label lowers cost per attended eligible test drive and the dealer no-show rate stays at or below 18% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ab-test_632\",\"detail\":\"The completed comparison isolated the added opening line in ad_168 compared to ad_75.\"},{\"source_id\":\"ad_168\",\"detail\":\"Treatment ad_168 delivered 104 outcomes at $4.44 per outcome with a 17.14% secondary rate.\"}],\"rationale\":\"Allocate the full $155.00 budget to ad_168 in Greater London under scope_194, as it generated attended eligible Kangoo E-Tech test drives at $4.44 per outcome with a 17.14% dealer no-show rate, passing the 18% limit. We can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' drove this improvement, cutting the cost per outcome from $9.61 seen in the control ad_75. This creative edit can be repeated across any small fleet van replacement campaigns targeting similar audiences. Ad_76 in West Midlands is blocked because that scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119878.237,
+   "t": 1797124731.186,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: We can claim that adding the opening line 'Ask a participating dealer to book a "
+   ]
   }
  ]
 }

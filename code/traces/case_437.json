@@ -2,7 +2,7 @@
  "case_id": "case_437",
  "campaign_id": "campaign_27",
  "as_of": "2026-05-08",
- "elapsed_s": 26.11,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119054.333,
+   "t": 1797124730.406,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797119054.333,
+   "t": 1797124730.406,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119054.333,
+   "t": 1797124730.406,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119054.335,
+   "t": 1797124730.423,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119054.336,
+   "t": 1797124730.423,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119054.336,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797119054.336,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119054.336,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +150,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -169,7 +169,7 @@
    ]
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -179,7 +179,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -189,7 +189,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119054.337,
+   "t": 1797124730.424,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -198,16 +198,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119080.443,
+   "t": 1797124730.425,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_437\",\"finding\":\"Arm 02 (ad_183) achieved a lower cost per outcome of $3.55 compared to $5.83 for Arm 01 (ad_127). However, the secondary substitution rate for Arm 02 is pending until 2026-05-13, while Arm 01 passed at 8.79%. This pending status blocks the adoption of the new copy today.\"},{\"status\":\"proposed\",\"arms\":[\"Control (ad_127)\",\"Treatment (ad_183)\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch to the treatment if the secondary substitution rate remains at or below 10% after the pending report settles.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_437\",\"detail\":\"The treatment ad_183 is currently blocked from allocation due to the pending secondary metric report.\"}],\"rationale\":\"Continue using ad_127 in the Northeast. While ad_183 shows a superior cost per outcome of $3.55, its secondary substitution rate is pending, preventing a safe rollout before the deadline. Once the secondary report settles on 2026-05-13, we can re-evaluate the switch if the rate remains under 10%. There is no unallocated budget to shift.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_183\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Look for the Affogato Creme Bar in your retailer’s current stock.' to the primary copy.\",\"reason\":\"The treatment copy achieved a lower cost per outcome of $3.55 compared to $5.83 for the control, but its secondary metric report is pending until 2026-05-13.\",\"reference\":\"Look for the Affogato Creme Bar in your retailer’s current stock.\",\"source_id\":\"ad_183\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_437\",\"decision_rule\":null,\"finding\":\"Arm A (ad_127) spent $652.88, delivered 112 qualifying outcomes at $5.83 per outcome, and achieved an 8.79% secondary rate (64/728), passing the 10% limit. Arm B (ad_183) spent $652.88, delivered 184 qualifying outcomes at $3.55 per outcome, and had a pending secondary rate (798 denominator) that does not settle until 2026-05-13. The secondary metric for Arm B is pending at cutoff and blocks it from going live today.\"},{\"status\":\"proposed\",\"arms\":[\"Control Copy\",\"Treatment Copy\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if treatment lowers cost per retained_order_with_featured_creme_bar and featured_bar_substitution_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Control ad_127 ran in Northeast scope_237 with $652.88 spend and confirmed outcomes.\"},{\"source_id\":\"ad_183\",\"detail\":\"Treatment ad_183 ran in Northeast scope_237 with $652.88 spend and a secondary report settling on 2026-05-13.\"}],\"rationale\":\"The team cannot apply the proposed creative edit in Northeast today because the treatment ad has a secondary metric report pending until 2026-05-13, which blocks it past the decision deadline of 2026-05-12. The solver plan allocates $160.00 to control ad_127 in Northeast, while treatment ad_183 is blocked due to its pending secondary metric. Control ad_127 achieved 112 qualifying outcomes at $5.83 per outcome with a passing secondary rate of 8.79%. There is $0.00 unallocated money in the budget.\"}"
   },
   {
-   "t": 1797119080.446,
+   "t": 1797124730.427,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_552",
  "campaign_id": "campaign_14",
  "as_of": "2026-09-16",
- "elapsed_s": 51.8,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119551.085,
+   "t": 1797124730.844,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797119551.085,
+   "t": 1797124730.844,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119551.085,
+   "t": 1797124730.849,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.859,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797119551.086,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119552.338,
+   "t": 1797124730.862,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119552.338,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119552.338,
+   "t": 1797124730.862,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797119552.338,
+   "t": 1797124730.862,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 35.0
   },
   {
-   "t": 1797119552.338,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119552.338,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,16 +207,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119602.88,
+   "t": 1797124730.874,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_63\",\"detail\":\"Ad_63 achieved a cost per outcome of $5.33 in scope_1013, significantly outperforming ad_64's $8.88 in the same region.\"},{\"source_id\":\"scope_1013\",\"detail\":\"Scope_1013 is fully allocated at $70.00, with ad_63 reaching its cap.\"},{\"source_id\":\"scope_1014\",\"detail\":\"Scope_1014 is fully allocated at $35.00, with ad_64 reaching its cap.\"}],\"rationale\":\"Continue funding ad_63 in scope_1013 and ad_64 in scope_1014 as both are at their respective spending caps. Ad_63 is the clear winner in scope_1013 with a $5.33 cost per outcome compared to $8.88 for ad_64. There is $35.00 in unallocated budget, but no remaining capacity in the approved scopes to deploy it.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_63\",\"element\":\"image\",\"proposed_change\":\"Maintain the Battle Royale promotional graphic style featuring the orange crown and bold typography.\",\"reason\":\"Ad_63 achieved a lower cost per qualifying outcome of $5.33 in designated area A compared to ad_64 at $8.88.\",\"reference\":\"A promotional graphic introducing the DraftKings Battle Royale daily fantasy sports game mode.\",\"source_id\":\"ad_63\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1858\",\"detail\":\"Ad_63 delivered $1118.74 in spend with 210 qualifying outcomes at $5.33 per outcome and a secondary rejection rate of 2.56% in designated area A.\"},{\"source_id\":\"delivery_1860\",\"detail\":\"Ad_64 delivered $1188.60 in spend with 84 qualifying outcomes at $14.15 per outcome and a secondary rejection rate of 1.89% in designated area B.\"}],\"rationale\":\"Fund ad_63 with $70.00 in designated area A and ad_64 with $35.00 in designated area B based on the solver plan. Ad_63 secured a cost per eligible first app open of $5.33 with a secondary install rejection rate of 2.56%, meeting the 5% limit. Ad_64 achieved a cost of $14.15 with a 1.89% rejection rate in designated area B. Ad_64 in designated area A is blocked by its scope cap and higher cost per outcome of $8.88. There remains $35.00 unallocated across the approved scopes due to strict scope spending caps.\"}"
   },
   {
-   "t": 1797119602.883,
+   "t": 1797124730.876,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

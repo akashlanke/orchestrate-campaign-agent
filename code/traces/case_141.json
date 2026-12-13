@@ -2,7 +2,7 @@
  "case_id": "case_141",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-26",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118569.875,
+   "t": 1797124729.282,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.282,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.29,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.291,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.876,
+   "t": 1797124729.293,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +189,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118569.877,
+   "t": 1797124729.318,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +198,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.877,
+   "t": 1797124729.321,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,16 +207,16 @@
    "result": "card"
   },
   {
-   "t": 1797118569.879,
+   "t": 1797124729.33,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"ad_101 is an image ad showcasing two variations of the Chagee tea'ramisu Matcha Latte, versions 1 and 2, versions thought to be} \"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 is an image de-emphasizing-the-product-first-visible: immediately; setting: A flat-lay graphic background resembling textured paper with polaroid-style photo cutouts.\"}],\"rationale\":\"Use ad_101 in Los Angeles (scope_387). It is the only eligible candidate for the scope, as ad_102 in Los Angeles is blocked by a 9.0% cancellation rate, which misses the 8% limit. ad_102 in Orange County is ineligible due to cap/scope mismatch. All $135 is allocated to ad_101. Budget is fully allocated. Budget is fully allocated.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 achieved a 6.0% paid pickup cancellation rate, meeting the 8% limit at a cost of $5.62 per outcome.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 reached a 9.0% cancellation rate in Los Angeles, missing the 8% client limit.\"}],\"rationale\":\"Use ad_101 for the $135 budget. Ad_101 achieves a cost per outcome of $5.62 and satisfies the paid pickup cancellation rate limit at 6.0%, which is below the 8% cap. Ad_102 is blocked because its secondary metric reaches 9.0%, missing the client limit. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118569.881,
+   "t": 1797124729.333,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

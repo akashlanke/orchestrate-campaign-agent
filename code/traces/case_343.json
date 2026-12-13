@@ -2,7 +2,7 @@
  "case_id": "case_343",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-03",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.07,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -77,7 +77,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: ad_81 yields a contribution of $6.10 per order, resulting in 41 projected outcom"
+ ],
  "plan": {
   "allocations": [
    {
@@ -111,7 +113,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.2,
+   "t": 1797124730.041,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -120,7 +122,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118672.2,
+   "t": 1797124730.041,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -132,7 +134,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118672.2,
+   "t": 1797124730.061,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -141,7 +143,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.077,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -150,7 +152,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -159,7 +161,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -168,7 +170,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -177,7 +179,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -187,7 +189,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -196,7 +198,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -205,7 +207,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118672.201,
+   "t": 1797124730.088,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -214,7 +216,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118672.202,
+   "t": 1797124730.096,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -223,7 +225,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_81\":6.1,\"ad_82\":9.4},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1: ad_81\",\"lines\":[{\"ad_id\":\"ad_81\",\"scope_id\":\"scope_500\",\"amount_usd\":160.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"case_343\"},{\"name\":\"Option 2: ad_82\",\"lines\":[{\"ad_id\":\"ad_82\",\"scope_id\":\"scope_500\",\"amount_usd\":160.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"case_343\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies a per-order incentive of $0.80 to be subtracted from the contribution.\",\"The reservation price of $160.00 is to be subtracted from the total contribution.\",\"Historical outcomes per dollar for ad_81: 176 / 683.04 = 0.25767.\",\"Historical outcomes per dollar for ad_82: 128 / 683.04 = 0.18740.\",\"Projected outcomes for ad_81: floor(160 * 0.25767) = 41.\",\"Projected outcomes for ad_82: floor(160 * 0.18740) = 29.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118672.202,
+   "t": 1797124730.096,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -232,7 +234,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118672.202,
+   "t": 1797124730.097,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -240,7 +242,7 @@
    "notes": []
   },
   {
-   "t": 1797118672.202,
+   "t": 1797124730.097,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -250,7 +252,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118672.202,
+   "t": 1797124730.097,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -260,7 +262,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.202,
+   "t": 1797124730.097,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -269,21 +271,23 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.203,
+   "t": 1797124730.106,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_757\",\"detail\":\"ad_82 provides a $9.40 contribution per qualifying order, significantly higher than ad_81's $6.10.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"ad_81 is restricted to a $6.10 contribution per order for the current booking.\"}],\"rationale\":\"Allocate the full $160 budget to ad_82. This ad delivers a higher net value of $89.40 compared to $57.30 for ad_81, based on the signed $9.40 contribution per order. Both ads meet the 10% substitution rate limit, but ad_82 is the superior choice for maximizing contribution.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_2230\",\"detail\":\"ad_81 delivered 176 qualifying outcomes in scope_500 at $3.88 cost per outcome.\"},{\"source_id\":\"outcome-report_2232\",\"detail\":\"ad_82 delivered 128 qualifying outcomes in scope_500 at $5.34 cost per outcome.\"}],\"rationale\":\"Allocate the full $160 budget to ad_82 in Atlanta. ad_81 yields a contribution of $6.10 per order, resulting in 41 projected outcomes, a total contribution of $250.10, and a net value of $57.30 after subtracting the $160 spend and $32.80 incentive ($0.80 per order). Conversely, ad_82 offers a higher contribution of $9.40 per order, generating 29 projected outcomes, a total contribution of $272.60, and a superior net value of $89.40 after subtracting the $160 spend and $23.20 incentive. Both ads meet the approved substitution rate limit of 10% with settled rates of 8.0% and 7.23% respectively. Therefore, ad_82 delivers the bigger net contribution and should go live today.\"}"
   },
   {
-   "t": 1797118672.205,
+   "t": 1797124730.108,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: ad_81 yields a contribution of $6.10 per order, resulting in 41 projected outcom"
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_515",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-19",
- "elapsed_s": 25.51,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,7 @@
  },
  "steps": [
   {
-   "t": 1797119410.424,
+   "t": 1797124730.698,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +81,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119410.425,
+   "t": 1797124730.698,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +93,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119410.425,
+   "t": 1797124730.698,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +102,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119410.425,
+   "t": 1797124730.7,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797119410.426,
+   "t": 1797124730.704,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797119410.426,
+   "t": 1797124730.704,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119410.426,
+   "t": 1797124730.704,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119410.426,
+   "t": 1797124730.704,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119410.426,
+   "t": 1797124730.704,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119410.426,
+   "t": 1797124730.704,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119412.249,
+   "t": 1797124730.715,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_72\",\"ad_71\"],\"cap_usd\":150.0,\"scope_ids\":[],\"source\":\"Request state: The shared cap covers ad_72 and ad_71 together and is $150.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would showing the correct parlour name first reduce location errors?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval.\",\"Current allocation limit for ad_72 on scope_1437 effective on 2026-05-18 is $85.0.\",\"Current allocation limit for ad_71 on scope_1438 effective on 2026-05-18 is $65.0.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119412.249,
+   "t": 1797124730.715,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119412.25,
+   "t": 1797124730.715,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797119412.25,
+   "t": 1797124730.715,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119412.25,
+   "t": 1797124730.715,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119412.25,
+   "t": 1797124730.715,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119435.932,
+   "t": 1797124730.731,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Place the specific parlour name and address at the very top of the ad copy.\",\"reason\":\"Testing if surfacing the location name first reduces navigation errors and improves the verified purchase rate.\",\"source_id\":\"ad_71\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Copy\",\"Location-First Copy\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if location-first copy lowers cost per verified in-store purchase and the invalid campaign code rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_72\",\"detail\":\"Current performance shows a $5.11 cost per outcome with an 8.0% invalid campaign code rate.\"},{\"source_id\":\"ad_71\",\"detail\":\"Current performance shows a $6.65 cost per outcome with a 9.09% invalid campaign code rate.\"}],\"rationale\":\"The $150 budget is fully allocated to ad_72 and ad_71, leaving $0 for next week. Ad_72 is the more efficient performer at $5.11 per outcome. The proposed location-first test should wait until the next budget cycle as the current shared cap is fully exhausted.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_72\",\"ad_71\"],\"varied\":[\"parlour name and location focus\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing the correct parlour name first lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_600\",\"detail\":\"Next allocation window spend limit is $150.0 effective on 2026-05-22.\"}],\"rationale\":\"Allocate the $150 budget entirely to ad_72 ($85.0) and ad_71 ($65.0) under the current $150 shared cap. There is $0.0 left unallocated today, but $150.0 can go into next week's budget starting 2026-05-22 under ad-limit_600 to support future receipt-verified purchases. Test the second variant later by running an A/B test comparing ad_72 and ad_71 to see if leading with the correct parlour name reduces location errors. The test is currently awaiting approval and should wait until the next funding window.\"}"
   },
   {
-   "t": 1797119435.935,
+   "t": 1797124730.734,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

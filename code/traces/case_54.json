@@ -2,7 +2,7 @@
  "case_id": "case_54",
  "campaign_id": "campaign_09",
  "as_of": "2026-03-26",
- "elapsed_s": 0.03,
+ "elapsed_s": 0.07,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Based on the historical delivery_825 spend of $1453.08 and 108 qualifying outcom"
+ ],
  "plan": {
   "allocations": [
    {
@@ -107,7 +109,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.624,
+   "t": 1797124728.979,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -116,7 +118,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797118567.624,
+   "t": 1797124728.979,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -128,7 +130,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.624,
+   "t": 1797124728.985,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -137,7 +139,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.625,
+   "t": 1797124728.993,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +148,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.625,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -155,7 +157,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.625,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -164,7 +166,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.625,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +175,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118567.625,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +185,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.625,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -192,7 +194,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797118567.626,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -201,7 +203,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118567.626,
+   "t": 1797124729.001,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -210,7 +212,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118567.64,
+   "t": 1797124729.007,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -219,7 +221,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_41_block\",\"lines\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_336\",\"amount_usd\":150.0,\"projected_outcomes\":11,\"projected_secondary_numerator\":90.0,\"projected_secondary_denominator\":1180.0}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Signed indivisible booking for the next flight: $150 total, one market and ad.\"},{\"name\":\"ad_42_block\",\"lines\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_336\",\"amount_usd\":71.0,\"projected_outcomes\":16,\"projected_secondary_numerator\":72.0,\"projected_secondary_denominator\":972.0}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Signed indivisible booking for the next flight: $71 total, one market and ad.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_825\",\"delivery_826\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Samsung can take one California Fold8 switcher booking before the return-window review.\",\"Book at most one complete block at its signed amount. No partial blocks.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118567.64,
+   "t": 1797124729.007,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -228,7 +230,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797118567.64,
+   "t": 1797124729.007,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -236,7 +238,7 @@
    "notes": []
   },
   {
-   "t": 1797118567.64,
+   "t": 1797124729.007,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -246,7 +248,7 @@
    "unallocated": 10.0
   },
   {
-   "t": 1797118567.64,
+   "t": 1797124729.007,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -256,7 +258,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.64,
+   "t": 1797124729.007,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -265,7 +267,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.642,
+   "t": 1797124729.017,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -274,7 +276,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.022,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -283,7 +285,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.022,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -292,7 +294,7 @@
    "result": "found"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.022,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -301,21 +303,23 @@
    "result": "found"
   },
   {
-   "t": 1797118567.652,
+   "t": 1797124729.043,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_713\",\"detail\":\"ad_41 is restricted to a $150 signed indivisible booking in California.\"},{\"source_id\":\"ad-limit_715\",\"detail\":\"ad_42 is restricted to a $71 signed indivisible booking in California.\"},{\"source_id\":\"outcome-report_1654\",\"detail\":\"ad_41 delivered 108 qualifying outcomes at a cost of $13.45 per outcome.\"},{\"source_id\":\"outcome-report_1653\",\"detail\":\"ad_42 delivered 156 qualifying outcomes at a cost of $9.31 per outcome.\"}],\"rationale\":\"Select ad_41 for the $150 booking in California. While ad_42 has a lower cost per outcome, the solver projects 11 outcomes for ad_41 versus 7 for ad_42 based on the specific signed block amounts. Both ads meet the 10% return rate ceiling. There is $10 unallocated, but no further capacity for these signed blocks.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_713\",\"detail\":\"Signed indivisible booking for ad_41 in scope_336 at $150 total.\"},{\"source_id\":\"ad-limit_715\",\"detail\":\"Signed indivisible booking for ad_42 in scope_336 at $71 total.\"}],\"rationale\":\"Book ad_41 in California under scope_336 using its signed block of $150. Based on the historical delivery_825 spend of $1453.08 and 108 qualifying outcomes, ad_41 projects to 11 outcomes, whereas ad_42 projects to 7 outcomes from its $71 block. Both ads meet the secondary return rate ceiling of 10% with ad_41 at 7.63% and ad_42 at 7.41%. There is $10.0 unallocated money remaining, which is insufficient to fund another complete block. Therefore, ad_41 supports more retained orders and should be booked today.\"}"
   },
   {
-   "t": 1797118567.655,
+   "t": 1797124729.046,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Based on the historical delivery_825 spend of $1453.08 and 108 qualifying outcom"
+   ]
   }
  ]
 }

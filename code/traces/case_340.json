@@ -2,7 +2,7 @@
  "case_id": "case_340",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-07",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.191,
+   "t": 1797124730.032,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118672.191,
+   "t": 1797124730.032,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797118672.191,
+   "t": 1797124730.032,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.043,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.192,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.193,
+   "t": 1797124730.05,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 achieved a cost per outcome of $5.94 in scope_854, which is the most efficient eligible delivery.\"}],\"rationale\":\"Allocate the remaining $145 to ad_113 in scope_854. This ad maintains a strong $5.94 cost per outcome with a 6.45% failure rate, well within the 10% limit. Other eligible scopes are either capped or ineligible, leaving no further room for budget expansion.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_854\",\"detail\":\"Scope 854 covers mobile iOS users in the US Northeast and is eligible with a max spend of $145.00.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 on scope_854 achieved a cost per verified first published project of $5.94 with a 6.45% secondary failure rate.\"}],\"rationale\":\"Allocate the next $145.00 of spend to ad_113 on scope_854, which delivers the most efficient qualified cost per outcome at $5.94 while maintaining a 6.45% secondary failure rate that satisfies the 10.00% limit. The breakdown by scope and device matters because scope_855 has a $0.00 cap and scope_856 is ineligible for this request. Alternative ad_114 on scope_854 is blocked by the $145.00 scope cap and higher cost per outcome of $10.26. There is $0.00 in unallocated money remaining, so the plan is fully deployed.\"}"
   },
   {
-   "t": 1797118672.195,
+   "t": 1797124730.052,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

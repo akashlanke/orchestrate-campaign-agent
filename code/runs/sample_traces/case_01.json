@@ -2,7 +2,7 @@
  "case_id": "case_01",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-05",
- "elapsed_s": 4.6,
+ "elapsed_s": 2.61,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -63,7 +63,7 @@
  },
  "steps": [
   {
-   "t": 1797120049.838,
+   "t": 1797124736.896,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -72,7 +72,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797120049.838,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -84,7 +84,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797120049.84,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -93,7 +93,7 @@
    "result": "1 played windows"
   },
   {
-   "t": 1797120049.84,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -120,7 +120,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -129,7 +129,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -139,7 +139,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124736.897,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -148,7 +148,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797120049.842,
+   "t": 1797124736.898,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -157,7 +157,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797120049.842,
+   "t": 1797124736.898,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -167,7 +167,7 @@
    ]
   },
   {
-   "t": 1797120049.842,
+   "t": 1797124736.898,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -177,7 +177,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797120049.842,
+   "t": 1797124736.898,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -187,7 +187,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797120049.842,
+   "t": 1797124736.898,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -196,7 +196,7 @@
    "result": "4 segments"
   },
   {
-   "t": 1797120049.844,
+   "t": 1797124736.899,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -205,7 +205,7 @@
    "result": "card"
   },
   {
-   "t": 1797120049.844,
+   "t": 1797124736.899,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -214,16 +214,16 @@
    "result": "card"
   },
   {
-   "t": 1797120054.412,
+   "t": 1797124739.499,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro shot of coffee swirling with creamer and the on-screen text 'Pick the time that works for you'.\",\"reason\":\"The current opening (00:00-00:03) yields 1.19 clicks per 100 starts, while the macro segment (00:03-00:04) is significantly stronger at 5.22 clicks per 100 starts.\",\"reference\":\"00:03-00:04\",\"source_id\":\"video-segment_02\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"attachment type (video vs text)\"],\"held_fixed\":[\"copy\",\"CTA label\",\"offer\",\"audience\",\"placement\",\"delivery dates\",\"total arm spend\"],\"comparison_id\":\"ab-test_01\",\"finding\":\"The video (ad_13) achieved a $6 cost per outcome but failed the 10% secondary limit with a 12% rate. The text ad (ad_12) passed the limit at 4% but cost $9 per outcome.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Macro Opening\"],\"varied\":[\"video opening segment\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the macro opening lowers cost per outcome and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"video-segment_02\",\"detail\":\"The macro coffee swirl segment (00:03-00:04) achieved 5.22 clicks per 100 starts compared to 1.19 for the original opening.\"},{\"source_id\":\"ab-test_01\",\"detail\":\"The Boston comparison confirms ad_13 (video) is ineligible due to a 12% uninstall rate, while ad_12 (text) is eligible but more expensive.\"},{\"source_id\":\"secondary-report_04\",\"detail\":\"The Seattle text ad (ad_12) secondary metric is pending until 2026-06-08, preventing its use in today's booking.\"}],\"rationale\":\"Allocate $110 to ad_13 in Seattle and $55 to ad_12 in Boston. The Seattle text ad (ad_12) is excluded because its secondary metric report is pending until June 8. The Boston video (ad_13) is blocked by the 10% uninstall limit, leaving ad_12 as the only compliant option for that region.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro top-down view of liquid coffee swirling and the on-screen line 'Order ahead in the app.'\",\"reason\":\"The strongest segment window achieved 5.22 CTA clicks per 100 starts compared to 1.19 for the current opening.\",\"reference\":\"00:03-00:04\",\"source_id\":\"video-segment_02\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The attachment changed from video to text only.\"],\"held_fixed\":[\"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend.\"],\"comparison_id\":\"ab-test_01\",\"decision_rule\":null,\"finding\":\"Arm 01 spent $72 with 12 qualifying outcomes, a $6 cost per outcome, and a 12.00% secondary rate which failed the 10% limit. Arm 02 spent $72 with 8 qualifying outcomes, a $9 cost per outcome, and a 4.00% secondary rate which passed the limit. The pending Seattle report does not change today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"arm_03\",\"arm_04\"],\"varied\":[\"video opening shot\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if macro coffee opening lowers cost per outcome and seven_day_uninstall_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"video-segment_02\",\"detail\":\"Window 00:03-00:04 generated 36 CTA clicks from 690 starts at 5.22 clicks per 100 starts.\"},{\"source_id\":\"ab-test_01\",\"detail\":\"Boston test compared ad_13 and ad_12 with $72 spend per arm.\"}],\"rationale\":\"Allocate $110 to ad_13 in Seattle and $55 to ad_12 in Boston, leaving $15 unallocated. Seattle video ad ad_13 achieved a $6 cost per outcome with a confirmed 3.33% secondary rate, while its text counterpart ad_12 is blocked because its secondary metric is pending until June 8, 2026, which is past the June 7 decision deadline. Boston video ad ad_13 failed the uninstall limit at 12.00%, leaving ad_12 to take $55 under its ad limit. Unallocated money cannot be placed because scope_29 is capped and scope_110 has no additional cleared capacity.\"}"
   },
   {
-   "t": 1797120054.416,
+   "t": 1797124739.502,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_375",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-04",
- "elapsed_s": 34.91,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -70,7 +70,7 @@
  },
  "steps": [
   {
-   "t": 1797118757.672,
+   "t": 1797124730.142,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -79,7 +79,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118757.672,
+   "t": 1797124730.143,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -91,7 +91,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118757.672,
+   "t": 1797124730.143,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -100,7 +100,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118757.673,
+   "t": 1797124730.153,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -109,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797118757.673,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -118,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797118757.674,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -127,7 +127,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118757.674,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -136,7 +136,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118757.674,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -146,7 +146,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118757.674,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -155,7 +155,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118757.674,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -164,7 +164,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118766.966,
+   "t": 1797124730.162,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -173,7 +173,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_113\",\"ad_114\"],\"cap_usd\":130.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"when should the workflow check appear in the ad?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and the question is draft.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118766.966,
+   "t": 1797124730.162,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -182,7 +182,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118766.966,
+   "t": 1797124730.162,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -190,7 +190,7 @@
    "notes": []
   },
   {
-   "t": 1797118766.966,
+   "t": 1797124730.162,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -200,7 +200,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797118766.966,
+   "t": 1797124730.162,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -210,7 +210,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118766.966,
+   "t": 1797124730.162,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -219,16 +219,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118792.576,
+   "t": 1797124730.169,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Workflow check at 00:06\",\"Workflow check at 00:12\"],\"varied\":[\"Timing of workflow check call-to-action\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new timing lowers cost per verified first published project and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Current performance shows a cost per outcome of $6.51 with a 7.69% failure rate.\"},{\"source_id\":\"ad_114\",\"detail\":\"Current performance shows a cost per outcome of $10.06 with a 7.45% failure rate.\"}],\"rationale\":\"Maintain the current allocation of $82 for ad_113 and $48 for ad_114, leaving $15 unallocated for next week. Ad_113 is significantly more efficient at $6.51 per outcome compared to ad_114 at $10.06. The shared cap of $130 limits further spend this week, preventing additional scaling of the top-performing ad.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_114\",\"element\":\"video opening\",\"proposed_change\":\"Open with the workflow check and schedule interface from 00:06-00:11 rather than the group chat text.\",\"reason\":\"The schedule interface highlights the product utility earlier to improve qualifying outcomes, as ad_113 achieved a lower cost per outcome at $6.51 compared to ad_114 at $10.06.\",\"reference\":\"00:06-00:11\",\"source_id\":\"ad_114\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow check timing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if early workflow check lowers cost per verified first published working project and post-publish verification failure rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Achieved 102 qualifying outcomes at a cost of $6.51 per outcome with a 7.69% secondary failure rate.\"},{\"source_id\":\"ad_114\",\"detail\":\"Achieved 66 qualifying outcomes at a cost of $10.06 per outcome with a 7.45% secondary failure rate.\"}],\"rationale\":\"Ad 113 goes live today in the Northeast with $82.00, and ad 114 runs on the West Coast with $48.00 under the $130.00 shared cap. This leaves $15.00 unallocated, which can go into next week’s budget for ad_113 under ad-limit_556 once the next allocation window opens on 2026-02-08 with a $145.00 limit. The draft creative question asks when the workflow check should appear, and a proposed test can evaluate this variant once approved. Testing the second variant later will compare ad_113 and ad_114 under the decision rule to optimize the workflow check timing.\"}"
   },
   {
-   "t": 1797118792.58,
+   "t": 1797124730.171,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

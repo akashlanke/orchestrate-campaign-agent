@@ -2,7 +2,7 @@
  "case_id": "case_510",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-29",
- "elapsed_s": 25.42,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119393.275,
+   "t": 1797124730.679,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119393.275,
+   "t": 1797124730.679,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119393.275,
+   "t": 1797124730.679,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119393.275,
+   "t": 1797124730.688,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119393.275,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119393.275,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.69,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.69,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119393.276,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119418.69,
+   "t": 1797124730.706,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_132\",\"element\":\"primary copy\",\"proposed_change\":\"Test a variation that emphasizes the 'sandbox exercise' benefit more directly, similar to the copy in ad_131.\",\"reason\":\"While ad_132 meets the 10% failure rate limit, its cost per outcome is higher than ad_131; aligning the copy to be more instructional could improve conversion efficiency.\",\"reference\":\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\"source_id\":\"ad_132\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 failed the secondary metric limit with an 11% failure rate in Texas.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad 132 is the only eligible creative for Texas, maintaining an 8% failure rate.\"}],\"rationale\":\"Allocate the remaining $120 to ad_132 in Texas. Ad 131 is blocked because its 11% failure rate exceeds the 10% limit. Ad 132 is the only eligible option that satisfies the secondary metric requirement.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 in Texas had a cost per outcome of $4.54 with an 11.0% secondary failure rate, missing the 10% limit.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad 132 in Texas had a cost per outcome of $6.05 with an 8.0% secondary failure rate, meeting the 10% limit.\"}],\"rationale\":\"Allocate the next $120 to ad_132 in the Texas scope because it meets the client's secondary failure rate limit of 10% with a rate of 8.0% and a cost per outcome of $6.05. Ad_131 is blocked in Texas because its secondary failure rate of 11.0% misses the 10% limit. Ad_131 in New York is excluded because that scope is not eligible for this request. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797119418.692,
+   "t": 1797124730.708,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_604",
  "campaign_id": "campaign_16",
  "as_of": "2026-05-21",
- "elapsed_s": 24.45,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119749.692,
+   "t": 1797124731.035,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.035,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.035,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.041,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119749.692,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119749.693,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119749.693,
+   "t": 1797124731.043,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797119749.693,
+   "t": 1797124731.043,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119749.693,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119749.693,
+   "t": 1797124731.043,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119774.138,
+   "t": 1797124731.053,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"Ad ad_71 in Nashik achieved a cost per outcome of $3.93 with a 6.67% invalid campaign code rate.\"},{\"source_id\":\"ad_72\",\"detail\":\"Ad ad_72 in Parbhani achieved a cost per outcome of $5.51 with an 8.0% invalid campaign code rate.\"}],\"rationale\":\"Allocate the next $150 to ad_71 in Nashik. This region is currently the most efficient at $3.93 per outcome, significantly outperforming the $5.51 cost in Parbhani. There is no unallocated money remaining for other regions.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1296\",\"detail\":\"Nashik delivery ad_71 achieved 976 clicks, 225 parlour directions taps, and 42 qualifying outcomes at $3.93 per outcome.\"},{\"source_id\":\"delivery_1295\",\"detail\":\"Parbhani delivery ad_72 achieved 625 clicks, 200 parlour directions taps, and 30 qualifying outcomes at $5.51 per outcome.\"}],\"rationale\":\"Send the next $150 to Nashik using ad_71. Parlour directions taps and the final result disagree because intent does not always convert equally: Nashik generated 225 taps and 42 final purchases at $3.93 each, whereas Parbhani generated 200 taps but only 30 final purchases at $5.51 each. Nashik outperforms Parbhani on cost per outcome and delivers higher volume efficiently. Parbhani scope_643 remains available with $150 room left, but its higher cost per outcome makes Nashik the superior choice for the budget allocation. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797119774.141,
+   "t": 1797124731.055,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_19",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-07",
- "elapsed_s": 44.7,
+ "elapsed_s": 17.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -66,7 +66,7 @@
  },
  "steps": [
   {
-   "t": 1797120125.673,
+   "t": 1797124785.652,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -75,7 +75,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797120125.674,
+   "t": 1797124785.652,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -87,7 +87,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120168.432,
+   "t": 1797124785.655,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -96,7 +96,7 @@
    "result": "4 played windows"
   },
   {
-   "t": 1797120168.432,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797120168.432,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -132,7 +132,7 @@
    "result": "card"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -141,7 +141,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.656,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -169,7 +169,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.657,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -178,7 +178,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.657,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -188,7 +188,7 @@
    ]
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.657,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -198,7 +198,7 @@
    "unallocated": 101.0
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.657,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -208,7 +208,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120168.433,
+   "t": 1797124785.657,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -217,16 +217,16 @@
    "result": "32 segments"
   },
   {
-   "t": 1797120170.37,
+   "t": 1797124802.663,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_84\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:02.7-00:04.8) to the front of the video.\",\"reason\":\"The current opening has only 0.32 CTA clicks per 100 starts, while the 00:02.7-00:04.8 segment (showing the Amazon app interface) performs at 0.55 clicks per 100 starts.\",\"reference\":\"00:02.7-00:04.8\",\"source_id\":\"video-segment_208\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_82\",\"ad_84\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_84 lowers cost per fulfilled first grocery order and substitution rate stays at or below 7% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_84\",\"detail\":\"Ad 84 is currently pending a substitution rate report, which is required to validate its performance against the 7% limit.\"}],\"rationale\":\"Continue with ad_82 in Atlanta as it is the only eligible, compliant option with a confirmed 4.76% substitution rate. Ad 84 is currently blocked by a pending substitution report due July 8. If ad_84 clears the 7% limit, it should be revisited as a potential lower-cost alternative to ad_82.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_302\",\"detail\":\"ad_82 spent $69.0 in Atlanta scope_74, generating 20 outcomes at $3.45 per outcome with a 4.76% substitution rate.\"}],\"rationale\":\"Commit $81 to ad_82 in Atlanta scope_74 based on the solver plan. Chicago delivery slots are out, and Atlanta scope_74 is eligible with $81.0 max spend. Ad_82 achieved a cost per outcome of $3.45 and a substitution rate of 4.76%, meeting the 7% limit. The pending candidate ad_84 in Atlanta has an unfinished review settling on 2026-07-08, but even if its rate cleared, scope_74 is fully exhausted at $81.0 so no additional dollars can be backed there today. There is $101.0 in unallocated money remaining which cannot be deployed due to scope eligibility and caps.\"}"
   },
   {
-   "t": 1797120170.372,
+   "t": 1797124802.666,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

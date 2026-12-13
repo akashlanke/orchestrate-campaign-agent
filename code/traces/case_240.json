@@ -2,7 +2,7 @@
  "case_id": "case_240",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-10",
- "elapsed_s": 23.79,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118614.536,
+   "t": 1797124729.652,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118614.536,
+   "t": 1797124729.652,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118614.536,
+   "t": 1797124729.652,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.661,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118614.537,
+   "t": 1797124729.664,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118638.326,
+   "t": 1797124729.673,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Move the logo animation and CTA from the end (00:24.8-00:27.5) to the opening.\",\"reason\":\"The current opening is a slow interview setup; moving the strongest CTA segment to the front will clarify the value proposition immediately for developers.\",\"reference\":\"00:24.8-00:27.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Achieved a $5.60 cost per outcome in the Northeast with a 10% failure rate, meeting the 12% limit.\"},{\"source_id\":\"ad_136\",\"detail\":\"Delivered a $7.09 cost per outcome in the Northeast, which is 26.6% higher than ad_135.\"}],\"rationale\":\"Allocate the full $125 budget to ad_135 in the Northeast scope. It is the most efficient performer at $5.60 per outcome, comfortably meeting the 12% failure rate limit. Ad_136 is currently 26.6% more expensive, and no other eligible scopes remain for additional spend.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man discussing how to fire tasks off at 00:09.5 instead of the initial interview question.\",\"reason\":\"The direct product-focused discussion engages developers faster and can improve conversion rates from the $5.60 baseline.\",\"reference\":\"00:09.5-00:12.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative and copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2106\",\"detail\":\"Delivery_2106 shows 25,596 impressions and 508 clicks for ad_135 on scope_1183 with outcomes unavailable due to ineligibility.\"}],\"rationale\":\"Spend $125.0 on ad_135 in scope_1184, which yields first submitted reviews at $5.60 per outcome with a 10.0% secondary failure rate meeting the 12% limit. Delivery_2106 is not a valid benchmark because its scope is ineligible and outcome data is unavailable. Ad_136 is blocked from today's plan due to higher costs at $7.09 per outcome. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118638.329,
+   "t": 1797124729.675,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

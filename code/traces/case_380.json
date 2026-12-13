@@ -2,7 +2,7 @@
  "case_id": "case_380",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-11",
- "elapsed_s": 26.89,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -54,7 +54,7 @@
  },
  "steps": [
   {
-   "t": 1797118788.166,
+   "t": 1797124730.171,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +63,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797118788.167,
+   "t": 1797124730.172,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +75,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118788.167,
+   "t": 1797124730.172,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +84,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.188,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +93,7 @@
    "result": "card"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.197,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.197,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +111,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.197,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +120,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.197,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.197,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +139,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797118788.168,
+   "t": 1797124730.197,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118789.98,
+   "t": 1797124730.206,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +157,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118789.98,
+   "t": 1797124730.206,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118789.98,
+   "t": 1797124730.206,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +174,7 @@
    "notes": []
   },
   {
-   "t": 1797118789.981,
+   "t": 1797124730.206,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +184,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118789.981,
+   "t": 1797124730.206,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +194,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118789.981,
+   "t": 1797124730.206,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,16 +203,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118815.051,
+   "t": 1797124730.211,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Achieved an 88.33% approved poster share, successfully meeting the 85% minimum requirement.\"},{\"source_id\":\"ad_23\",\"detail\":\"Failed the secondary metric with an 81.67% approved poster share, falling below the 85% threshold.\"}],\"rationale\":\"Continue with ad_21 in Greater London. It is the only eligible creative that meets the 85% approved poster share requirement, despite its higher cost per outcome of $9.62. ad_23 is blocked due to failing the secondary metric limit. There is no unallocated budget remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1107\",\"detail\":\"Ad ad_21 spent $538.79 in Greater London and achieved 56 confirmed qualifying outcomes.\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"Ad ad_21 achieved an 88.33% secondary rate, meeting the 85% limit.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.0 to satisfy the retailer contract while hitting the success criteria. Ad_21 costs $9.62 per confirmed outcome with an 88.33% secondary rate that passes the 85% limit. The alternative ad_23 brings in more gifts at $6.41 per outcome, but it is blocked because its 81.67% secondary rate misses the client limit. There is no unallocated money remaining since the full $135.0 budget is allocated to scope_521.\"}"
   },
   {
-   "t": 1797118815.054,
+   "t": 1797124730.213,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

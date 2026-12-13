@@ -2,7 +2,7 @@
  "case_id": "case_447",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-30",
- "elapsed_s": 25.43,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119088.454,
+   "t": 1797124730.438,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797119088.454,
+   "t": 1797124730.438,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119088.455,
+   "t": 1797124730.448,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119088.455,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119088.456,
+   "t": 1797124730.451,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,16 +191,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119113.879,
+   "t": 1797124730.461,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Ad ad_05 achieved a cost per outcome of $3.09 in scope_930, significantly outperforming ad_01 at $8.12.\"}],\"rationale\":\"Allocate the remaining $120 to ad_05 within scope_930. This ad is the most efficient performer at $3.09 per confirmed kit request and maintains a 10.47% rejection rate, well within the 12% limit. No other scopes are eligible for this request, and there is no unallocated budget remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1736\",\"detail\":\"Ad ad_05 in scope_930 generated 84 qualifying outcomes at $3.09 per outcome with a secondary rate of 10.47%.\"}],\"rationale\":\"Allocate the next spend to ad_05 in New York City desktop scope_930, backed by the most efficient qualified delivery yielding 84 confirmed kit requests at $3.09 each and a secondary rejection rate of 10.47%, which meets the 12% limit. The breakdown that matters is by scope and ad variant, as only scope_930 is eligible for this request, with other scopes blocked. There is $0.0 unallocated money remaining from the $120.0 budget cap. Ad ad_01 in scope_930 is less efficient at $8.12 per outcome.\"}"
   },
   {
-   "t": 1797119113.882,
+   "t": 1797124730.463,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_422",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-27",
- "elapsed_s": 55.51,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 9,
@@ -37,9 +37,7 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Allocate the full $120 to ad_01 because it is significantly more efficient at $4"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -56,7 +54,7 @@
  },
  "steps": [
   {
-   "t": 1797118955.336,
+   "t": 1797124730.344,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +63,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118955.336,
+   "t": 1797124730.344,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +75,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118955.336,
+   "t": 1797124730.344,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +84,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +93,7 @@
    "result": "card"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +111,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +120,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +130,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +139,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118955.337,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +148,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118957.525,
+   "t": 1797124730.349,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -159,7 +157,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Commit remaining budget of $120.\",\"Require at least 9 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118957.525,
+   "t": 1797124730.349,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -168,7 +166,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118957.525,
+   "t": 1797124730.35,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -176,7 +174,7 @@
    "notes": []
   },
   {
-   "t": 1797118957.525,
+   "t": 1797124730.35,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -186,7 +184,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118957.525,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -196,7 +194,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118957.525,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -205,23 +203,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119010.845,
+   "t": 1797124730.36,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_01\",\"ad_05\"],\"varied\":[\"creative_visual\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_05 lowers cost per confirmed_eligible_kit_request and kit_eligibility_rejection_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Achieved 20 confirmed outcomes at a $4.18 cost per outcome with a 9.52% rejection rate.\"},{\"source_id\":\"ad_05\",\"detail\":\"Achieved 11 confirmed outcomes at a $7.59 cost per outcome with a 9.88% rejection rate.\"}],\"rationale\":\"Allocate the full $120 to ad_01 because it is significantly more efficient at $4.18 per outcome compared to $7.59 for ad_05. Ad_05 is currently restricted by a $60.00 spend cap, making it ineligible for the full budget. No unallocated money remains.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad ad_01 achieved 20 confirmed qualifying outcomes at $4.18 per outcome with a 9.52% secondary rejection rate.\"},{\"source_id\":\"ad_05\",\"detail\":\"Ad ad_05 is limited by ad-limit_111 to $60.00 max spend and costs $7.59 per outcome.\"}],\"rationale\":\"Commit the last $120.00 to ad_01 today. Ad ad_01 delivers confirmed eligible kit requests at $4.18 per outcome with a 9.52% secondary rejection rate, easily satisfying the 9-outcome minimum and the 12% rejection limit. The main alternative, ad_05, is blocked by ad-limit_111 with a $60.00 spend ceiling and a higher cost of $7.59 per outcome. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119010.848,
+   "t": 1797124730.363,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Allocate the full $120 to ad_01 because it is significantly more efficient at $4"
-   ]
+   "notes": []
   }
  ]
 }

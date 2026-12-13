@@ -2,7 +2,7 @@
  "case_id": "case_160",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-13",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797118570.287,
+   "t": 1797124729.351,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797118570.287,
+   "t": 1797124729.351,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118570.287,
+   "t": 1797124729.352,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118570.287,
+   "t": 1797124729.359,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.288,
+   "t": 1797124729.364,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118570.289,
+   "t": 1797124729.37,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +199,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.289,
+   "t": 1797124729.37,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.289,
+   "t": 1797124729.37,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -217,16 +217,16 @@
    "result": "found"
   },
   {
-   "t": 1797118570.29,
+   "t": 1797124729.385,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"headline\",\"proposed_change\":\"Incorporate a direct value proposition similar to Lindt's 'Delivered to your Door' messaging.\",\"reason\":\"The Lindt peer ad (ad_20) successfully drives engagement through clear, benefit-led copy, which can help improve the conversion rate of our postal service offer.\",\"reference\":\"Chocolate Gifts Delivered to your Door\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Postal Service Copy\",\"Benefit-Led Delivery Copy\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per confirmed gift claim and the rejected claim rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Current performance shows a cost per confirmed outcome of $8.11 with a 4.0% rejection rate.\"},{\"source_id\":\"delivery_2050\",\"detail\":\"Peer ad ad_20 achieved 1,539 outbound clicks, demonstrating strong engagement potential for gift-related creative.\"}],\"rationale\":\"Continue allocating the full $135 budget to ad_21 in Greater London, as it maintains a healthy 4.0% rejection rate well below the 8% limit. While ad_23 is more expensive at $11.35 per outcome, ad_21 remains the most efficient choice. We can use the Lindt peer ad's delivery-focused messaging as a benchmark for a future creative test to further optimize our cost per claim.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate gifting reassurance similar to the peer benchmark by emphasizing direct delivery.\",\"reason\":\"Peer ad ad_20 generated 72 fulfilled paid chocolate gift orders in reference delivery delivery_2050.\",\"reference\":\"Chocolate Gifts Delivered to your Door\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative format and postal worker presence\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_21 lowers cost per confirmed_eligible_gift_claim and secondary stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2050\",\"detail\":\"Reference delivery_2050 for peer ad ad_20 achieved 1539 clicks and 72 fulfilled paid chocolate gift orders with $735.84 spend in Greater London.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad ad_21 achieved 140 qualifying outcomes at $8.11 cost per outcome with a 4.00% secondary rate.\"}],\"rationale\":\"We cannot use Lindt's paid order volume to set an engagement target because delivery_2050 measures paid orders rather than free-gift claims. For confirmed free-gift claims, allocate the remaining $135.00 client spend to ad_21 in Greater London scope_1144, which achieves $8.11 cost per outcome and a 4.00% secondary rate meeting the 8% limit. Ad_23 in Greater London is blocked from the solver plan due to higher cost at $11.35 per outcome, and scope_1145 is excluded because it is not eligible for this request. There is $0.00 unallocated money left in the budget. Testing ad_21 against ad_23 further would not change today's plan since ad_21 already holds the optimal allocation.\"}"
   },
   {
-   "t": 1797118570.292,
+   "t": 1797124729.388,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

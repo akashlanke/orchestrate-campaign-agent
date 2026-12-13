@@ -2,7 +2,7 @@
  "case_id": "case_296",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-17",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.06,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -67,7 +67,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Allocate the $155 budget to ad_123."
+  "dropped rationale sentence contradicting the plan: Between the eligible options, ad_123 has a contribution of $18 per unit minus $4"
  ],
  "plan": {
   "allocations": [],
@@ -88,7 +88,7 @@
  },
  "steps": [
   {
-   "t": 1797118638.669,
+   "t": 1797124729.851,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -97,7 +97,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118638.669,
+   "t": 1797124729.851,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -109,7 +109,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118638.669,
+   "t": 1797124729.851,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -118,7 +118,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.866,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -127,7 +127,7 @@
    "result": "card"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.879,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -136,7 +136,7 @@
    "result": "card"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.879,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -145,7 +145,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.879,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.879,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -164,7 +164,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.879,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -173,7 +173,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118638.67,
+   "t": 1797124729.879,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.893,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -191,7 +191,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":18.0,\"ad_124\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Bose Coastal Collection Block\",\"lines\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1402\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1402\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"case_296\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to maximize contribution from retained eligible units for a $155 block.\",\"The solver should evaluate the net value based on the provided unit contributions of $18 for ad_123 and $25 for ad_124.\",\"Secondary limit of coastal_collection_return_rate <= 8% must be maintained.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.893,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -200,7 +200,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.893,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -208,7 +208,7 @@
    "notes": []
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.893,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -218,7 +218,7 @@
    "unallocated": 155.0
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.893,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -228,7 +228,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.893,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -237,22 +237,22 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118638.671,
+   "t": 1797124729.906,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Achieved 240 qualifying outcomes at a cost of $4.54 per outcome with a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Achieved 192 qualifying outcomes at a cost of $5.68 per outcome with a 4.17% return rate.\"}],\"rationale\":\"Allocate the $155 budget to ad_123. While ad_124 offers a higher contribution of $25 per unit compared to $18 for ad_123, ad_123 delivers a significantly lower cost per outcome of $4.54 versus $5.68. This efficiency results in a higher net value per dollar spent within the current scope constraints.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"ad_123 generated 240 qualifying outcomes at $4.54 per outcome with a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"ad_124 generated 192 qualifying outcomes at $5.68 per outcome with a 4.17% return rate.\"}],\"rationale\":\"Run ad_124. The solver plan leaves $155 unallocated due to scope cap limits and budget constraints. Between the eligible options, ad_123 has a contribution of $18 per unit minus $4.54 spend, netting $13.46 per unit, while ad_124 has a contribution of $25 minus $5.68 spend, netting $19.32 per unit. Both ads easily meet the 8% return limit at 5.13% and 4.17% respectively. Therefore, ad_124 delivers higher net value per qualifying unit and should lead the $155 block.\"}"
   },
   {
-   "t": 1797118638.673,
+   "t": 1797124729.908,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "dropped rationale sentence contradicting the plan: Allocate the $155 budget to ad_123."
+    "dropped rationale sentence contradicting the plan: Between the eligible options, ad_123 has a contribution of $18 per unit minus $4"
    ]
   }
  ]

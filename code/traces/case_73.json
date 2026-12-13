@@ -2,7 +2,7 @@
  "case_id": "case_73",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-10",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,9 +38,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Allocate the full $125 to ad_135 in scope_1100, as it currently delivers at a lo"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -60,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.717,
+   "t": 1797124729.046,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +67,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118567.717,
+   "t": 1797124729.046,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.718,
+   "t": 1797124729.062,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.076,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.079,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +143,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.721,
+   "t": 1797124729.08,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -202,23 +200,21 @@
    "result": "found"
   },
   {
-   "t": 1797118567.737,
+   "t": 1797124729.095,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Move the product-first-visible segment (00:06.5-00:09.5) to the start of the video.\",\"reason\":\"The current opening is a generic interview; showing the laptop and Cursor workflow immediately will better align with the high-intent audience.\",\"reference\":\"00:06.5-00:09.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_1988\",\"detail\":\"Delivered 888 outbound clicks in the Northeast region, confirming high engagement with the current ad_135 copy.\"}],\"rationale\":\"Allocate the full $125 to ad_135 in scope_1100, as it currently delivers at a lower cost per outcome of $4.91 compared to $6.22 for ad_136. Scope_1100 is now at its budget cap, leaving no unallocated funds. The proposed test between ad_135 and ad_136 will help determine if copy adjustments can improve efficiency once additional budget becomes available.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man in the dark navy sweater speaking directly about AI agents at 00:02.8-00:06.5.\",\"reason\":\"The earlier dialogue immediately establishes the developer context, driving stronger initial engagement for ad_135 which achieved a $4.91 cost per outcome.\",\"reference\":\"00:02.8-00:06.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad copy and creative format\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1988\",\"detail\":\"Delivery 1988 is not a valid benchmark because its scope is not eligible for this request.\"}],\"rationale\":\"Spend $125 on ad_135 in the Northeast on scope_1100, which achieves a $4.91 cost per outcome and a 10.0% secondary failure rate meeting the 12% limit. Delivery_1988 is not a valid benchmark because its scope is ineligible for this request. Alternative options on scope_1101 and scope_1099 are blocked because those scopes are not eligible. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.739,
+   "t": 1797124729.097,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Allocate the full $125 to ad_135 in scope_1100, as it currently delivers at a lo"
-   ]
+   "notes": []
   }
  ]
 }

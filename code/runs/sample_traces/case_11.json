@@ -2,7 +2,7 @@
  "case_id": "case_11",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-07",
- "elapsed_s": 1.37,
+ "elapsed_s": 16.77,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -75,7 +75,7 @@
  },
  "steps": [
   {
-   "t": 1797120071.514,
+   "t": 1797124751.832,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -84,7 +84,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797120071.515,
+   "t": 1797124751.832,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -96,7 +96,7 @@
    "result": "16 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797120071.515,
+   "t": 1797124751.833,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -105,7 +105,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.833,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.833,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.833,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -132,7 +132,7 @@
    "result": "card"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.833,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -141,7 +141,7 @@
    "result": "card"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.833,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -150,7 +150,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.834,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.834,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -169,7 +169,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.834,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -178,7 +178,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797120071.516,
+   "t": 1797124751.834,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -187,7 +187,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120071.517,
+   "t": 1797124751.834,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "t": 1797120071.517,
+   "t": 1797124751.834,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -207,7 +207,7 @@
    "unallocated": 56.0
   },
   {
-   "t": 1797120071.517,
+   "t": 1797124751.834,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -217,7 +217,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120071.517,
+   "t": 1797124751.834,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -226,16 +226,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797120072.876,
+   "t": 1797124768.599,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad ad_47 in the Northeast achieved a 93.75% delivery success rate, exceeding the 92% floor.\"},{\"source_id\":\"ad_48\",\"detail\":\"Ad ad_48 in the West Coast achieved a 94.12% delivery success rate, exceeding the 92% floor.\"}],\"rationale\":\"Allocate the remaining $56 to ad_47 in the Northeast and ad_48 in the West Coast, as these are the only eligible ads that meet the 92% delivery-success floor. Ad_47 in the Northeast is the volume leader with 15 confirmed downloads and a 1.75 percentage-point gap above the 92% requirement. Other ads are blocked by pending reports or failed delivery-success limits.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"headline\",\"proposed_change\":\"Highlight sizing considerations explicitly in the primary copy for infrastructure architects.\",\"reason\":\"ad_47 achieved the best cost per outcome of $3.73 in the Northeast while meeting the delivery-success floor at 93.75%.\",\"reference\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\"source_id\":\"ad_47\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 delivered 15 qualifying outcomes at $3.73 per outcome with a 93.75% secondary rate in the Northeast.\"},{\"source_id\":\"ad_48\",\"detail\":\"Ad 48 delivered 16 qualifying outcomes at $4.62 per outcome with a 94.12% secondary rate on the West Coast.\"}],\"rationale\":\"Send the next buy to ad_47 in the Northeast for $78.00 and ad_48 in the West Coast for $66.00, leaving $56.00 unallocated. NVIDIA's Northeast volume leader achieved 20 confirmed downloads with an 80.00% delivery-success rate, creating a 12.00 percentage-point gap below the 92.00% contract floor. Alternative ads in those regions are blocked because their secondary rates missed the 92.00% client limit or remain pending until August 8, 2026. Unallocated money cannot be spent today without violating scope caps or delivery-success limits.\"}"
   },
   {
-   "t": 1797120072.88,
+   "t": 1797124768.602,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

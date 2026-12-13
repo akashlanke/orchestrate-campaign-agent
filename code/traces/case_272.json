@@ -2,7 +2,7 @@
  "case_id": "case_272",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-18",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118625.634,
+   "t": 1797124729.775,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.775,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.775,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.778,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118625.634,
+   "t": 1797124729.783,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118625.635,
+   "t": 1797124729.791,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Ad ad_11 achieved a cost per outcome of $8.81, significantly outperforming ad_09 at $12.02.\"},{\"source_id\":\"scope_463\",\"detail\":\"The Twin Cities scope is the only eligible region for this $125 allocation.\"}],\"rationale\":\"Allocate the full $125 to ad_11 in scope_463. Ad_11 is the most efficient performer at $8.81 per outcome, well below the cost of ad_09. The discrepancy between checkout starts and fulfilled units is due to cancellations and returns, which are deducted from the final net fulfilled count.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1020\",\"detail\":\"Ad ad_11 delivered 3,755 clicks and 936 gross featured units ordered in Twin Cities.\"}],\"rationale\":\"Checkout starts and gross orders count initial intent and cart adds, whereas the final result measures net fulfilled featured Apple units after deducting cancellations and returns. Put the next $125 into ad_11 in Twin Cities, which achieved 195 qualifying outcomes at $8.81 per outcome. Ad_09 is more expensive at $12.02 per outcome and is less efficient. Monterrey is blocked because that scope is not eligible for this request. There is no unallocated money left in the solver plan.\"}"
   },
   {
-   "t": 1797118625.637,
+   "t": 1797124729.793,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

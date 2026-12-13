@@ -2,7 +2,7 @@
  "case_id": "case_35",
  "campaign_id": "campaign_17",
  "as_of": "2026-04-15",
- "elapsed_s": 16.51,
+ "elapsed_s": 16.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -53,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797120221.767,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +62,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797120221.768,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797120221.768,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +110,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +119,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.668,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +138,7 @@
    "result": "661 chars"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.669,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +147,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.669,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -157,7 +157,7 @@
    ]
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.669,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -167,7 +167,7 @@
    "unallocated": 20.0
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.669,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -177,7 +177,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120221.769,
+   "t": 1797124854.669,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -186,16 +186,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797120238.279,
+   "t": 1797124870.869,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Historical cost per attended drive for ad_75 is $3.00.\"},{\"source_id\":\"ad_76\",\"detail\":\"Historical cost per attended drive for ad_76 is $5.00.\"}],\"rationale\":\"Allocate the remaining $50 to ad_76, as ad_75 is blocked by a dealer capacity limit. I recommend requesting that the dealer associated with ad_75 reopen their appointment slots, as their historical cost per attended drive of $3.00 is significantly more efficient than the $5.00 cost seen on the ad_76 route. There is $20 in unallocated budget remaining that cannot be spent until additional dealer capacity is secured.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Historical cost per attended drive is $3.00 with 15 outcomes.\"},{\"source_id\":\"ad_76\",\"detail\":\"Historical cost per attended drive is $5.00 with 12 outcomes.\"}],\"rationale\":\"Place $50 on ad_76 using its signed limit and leave $20 unallocated. Ask the dealer for ad_75 to reopen. Historical cost per attended drive was $3.00 for ad_75 and $5.00 for ad_76, making ad_75 the cheaper route at 10.00% secondary no-show rate. Ad_75 is currently blocked because its limit caps spend at $0.00 due to no remaining eligible appointments.\"}"
   },
   {
-   "t": 1797120238.281,
+   "t": 1797124870.871,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

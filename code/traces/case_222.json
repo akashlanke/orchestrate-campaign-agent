@@ -2,7 +2,7 @@
  "case_id": "case_222",
  "campaign_id": "campaign_11",
  "as_of": "2026-12-19",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -62,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797118599.345,
+   "t": 1797124729.585,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -71,7 +71,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797118599.345,
+   "t": 1797124729.585,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -83,7 +83,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118599.345,
+   "t": 1797124729.585,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -92,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118599.346,
+   "t": 1797124729.597,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.603,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.615,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -119,7 +119,7 @@
    "result": "card"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.615,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -128,7 +128,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.615,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -137,7 +137,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.615,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -147,7 +147,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.615,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -156,7 +156,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797118599.347,
+   "t": 1797124729.615,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.63,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -174,7 +174,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":26.0,\"ad_159\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_51\",\"scope_id\":null,\"reason\":\"The ad is targeted to the Midwest, which is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The request asks to review the A/B test between ad_50 and ad_159 in the Northeast to determine if the creative edit (opening line) should be applied.\",\"The primary metric is net contribution, calculated as (qualifying_outcomes * 26.0) - spend_usd.\",\"The secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.63,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -183,7 +183,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.63,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.63,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +205,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.63,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +215,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.63,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,16 +224,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118599.348,
+   "t": 1797124729.631,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_50\",\"ad_159\"],\"varied\":[\"primary copy opening\"],\"held_fixed\":[\"audience\",\"placement\",\"media asset\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_222\",\"finding\":\"Arm B (ad_159) achieved a lower cost per outcome of $5.38 compared to $8.84 for Arm A (ad_50). Arm A passed the secondary limit at 7.14%, while Arm B's secondary metric is pending until 2026-12-23. This pending status prevents immediate adoption of the new copy.\"},{\"status\":\"proposed\",\"arms\":[\"ad_50\",\"ad_159\"],\"varied\":[\"primary copy opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"media asset\"],\"comparison_id\":null,\"decision_rule\":\"Switch to ad_159 if the secondary delivery rate remains at or below 8% after the report settles on 2026-12-23.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_222\",\"detail\":\"The treatment ad_159 shows a 39.14% reduction in cost per outcome compared to the control ad_50.\"}],\"rationale\":\"Continue using ad_50 in the Northeast as the primary ad. While ad_159 shows a superior cost per outcome of $5.38, its secondary delivery rate is pending until 2026-12-23, making it ineligible for immediate deployment under the 8% limit. Once the secondary report settles, we will re-evaluate the switch to ad_159.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_159\",\"element\":\"primary copy\",\"proposed_change\":\"Keep the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' in the caption.\",\"reason\":\"The proposed edit lowered the cost per outcome from $8.84 on ad_50 to $5.38 on ad_159, though secondary delivery metrics remain pending.\",\"reference\":\"Check when the Cozy Cottage playset can arrive before ordering.\",\"source_id\":\"delivery_591\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_222\",\"decision_rule\":null,\"finding\":\"Arm A (ad_50) spent $742.62, yielded 84 qualifying outcomes at $8.84 per outcome, and a 7.14% secondary rate that passed the 8% limit. Arm B (ad_159) spent $742.62, yielded 138 qualifying outcomes at $5.38 per outcome, and has its secondary rate pending settlement on 2026-12-23. The pending secondary report blocks ad_159 from going live today.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"Delivery-Focused Copy\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if delivery-focused copy lowers cost per retained eligible playset order and late gift delivery rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"Control ad ad_50 ran in Northeast with original copy and achieved $8.84 per outcome.\"},{\"source_id\":\"ad_159\",\"detail\":\"Treatment ad ad_159 ran in Northeast with the proposed creative edit and achieved $5.38 per outcome.\"}],\"rationale\":\"Use ad_50 in Northeast today with $125.00 allocated from the solver plan. The team cannot apply the proposed creative edit (ad_159) before the next flight because its secondary late gift delivery rate report is pending until December 23, 2026, past the decision deadline. While ad_159 improved outcomes with a cost of $5.38 compared to ad_50's $8.84, it remains blocked at cutoff. Unallocated money is $0.00.\"}"
   },
   {
-   "t": 1797118599.351,
+   "t": 1797124729.633,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

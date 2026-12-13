@@ -2,7 +2,7 @@
  "case_id": "case_152",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-17",
- "elapsed_s": 16.61,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118569.939,
+   "t": 1797124729.326,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.326,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.338,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.338,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118569.939,
+   "t": 1797124729.339,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118586.541,
+   "t": 1797124729.356,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_33\",\"detail\":\"Ad ad_33 achieved a cost per outcome of $3.29 in Mumbai (scope_1139), outperforming ad_34 at $4.11.\"}],\"rationale\":\"Allocate the full $150 budget to ad_33 in Mumbai (scope_1139) as it delivers the lowest cost per retained order at $3.29. Ad_34 is less efficient at $4.11 per outcome. No unallocated money remains, and Delhi NCR is ineligible for this campaign.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2043\",\"detail\":\"Delivery_2043 is not a valid benchmark because it occurred on scope_1138, which is ineligible for this request, and its outcome status is unavailable.\"}],\"rationale\":\"Spend $150 on ad_33 in scope_1139 in Mumbai. Delivery_2043 is not a valid benchmark for this client because it targeted an ineligible scope and lacks outcome data. Ad_33 in scope_1139 achieved a cost per retained eligible case order of $3.29 with a 6.06% return rate, easily meeting the 10% limit. Ad_34 in scope_1139 is blocked because its scope cap of $150.0 is fully allocated to ad_33 and ad_34 has a higher cost per outcome of $4.11. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118586.544,
+   "t": 1797124729.358,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

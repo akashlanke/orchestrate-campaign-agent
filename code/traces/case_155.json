@@ -2,7 +2,7 @@
  "case_id": "case_155",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-19",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118570.27,
+   "t": 1797124729.333,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118570.27,
+   "t": 1797124729.333,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118570.27,
+   "t": 1797124729.333,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118570.275,
+   "t": 1797124729.338,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.28,
+   "t": 1797124729.34,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118570.281,
+   "t": 1797124729.349,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 achieved 160 qualifying outcomes at a cost of $5.36 per outcome in New York.\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad 124 achieved 112 qualifying outcomes at a cost of $7.65 per outcome in New York.\"}],\"rationale\":\"Allocate the remaining $155 to ad_123 in New York. Ad 123 is the clear performance leader with a cost per outcome of $5.36 compared to $7.65 for ad_124, while maintaining a healthy 5.74% return rate. No unallocated money remains for further testing.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_920\",\"detail\":\"Ad ad_123 in New York generated 488 orders and 160 qualifying outcomes at $5.36 per outcome.\"}],\"rationale\":\"Place the next $155 on ad_123 in New York. The initial order count and the final fulfilled result disagree because orders placed total 488, whereas qualifying outcomes after returns are 160. Ad ad_123 achieved a cost per outcome of $5.36 and a return rate of 5.74%, comfortably meeting the 8% limit. Ad ad_124 performed worse with a cost per outcome of $7.65 and 190 orders placed against 112 qualifying outcomes. Osaka is ineligible for this request, and there is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118570.283,
+   "t": 1797124729.351,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

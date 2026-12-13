@@ -2,7 +2,7 @@
  "case_id": "case_332",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-19",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.157,
+   "t": 1797124730.0,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +81,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118672.157,
+   "t": 1797124730.0,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +93,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.004,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +102,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.009,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.011,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.011,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.011,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.011,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.011,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118672.158,
+   "t": 1797124730.011,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118672.159,
+   "t": 1797124730.014,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_46\",\"ad_47\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the sizing guide show its audience more explicitly?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $105 is effective as of 2026-08-18.\",\"The client has $120 total budget remaining for the current period.\",\"The test is awaiting approval and concerns the sizing guide creative.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118672.159,
+   "t": 1797124730.014,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118672.159,
+   "t": 1797124730.014,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797118672.159,
+   "t": 1797124730.014,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797118672.159,
+   "t": 1797124730.014,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.159,
+   "t": 1797124730.014,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.16,
+   "t": 1797124730.035,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Replace the empty server room aisle with an image featuring a data center planner interacting with a server rack to explicitly show the target audience.\",\"reason\":\"The current image lacks human elements, and testing a more explicit audience representation may improve engagement for the guide download.\",\"source_id\":\"ad_47\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_47_original\",\"ad_47_audience_focused\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the audience-focused image lowers cost per unique confirmed AI factory guide download and the failed guide delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Current performance shows a $6.45 cost per outcome with a 5.26% failed delivery rate.\"}],\"rationale\":\"Allocate $70 to ad_46 and $35 to ad_47, leaving $15 unallocated for next week. Ad_46 remains the priority due to its lower $4.83 cost per outcome. The proposed creative test should wait until the current shared cap of $105 is adjusted, as the current budget is fully constrained by existing limits.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Include a person interacting with the server rack to match ad_46.\",\"reason\":\"ad_47 costs $6.45 per outcome while ad_46 costs $4.83, and featuring a person may improve engagement.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46\",\"ad_47\"],\"varied\":[\"creative imagery showing people versus empty server racks\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_47 lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad 46 achieved 96 qualifying outcomes at a cost per outcome of $4.83 and a secondary rate of 3.03%.\"},{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 achieved 72 qualifying outcomes at a cost per outcome of $6.45 and a secondary rate of 5.26%.\"}],\"rationale\":\"Put $70 into ad_46 and $35 into ad_47 today based on the solver plan, leaving $15 unallocated out of the $120 budget. The remaining $15 can go into next week’s budget once the current booking closes and the next allocation window opens on 2026-08-23 under ad-limit_548. To test ad_47 later, run a controlled test varying only the creative imagery between human-focused and server-focused shots while keeping spend, audience, and offer fixed.\"}"
   },
   {
-   "t": 1797118672.162,
+   "t": 1797124730.037,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

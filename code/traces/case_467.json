@@ -2,7 +2,7 @@
  "case_id": "case_467",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-03",
- "elapsed_s": 26.06,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -51,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797119212.508,
+   "t": 1797124730.532,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +60,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797119212.508,
+   "t": 1797124730.532,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.532,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.532,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +90,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +108,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +117,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +136,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797119212.509,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119213.711,
+   "t": 1797124730.551,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119213.711,
+   "t": 1797124730.551,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +163,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119213.711,
+   "t": 1797124730.551,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797119213.711,
+   "t": 1797124730.551,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +181,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119213.711,
+   "t": 1797124730.551,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119213.711,
+   "t": 1797124730.551,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,16 +200,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119238.57,
+   "t": 1797124730.566,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Move the app pickup time UI overlay (00:04-00:06) to the opening of the video.\",\"reason\":\"The current opening focuses on brand imagery, but the app pickup UI is the strongest driver of conversion; moving it to the front will clarify the value proposition immediately.\",\"reference\":\"00:04-00:06\",\"source_id\":\"ad_13\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_13\",\"detail\":\"Seattle performance shows a $6.32 cost per outcome with a 7.41% uninstall rate, well within the 10% limit.\"},{\"source_id\":\"ad_12\",\"detail\":\"Boston performance shows a $9.23 cost per outcome with a 6.45% uninstall rate.\"}],\"rationale\":\"Maintain current spend in Seattle as it is the most efficient at $6.32 per outcome. Boston remains underutilized with $130 available, but no additional spend is allocated due to the current operational capacity limits. The plan is fully allocated at $130 for Seattle, and no further budget can be moved until the next operational release.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_361\",\"detail\":\"Updated operations approval for ad_13 in Seattle sets max spend to $130.0.\"},{\"source_id\":\"ad-limit_363\",\"detail\":\"Approved local backup capacity for ad_12 in Boston sets max spend to $65.0.\"}],\"rationale\":\"Allocate the available $130.0 entirely to ad_13 in Seattle for first fulfilled orders, as prescribed by the solver plan. Seattle achieves a qualifying cost per outcome of $6.32 with a confirmed secondary rate of 7.41%, meeting the 10% uninstall limit. Boston's ad_12 cannot receive additional spend today because its local backup capacity limit is $65.0 and scope room remains unused due to local operational constraints. There is $0.0 unallocated money remaining in the budget. No further spend can be utilized for first fulfilled orders before the next operating cutoff.\"}"
   },
   {
-   "t": 1797119238.573,
+   "t": 1797124730.568,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

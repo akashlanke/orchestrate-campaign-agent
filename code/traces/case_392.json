@@ -2,7 +2,7 @@
  "case_id": "case_392",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-18",
- "elapsed_s": 25.62,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,7 @@
  },
  "steps": [
   {
-   "t": 1797118835.425,
+   "t": 1797124730.219,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +81,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118835.426,
+   "t": 1797124730.219,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +93,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118835.426,
+   "t": 1797124730.219,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +102,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118835.426,
+   "t": 1797124730.228,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797118835.427,
+   "t": 1797124730.241,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797118835.427,
+   "t": 1797124730.241,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118835.427,
+   "t": 1797124730.241,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118835.427,
+   "t": 1797124730.241,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118835.427,
+   "t": 1797124730.241,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118835.427,
+   "t": 1797124730.241,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118840.063,
+   "t": 1797124730.242,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_24\",\"ad_25\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"Request statement of shared cap effective on 2026-02-17\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"could finance-specific examples make the right guide easier to recognize?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Client has $140 left for the current rollout allocation.\",\"Shared cap covering ad_24 and ad_25 together is $125 as of 2026-02-17.\",\"Test is awaiting approval.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118840.063,
+   "t": 1797124730.242,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118840.064,
+   "t": 1797124730.242,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797118840.064,
+   "t": 1797124730.242,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797118840.064,
+   "t": 1797124730.242,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118840.064,
+   "t": 1797124730.242,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118861.041,
+   "t": 1797124730.26,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"headline\",\"proposed_change\":\"Update headline to 'Finance-specific API governance: Tame sprawl with Postman.'\",\"reason\":\"The current copy is generic; testing finance-specific examples may improve recognition and conversion for the FinServ edition.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide\",\"source_id\":\"ad_25\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_24 (General Guide)\",\"ad_25 (FinServ Guide)\"],\"varied\":[\"creative copy and guide focus\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the FinServ-specific copy lowers cost per unique confirmed guide download and the failed guide delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Current cost per outcome is $5.69 with a 4.6% failed delivery rate.\"},{\"source_id\":\"ad_25\",\"detail\":\"Current cost per outcome is $8.14 with a 5.68% failed delivery rate.\"}],\"rationale\":\"Allocate $125 to the current shared cap for ad_24 and ad_25, leaving $15 unallocated for next week. Ad_24 remains the priority due to its lower cost per outcome of $5.69. The proposed test is currently awaiting approval and should proceed once the shared cap allows for further spend.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"primary copy\",\"proposed_change\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"reason\":\"Finance-specific copy directly addresses the draft question of whether finance-specific examples make the right guide easier to recognize, which yielded $8.14 per outcome.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"source_id\":\"ad_25\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_24\",\"ad_25\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_25 lowers cost per unique_confirmed_intended_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 achieved 140 outcomes at $5.69 per outcome with a 4.60% secondary rate.\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad 25 achieved 98 outcomes at $8.14 per outcome with a 5.68% secondary rate.\"}],\"rationale\":\"With $140 left in the current budget, exactly $15.00 can go into next week’s budget because the shared cap is $125.00 and total current allocations equal $125.00 ($80.00 to ad_24 and $45.00 to ad_25). To test the second variant (ad_25) later against ad_24, run an A/B test varying only the primary copy while holding audience, placement, offer, and CTA fixed. Switch if ad_25 lowers cost per unique confirmed guide download and the secondary failed delivery rate stays at or below 8% after both arms settle. Ad 24 delivers at $5.69 per outcome while ad_25 costs $8.14 per outcome. Ad 25 is restricted by the shared cap of $125.00.\"}"
   },
   {
-   "t": 1797118861.044,
+   "t": 1797124730.262,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

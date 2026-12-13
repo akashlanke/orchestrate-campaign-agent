@@ -2,7 +2,7 @@
  "case_id": "case_512",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-17",
- "elapsed_s": 24.89,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119397.601,
+   "t": 1797124730.682,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119397.601,
+   "t": 1797124730.682,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119397.601,
+   "t": 1797124730.682,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.689,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119397.602,
+   "t": 1797124730.69,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119398.868,
+   "t": 1797124730.699,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119398.868,
+   "t": 1797124730.699,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119398.868,
+   "t": 1797124730.699,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797119398.868,
+   "t": 1797124730.699,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 28.0
   },
   {
-   "t": 1797119398.868,
+   "t": 1797124730.699,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119398.868,
+   "t": 1797124730.699,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,16 +207,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119422.487,
+   "t": 1797124730.709,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Ad_11 achieved a cost per outcome of $5.51 in Twin Cities, significantly outperforming ad_09 at $8.51.\"}],\"rationale\":\"Prioritize ad_11 in both Twin Cities and Chicago as it is the most efficient creative with a cost per outcome of $5.51 and $12.43 respectively. Both placements are currently at their scope caps, utilizing the full $97.00 allocation. There is $28.00 in unallocated budget remaining, which cannot be deployed until additional scope capacity is approved.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1810\",\"detail\":\"Ad ad_11 in Twin Cities achieved 238 qualifying outcomes at $5.51 per outcome.\"},{\"source_id\":\"delivery_1811\",\"detail\":\"Ad ad_11 in Chicago achieved 112 qualifying outcomes at $12.43 per outcome.\"}],\"rationale\":\"Fund ad_11 in Twin Cities with $62.00 and Chicago with $35.00, targeting net fulfilled featured Apple units as credited in the latest planning deck. Ad_11 outperformed ad_09, delivering 238 qualifying outcomes at a cost of $5.51 per outcome in the Twin Cities scope, while satisfying the late gift fulfillment rate limit of 3.70% against the 6% maximum. Ad_11 also secured 112 outcomes in Chicago at $12.43 per outcome within its $35.00 scope cap. There is $28.00 unallocated money remaining due to scope cap limits across approved markets. Funding ad_11 captures the most confirmed outcomes within the available room of each approved market.\"}"
   },
   {
-   "t": 1797119422.49,
+   "t": 1797124730.711,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

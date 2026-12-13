@@ -2,7 +2,7 @@
  "case_id": "case_339",
  "campaign_id": "campaign_11",
  "as_of": "2026-12-18",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.185,
+   "t": 1797124730.028,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797118672.185,
+   "t": 1797124730.028,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118672.185,
+   "t": 1797124730.029,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.186,
+   "t": 1797124730.037,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.052,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.052,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.053,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.188,
+   "t": 1797124730.063,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"ad_50 achieved a cost per outcome of $3.51 in the Northeast, outperforming ad_51 at $4.56.\"}],\"rationale\":\"Allocate the remaining $125 to ad_50 in the Northeast. This ad maintains the lowest cost per outcome at $3.51 while meeting the 8% late delivery limit. No other options are available as scope_498 is fully capped and scope_499 is ineligible.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1072\",\"detail\":\"Ad ad_50 generated 1703 playset_order_placed funnel events and 390 qualifying outcomes in scope scope_498.\"}],\"rationale\":\"To answer the client's question, playset carts and orders placed differ from the final result because carts reflect initial intent and orders placed track checkouts, whereas qualifying outcomes count paid, fulfilled orders that customers actually keep through the return window. For the next $125, allocate the entire budget to ad_50 in scope_498, which achieves a cost per outcome of $3.51 with 390 qualifying outcomes and a confirmed secondary late gift delivery rate of 5.34% meeting the 8% limit. Ad_51 is an alternative in the same scope with a higher cost per outcome of $4.56 and 300 qualifying outcomes. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118672.191,
+   "t": 1797124730.065,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

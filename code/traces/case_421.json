@@ -2,7 +2,7 @@
  "case_id": "case_421",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-18",
- "elapsed_s": 24.68,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 9,
@@ -53,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797118951.517,
+   "t": 1797124730.34,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +62,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118951.517,
+   "t": 1797124730.34,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118951.518,
+   "t": 1797124730.341,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118951.518,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797118951.518,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797118951.519,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +110,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118951.519,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +119,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118951.519,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118951.519,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +138,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118951.519,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +147,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118952.624,
+   "t": 1797124730.372,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 9 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118952.624,
+   "t": 1797124730.372,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118952.625,
+   "t": 1797124730.372,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797118952.625,
+   "t": 1797124730.372,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +183,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118952.625,
+   "t": 1797124730.372,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118952.625,
+   "t": 1797124730.372,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,16 +202,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118976.192,
+   "t": 1797124730.377,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"ad_24 achieved 20 confirmed outcomes at a cost of $5.38 per outcome, well below the performance of ad_25.\"}],\"rationale\":\"Allocate the remaining $140 to ad_24. It is the clear winner with a $5.38 cost per outcome, significantly outperforming ad_25's $9.79. Ad_25 is blocked by a $70.00 spending cap, making ad_24 the only viable option to drive additional confirmed guide downloads.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"image\",\"proposed_change\":\"Adopt the peach gradient background and layout structure from ad_24.\",\"reason\":\"ad_24 achieved a lower cost per outcome at $5.38 compared to ad_25 at $9.79.\",\"reference\":\"peach gradient background\",\"source_id\":\"ad_24\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Spent $107.67 to generate 20 qualifying outcomes at $5.38 per outcome with a 5.83% secondary rate.\"},{\"source_id\":\"ad_25\",\"detail\":\"Spent $107.67 to generate 11 qualifying outcomes at $9.79 per outcome with a 5.83% secondary rate.\"}],\"rationale\":\"Commit the last $140 to ad_24 today. Ad_24 achieved 20 confirmed outcomes at $5.38 per outcome, easily meeting the requirement of at least 9 confirmed outcomes and staying below the 8% secondary failure limit at 5.83%. Ad_25 is blocked by a $70.00 ad spending limit and a higher cost per outcome of $9.79. There is $0.00 unallocated money remaining, so the plan is fully funded on ad_24.\"}"
   },
   {
-   "t": 1797118976.195,
+   "t": 1797124730.379,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

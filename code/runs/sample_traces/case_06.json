@@ -2,7 +2,7 @@
  "case_id": "case_06",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-04",
- "elapsed_s": 6.23,
+ "elapsed_s": 12.06,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -75,7 +75,7 @@
  },
  "steps": [
   {
-   "t": 1797120049.832,
+   "t": 1797124739.503,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -84,7 +84,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797120049.837,
+   "t": 1797124739.503,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -96,7 +96,7 @@
    "result": "16 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797120049.839,
+   "t": 1797124739.503,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -105,7 +105,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797120049.841,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -123,7 +123,7 @@
    "result": "card"
   },
   {
-   "t": 1797120049.843,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -132,7 +132,7 @@
    "result": "card"
   },
   {
-   "t": 1797120049.844,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -141,7 +141,7 @@
    "result": "card"
   },
   {
-   "t": 1797120049.844,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -150,7 +150,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -169,7 +169,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -178,7 +178,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -187,7 +187,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -207,7 +207,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -217,7 +217,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120049.845,
+   "t": 1797124739.504,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -226,16 +226,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797120056.051,
+   "t": 1797124751.555,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_27\",\"detail\":\"Ad 27 is the only creative that passed the 7% guide delivery failure rate limit in both the US (5.26%) and Canada (5.0%).\"}],\"rationale\":\"Renew ad_27 across the US and Canada as it is the only creative meeting the 7% delivery failure limit in both markets. The cost-per-download of $2.84 differs from the form-submission story because it accounts only for confirmed guide deliveries, excluding incomplete form submissions. We have allocated $74 to the US and $86 to Canada, exhausting the $160 budget.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_27\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain the current playbook messaging for platform engineering leaders.\",\"reason\":\"Ad_27 successfully meets the client limit with a 5.00% failure rate in Canada and 5.26% in the United States.\",\"reference\":\"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt...\",\"source_id\":\"delivery_94\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_86\",\"detail\":\"In the United States, ad_27 achieved 18 qualifying outcomes at a cost per outcome of $2.83 and a secondary failure rate of 5.26%.\"},{\"source_id\":\"delivery_94\",\"detail\":\"In Canada, ad_27 achieved 19 qualifying outcomes at a cost per outcome of $2.84 and a secondary failure rate of 5.00%.\"}],\"rationale\":\"Renew ad_27 across both the United States and Canada, allocating $74.00 to scope_02 and $86.00 to scope_104 for a total of $160.00. The combined cost-per-download figure for ad_27 across both approved deliveries is $2.84, which differs from the form-submission story because form submissions only reflect preliminary intent before confirmed guide delivery is verified. Other ads like ad_24 and ad_26 failed the secondary limit with delivery failure rates of 20.00%, while ad_25 had pending reports at the cutoff. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797120056.054,
+   "t": 1797124751.558,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

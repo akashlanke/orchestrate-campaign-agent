@@ -2,7 +2,7 @@
  "case_id": "case_408",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-08",
- "elapsed_s": 25.78,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118899.094,
+   "t": 1797124730.291,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118899.094,
+   "t": 1797124730.291,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118899.094,
+   "t": 1797124730.291,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.296,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118899.095,
+   "t": 1797124730.3,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118924.871,
+   "t": 1797124730.302,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved a 8.0% post-publish verification failure rate, successfully meeting the 10% limit.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 was excluded due to an 11.0% failure rate, which exceeds the 10% client limit.\"}],\"rationale\":\"Allocate the next $145 to ad_114. This ad is the only eligible option in the Northeast scope that meets the 10% post-publish verification failure rate limit, with an 8.0% rate. Ad 113 is blocked due to its 11.0% failure rate. There is no unallocated money remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_114\",\"element\":\"primary copy\",\"proposed_change\":\"Use copy emphasizing the example brief and starter workflow.\",\"reason\":\"ad_114 meets the secondary limit of 8.00% against the 10% cap, whereas ad_113 fails at 11.00%.\",\"reference\":\"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\"source_id\":\"ad_114\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1131\",\"detail\":\"ad_114 spent $518.40 in the Northeast scope and achieved 84 qualifying outcomes at $6.17 each with an 8.00% secondary rate.\"},{\"source_id\":\"delivery_1130\",\"detail\":\"ad_113 spent $518.40 in the Northeast scope with an 11.00% secondary rate, missing the 10% limit.\"}],\"rationale\":\"Run ad_114 in the Northeast scope for the next $145.00. ad_114 achieved an 8.00% failure rate, which successfully meets the client limit of 10% or below, while ad_113 is blocked because its 11.00% secondary rate misses the client limit. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797118924.874,
+   "t": 1797124730.304,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

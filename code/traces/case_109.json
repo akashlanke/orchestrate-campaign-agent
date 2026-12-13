@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.917,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797118567.917,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.917,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.917,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.917,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.918,
+   "t": 1797124729.172,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.927,
+   "t": 1797124729.185,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to 'Schedule a test post. Open on the scheduled post preview. Scheduling checklist.'\",\"reason\":\"Ad_58 currently has zero confirmed qualifying outcomes, and aligning its copy with the higher-performing ad_61 may improve conversion.\",\"source_id\":\"ad_61\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58_new_copy\",\"ad_58_original_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58_new_copy lowers cost per first confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_61\",\"detail\":\"Ad_61 achieved a cost per outcome of $7.33 with a 10.11% failure rate.\"},{\"source_id\":\"ad_58\",\"detail\":\"Ad_58 has zero confirmed qualifying outcomes in scope_366.\"}],\"rationale\":\"Ad_61 is the only performer but is capped at $67.0. Ad_58 has zero outcomes, so we are initiating a copy test to align it with the successful ad_61 messaging. There is $68.0 in unallocated budget available to support this test once the creative is updated.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to match ad_61 by adding 'Open on the scheduled post preview' and 'Scheduling checklist'.\",\"reason\":\"ad_58 has zero confirmed qualifying outcomes and $271.52 spend, whereas ad_61 achieved 44 outcomes at $7.33 per outcome.\",\"reference\":\"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\"source_id\":\"ad_61\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58 revised copy\",\"ad_61 baseline\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 revised copy lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"ad_58 recorded 30,946 impressions and 634 clicks with zero confirmed qualifying outcomes in scope_366.\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 recorded 38,868 impressions, 1274 clicks, and 44 confirmed qualifying outcomes at $7.33 per outcome in scope_366.\"}],\"rationale\":\"Commit $67.00 to ad_61 in scope_366 per the solver plan, constrained by ad limit ad-limit_79, while $68.00 remains unallocated. ad_58 has a settled count of zero confirmed qualifying outcomes with $271.52 spend, triggering the account note to recommend a follow-up creative test. We can commit ad_61 today with a cost per outcome of $7.33 and a publication failure rate of 10.11%, meeting the 12% limit. ad_58 is blocked due to no confirmed qualifying outcomes.\"}"
   },
   {
-   "t": 1797118567.929,
+   "t": 1797124729.187,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

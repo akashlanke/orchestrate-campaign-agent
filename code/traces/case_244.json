@@ -2,7 +2,7 @@
  "case_id": "case_244",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-21",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118616.39,
+   "t": 1797124729.673,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118616.39,
+   "t": 1797124729.673,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118616.39,
+   "t": 1797124729.679,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118616.39,
+   "t": 1797124729.685,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118616.39,
+   "t": 1797124729.688,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.692,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118616.391,
+   "t": 1797124729.698,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_150\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Find out who owns each API before your next platform review.'\",\"reason\":\"This addition, paired with the 'Learn More' CTA, improved performance by reducing cost per outcome from $6.73 to $3.10.\",\"reference\":\"Find out who owns each API before your next platform review.\",\"source_id\":\"ad_150\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_244\",\"finding\":\"The treatment (ad_150) outperformed the control (ad_24) with a cost per outcome of $3.10 versus $6.73. Both arms met the 8% secondary limit, with the treatment at 6.84% and the control at 7.45%. This result is final and informs the current allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_244\",\"detail\":\"The treatment arm (ad_150) generated 156 outcomes compared to 72 for the control (ad_24) at identical spend levels.\"}],\"rationale\":\"Use ad_150 for all US platform engineering lead targeting. The combination of the new opening line and 'Learn More' CTA reduced the cost per outcome to $3.10, less than half the cost of the control. No unallocated money remains, and the scope is fully capped at $140.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_150\",\"element\":\"primary copy\",\"proposed_change\":\"Use the opening line 'Find out who owns each API before your next platform review.' combined with the CTA 'Learn More'.\",\"reason\":\"This edit improved unique intended PDF downloads, achieving a lower cost per outcome of $3.10 compared to $6.73 for ad_24 while keeping the failed delivery rate at 6.84% below the 8% limit.\",\"reference\":\"Find out who owns each API before your next platform review.\",\"source_id\":\"ad_150\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from Download to Learn More\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_244\",\"decision_rule\":null,\"finding\":\"Arm A (ad_24) spent $484.32, yielded 72 qualifying outcomes at $6.73 per outcome, with a secondary rate of 7.45% passing the limit. Arm B (ad_150) spent $484.32, yielded 156 qualifying outcomes at $3.10 per outcome, with a secondary rate of 6.84% passing the limit. There are no pending reports, and this result directly supports today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_244\",\"detail\":\"Completed test comparing ad_24 and ad_150 in scope_146 on 2026-01-16.\"}],\"rationale\":\"We can claim that adding the opening hook 'Find out who owns each API before your next platform review.' and changing the CTA to 'Learn More' successfully reduced the cost per confirmed download to $3.10 in the United States. Repeat this winning variant, ad_150, for today's $140.00 budget allocation in scope_146. The main alternative, ad_24, is blocked by its higher cost per outcome of $6.73. Ad_25 is excluded because its scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118616.393,
+   "t": 1797124729.7,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

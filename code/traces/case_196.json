@@ -2,7 +2,7 @@
  "case_id": "case_196",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-04",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.07,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118586.601,
+   "t": 1797124729.479,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118586.601,
+   "t": 1797124729.48,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118586.601,
+   "t": 1797124729.491,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118586.602,
+   "t": 1797124729.495,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.602,
+   "t": 1797124729.511,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.602,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.602,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118586.602,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.521,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118586.603,
+   "t": 1797124729.542,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_196\",\"finding\":\"The treatment (ad_170) outperformed the control (ad_81) with a cost per outcome of $5.10 versus $8.63. Both ads met the 10% substitution rate limit, with the treatment at 9.09% and the control at 8.85%. This confirms the copy edit is effective and should be applied.\"},{\"status\":\"proposed\",\"arms\":[\"Video Opening Test\",\"Current Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per fulfilled first grocery order and the substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_170\",\"detail\":\"The treatment ad achieved 132 qualifying outcomes at a cost of $5.10 per outcome.\"}],\"rationale\":\"Use ad_170 for all Atlanta traffic as it significantly lowered the cost per outcome to $5.10 compared to $8.63 for the control. The substitution rate of 9.09% remains well within the 10% limit. There is no unallocated budget remaining for this scope, so the plan is fully committed to the winning treatment.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_170\",\"element\":\"primary copy\",\"proposed_change\":\"Keep the updated caption opening 'Check grocery delivery for your ZIP code before building a basket.'\",\"reason\":\"The treatment achieved a lower cost per outcome of $5.10 compared to the control ad_81 at $8.63 while meeting the substitution rate limit.\",\"reference\":\"Check grocery delivery for your ZIP code before building a basket.\",\"source_id\":\"ad_170\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_196\",\"decision_rule\":null,\"finding\":\"Arm A (ad_81) spent $673.50, achieved 78 qualifying outcomes, cost $8.63 per outcome, and had an 8.85% secondary rate passing the 10% limit. Arm B (ad_170) spent $673.50, achieved 132 qualifying outcomes, cost $5.10 per outcome, and had a 9.09% secondary rate passing the 10% limit. Nothing is pending, and this result directly supports applying the creative edit today.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"CTA Test\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if modifying the CTA lowers cost per fulfilled_eligible_first_grocery_order and substitution_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_170\",\"detail\":\"Treatment ad in Atlanta featuring the new caption opening achieving $5.10 cost per outcome.\"},{\"source_id\":\"ad_81\",\"detail\":\"Control ad in Atlanta featuring the original caption opening with an $8.63 cost per outcome.\"},{\"source_id\":\"ab-test_196\",\"detail\":\"Completed A/B test demonstrating the performance uplift of the proposed creative edit in Atlanta.\"}],\"rationale\":\"Yes, the team can apply the proposed creative edit in Atlanta before the next flight. Allocate $160.00 to ad_170 in scope_198 based on the solver plan. The completed A/B test ab-test_196 proves that the treatment ad_170 outperformed control ad_81 by lowering the cost per outcome from $8.63 to $5.10 while keeping the substitution rate at 9.09%, which successfully meets the 10% limit. There are no pending reports blocking this decision, and all outcomes are confirmed. With zero unallocated budget and scope_198 fully utilized at $160.00, no other alternatives are eligible for this request.\"}"
   },
   {
-   "t": 1797118586.606,
+   "t": 1797124729.545,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_55",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-19",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.631,
+   "t": 1797124728.981,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118567.631,
+   "t": 1797124728.981,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.636,
+   "t": 1797124728.982,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.642,
+   "t": 1797124728.993,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.643,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.644,
+   "t": 1797124729.002,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.647,
+   "t": 1797124729.013,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Test an image featuring a data center corridor with servers and a clear software or hardware overview asset, while maintaining the action-oriented CTA 'Download'.\",\"reason\":\"ad_46 has a settled count of zero qualifying outcomes, so a follow-up creative test is warranted as instructed.\",\"reference\":\"media/nvidia/ai-factory-build-1713723466935127.jpg\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 current image\",\"ad_46 proposed image\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if proposed image lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"ad_46 spent $266.90 with 725 guide form submitted and 0 confirmed qualifying outcomes in scope_338.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 achieved 60 qualifying outcomes at $5.28 per outcome with a 5.31% secondary rate in scope_338.\"}],\"rationale\":\"Allocate $60.00 to ad_47 in the Northeast. ad_46 is blocked due to zero confirmed qualifying outcomes, leaving $60.00 unallocated in scope_338. Since ad_46 has a settled count of zero, launch the proposed creative test to evaluate a new image variant.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Update the image to display an aisle perspective of a server room similar to ad_47 and add a clear Download CTA.\",\"reason\":\"ad_46 produced zero qualifying outcomes and a cost per outcome of null, whereas ad_47 achieved 60 outcomes at $5.28 per outcome.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 variant A\",\"ad_46 variant B\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_46 variant B lowers cost per unique_confirmed_ai_factory_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"ad_46 in scope_338 recorded 266.90 USD spend with zero qualifying outcomes.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 in scope_338 recorded 316.95 USD spend with 60 qualifying outcomes at 5.28 USD per outcome.\"}],\"rationale\":\"Commit 60.00 USD to ad_47 in scope_338 under ad-limit_72. ad_46 is blocked because it has zero confirmed qualifying outcomes. There is 60.00 USD unallocated, which would change the plan if additional budget caps were raised. Since ad_46 has a settled qualifying outcome count of zero, recommend a follow-up creative test for ad_46 only.\"}"
   },
   {
-   "t": 1797118567.651,
+   "t": 1797124729.015,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

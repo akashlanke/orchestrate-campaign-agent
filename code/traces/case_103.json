@@ -2,7 +2,7 @@
  "case_id": "case_103",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-15",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -63,7 +63,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.896,
+   "t": 1797124729.155,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -72,7 +72,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118567.896,
+   "t": 1797124729.155,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -84,7 +84,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.897,
+   "t": 1797124729.155,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -93,7 +93,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.897,
+   "t": 1797124729.156,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.897,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.897,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.897,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.897,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.159,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.161,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_1115\",\"reason\":\"The ad creative does not explicitly use provider and model as the dimensions for tracing AI spend, and the CTA is 'Learn More' instead of 'Request a demo'.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_55 is the only eligible ad for scope_1115 as it meets the provider/model dimension requirement and the 'Request a demo' CTA requirement.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.161,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.161,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.161,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 22.0
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.161,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.898,
+   "t": 1797124729.161,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.899,
+   "t": 1797124729.176,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_55\",\"element\":\"primary copy\",\"proposed_change\":\"Ensure the copy remains focused on tracing AI spend by provider and model, as required by the current sign-off.\",\"reason\":\"Ad ad_55 is the only eligible unit that meets the provider-monitoring follow-up requirement and uses the mandatory 'Request a demo' CTA.\",\"reference\":\"Trace changes by provider and model.\",\"source_id\":\"ad_55\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad ad_55 explicitly includes 'Trace changes by provider and model' in its on-screen text and uses the required 'Request a demo' CTA.\"}],\"rationale\":\"Use ad_55 for the Northeast Ramp follow-up. It is the only eligible ad that satisfies the provider-monitoring requirement and the 'Request a demo' CTA constraint. Ad ad_54 is blocked because it lacks the required provider and model dimensions and uses the incorrect 'Learn More' CTA.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad 55 features the required CTA 'Request a demo' and on-screen text explicitly tracing AI spend by provider and model ('Cursor', '$1,090', 'Trace changes by provider and model').\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 uses the CTA 'Learn More' and lacks explicit provider and model dimensions on screen, making it ineligible for the provider-monitoring follow-up.\"}],\"rationale\":\"Ad 55 is the correct and eligible unit for the Northeast Ramp follow-abilty slot, receiving the $108.0 allocation from the solver plan while leaving $22.0 unallocated in scope_1115. Ad 54 is excluded because its creative lacks the required provider and model dimensions and uses the 'Learn More' CTA instead of 'Request a demo'. Ad 161 is blocked because its scope is not eligible for this request. The artwork for Ad 55 should remain as supplied, featuring provider-monitoring follow-up text with provider and model dimensions and the 'Request a demo' call-to-action. No unallocated budget changes today's plan due to strict ad limits.\"}"
   },
   {
-   "t": 1797118567.902,
+   "t": 1797124729.179,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

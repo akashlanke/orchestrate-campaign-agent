@@ -2,7 +2,7 @@
  "case_id": "case_519",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-21",
- "elapsed_s": 47.53,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Allocate the remaining $140.00 to ad_25 in the Canadian mobile scope (scope_986)"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -57,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119427.145,
+   "t": 1797124730.718,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +64,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797119427.145,
+   "t": 1797124730.718,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +76,7 @@
    "result": "4 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119427.145,
+   "t": 1797124730.731,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.736,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.74,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.74,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +112,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.74,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.74,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.74,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +140,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.741,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.741,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +159,7 @@
    ]
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.741,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.741,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119427.146,
+   "t": 1797124730.741,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,23 +188,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119474.67,
+   "t": 1797124730.752,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 in the US mobile scope (scope_984) achieved the lowest cost per outcome at $2.73.\"},{\"source_id\":\"scope_986\",\"detail\":\"Scope 986 in Canada has $140.00 in unallocated budget available for the next spend.\"}],\"rationale\":\"Allocate the remaining $140.00 to ad_25 in the Canadian mobile scope (scope_986). Ad 24 is already capped in the US, and ad_25 is the only eligible option with remaining budget. This maximizes reach while maintaining a secondary delivery rate of 5.77%, well within the 8% limit.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"primary copy\",\"proposed_change\":\"Highlight the API ownership angle in the headline to match US mobile audience engagement.\",\"reason\":\"Ad 24 achieved a cost per outcome of $2.73 in scope_984, outperforming the Canadian mobile segment at $3.49.\",\"reference\":\"Teams building the same API twice?\",\"source_id\":\"ad_24\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1814\",\"detail\":\"US mobile delivery achieved 138 confirmed qualifying outcomes at $2.73 per outcome with a 6.35% secondary failure rate.\"}],\"rationale\":\"The next spend should be backed by US mobile delivery on ad_24 in scope_984, which achieved the most efficient cost per outcome at $2.73 and met the secondary failure rate limit at 6.35%. The regional breakdown matters most because mobile users in the United States yielded 138 qualifying downloads compared to 108 in Canada on ad_25, while desktop scopes had zero budget or were ineligible. There is $0.0 unallocated money remaining as the $140.0 budget is fully deployed to scope_984.\"}"
   },
   {
-   "t": 1797119474.673,
+   "t": 1797124730.755,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Allocate the remaining $140.00 to ad_25 in the Canadian mobile scope (scope_986)"
-   ]
+   "notes": []
   }
  ]
 }

@@ -2,7 +2,7 @@
  "case_id": "case_459",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-22",
- "elapsed_s": 25.89,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119178.606,
+   "t": 1797124730.493,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797119178.606,
+   "t": 1797124730.493,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119178.606,
+   "t": 1797124730.497,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119178.607,
+   "t": 1797124730.498,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 30.0
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119178.608,
+   "t": 1797124730.501,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119204.492,
+   "t": 1797124730.508,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"primary copy\",\"proposed_change\":\"Test a headline focusing on 'API governance' versus the current 'API sprawl' messaging.\",\"reason\":\"The current ad_24 is performing well at $5.29 per outcome, but testing copy variations can further optimize the cost per download within the US platform engineering audience.\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (ad_24)\",\"Test (ad_24-variant)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per unique confirmed guide download and the failed guide delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad_24 achieved a cost per outcome of $5.29 with a 4.65% failed delivery rate, well within the 8% limit.\"}],\"rationale\":\"Continue running ad_24 in scope_1306 as it is the most efficient performer at $5.29 per outcome and meets the 8% delivery failure limit. The proposed copy test is feasible but must wait for the next roster refresh to ensure sufficient unique users per arm. No other scope is eligible for this request, leaving $30 unallocated.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard Slot\",\"Accelerated Slot\"],\"varied\":[\"delivery speed\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Standard lowers cost per unique_confirmed_intended_guide_download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_701\",\"detail\":\"Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day, while Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot.\"}],\"rationale\":\"The team cannot run a meaningful opening-copy test by the February 25 readout because the accelerated slot has only 13 approved unique users per arm in total, which falls short of the 16 needed, and the standard slot needs 24 assigned users per arm with 30 available but results on February 26, missing the February 25 deadline. The solver plan allocates $110.00 to ad_24 on scope_1306, leaving $30.00 unallocated. Ad_24 achieved a cost per outcome of $5.29 and a secondary failed guide delivery rate of 4.65%, meeting the 8.00% limit. The alternative test is blocked because neither slot can fit the timeline and user minimums simultaneously by February 25.\"}"
   },
   {
-   "t": 1797119204.495,
+   "t": 1797124730.51,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

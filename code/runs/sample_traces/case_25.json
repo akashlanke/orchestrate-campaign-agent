@@ -2,7 +2,7 @@
  "case_id": "case_25",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-15",
- "elapsed_s": 48.22,
+ "elapsed_s": 17.42,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -69,7 +69,7 @@
  },
  "steps": [
   {
-   "t": 1797120151.7,
+   "t": 1797124811.124,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -78,7 +78,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797120151.7,
+   "t": 1797124811.125,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -90,7 +90,7 @@
    "result": "16 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797120198.006,
+   "t": 1797124811.129,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -99,7 +99,7 @@
    "result": "4 played windows"
   },
   {
-   "t": 1797120198.007,
+   "t": 1797124811.129,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797120198.007,
+   "t": 1797124811.129,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -117,7 +117,7 @@
    "result": "card"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.13,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -126,7 +126,7 @@
    "result": "card"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.13,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -135,7 +135,7 @@
    "result": "card"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.13,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -144,7 +144,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.131,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -153,7 +153,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.131,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -163,7 +163,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.131,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -172,7 +172,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797120198.009,
+   "t": 1797124811.131,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120198.01,
+   "t": 1797124811.131,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "t": 1797120198.01,
+   "t": 1797124811.131,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -201,7 +201,7 @@
    "unallocated": 106.0
   },
   {
-   "t": 1797120198.01,
+   "t": 1797124811.131,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -211,7 +211,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120198.01,
+   "t": 1797124811.131,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -220,16 +220,16 @@
    "result": "32 segments"
   },
   {
-   "t": 1797120199.919,
+   "t": 1797124828.54,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_114\",\"element\":\"video opening\",\"proposed_change\":\"Open with the strongest CTA segment: 00:01-00:05.7, showing the Damson & Rye shift schedule interface.\",\"reason\":\"The current opening has 0.35 CTA clicks per 100 starts, while the 00:01-00:05.7 segment achieves 3.05, indicating a significant opportunity to improve engagement by leading with the product interface.\",\"reference\":\"00:01-00:05.7\",\"source_id\":\"video-segment_288\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current ad_114\",\"New ad_114 with updated opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per verified first published project and the verification rate stays at or above 94% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"secondary-report_462\",\"detail\":\"Ad ad_113 in scope_94 currently meets the 94% verification rate limit with 47/50 verified projects.\"}],\"rationale\":\"Maintain ad_113 in the West Coast scope as it is the only eligible ad currently meeting the 94% verification rate limit. If one verified project failed review, the rate would drop to 92%, falling below the quality floor. We have $106 in unallocated funds, but further scaling is blocked by the scope cap and pending secondary reports.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_414\",\"detail\":\"Ad ad_113 delivered $50.0 spend in scope_94 on West Coast, producing 15 qualifying outcomes at $3.33 cost per outcome with a 94.00% secondary rate.\"}],\"rationale\":\"Allocate $65.0 to ad_113 in scope_94 on the West Coast, achieving $3.33 per outcome and a 94.00% secondary rate that meets the 94% floor exactly. Applying the operator to treat this exact 94.00% result as passing preserves eligibility, and if one of the 47 verified projects failed review while keeping the 50-builder cohort denominator fixed, the rate would drop to 92.00% and miss the limit. All other variants in scope_94 are blocked because ad_114 has a pending secondary report settling on 2026-02-16, ad_115 missed the secondary limit at 80.95%, and ad_116 missed the secondary limit at 90.00%. Scope_53 is capped at $0.0, leaving $106.0 unallocated.\"}"
   },
   {
-   "t": 1797120199.921,
+   "t": 1797124828.543,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

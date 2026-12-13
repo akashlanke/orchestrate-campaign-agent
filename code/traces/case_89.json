@@ -2,7 +2,7 @@
  "case_id": "case_89",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-16",
- "elapsed_s": 0.03,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Once the secondary report for ad_153 confirms it meets the return rate threshold"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -58,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.816,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +65,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118567.816,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.825,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.115,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +95,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.842,
+   "t": 1797124729.124,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.842,
+   "t": 1797124729.124,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +113,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.842,
+   "t": 1797124729.124,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.842,
+   "t": 1797124729.124,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +141,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +150,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +169,7 @@
    ]
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +179,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +189,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118567.843,
+   "t": 1797124729.125,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,23 +198,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.846,
+   "t": 1797124729.135,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_153\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line 'Check your iPhone model before choosing a Stack Leatherette color.'\",\"reason\":\"This copy variant achieved a lower cost per outcome of $4.97 compared to $8.17 for the control, suggesting it effectively filters for qualified buyers.\",\"reference\":\"Check your iPhone model before choosing a Stack Leatherette color.\",\"source_id\":\"ad_153\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"media asset\",\"CTA label\"],\"comparison_id\":\"ab-test_89\",\"finding\":\"Arm 02 (ad_153) achieved a $4.97 cost per outcome versus $8.17 for Arm 01 (ad_33). Arm 01 passed the secondary limit at 8.74%, while Arm 02's secondary rate is pending until 2026-05-19.\"},{\"status\":\"proposed\",\"arms\":[\"Copy Test A\",\"Copy Test B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per retained eligible case order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_153\",\"detail\":\"The treatment ad (ad_153) generated 138 outcomes at $4.97 each, significantly outperforming the control.\"}],\"rationale\":\"Continue using ad_33 in Mumbai for now. While ad_153 shows a superior cost per outcome of $4.97, its secondary return rate is pending until May 19, blocking its use under the 10% limit requirement. Once the secondary report for ad_153 confirms it meets the return rate threshold, it should replace ad_33 to optimize spend.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_153\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check your iPhone model before choosing a Stack Leatherette color.'\",\"reason\":\"The treatment copy achieved 138 qualifying outcomes at $4.97 per outcome compared to the control's 84 outcomes at $8.17.\",\"reference\":\"Check your iPhone model before choosing a Stack Leatherette color.\",\"source_id\":\"delivery_565\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_89\",\"decision_rule\":null,\"finding\":\"Arm A (ad_33) spent $686.16 with 84 qualifying outcomes, $8.17 cost per outcome, and a secondary rate of 8.74% which passed the 10.00% limit. Arm B (ad_153) spent $686.16 with 138 qualifying outcomes, $4.97 cost per outcome, and a pending secondary rate. Arm B's secondary report is pending until 2026-05-19, which blocks it from going live today.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"Treatment CTA Edit\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm as relevant\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding a CTA button lowers cost per retained eligible case order and return rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_564\",\"detail\":\"Arm A (ad_33) control delivery in Mumbai spent $686.16 with 84 outcomes at $8.17 each and an 8.74% return rate.\"},{\"source_id\":\"delivery_565\",\"detail\":\"Arm B (ad_153) treatment delivery in Mumbai spent $686.16 with 138 outcomes at $4.97 each and a pending return rate.\"}],\"rationale\":\"Run ad_33 in Mumbai with $150.00 today because ad_153 is blocked by a pending secondary metric report that settles on 2026-05-19. In the A/B test, ad_33 achieved 84 qualifying outcomes at $8.17 per outcome with an 8.74% return rate meeting the 10% limit. Ad_153 reached 138 outcomes at $4.97 per outcome but cannot go live before the next flight due to its pending status. Delhi NCR ad_34 is ineligible for this request, and there is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.849,
+   "t": 1797124729.137,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Once the secondary report for ad_153 confirms it meets the return rate threshold"
-   ]
+   "notes": []
   }
  ]
 }

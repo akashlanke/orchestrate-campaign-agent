@@ -2,7 +2,7 @@
  "case_id": "case_34",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-15",
- "elapsed_s": 12.52,
+ "elapsed_s": 17.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use Seattle ad_13, which achieved 9 qualifying outcomes at $54.0 spend and a $6."
+ ],
  "plan": {
   "allocations": [],
   "unallocated_usd": 0.0,
@@ -45,7 +47,7 @@
  },
  "steps": [
   {
-   "t": 1797120217.637,
+   "t": 1797124850.484,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -54,7 +56,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797120217.637,
+   "t": 1797124850.484,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -66,7 +68,7 @@
    "result": "1 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797120217.638,
+   "t": 1797124850.485,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -75,7 +77,7 @@
    "result": "1 played windows"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -84,7 +86,7 @@
    "result": "card"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -93,7 +95,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -102,7 +104,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -112,7 +114,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -121,7 +123,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -140,7 +142,7 @@
    ]
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -150,7 +152,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -160,7 +162,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120217.639,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -169,7 +171,7 @@
    "result": "4 segments"
   },
   {
-   "t": 1797120217.64,
+   "t": 1797124850.486,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -178,7 +180,7 @@
    "result": "card"
   },
   {
-   "t": 1797120217.64,
+   "t": 1797124850.487,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -187,21 +189,23 @@
    "result": "card"
   },
   {
-   "t": 1797120230.151,
+   "t": 1797124867.508,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open the video with the pickup time selector UI (00:04-00:07.8) showing the app interface with 'Pickup time' and '3-6 mins or schedule' options.\",\"reason\":\"The current opening generates only 0.71 CTA clicks per 100 starts, whereas the pickup time selector segment achieves 5.28 clicks per 100 starts.\",\"reference\":\"00:04-00:07.8\",\"source_id\":\"video-segment_473\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Original Opening\",\"Pickup Time UI Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per first fulfilled attributed app order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"video-segment_473\",\"detail\":\"The pickup time selector segment is the strongest CTA driver with 5.28 clicks per 100 starts compared to 0.71 for the current opening.\"}],\"rationale\":\"The current ad ad_13 is performing well at $6 per outcome, but the opening is underperforming relative to the pickup time selector. I recommend testing the pickup time UI as the new opening to capitalize on its higher engagement. No budget is currently unallocated in Seattle, so this test should be prioritized once additional funds become available.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro shot of coffee swirling alongside the pickup-time scheduling graphic overlay and the on-screen text 'Pick the time that works for you'.\",\"reason\":\"The pickup-time selector window generated 5.28 CTA clicks per 100 starts, significantly outperforming the current opening window's 0.71 clicks per 100 starts.\",\"reference\":\"00:04-00:07.8\",\"source_id\":\"video-segment_473\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm A: Original opening\",\"Arm B: Pickup-time selector opening\"],\"varied\":[\"video opening segment\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if opening with the pickup-time selector lowers cost per first fulfilled attributed app order and the seven day uninstall rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"video-segment_443\",\"detail\":\"The current opening window (00:00-00:03) recorded 980 starts and 7 CTA clicks, yielding 0.71 clicks per 100 starts.\"},{\"source_id\":\"video-segment_473\",\"detail\":\"The pickup-time selector window (00:04-00:07.8) recorded 549 starts and 29 CTA clicks, yielding 5.28 clicks per 100 starts.\"}],\"rationale\":\"Use Seattle ad_13, which achieved 9 qualifying outcomes at $54.0 spend and a $6.0 cost per outcome while keeping its seven day uninstall rate at 7.14% to comfortably meet the 10% limit. Comparing the video segments, the current opening at 00:00-00:03 generated 0.71 CTA clicks per 100 playbacks, whereas the later pickup-time selector at 00:04-00:07.8 achieved 5.28 CTA clicks per 100 playbacks. Moving the stronger pickup-time selector to the front will be evaluated on first paid orders from new customers who installed after clicking the ad once fulfilled orders and uninstalls settle.\"}"
   },
   {
-   "t": 1797120230.154,
+   "t": 1797124867.51,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use Seattle ad_13, which achieved 9 qualifying outcomes at $54.0 spend and a $6."
+   ]
   }
  ]
 }

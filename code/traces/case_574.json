@@ -2,7 +2,7 @@
  "case_id": "case_574",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-14",
- "elapsed_s": 27.59,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -51,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797119628.543,
+   "t": 1797124730.911,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +60,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797119628.543,
+   "t": 1797124730.911,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.911,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.911,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +90,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.913,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.913,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +108,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.913,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +117,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.913,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.913,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +136,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797119628.544,
+   "t": 1797124730.913,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119629.882,
+   "t": 1797124730.923,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119629.882,
+   "t": 1797124730.923,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +163,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119629.883,
+   "t": 1797124730.923,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797119629.883,
+   "t": 1797124730.923,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +181,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119629.883,
+   "t": 1797124730.923,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119629.883,
+   "t": 1797124730.923,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,16 +200,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119656.126,
+   "t": 1797124730.928,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_33\",\"detail\":\"Mumbai performance shows a $4.55 cost per outcome with a 5.71% return rate.\"},{\"source_id\":\"ad_34\",\"detail\":\"Delhi NCR performance shows a $7.03 cost per outcome with a 7.14% return rate.\"}],\"rationale\":\"No additional spend is available for Mumbai as ad_33 has reached its $150.00 cap. Delhi NCR (ad_34) has $75.00 in remaining capacity, but the current cost per outcome is significantly higher at $7.03 compared to Mumbai's $4.55. We recommend holding all unallocated funds until the next stock release on 2026-05-17 to prioritize more efficient outcomes.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_447\",\"detail\":\"Ad ad_33 in Mumbai scope_1027 has an effective limit of $150.00.\"},{\"source_id\":\"ad-limit_449\",\"detail\":\"Ad ad_34 in Delhi NCR scope_1028 has a cap of $75.00 but is blocked from the current plan.\"}],\"rationale\":\"We can allocate $150.00 in additional spend to ad_33 in Mumbai for retained eligible case orders. Ad_33 achieved a cost per outcome of $4.55 with a 5.71% return rate meeting the 10% limit. Delhi NCR ad_34 is excluded because its local backup capacity is capped at $75.00 and the solver allocated zero funds there. There is $0.00 unallocated money remaining across the scopes. All available budget for this operating cycle is fully assigned to Mumbai.\"}"
   },
   {
-   "t": 1797119656.131,
+   "t": 1797124730.931,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

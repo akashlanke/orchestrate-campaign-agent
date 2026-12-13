@@ -2,7 +2,7 @@
  "case_id": "case_207",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-25",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,7 @@
  },
  "steps": [
   {
-   "t": 1797118591.492,
+   "t": 1797124729.519,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +81,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797118591.492,
+   "t": 1797124729.519,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +93,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118591.492,
+   "t": 1797124729.519,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +102,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.522,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797118591.493,
+   "t": 1797124729.528,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118591.494,
+   "t": 1797124729.541,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_131\",\"ad_132\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the draft-to-publish step appear before the high-level benefit?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $105 is effective as of 2026-08-24.\",\"The total budget for the current booking is $120.\",\"Ad limits are $70 for ad_131 and $50 for ad_132, totaling $120.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118591.494,
+   "t": 1797124729.541,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118591.494,
+   "t": 1797124729.541,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797118591.494,
+   "t": 1797124729.541,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797118591.494,
+   "t": 1797124729.541,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118591.494,
+   "t": 1797124729.541,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118591.495,
+   "t": 1797124729.545,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Move the 'draft-to-publish' benefit to the beginning of the copy.\",\"reason\":\"Testing whether highlighting the specific sandbox action before the general benefit improves conversion rates.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Benefit-First Copy\",\"Draft-to-Publish-First Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the draft-to-publish-first copy lowers cost per verified first sandbox campaign published and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Current cost per outcome is $5.82 with an 8.33% failure rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"Current cost per outcome is $8.15 with a 6.94% failure rate.\"}],\"rationale\":\"Allocate $70 to ad_131 and $35 to ad_132, leaving $15 unallocated. Ad_131 is the clear performer at $5.82 per outcome compared to $8.15 for ad_132. The proposed copy test is currently awaiting approval and should be implemented once the budget allows to address the draft-to-publish sequence question.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_131\",\"ad_132\"],\"varied\":[\"draft-to-publish step placement before high-level benefit\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if draft-to-publish step first lowers cost per verified first sandbox campaign published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_516\",\"detail\":\"Next allocation window spend limit for ad_131 is $120.0 starting 2026-08-29.\"},{\"source_id\":\"scope_1394\",\"detail\":\"Texas scope max spend is $105.0.\"}],\"rationale\":\"The client has $120 left, and $120.0 can go into next week's budget for ad_131 under limit ad-limit_516 effective on 2026-08-29. The current rollout allocation is $70.0 for ad_131 in Texas and $35.0 for ad_132 in New York, leaving $15.0 unallocated. To test the second variant later, run an A/B test between ad_131 and ad_132 varying the draft-to-publish step once the test is approved.\"}"
   },
   {
-   "t": 1797118591.497,
+   "t": 1797124729.547,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

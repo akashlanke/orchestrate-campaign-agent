@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.639,
+   "t": 1797124728.988,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797118567.639,
+   "t": 1797124728.988,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118567.641,
+   "t": 1797124728.988,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.643,
+   "t": 1797124728.992,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +122,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +150,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -169,7 +169,7 @@
    ]
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -179,7 +179,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.645,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -189,7 +189,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118567.646,
+   "t": 1797124729.003,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -198,16 +198,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.661,
+   "t": 1797124729.009,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_184\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added instructional sentence: 'Create a draft in the sandbox, then publish your first test campaign.'\",\"reason\":\"The instructional copy maintains a healthy 8.77% failure rate, which is well within the 10% limit, and provides necessary guidance for the sandbox workflow.\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_58\",\"finding\":\"Arm 01 (ad_131) cost $11.20 per outcome with an 8.89% failure rate (pass). Arm 02 (ad_184) has pending outcomes, preventing a final cost-per-outcome comparison. The test cannot isolate the element because the outcome report is incomplete.\"},{\"status\":\"proposed\",\"arms\":[\"ad_131\",\"ad_184\"],\"varied\":[\"Primary copy\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch to ad_184 if it lowers cost per outcome and the failure rate stays at or below 10% after outcomes settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_184\",\"detail\":\"The ad generated 570 sandbox campaign drafts, indicating strong engagement with the new instructional copy.\"}],\"rationale\":\"Continue funding ad_131 in Texas as it is the only ad with confirmed outcomes at $11.20 per outcome. Ad_184 remains blocked due to pending outcome reports at the cutoff. Once the pending outcomes for ad_184 settle, we will re-evaluate the comparison to determine if the instructional copy improves conversion efficiency.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_184\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added caption line 'Create a draft in the sandbox, then publish your first test campaign.' but wait for outcome report outcome-report_5213 to settle.\",\"reason\":\"Ad ad_184 generated 570 drafts and an 8.77% failure rate meeting the 10% limit, but its qualifying outcomes are currently pending.\",\"source_id\":\"delivery_698\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_58\",\"decision_rule\":null,\"finding\":\"Arm arm_01 spent $615.9, achieved 55 qualifying outcomes at $11.20 per outcome, and recorded an 8.89% secondary rate passing the limit. Arm arm_02 spent $615.9, has pending outcomes with null cost per outcome, and recorded an 8.77% secondary rate passing the limit. Arm arm_02 outcome report outcome-report_5213 is pending, so it does not change today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy addition\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_184 lowers cost per verified_first_sandbox_campaign_published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"outcome-report_1450\",\"detail\":\"Confirmed 55 qualifying outcomes for ad_131 in Texas.\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"Qualifying outcomes for ad_184 are pending at the cutoff.\"}],\"rationale\":\"Texas should finance incumbent ad_131 for $120.00 because newer ad_184 has pending qualifying outcomes and cannot go live today. Ad_131 achieved 55 confirmed outcomes at $11.20 per outcome with an 8.89% failure rate, which successfully meets the 10% limit. Ad_184 spent $615.9 with 570 drafts created and an 8.77% failure rate, but its primary outcome report outcome-report_5213 remains pending at cutoff. There is $0.00 unallocated money. Waiting for ad_184 outcome report to settle is required before any switch.\"}"
   },
   {
-   "t": 1797118567.663,
+   "t": 1797124729.011,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

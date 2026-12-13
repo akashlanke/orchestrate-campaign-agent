@@ -2,7 +2,7 @@
  "case_id": "case_465",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-04",
- "elapsed_s": 25.83,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -62,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797119204.495,
+   "t": 1797124730.523,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -71,7 +71,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.523,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -83,7 +83,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.523,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -92,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.528,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.532,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -119,7 +119,7 @@
    "result": "card"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -128,7 +128,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -137,7 +137,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -147,7 +147,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -156,7 +156,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797119204.496,
+   "t": 1797124730.536,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119205.688,
+   "t": 1797124730.546,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -174,7 +174,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-08\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would a more explicit model check avoid low-quality starts?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Ad limit ad-limit_588 is not effective at cutoff (effective_on 2026-11-09) and must be ignored.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119205.688,
+   "t": 1797124730.546,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -183,7 +183,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119205.688,
+   "t": 1797124730.546,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -191,7 +191,7 @@
    "notes": []
   },
   {
-   "t": 1797119205.688,
+   "t": 1797124730.546,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -201,7 +201,7 @@
    "unallocated": 10.0
   },
   {
-   "t": 1797119205.688,
+   "t": 1797124730.546,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -211,7 +211,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119205.688,
+   "t": 1797124730.546,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -220,16 +220,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119230.32,
+   "t": 1797124730.556,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Remove the explicit model check line and align copy with ad_37.\",\"reason\":\"The current copy in ad_154 is associated with a 13.4% invalid estimate rate, which exceeds the 8% limit and blocks the ad from receiving spend.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Explicit Model Check Copy\",\"Standard Trade-in Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the explicit model check copy lowers the invalid estimate rate to 8% or below while maintaining cost per outcome parity.\"}],\"extra_evidence\":[{\"source_id\":\"ad_154\",\"detail\":\"The current copy resulted in a 13.4% invalid estimate rate, failing the 8% limit.\"},{\"source_id\":\"ad_37\",\"detail\":\"This ad maintains a 6.25% invalid estimate rate, successfully meeting the 8% limit.\"}],\"rationale\":\"Allocate $57 to ad_37 in California and $88 to ad_38 in New York, adhering to current signed spend limits. Ad_154 is blocked by its 13.4% invalid estimate rate, which exceeds the 8% threshold. The proposed test should wait until the current booking cycle closes to avoid disrupting active spend clearance.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_37\",\"ad_154\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if explicit model check lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_586\",\"detail\":\"Ad ad_37 has a current signed spend clearance limit of $57.0.\"},{\"source_id\":\"ad-limit_587\",\"detail\":\"Ad ad_38 has a current signed spend clearance limit of $88.0.\"}],\"rationale\":\"Split the $155 budget by allocating $57.0 to ad_37 in California and $88.0 to ad_38 in New York, leaving $10.0 unallocated due to ad limits. The proposed creative test should not affect today's spend because it is awaiting approval. Ad ad_154 is blocked as its secondary metric reaches 13.4%, missing the 8.00% client limit. Testing whether a more explicit model check avoids low-quality starts is proposed to evaluate if ad_154 can meet the threshold.\"}"
   },
   {
-   "t": 1797119230.323,
+   "t": 1797124730.558,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

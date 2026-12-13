@@ -2,7 +2,7 @@
  "case_id": "case_483",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-20",
- "elapsed_s": 24.91,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119307.619,
+   "t": 1797124730.593,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119307.619,
+   "t": 1797124730.593,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119307.619,
+   "t": 1797124730.594,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.596,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.596,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.596,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119307.62,
+   "t": 1797124730.597,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797119332.526,
+   "t": 1797124730.61,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2282\",\"detail\":\"Historical delivery 2282 for ad_67 in Greater London generated 2,400 outbound clicks with no fulfilled outcome data available.\"}],\"rationale\":\"Allocate the full $145 budget to ad_67 in scope_1312. Ad_67 is the most efficient option at $5.55 per fulfilled order, significantly outperforming ad_68 at $7.14. No further budget is available for this scope, and other regions are ineligible for this request.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2282\",\"detail\":\"Reference delivery_2282 is not a valid benchmark because it measured outbound clicks on an ineligible scope rather than fulfilled featured multipack orders.\"}],\"rationale\":\"Reference delivery_2282 is not a valid benchmark for this client review because it measured outbound clicks on an ineligible scope rather than fulfilled featured multipack orders. Spend the full $145.00 budget on ad_67 in scope_1312 in Greater London, which delivered fulfilled featured multipack orders at a cost of $5.55 per outcome with a 4.44% stock-related cancellation rate meeting the 8% limit. Ad_68 is blocked in scope_1312 because its cost per outcome is higher at $7.14. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797119332.529,
+   "t": 1797124730.612,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

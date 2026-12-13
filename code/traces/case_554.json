@@ -2,7 +2,7 @@
  "case_id": "case_554",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-06",
- "elapsed_s": 25.78,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119559.611,
+   "t": 1797124730.853,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119559.611,
+   "t": 1797124730.853,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119559.612,
+   "t": 1797124730.859,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119559.612,
+   "t": 1797124730.861,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119559.613,
+   "t": 1797124730.864,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119585.392,
+   "t": 1797124730.89,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved a cost per outcome of $4.79 in the Northeast, outperforming ad 113's $7.18.\"}],\"rationale\":\"Allocate the remaining $145 to ad_114 in the Northeast. This ad is the most efficient performer at $4.79 per verified project and maintains a 7.0% failure rate, well within the 10% limit. No other eligible options exist for this scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 generated 1,200 starter projects created and 144 qualifying outcomes at $4.79 cost per outcome.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 generated 864 starter projects created and 96 qualifying outcomes at $7.18 cost per outcome.\"}],\"rationale\":\"Allocate the next $145 to ad_114 in scope_617 for the US Northeast region. Starter projects created and qualifying outcomes disagree because a project creation is recorded when a draft is initialized, whereas a qualifying outcome requires the published URL and prescribed workflow to be fully verified. Ad_114 achieved 1,200 starter projects and 144 qualifying outcomes at $4.79 per outcome, outperforming ad_113 at $7.18 per outcome. Both ads meet the secondary failure rate limit of 10% or less. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797119585.395,
+   "t": 1797124730.892,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

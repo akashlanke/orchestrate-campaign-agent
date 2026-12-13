@@ -2,7 +2,7 @@
  "case_id": "case_218",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-05",
- "elapsed_s": 25.7,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118594.87,
+   "t": 1797124729.572,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118594.87,
+   "t": 1797124729.573,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118594.871,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118594.871,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118594.872,
+   "t": 1797124729.578,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118620.573,
+   "t": 1797124729.594,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Move the Amazon app screen segment (00:03-00:04) to the opening of the video.\",\"reason\":\"The app screen provides a clear visual of the 'Low prices, every day' value proposition, which may improve conversion efficiency compared to the current porch-opening scene.\",\"reference\":\"00:03-00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_81\",\"detail\":\"ad_81 achieved a cost per outcome of $5.08 in Atlanta, outperforming ad_82 at $7.20.\"}],\"rationale\":\"Allocate the remaining $160 to ad_81 in Atlanta. This ad is the most efficient performer at $5.08 per outcome while maintaining a 10.0% substitution rate, exactly at the limit. No other options are available as the scope is fully funded and ad_82 is less cost-effective.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app screen showing 'Low prices, every day.'\",\"reason\":\"The app interface provides an immediate call to action; test it up front as it outperformed ad_82 at $5.08 per outcome.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 delivered in Atlanta with a cost per outcome of $5.08 and a substitution rate of 10.0%.\"}],\"rationale\":\"Allocate the next $160 to ad_81 in Atlanta. Ad_81 achieved 136 qualifying outcomes at a cost per outcome of $5.08 and met the substitution rate limit at 10.0%. Ad_82 is blocked from receiving the budget here because its cost per outcome was higher at $7.20. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797118620.575,
+   "t": 1797124729.596,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

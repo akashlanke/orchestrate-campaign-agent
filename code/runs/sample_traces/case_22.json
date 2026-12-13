@@ -2,7 +2,7 @@
  "case_id": "case_22",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-16",
- "elapsed_s": 6.24,
+ "elapsed_s": 17.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,7 @@
  },
  "steps": [
   {
-   "t": 1797120141.009,
+   "t": 1797124798.447,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +82,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797120141.009,
+   "t": 1797124798.447,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +94,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120141.01,
+   "t": 1797124798.448,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +103,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797120141.01,
+   "t": 1797124798.448,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.448,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +121,7 @@
    "result": "card"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.448,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -130,7 +130,7 @@
    "result": "card"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -139,7 +139,7 @@
    "result": "card"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -148,7 +148,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -157,7 +157,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -167,7 +167,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -176,7 +176,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +185,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +205,7 @@
    "unallocated": 44.0
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +215,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120141.011,
+   "t": 1797124798.449,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,16 +224,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797120147.246,
+   "t": 1797124815.455,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_99\",\"ad_98\"],\"varied\":[\"ad_variant_id\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_98 lowers cost per fulfilled first app order and seven-day uninstall rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_99\",\"detail\":\"Achieved a 3.12% uninstall rate in Texas, well within the 8% limit.\"},{\"source_id\":\"ad_98\",\"detail\":\"Achieved a 1.96% uninstall rate in Texas, demonstrating strong secondary metric performance.\"}],\"rationale\":\"Continue with ad_99 in Texas and ad_100 in Colorado as they are the only eligible, compliant options currently hitting their scope caps. Ad_98 is a strong candidate for future testing given its low 1.96% uninstall rate, but it is currently blocked in Colorado by a failed secondary limit. There is $44 in unallocated budget pending further performance readouts.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_99\",\"detail\":\"Ad 99 achieved a confirmed secondary rate of 3.12% in Texas and 2.22% in Colorado, passing the 8% uninstall limit.\"},{\"source_id\":\"ad_100\",\"detail\":\"Ad 100 achieved a confirmed secondary rate of 2.56% in Colorado and cost $4.33 per outcome.\"}],\"rationale\":\"Allocate $78 to ad_99 in Texas and $78 to ad_100 in Colorado based on the verified solver plan. In Texas, ad_99 is the eligible leader with 32 attributed installs and a passing uninstall rate of 3.12%, while ad_100 fails the secondary limit with 18.37% uninstalls and ad_97 is pending until Oct 17. In Colorado, ad_100 qualifies with 39 installs and a 2.56% uninstall rate, while ad_98 fails at 18.18% and ad_97 is pending. There is $44 in unallocated money remaining due to strict scope spending caps of $78 per market. Changing the plan would require lifting scope caps or waiting for pending reports.\"}"
   },
   {
-   "t": 1797120147.249,
+   "t": 1797124815.458,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

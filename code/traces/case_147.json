@@ -2,7 +2,7 @@
  "case_id": "case_147",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-17",
- "elapsed_s": 12.25,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118569.9,
+   "t": 1797124729.301,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118569.9,
+   "t": 1797124729.301,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.302,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.307,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.307,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.307,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.307,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.307,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.307,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.308,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.308,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.308,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.308,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.908,
+   "t": 1797124729.308,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118582.147,
+   "t": 1797124729.313,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad ad_55 achieved an 18.0% no-show rate, successfully meeting the 20% limit.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad ad_54 failed the secondary metric limit with a 21.0% no-show rate.\"}],\"rationale\":\"Allocate the full $130 to ad_55. This ad is the only eligible option that meets the 20% no-show rate limit, as ad_54 failed at 21.0%. There is no unallocated budget remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad 55 achieved 56 qualifying outcomes at $5.49 per outcome with an 18.0% secondary rate, meeting the 20.0% limit.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 achieved 76 qualifying outcomes at $4.05 per outcome but missed the secondary limit with a 21.0% no-show rate.\"}],\"rationale\":\"Assign the next $130 to ad_55 in scope_391 for the US Northeast region. Ad_55 is the only eligible ad that meets the client limit with an 18.0% secondary no-show rate and a cost of $5.49 per qualifying outcome. Ad_54 is blocked because its secondary no-show rate of 21.0% misses the 20.0% limit. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797118582.15,
+   "t": 1797124729.315,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

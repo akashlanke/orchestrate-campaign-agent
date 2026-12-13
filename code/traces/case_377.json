@@ -2,7 +2,7 @@
  "case_id": "case_377",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-06",
- "elapsed_s": 20.86,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797118776.007,
+   "t": 1797124730.15,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797118776.007,
+   "t": 1797124730.15,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118776.008,
+   "t": 1797124730.15,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118776.008,
+   "t": 1797124730.15,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118776.008,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.155,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118776.009,
+   "t": 1797124730.156,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +199,7 @@
    "result": "card"
   },
   {
-   "t": 1797118776.01,
+   "t": 1797124730.157,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797118776.01,
+   "t": 1797124730.157,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -217,16 +217,16 @@
    "result": "found"
   },
   {
-   "t": 1797118796.868,
+   "t": 1797124730.165,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"headline\",\"proposed_change\":\"Add 'Try our $6 Meal Deal' as a primary headline overlay.\",\"reason\":\"The peer ad ad_17 successfully used a clear price-point headline to drive 80 fulfilled orders, suggesting a similar value-focused hook will improve engagement.\",\"reference\":\"trying Dunkin's $6 Meal Deal\",\"source_id\":\"ad_17\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Value-focused headline\",\"Convenience-focused headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the value-focused headline lowers cost per first fulfilled order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_17\",\"detail\":\"The Dunkin' peer ad achieved 80 first fulfilled orders using a clear $6 price-point headline.\"},{\"source_id\":\"ad_13\",\"detail\":\"Current video ad ad_13 is performing at $4.42 per outcome with a 6.52% uninstall rate.\"}],\"rationale\":\"Continue spending the full $130 budget on ad_13 in Seattle, as it is the most efficient performer at $4.42 per outcome. The Boston scope is ineligible for this request, leaving no unallocated funds. The proposed test should wait until the next budget cycle to ensure sufficient spend for statistical significance.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate a clear combo price point or bundle focus inspired by Dunkin's $6 meal deal ad_17.\",\"reason\":\"Dunkin' ad_17 achieved 1296 interactions and 80 qualifying orders from $555.20 spend, showing high engagement for bundled value.\",\"reference\":\"trying Dunkin's $6 Meal Deal\",\"source_id\":\"delivery_2218\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_13_standard\",\"ad_13_bundle_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if bundle copy lowers cost per first fulfilled order and seven_day_uninstall_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2218\",\"detail\":\"Dunkin delivery generated 1296 interactions and 80 first fulfilled app orders with $555.20 spend.\"}],\"rationale\":\"Allocate $130.00 to ad_13 in Seattle for first fulfilled orders, which costs $4.42 per outcome with a 6.52% uninstall rate meeting the 10% limit. Reference delivery delivery_2218 is not a valid direct benchmark because it measures a different brand with a bundled deal rather than Starbucks Rewards. We can use Dunkin’s 1296 engagement interactions from delivery_2218 to set an engagement target for our next creative test. Ad_12 in Boston is blocked because that scope is not eligible for this request. There is $0.00 unallocated money remaining today.\"}"
   },
   {
-   "t": 1797118796.871,
+   "t": 1797124730.168,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_354",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-17",
- "elapsed_s": 25.5,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118689.278,
+   "t": 1797124730.077,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118689.279,
+   "t": 1797124730.077,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118689.279,
+   "t": 1797124730.081,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118689.279,
+   "t": 1797124730.085,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118689.28,
+   "t": 1797124730.086,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118714.776,
+   "t": 1797124730.09,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_55\",\"element\":\"CTA\",\"proposed_change\":\"Update the static image to include a clear 'Request a demo' button overlay.\",\"reason\":\"Ad ad_55 currently lacks an explicit CTA button despite driving qualified demos, which may be suppressing conversion potential compared to ad_54.\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2199\",\"detail\":\"Reference delivery for Northeast operations teams shows 536 outbound clicks at $372.48 spend.\"},{\"source_id\":\"outcome-report_4614\",\"detail\":\"Ad ad_54 achieved a $4.93 cost per qualified demo in the Northeast.\"}],\"rationale\":\"Continue spending the full $130 budget on ad_54 in scope_1252, as it is the most efficient performer in the eligible region at $4.93 per qualified demo. Ad ad_55 is currently less efficient at $6.16 per outcome. No further budget is available for reallocation.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2199\",\"detail\":\"Delivery_2199 is not a valid benchmark because it occurred on scope_1251, which is ineligible for this request, and only measured outbound clicks rather than attended qualified demos.\"}],\"rationale\":\"Delivery_2199 is not a valid benchmark for this review because it evaluates an ineligible scope and measures clicks rather than attended demos. Spend $130.00 on ad_54 in scope_1252 to generate attended qualified Token Spend Management demos, achieving a cost per outcome of $4.93 with an 18.42% no-show rate that meets the limit. Ad_55 in scope_1252 is blocked because its budget allocation is constrained to zero by the solver plan. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118714.779,
+   "t": 1797124730.092,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

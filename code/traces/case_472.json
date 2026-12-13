@@ -2,7 +2,7 @@
  "case_id": "case_472",
  "campaign_id": "campaign_11",
  "as_of": "2026-12-17",
- "elapsed_s": 59.71,
+ "elapsed_s": 0.06,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797119238.573,
+   "t": 1797124730.558,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797119238.573,
+   "t": 1797124730.558,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119238.573,
+   "t": 1797124730.558,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119238.574,
+   "t": 1797124730.572,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119238.575,
+   "t": 1797124730.582,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797119238.575,
+   "t": 1797124730.582,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119238.575,
+   "t": 1797124730.582,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119238.575,
+   "t": 1797124730.582,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119238.575,
+   "t": 1797124730.582,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797119238.575,
+   "t": 1797124730.582,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119239.871,
+   "t": 1797124730.594,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119239.871,
+   "t": 1797124730.594,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +172,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119239.871,
+   "t": 1797124730.594,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +180,7 @@
    "notes": []
   },
   {
-   "t": 1797119239.871,
+   "t": 1797124730.594,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +190,7 @@
    "unallocated": 28.0
   },
   {
-   "t": 1797119239.871,
+   "t": 1797124730.594,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119239.871,
+   "t": 1797124730.594,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,16 +209,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119298.284,
+   "t": 1797124730.613,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_51\",\"detail\":\"Ad 51 achieved a $3.01 cost per outcome in the Northeast and $5.25 in the Midwest, both meeting the 8% late delivery limit.\"}],\"rationale\":\"Fund ad_51 in both the Northeast and Midwest at the maximum scope capacity of $62 and $35 respectively. Ad 51 is the top performer with a $3.01 cost per outcome in the Northeast, significantly outperforming ad_50. There is $28 in unallocated budget remaining, but no further room exists in the current approved scopes.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1767\",\"detail\":\"Ad ad_51 generated 184 qualifying outcomes in the Northeast scope at $3.01 cost per outcome.\"},{\"source_id\":\"delivery_1768\",\"detail\":\"Ad ad_51 generated 112 qualifying outcomes in the Midwest scope at $5.25 cost per outcome.\"}],\"rationale\":\"Fund ad_51 in the Northeast scope with $62.00 and in the Midwest scope with $35.00 using the solver plan. Ad ad_51 delivered 184 qualifying outcomes at $3.01 per outcome in the Northeast and 112 outcomes at $5.25 in the Midwest, both meeting the late gift delivery rate limit of 8% at 5.45% and 5.43% respectively. Alternative ad_50 is blocked by a higher cost per outcome of $4.07 and fewer outcomes. There is $28.00 in unallocated money left over, but scope caps of $62.00 in the Northeast and $35.00 in the Midwest are fully reached, leaving no additional room to absorb the remaining budget.\"}"
   },
   {
-   "t": 1797119298.287,
+   "t": 1797124730.615,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

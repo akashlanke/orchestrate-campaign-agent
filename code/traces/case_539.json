@@ -2,7 +2,7 @@
  "case_id": "case_539",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-30",
- "elapsed_s": 26.0,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119504.328,
+   "t": 1797124730.791,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797119504.328,
+   "t": 1797124730.791,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119504.328,
+   "t": 1797124730.795,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119504.328,
+   "t": 1797124730.804,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119504.328,
+   "t": 1797124730.809,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119504.328,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797119504.328,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119504.329,
+   "t": 1797124730.813,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119530.32,
+   "t": 1797124730.82,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_143\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Check your dresser model before requesting the free anchoring kit.'\",\"reason\":\"This specific copy addition improved performance by reducing the cost per outcome from $7.95 to $3.67 while maintaining a secondary rejection rate of 11.02%, which is within the 12% limit.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"source_id\":\"ad_143\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_539\",\"finding\":\"The treatment (ad_143) significantly outperformed the control (ad_01), achieving a cost per outcome of $3.67 versus $7.95. Both arms met the secondary limit of 12% rejection rate. No further testing is required as this change is conclusive.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_539\",\"detail\":\"The addition of the opening line 'Check your dresser model before requesting the free anchoring kit' resulted in a 53.84% reduction in cost per outcome.\"}],\"rationale\":\"Use ad_143 for all New York City traffic. The addition of the opening copy line reduced the cost per outcome to $3.67, well below the control's $7.95. There is no unallocated money remaining to test further variations, and the current performance meets all secondary eligibility requirements.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_143\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Check your dresser model before requesting the free anchoring kit.' to the existing caption.\",\"reason\":\"Adding this opening line successfully reduced the cost per confirmed eligible kit request from $7.95 to $3.67 while keeping the secondary rejection rate at 11.02%, which passes the 12% limit.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"source_id\":\"ad_143\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_539\",\"decision_rule\":null,\"finding\":\"Arm A (ad_01) spent $668.01, yielded 84 qualifying outcomes at $7.95 per outcome, with a 10.71% secondary rate passing the 12% limit. Arm B (ad_143) spent $668.01, yielded 182 qualifying outcomes at $3.67 per outcome, with an 11.02% secondary rate passing the 12% limit. There are no pending reports, and this result directly changes today's plan by selecting ad_143.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_539\",\"detail\":\"A/B test in New York City comparing ad_01 control against ad_143 treatment with an added opening copy line.\"}],\"rationale\":\"Allocate the $120.00 budget entirely to ad_143 in New York City (scope_127), achieving a cost of $3.67 per confirmed eligible kit request. We can claim that adding the opening copy line 'Check your dresser model before requesting the free anchoring kit.' improves performance, dropping the cost per outcome from $7.95 to $3.67. Both variants met the secondary rejection rate limit of 12% or below, with arm_01 at 10.71% and arm_143 at 11.02%. The alternative ad_05 in Chicago is blocked because that scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119530.323,
+   "t": 1797124730.822,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

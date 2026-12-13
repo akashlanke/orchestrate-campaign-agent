@@ -2,7 +2,7 @@
  "case_id": "case_520",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-04",
- "elapsed_s": 47.0,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": null,
@@ -73,9 +73,7 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Book the $123 block for ad_13 in Seattle to maximize confirmed outcomes, as it y"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -109,7 +107,7 @@
  },
  "steps": [
   {
-   "t": 1797119431.251,
+   "t": 1797124730.721,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -118,7 +116,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797119431.251,
+   "t": 1797124730.721,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -130,7 +128,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.735,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -139,7 +137,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.735,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -148,7 +146,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -157,7 +155,7 @@
    "result": "card"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -166,7 +164,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -175,7 +173,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -185,7 +183,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -194,7 +192,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -203,7 +201,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797119431.252,
+   "t": 1797124730.745,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -212,7 +210,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797119433.025,
+   "t": 1797124730.752,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -221,7 +219,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block ad_12 Seattle ($60)\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_596\",\"amount_usd\":60.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":35,\"projected_secondary_denominator\":490}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_722\"},{\"name\":\"Block ad_13 Seattle ($123)\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_596\",\"amount_usd\":123.0,\"projected_outcomes\":13,\"projected_secondary_numerator\":63,\"projected_secondary_denominator\":798}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_724\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1221\",\"delivery_1222\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible.\",\"Book at most one complete block at its signed amount. No partial blocks.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119433.025,
+   "t": 1797124730.752,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -230,7 +228,7 @@
    "result": "3 limits"
   },
   {
-   "t": 1797119433.025,
+   "t": 1797124730.752,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -238,7 +236,7 @@
    "notes": []
   },
   {
-   "t": 1797119433.025,
+   "t": 1797124730.752,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -248,7 +246,7 @@
    "unallocated": 7.0
   },
   {
-   "t": 1797119433.025,
+   "t": 1797124730.752,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -258,7 +256,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119433.025,
+   "t": 1797124730.752,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -267,7 +265,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119433.026,
+   "t": 1797124730.771,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -276,7 +274,7 @@
    "result": "card"
   },
   {
-   "t": 1797119433.026,
+   "t": 1797124730.771,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -285,7 +283,7 @@
    "result": "card"
   },
   {
-   "t": 1797119433.026,
+   "t": 1797124730.771,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -294,7 +292,7 @@
    "result": "found"
   },
   {
-   "t": 1797119433.026,
+   "t": 1797124730.771,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -303,23 +301,21 @@
    "result": "found"
   },
   {
-   "t": 1797119478.25,
+   "t": 1797124730.771,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_724\",\"detail\":\"The $123 block for ad_13 in Seattle is a signed, indivisible booking that provides 13 projected outcomes.\"},{\"source_id\":\"ad-limit_722\",\"detail\":\"The $60 block for ad_12 in Seattle is a signed, indivisible booking that provides 8 projected outcomes.\"}],\"rationale\":\"Book the $123 block for ad_13 in Seattle to maximize confirmed outcomes, as it yields 13 projected orders compared to 8 for ad_12. Both ads meet the 10% seven-day uninstall rate limit. The remaining $7 of the budget is unallocated as no other eligible blocks are available.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1221\",\"detail\":\"Delivery_1221 for ad_13 in scope_596 recorded $811.30 spend, 798 attributed new installs, and 91 qualifying outcomes.\"},{\"source_id\":\"delivery_1222\",\"detail\":\"Delivery_1222 for ad_12 in scope_596 recorded $811.30 spend, 490 attributed new installs, and 119 qualifying outcomes.\"}],\"rationale\":\"Book the ad_13 block in Seattle for $123.00, yielding 13 projected outcomes based on the solver plan. The main alternative ad_12 requires a $60.00 block for 8 projected outcomes, but ad_13 delivers higher total projected outcomes while meeting the secondary seven-day uninstall limit of 7.89% against the 10% maximum. Vancouver scope_597 is excluded as it is not eligible for this request. There is $7.00 in unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797119478.253,
+   "t": 1797124730.773,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Book the $123 block for ad_13 in Seattle to maximize confirmed outcomes, as it y"
-   ]
+   "notes": []
   }
  ]
 }

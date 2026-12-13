@@ -2,7 +2,7 @@
  "case_id": "case_544",
  "campaign_id": "campaign_25",
  "as_of": "2026-07-15",
- "elapsed_s": 25.95,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -34,9 +34,7 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Maintain current spend on ad_117 and ad_118 as both are at their respective loca"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -53,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797119521.018,
+   "t": 1797124730.812,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +60,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797119521.019,
+   "t": 1797124730.812,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119521.019,
+   "t": 1797124730.823,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119521.022,
+   "t": 1797124730.828,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +90,7 @@
    "result": "card"
   },
   {
-   "t": 1797119521.025,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119521.025,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +108,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119521.025,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +117,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119521.025,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119521.025,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +136,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797119521.025,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +145,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119522.209,
+   "t": 1797124730.841,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119522.21,
+   "t": 1797124730.841,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +163,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119522.21,
+   "t": 1797124730.841,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797119522.21,
+   "t": 1797124730.841,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +181,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119522.21,
+   "t": 1797124730.841,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119522.21,
+   "t": 1797124730.841,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,23 +200,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119546.97,
+   "t": 1797124730.842,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_419\",\"detail\":\"Ad ad_117 is capped at $150.00 due to local stock availability in California.\"},{\"source_id\":\"ad-limit_421\",\"detail\":\"Ad ad_118 is capped at $75.00 due to local backup capacity in Florida.\"}],\"rationale\":\"Maintain current spend on ad_117 and ad_118 as both are at their respective local stock capacity limits. No additional spend can be allocated until the next stock release on 2026-07-19. There is $0.00 unallocated budget remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_419\",\"detail\":\"Approved spend capacity for ad_117 is $150.0.\"}],\"rationale\":\"We can allocate $150.0 in additional spend to ad_117 in California under scope_1006 before the next operating cutoff on 2026-07-19. Ad_117 achieved a cost per outcome of $4.69 with a secondary return rate of 7.41%, meeting the 10% limit. Ad_118 in Florida is blocked from receiving more budget because its ad limit caps additional spend at $75.0, which is fully utilized, and has a higher cost per outcome of $6.57. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119546.973,
+   "t": 1797124730.844,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Maintain current spend on ad_117 and ad_118 as both are at their respective loca"
-   ]
+   "notes": []
   }
  ]
 }

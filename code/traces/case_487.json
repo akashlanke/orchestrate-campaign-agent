@@ -2,7 +2,7 @@
  "case_id": "case_487",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-27",
- "elapsed_s": 25.74,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 9,
@@ -53,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797119324.336,
+   "t": 1797124730.61,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +62,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797119324.336,
+   "t": 1797124730.61,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +74,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.61,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.626,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +92,7 @@
    "result": "card"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +110,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +119,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +138,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797119324.337,
+   "t": 1797124730.631,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +147,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119325.5,
+   "t": 1797124730.633,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119325.5,
+   "t": 1797124730.633,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119325.5,
+   "t": 1797124730.633,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797119325.5,
+   "t": 1797124730.633,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +183,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797119325.5,
+   "t": 1797124730.633,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119325.5,
+   "t": 1797124730.633,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,16 +202,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119350.076,
+   "t": 1797124730.633,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_01\",\"ad_05\"],\"varied\":[\"creative_visuals\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_01 lowers cost per confirmed eligible kit request and the rejection rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Confirmed 11 eligible kit requests at a cost of $8.12 per outcome with a 9.88% rejection rate.\"},{\"source_id\":\"ad_01\",\"detail\":\"Currently blocked due to pending outcome reports, despite a 9.52% rejection rate on 105 starts.\"}],\"rationale\":\"Continue funding ad_05 up to its $60 limit. Ad_01 remains blocked pending outcome confirmation, preventing a direct performance comparison today. The remaining $60 is unallocated until ad_01's outcomes are verified or the proposed test is initiated.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_05\",\"element\":\"primary copy\",\"proposed_change\":\"Anchor the copy with a direct call to action asking users to check their dresser model and order the free kit.\",\"reason\":\"Ad_05 achieved 11 confirmed outcomes at $8.12 per outcome and passed the secondary limit at 9.88%, but ad_01 is blocked by a pending outcome report.\",\"reference\":\"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\"source_id\":\"ad_05\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Spent $89.35 with 11 confirmed qualifying outcomes and a cost per outcome of $8.12.\"},{\"source_id\":\"ad_01\",\"detail\":\"Spent $89.35 with 105 kit requests started but qualifying outcomes pending at cutoff.\"}],\"rationale\":\"Commit $60 today to ad_05 under ad-limit_114, which generated 11 confirmed qualifying outcomes at $8.12 per outcome and met the secondary limit at 9.88%. Ad_01 cannot receive funding because its qualifying outcomes are pending at the cutoff. There is $60 of unallocated money left over that cannot be deployed because ad_05 has reached its approved $60 spending ceiling and ad_01 remains blocked.\"}"
   },
   {
-   "t": 1797119350.079,
+   "t": 1797124730.636,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

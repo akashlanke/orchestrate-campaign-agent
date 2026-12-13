@@ -2,7 +2,7 @@
  "case_id": "case_102",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-02",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "fixed_options",
   "min_confirmed_outcomes": 11,
@@ -82,7 +82,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.884,
+   "t": 1797124729.152,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -91,7 +91,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797118567.884,
+   "t": 1797124729.152,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -103,7 +103,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.884,
+   "t": 1797124729.152,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -112,7 +112,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.884,
+   "t": 1797124729.152,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +121,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.887,
+   "t": 1797124729.166,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -130,7 +130,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.887,
+   "t": 1797124729.166,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -139,7 +139,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118567.887,
+   "t": 1797124729.166,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +148,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.887,
+   "t": 1797124729.166,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.887,
+   "t": 1797124729.166,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -167,7 +167,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797118567.888,
+   "t": 1797124729.166,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -176,7 +176,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.891,
+   "t": 1797124729.167,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -185,7 +185,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_361\",\"reason\":\"Ad 12 has a hard spend limit of $65.00 per ad-limit_78, which is already fully exhausted by the $73.99 spend recorded in the performance data.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Remaining Budget Allocation\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_361\",\"amount_usd\":130.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request to commit remaining $130 budget.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 12 is excluded due to the $65.00 ad-limit_78 being exceeded by historical spend.\",\"Ad 13 is the only eligible ad for the remaining $130.00 budget.\",\"Requirement of 11 confirmed outcomes met by historical performance of ad 13 (22 outcomes).\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118567.891,
+   "t": 1797124729.167,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -194,7 +194,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.891,
+   "t": 1797124729.168,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -204,7 +204,7 @@
    ]
   },
   {
-   "t": 1797118567.891,
+   "t": 1797124729.168,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -214,7 +214,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.891,
+   "t": 1797124729.168,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -224,7 +224,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.891,
+   "t": 1797124729.168,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -233,16 +233,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.893,
+   "t": 1797124729.182,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_13\",\"detail\":\"Ad_13 generated 22 confirmed outcomes at a $3.36 cost per outcome with a 7.38% uninstall rate.\"},{\"source_id\":\"ad_12\",\"detail\":\"Ad_12 is restricted by a $65.00 spend ceiling, preventing further allocation.\"}],\"rationale\":\"Allocate the full $130 to ad_13. It is the top performer with 22 confirmed outcomes and a $3.36 cost per outcome, well within the 10% uninstall limit. Ad_12 is ineligible for additional funding due to an active $65.00 spend cap.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_13\",\"detail\":\"Ad 13 generated 22 qualifying outcomes at a cost per outcome of $3.36 and a secondary uninstall rate of 7.38%.\"},{\"source_id\":\"ad_12\",\"detail\":\"Ad 12 generated 13 qualifying outcomes at a cost per outcome of $5.69 and a secondary uninstall rate of 7.84%.\"}],\"rationale\":\"Commit the last $130 to ad_13 in Seattle. Ad 13 achieved 22 confirmed qualifying outcomes with a cost per outcome of $3.36 and a 7.38% seven-day uninstall rate, which meets the 10% limit. Ad 12 is blocked because of its ad-limit of $65.00, which restricts its spend below the requested total. There is $0.00 unallocated money left in the plan.\"}"
   },
   {
-   "t": 1797118567.896,
+   "t": 1797124729.184,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

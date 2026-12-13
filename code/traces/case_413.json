@@ -2,7 +2,7 @@
  "case_id": "case_413",
  "campaign_id": "campaign_27",
  "as_of": "2026-05-09",
- "elapsed_s": 25.29,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118916.685,
+   "t": 1797124730.311,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118916.685,
+   "t": 1797124730.311,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118916.686,
+   "t": 1797124730.311,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.32,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.329,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.33,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.33,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.33,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118916.687,
+   "t": 1797124730.33,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118916.688,
+   "t": 1797124730.33,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118941.969,
+   "t": 1797124730.341,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Ad 127 achieved a $4.66 cost per outcome in the Northeast, outperforming ad 128's $5.70.\"}],\"rationale\":\"Allocate the full $160 budget to ad_127 in scope_1284. Ad 127 is the most efficient performer at $4.66 per outcome, well within the 10% substitution limit at 8.11%. Ad 128 is ineligible for further spend due to the scope cap, and no unallocated budget remains.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2244\",\"detail\":\"Delivery_2244 is not a valid benchmark because it measures incomplete engaged sessions and lacks outcome and secondary data.\"}],\"rationale\":\"Delivery_2244 does not provide a usable benchmark for this client because it measures incomplete engaged sessions rather than retained orders containing a Creme Bar and lacks outcome and secondary data. Spend the entire $160.00 budget on ad_127 in scope_1284 in the Northeast. Ad_127 delivered a cost per qualifying outcome of $4.66 and a substitution rate of 8.11%, which meets the 10% limit. Ad_128 is blocked in scope_1284 because its higher cost per outcome of $5.70 makes it unselected by the solver within the $160.00 budget cap. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118941.973,
+   "t": 1797124730.343,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

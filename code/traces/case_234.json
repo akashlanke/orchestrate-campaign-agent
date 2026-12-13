@@ -2,7 +2,7 @@
  "case_id": "case_234",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-07",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118608.622,
+   "t": 1797124729.634,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118608.622,
+   "t": 1797124729.634,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797118608.622,
+   "t": 1797124729.641,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.655,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.662,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.662,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.663,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118608.623,
+   "t": 1797124729.676,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved a cost per outcome of $5.25 in scope_788, the most efficient performance across all eligible Northeast segments.\"}],\"rationale\":\"Allocate the remaining $145 to ad_114 in scope_788. This segment is the most efficient, delivering verified projects at $5.25 per outcome while maintaining a 6.67% failure rate, well within the 10% limit. Other eligible segments in the Northeast are either exhausted or significantly less efficient, and West Coast scopes are ineligible for this request.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1525\",\"detail\":\"ad_114 in scope_788 achieved 230 qualifying outcomes at a cost of $5.25 per outcome and a secondary rate of 6.67%.\"}],\"rationale\":\"Place the next spend on ad_114 in scope_788. This delivery achieved the lowest cost per qualifying outcome at $5.25 with a secondary rate of 6.67%, which meets the 10% limit. The device breakdown matters because mobile delivery in scope_787 yielded a higher cost per outcome of $10.98 for ad_114, while desktop delivery in scope_788 captured the efficient $5.25 rate. Scope_789 is blocked because the scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118608.626,
+   "t": 1797124729.679,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

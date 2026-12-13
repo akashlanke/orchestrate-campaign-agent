@@ -2,7 +2,7 @@
  "case_id": "case_423",
  "campaign_id": "campaign_14",
  "as_of": "2026-09-16",
- "elapsed_s": 82.61,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -62,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797118959.015,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -71,7 +71,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797118959.015,
+   "t": 1797124730.347,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -83,7 +83,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118959.015,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -92,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -119,7 +119,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -128,7 +128,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -138,7 +138,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -147,7 +147,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797118959.016,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -156,7 +156,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118961.606,
+   "t": 1797124730.35,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -165,7 +165,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_63\",\"scope_id\":\"scope_908\",\"reason\":\"Ad-limit ad-limit_335 sets max_spend_usd to 0.0 effective on 2026-09-15, which is active at the as_of date 2026-09-16.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_63 is excluded due to zero remaining capacity under effective ad-limit ad-limit_335.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118961.606,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -174,7 +174,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118961.606,
+   "t": 1797124730.35,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -182,7 +182,7 @@
    "notes": []
   },
   {
-   "t": 1797118961.606,
+   "t": 1797124730.35,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -192,7 +192,7 @@
    "unallocated": 70.0
   },
   {
-   "t": 1797118961.606,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -202,7 +202,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118961.606,
+   "t": 1797124730.35,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -211,16 +211,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119041.618,
+   "t": 1797124730.356,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_335\",\"detail\":\"Ad ad_63 is blocked by a $0.0 spend limit effective 2026-09-15.\"},{\"source_id\":\"ad-limit_337\",\"detail\":\"Ad ad_64 has $70.0 in approved local backup capacity available.\"}],\"rationale\":\"Allocate the remaining $70.0 to ad_64 in designated area B. Ad ad_63 is currently blocked by a $0.0 spend limit, leaving no other eligible options for the remaining budget. This plan utilizes all available capacity for the current period.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_335\",\"detail\":\"Ad ad_63 has max_spend_usd set to $0.0 effective on 2026-09-15, blocking spend in designated area A.\"},{\"source_id\":\"ad-limit_337\",\"detail\":\"Ad ad_64 in designated area B has approved local backup capacity allowing $70.0 of additional spend.\"}],\"rationale\":\"We can allocate $70.0 of additional spend to ad_64 in designated area B before the next operating cutoff. Ad_63 in designated area A is blocked by ad-limit_335, which sets its maximum spend to $0.0 effective on 2026-09-15. Ad_64 achieved a cost per outcome of $5.40 with an install eligibility rejection rate of 1.92%, successfully meeting the secondary limit of 5%. There is still $70.0 of unallocated money remaining in scope_909 that cannot be used because ad_64 hit its approved local backup capacity limit of $70.0 under ad-limit_337.\"}"
   },
   {
-   "t": 1797119041.622,
+   "t": 1797124730.358,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

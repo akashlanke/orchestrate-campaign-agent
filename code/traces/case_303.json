@@ -2,7 +2,7 @@
  "case_id": "case_303",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-15",
- "elapsed_s": 24.98,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118647.132,
+   "t": 1797124729.878,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.878,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.878,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.878,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.88,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.88,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.88,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.881,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.881,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.881,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797118647.132,
+   "t": 1797124729.881,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797118647.133,
+   "t": 1797124729.881,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118647.133,
+   "t": 1797124729.881,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118647.133,
+   "t": 1797124729.881,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118647.133,
+   "t": 1797124729.881,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118672.111,
+   "t": 1797124729.894,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_33\",\"element\":\"image gallery\",\"proposed_change\":\"Reorder the gallery to start with the card showing multiple case colors, followed by the dark-red in-hand frame.\",\"reason\":\"Current inventory sign-off requires the full gallery to be used in this sequence to maintain eligibility for the Mumbai placement.\",\"reference\":\"ad-limit_668\",\"source_id\":\"ad_33\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_668\",\"detail\":\"The Mumbai placement for ad_33 is restricted to the full Stack Leatherette gallery starting with the color selection card.\"}],\"rationale\":\"Use ad_33 with the full color gallery to comply with the current Mumbai placement sign-off. Ad_34 is ineligible for this specific gallery format, and ad_153 is outside the serviceable region. The $150 budget is fully allocated to ad_33, which meets the 10% return rate limit.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_33\",\"element\":\"image\",\"proposed_change\":\"Start on the card showing several case colors and keep a later dark-red in-hand frame.\",\"reason\":\"Swipe inventory is signed for the full Stack Leatherette gallery per ad-limit_668.\",\"source_id\":\"ad_33\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_668\",\"detail\":\"Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame.\"}],\"rationale\":\"Use ad_33 in Mumbai with $150.0 allocation. Product can use the existing gallery because swipe inventory is signed for the full Stack Leatherette gallery, starting on the card showing several case colors and keeping a later dark-red in-hand frame. Ad_34 is restricted to a single in-hand tile by ad-limit_671. Delhi NCR ad_153 is excluded because its scope is not eligible for this request. Unallocated budget is $0.0.\"}"
   },
   {
-   "t": 1797118672.114,
+   "t": 1797124729.896,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

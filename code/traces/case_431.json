@@ -2,7 +2,7 @@
  "case_id": "case_431",
  "campaign_id": "campaign_05",
  "as_of": "2026-02-20",
- "elapsed_s": 55.91,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -54,7 +54,7 @@
  },
  "steps": [
   {
-   "t": 1797118998.419,
+   "t": 1797124730.377,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +63,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118998.419,
+   "t": 1797124730.377,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +75,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118998.419,
+   "t": 1797124730.381,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +84,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.391,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +93,7 @@
    "result": "card"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.393,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.393,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +111,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.393,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +120,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.393,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.393,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +139,7 @@
    "result": "1005 chars"
   },
   {
-   "t": 1797118998.42,
+   "t": 1797124730.393,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118999.583,
+   "t": 1797124730.399,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +157,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118999.583,
+   "t": 1797124730.399,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118999.583,
+   "t": 1797124730.399,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +174,7 @@
    "notes": []
   },
   {
-   "t": 1797118999.583,
+   "t": 1797124730.399,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +184,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118999.583,
+   "t": 1797124730.399,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +194,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118999.583,
+   "t": 1797124730.399,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,16 +203,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119054.329,
+   "t": 1797124730.407,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad ad_24 achieved an 85.71% intended audience share, successfully meeting the 84% requirement.\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad ad_25 failed the secondary metric limit with a 78.69% intended audience share.\"}],\"rationale\":\"Reserve ad_24 for the US audience as it is the only eligible ad that meets the 84% intended audience share requirement. Ad_25 is blocked due to failing the secondary metric limit. There is no unallocated budget remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 achieved 55 qualifying outcomes at $9.44 per outcome with a secondary rate of 85.71% meeting the 84% limit.\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad 25 achieved 75 qualifying outcomes at $6.92 per outcome but missed the secondary limit with a rate of 78.69%.\"}],\"rationale\":\"Reserve ad_24 against the signed US audience audit today. Ad_24 costs $9.44 per confirmed intended-guide download and meets the secondary limit with an 85.71% intended audience share. Ad_25 is blocked because its secondary rate of 78.69% misses the client limit of at least 84%. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797119054.332,
+   "t": 1797124730.409,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

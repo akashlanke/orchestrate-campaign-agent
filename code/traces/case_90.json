@@ -2,7 +2,7 @@
  "case_id": "case_90",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-19",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.824,
+   "t": 1797124729.119,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118567.824,
+   "t": 1797124729.119,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.824,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.824,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.12,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.121,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.121,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.121,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.826,
+   "t": 1797124729.121,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,16 +191,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.828,
+   "t": 1797124729.143,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"CTA\",\"proposed_change\":\"Add a clear 'Shop Now' button to the image.\",\"reason\":\"The current ad lacks a direct CTA, yet it is the most efficient performer at $4.96 per outcome; adding a button may further improve conversion.\",\"reference\":null,\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 achieved 38 qualifying outcomes at $4.96 per outcome in scope_683.\"}],\"rationale\":\"Continue with ad_09 in scope_683 as it is the most efficient eligible option at $4.96 per outcome. All other scopes are ineligible for this request, and scope_683 is fully exhausted at $125. No unallocated money remains to shift. The secondary rate of 3.28% is well within the 6% limit.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"headline\",\"proposed_change\":\"Lead with the heart rate sensing highlight on Apple Watch Series 12 and the Target Circle Card 5% savings offer.\",\"reason\":\"ad_09 achieved a lower cost per qualifying outcome at $4.96 in Twin Cities mobile feed compared to ad_11 at $8.57.\",\"reference\":\"The most accurate heart rate sensing in a wearable.\",\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1358\",\"detail\":\"ad_09 on scope_683 in Twin Cities generated 38 qualifying outcomes at $4.96 per outcome with a 3.28% secondary late fulfillment rate.\"},{\"source_id\":\"delivery_1359\",\"detail\":\"ad_11 on scope_683 in Twin Cities generated 22 qualifying outcomes at $8.57 per outcome with a 3.36% secondary late fulfillment rate.\"}],\"rationale\":\"Place the next spend on ad_09 within scope_683 in the Twin Cities. The device and platform breakdown matters because scope_683 represents eligible mobile Facebook feed traffic where ad_09 delivered 38 qualifying outcomes at $4.96 per outcome, whereas desktop and Chicago scopes are ineligible or blocked for this request. Alternative ad_11 in the same scope is blocked from receiving further priority due to its higher cost per outcome of $8.57 and fewer qualifying outcomes. The secondary late gift fulfillment rate for ad_09 is 3.28%, successfully meeting the limit of 6% or lower. There is zero unallocated money remaining in the solver plan as the $125 budget is fully allocated to ad_09.\"}"
   },
   {
-   "t": 1797118567.839,
+   "t": 1797124729.145,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

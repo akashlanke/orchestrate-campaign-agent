@@ -2,7 +2,7 @@
  "case_id": "case_217",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-29",
- "elapsed_s": 24.1,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118592.277,
+   "t": 1797124729.569,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797118592.277,
+   "t": 1797124729.569,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118592.277,
+   "t": 1797124729.57,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118592.277,
+   "t": 1797124729.579,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118592.277,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118592.278,
+   "t": 1797124729.586,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118616.372,
+   "t": 1797124729.591,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad ad_131 achieved a cost per outcome of $7.18 in Texas (scope_1172) with an 8.33% failure rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad ad_132 performed at a higher cost per outcome of $9.23 in Texas (scope_1172) with a 7.69% failure rate.\"}],\"rationale\":\"Allocate the full $120 budget to ad_131 in Texas (scope_1172). Ad ad_131 is the most efficient option at $7.18 per outcome, outperforming ad_132's $9.23. No other scopes are eligible for this campaign, and there is no unallocated money remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2089\",\"detail\":\"Delivery_2089 is not a valid benchmark because its scope is not eligible for this request.\"}],\"rationale\":\"Spend the $120 budget on ad_131 in scope_1172 in Texas. Delivery_2089 is not a valid benchmark because it ran on an ineligible scope and lacks outcome data. Ad_132 in Texas is blocked because its scope cap is reached with $0 remaining. There is no unallocated money.\"}"
   },
   {
-   "t": 1797118616.374,
+   "t": 1797124729.593,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

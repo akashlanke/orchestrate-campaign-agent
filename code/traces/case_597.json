@@ -2,7 +2,7 @@
  "case_id": "case_597",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-16",
- "elapsed_s": 25.79,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119718.167,
+   "t": 1797124731.003,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.003,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.003,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.008,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.009,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.009,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.009,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.009,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.009,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119718.167,
+   "t": 1797124731.009,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119719.317,
+   "t": 1797124731.017,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -158,7 +158,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119719.317,
+   "t": 1797124731.017,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +167,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119719.317,
+   "t": 1797124731.017,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -175,7 +175,7 @@
    "notes": []
   },
   {
-   "t": 1797119719.317,
+   "t": 1797124731.017,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -185,7 +185,7 @@
    "unallocated": 63.0
   },
   {
-   "t": 1797119719.317,
+   "t": 1797124731.017,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -195,7 +195,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119719.317,
+   "t": 1797124731.017,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -204,16 +204,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119743.958,
+   "t": 1797124731.018,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Confirmed 12 qualifying outcomes at a cost of $7.31 per unit with a 3.54% late gift fulfillment rate.\"},{\"source_id\":\"ad_09\",\"detail\":\"Qualifying outcomes are pending, blocking further budget allocation to this ad.\"}],\"rationale\":\"Continue funding ad_11 up to its $62.00 limit as it has proven performance with 12 confirmed outcomes and a 3.54% fulfillment rate. Ad_09 remains blocked due to pending outcome reports. The remaining $63.00 in unallocated budget cannot be deployed until ad_09's outcomes are confirmed or a new creative is introduced.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_11\",\"element\":\"image\",\"proposed_change\":\"Add an explicit call-to-action button or badge matching ad_09's Shop Now style.\",\"reason\":\"Ad 11 successfully drove 12 confirmed outcomes at $7.31 each, and adding a direct CTA element may improve conversion further.\",\"reference\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"source_id\":\"ad_11\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Spent $87.76 and generated 12 confirmed qualifying outcomes at a cost of $7.31 per outcome with a 3.54% secondary rate.\"},{\"source_id\":\"ad_09\",\"detail\":\"Spent $87.76 with 135 units ordered, but outcomes remain pending at cutoff.\"}],\"rationale\":\"We cannot commit the full $125 today because ad_11 is capped at $62.00 by ad-limit_125 and ad_09 has pending outcomes at the cutoff. Allocate $62.00 to ad_11, which produced 12 confirmed outcomes at $7.31 per outcome and a 3.54% secondary rate that meets the 6% limit. Ad_09 is blocked due to a pending outcome report, leaving $63.00 unallocated in scope_642. Funding an unproven option is avoided because ad_11 already meets our requirement of at least 10 confirmed outcomes.\"}"
   },
   {
-   "t": 1797119743.961,
+   "t": 1797124731.02,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

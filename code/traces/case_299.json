@@ -2,7 +2,7 @@
  "case_id": "case_299",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-10",
- "elapsed_s": 24.86,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118638.681,
+   "t": 1797124729.865,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118638.681,
+   "t": 1797124729.865,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118638.681,
+   "t": 1797124729.871,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.888,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.892,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.892,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.892,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.892,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.892,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118638.682,
+   "t": 1797124729.892,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118638.683,
+   "t": 1797124729.893,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118638.683,
+   "t": 1797124729.893,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118638.683,
+   "t": 1797124729.893,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118638.683,
+   "t": 1797124729.893,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118663.536,
+   "t": 1797124729.903,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad_id\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and the first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Achieved a $4.47 cost per outcome with a 12.0% failure rate in the Northeast.\"},{\"source_id\":\"ad_136\",\"detail\":\"Achieved a $5.78 cost per outcome with a 10.0% failure rate in the Northeast.\"}],\"rationale\":\"Allocate the remaining $125 to ad_135. It is the most efficient performer at $4.47 per outcome while remaining exactly at the 12% failure rate limit. Ad_136 is currently more expensive at $5.78, so we propose a test to see if its lower 10% failure rate can be scaled at a competitive cost.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"headline\",\"proposed_change\":\"Run one prompt across multiple models. Pick the best output, then ship.\",\"reason\":\"ad_135 achieved a lower cost per outcome of $4.47 compared to ad_136 at $5.78 while meeting the secondary failure rate limit of 12.0%.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative copy and video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"ad_135 achieved $4.47 cost per outcome with a 12.0% secondary failure rate in scope_478.\"},{\"source_id\":\"ad_136\",\"detail\":\"ad_136 achieved $5.78 cost per outcome with a 10.0% secondary failure rate in scope_478.\"}],\"rationale\":\"Use ad_135 to earn the next $125 in the Northeast scope. ad_135 delivered a cost per outcome of $4.47 with a 12.0% secondary failure rate, meeting the 12% limit. The alternative ad_136 is blocked by a higher cost per outcome of $5.78. There is $0 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797118663.539,
+   "t": 1797124729.905,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

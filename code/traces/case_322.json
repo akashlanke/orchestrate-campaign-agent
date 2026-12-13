@@ -2,7 +2,7 @@
  "case_id": "case_322",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-26",
- "elapsed_s": 25.28,
+ "elapsed_s": 0.01,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118659.506,
+   "t": 1797124729.954,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797118659.506,
+   "t": 1797124729.954,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.954,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118659.507,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +188,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118659.508,
+   "t": 1797124729.959,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -197,7 +197,7 @@
    "result": "card"
   },
   {
-   "t": 1797118659.508,
+   "t": 1797124729.96,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -206,16 +206,16 @@
    "result": "card"
   },
   {
-   "t": 1797118684.78,
+   "t": 1797124729.96,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"CTA\",\"proposed_change\":\"Add a clear 'Order Now' button to the bottom of the polaroid-style graphic.\",\"reason\":\"The current creative lacks a call to action, and adding one could further improve the conversion rate beyond the current $4.34 cost per outcome.\",\"source_id\":\"ad_102\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 achieved a $4.34 cost per outcome with an 8.0% cancellation rate, meeting the 8% limit.\"},{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 performed worse at $5.69 per outcome with a 6.0% cancellation rate.\"}],\"rationale\":\"Allocate the full $135 to ad_102. It is the most efficient creative at $4.34 per outcome while remaining exactly at the 8% cancellation limit. Ad 101 is excluded due to its higher cost per outcome.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 achieved $4.34 cost per outcome with an 8.0% secondary rate meeting the limit in Los Angeles.\"},{\"source_id\":\"ad_101\",\"detail\":\"Ad 101 recorded $5.69 cost per outcome and a 6.0% secondary rate in Los Angeles.\"}],\"rationale\":\"Allocate the full $135 budget to ad_102 in Los Angeles. Ad 102 delivers a lower cost per outcome at $4.34 compared to ad_101 at $5.69, while keeping its paid pickup cancellation rate at the 8.0% limit. Ad 101 is blocked from taking the budget because its cost per outcome is higher and it underperforms ad_102 on efficiency. There is zero unallocated money remaining in the plan.\"}"
   },
   {
-   "t": 1797118684.783,
+   "t": 1797124729.962,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

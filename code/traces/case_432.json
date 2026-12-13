@@ -2,7 +2,7 @@
  "case_id": "case_432",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-09",
- "elapsed_s": 56.3,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119002.662,
+   "t": 1797124730.38,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797119002.662,
+   "t": 1797124730.38,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119002.662,
+   "t": 1797124730.38,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119002.663,
+   "t": 1797124730.391,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119002.663,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119002.663,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.392,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +189,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.403,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +198,7 @@
    "result": "card"
   },
   {
-   "t": 1797119002.664,
+   "t": 1797124730.406,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,16 +207,16 @@
    "result": "card"
   },
   {
-   "t": 1797119058.955,
+   "t": 1797124730.41,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"headline\",\"proposed_change\":\"Update headline to 'Send a free gift secretly to someone special.'\",\"reason\":\"The current ad_21 headline is generic, whereas ad_23 uses a more direct, benefit-led headline that has already achieved a confirmed cost per outcome of $8.13.\",\"reference\":\"00:01.0 - 00:04.0\",\"source_id\":\"ad_21\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21_original\",\"ad_21_new_headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"decision_rule\":\"Switch if the new headline lowers cost per confirmed free-gift claim and the rejected claim rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_23\",\"detail\":\"Ad_23 achieved a confirmed cost per outcome of $8.13 with a 6.06% rejected claim rate, meeting the 8% limit.\"}],\"rationale\":\"Maintain ad_23 in Greater London until its $67.00 cap is reached. Ad_21 remains blocked due to pending outcomes, preventing a performance comparison. A creative test for ad_21 is proposed to improve its performance once the current cohort settles, utilizing the $68.00 in unallocated budget.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative_variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_21 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad 21 spend was $342.35 with 40 confirmed secondary events out of 670 starts, but qualifying outcomes are pending.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad 23 spend was $406.60 with 50 qualifying outcomes at $8.13 per outcome and a 6.06% secondary rate.\"}],\"rationale\":\"Commit $67.00 to ad_23 in Greater London as specified by the solver plan, achieving a cost per outcome of $8.13 with a 6.06% secondary rate that meets the 8% limit. Do not commit budget to ad_21 yet because its qualifying outcomes are pending at the cutoff with report outcome-report_2411. A follow-up creative test for ad_21 should wait because its settled cohort count is not zero (numerator is 40). There is $68.00 in unallocated money remaining, which cannot change the plan due to active ad limits and pending reports. The proposed test will evaluate ad_21 against ad_23 once ad_21 settles.\"}"
   },
   {
-   "t": 1797119058.959,
+   "t": 1797124730.412,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

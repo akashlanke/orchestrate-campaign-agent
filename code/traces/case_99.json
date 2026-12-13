@@ -2,7 +2,7 @@
  "case_id": "case_99",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-20",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.853,
+   "t": 1797124729.137,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118567.853,
+   "t": 1797124729.137,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.853,
+   "t": 1797124729.143,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.855,
+   "t": 1797124729.147,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.149,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.149,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.149,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.149,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.149,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.149,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.15,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.15,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.15,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.15,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.861,
+   "t": 1797124729.15,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118567.872,
+   "t": 1797124729.174,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 achieved a cost per outcome of $5.58 in scope_1111, outperforming ad_68 at $7.18.\"},{\"source_id\":\"delivery_2004\",\"detail\":\"Reference delivery 2004 shows 322 engaged sessions from 32,228 video starts, providing a baseline for engagement.\"}],\"rationale\":\"Prioritize ad_67 for all remaining budget in scope_1111 as it delivers a lower cost per outcome of $5.58 compared to $7.18 for ad_68. Both ads meet the 8% cancellation limit. There is no unallocated money remaining for this scope, and no further testing is feasible given the budget constraints.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2004\",\"detail\":\"Delivery_2004 is not a valid benchmark because it measures landing sessions rather than fulfilled orders and targets ineligible scope_1110.\"}],\"rationale\":\"Delivery_2004 is not a valid benchmark because it measures landing sessions rather than fulfilled orders and targets scope_1110, which is ineligible for this request. Spend the full $145 budget on ad_67 in scope_1111 for fulfilled featured multipack orders. Ad_67 achieved a cost per outcome of $5.58 and a secondary cancellation rate of 4.44%, which meets the 8% limit. Ad_68 is blocked from selection because its cost per outcome is higher at $7.18. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.876,
+   "t": 1797124729.176,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

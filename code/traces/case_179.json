@@ -2,7 +2,7 @@
  "case_id": "case_179",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-20",
- "elapsed_s": 23.11,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118580.284,
+   "t": 1797124729.425,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118580.284,
+   "t": 1797124729.425,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.428,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.436,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.444,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +188,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118580.285,
+   "t": 1797124729.448,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -197,7 +197,7 @@
    "result": "card"
   },
   {
-   "t": 1797118580.286,
+   "t": 1797124729.456,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -206,16 +206,16 @@
    "result": "card"
   },
   {
-   "t": 1797118603.388,
+   "t": 1797124729.467,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"headline\",\"proposed_change\":\"Add a clear 'Shop Now' button overlay to the image.\",\"reason\":\"The current ad lacks a direct CTA, and adding one could improve the click-through rate compared to the current 1.46% observed in Twin Cities.\",\"reference\":null,\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 achieved a cost per outcome of $4.40 in Twin Cities while maintaining a 6.0% late gift fulfillment rate.\"},{\"source_id\":\"ad_11\",\"detail\":\"Ad 11 had a higher cost per outcome of $5.69 in Twin Cities.\"}],\"rationale\":\"Allocate the next $125 to ad_09 in the Twin Cities scope. It is the most efficient performer at $4.40 per outcome, meeting the 6% fulfillment limit. Ad 11 is less efficient at $5.69 per outcome, and no other eligible scopes remain for this campaign.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"headline\",\"proposed_change\":\"Lead with the heart rate sensing feature and the Red badge 'New' on ad_09.\",\"reason\":\"ad_09 achieves a lower cost per outcome at $4.40 compared to ad_11 at $5.69 while staying at the 6% secondary limit.\",\"reference\":\"The most accurate heart rate sensing in a wearable.\",\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_937\",\"detail\":\"ad_09 spent $870.39 in Twin Cities and delivered 198 qualifying outcomes at $4.40 per outcome.\"},{\"source_id\":\"delivery_938\",\"detail\":\"ad_11 spent $870.39 in Twin Cities and delivered 153 qualifying outcomes at $5.69 per outcome.\"}],\"rationale\":\"Allocate the next $125 to ad_09 in the Twin Cities scope. ad_09 delivers a lower cost per qualifying outcome at $4.40 while maintaining a 6.0% late gift fulfillment rate, which meets the required 6% cap. Alternatively, ad_11 is blocked by a higher cost per outcome of $5.69. There is no unallocated money remaining, as the solver plan fully distributes the budget to ad_09.\"}"
   },
   {
-   "t": 1797118603.391,
+   "t": 1797124729.47,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

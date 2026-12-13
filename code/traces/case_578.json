@@ -2,7 +2,7 @@
  "case_id": "case_578",
  "campaign_id": "campaign_23",
  "as_of": "2026-10-21",
- "elapsed_s": 26.62,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119646.229,
+   "t": 1797124730.931,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "692 chars"
   },
   {
-   "t": 1797119646.229,
+   "t": 1797124730.931,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119646.229,
+   "t": 1797124730.931,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119646.231,
+   "t": 1797124730.941,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119646.231,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119646.231,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119646.231,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119646.231,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119646.231,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "692 chars"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.948,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.948,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 70.0
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.948,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,7 +189,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.951,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -198,7 +198,7 @@
    "result": "card"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.956,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -207,7 +207,7 @@
    "result": "card"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.964,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -216,7 +216,7 @@
    "result": "card"
   },
   {
-   "t": 1797119646.232,
+   "t": 1797124730.973,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -225,16 +225,16 @@
    "result": "card"
   },
   {
-   "t": 1797119672.846,
+   "t": 1797124730.981,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_107\",\"element\":\"primary copy\",\"proposed_change\":\"Shift focus to the '30 seconds' setup speed mentioned in the video, mirroring the direct UI-led approach of ad_108.\",\"reason\":\"ad_107 currently has zero qualifying outcomes despite 564 checkout starts, suggesting the current copy does not effectively bridge the gap to completion.\",\"reference\":\"IT LITERALLY TAKES LIKE 30 SECONDS\",\"source_id\":\"ad_107\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_107_revised\",\"ad_108_control\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_107_revised lowers cost per first completed assigned test-mode checkout and secondary live_mode_misrouting_rate stays at or below 2% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_108\",\"detail\":\"ad_108 achieved 52 qualifying outcomes at a cost of $5.11 per outcome.\"},{\"source_id\":\"ad_107\",\"detail\":\"ad_107 generated 564 checkout starts but zero qualifying outcomes, indicating a failure to convert interest into completed test checkouts.\"}],\"rationale\":\"Continue running ad_108 up to its $70 limit in US Eastern, as it is the only ad currently driving confirmed outcomes. ad_107 is blocked from further spend due to zero qualifying outcomes; revise its copy to emphasize speed before re-testing. There is $70 in unallocated budget available for this scope once the current ad_108 limit is reached.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Use a direct product-first setup headline such as 'Start selling in minutes with payment links' to match the successful ad_108 style.\",\"reason\":\"ad_107 had a settled count of zero qualifying outcomes, so a follow-up creative test is recommended by the account notes.\",\"reference\":\"Now that you can build faster\",\"source_id\":\"ad_108\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_107 revised\",\"ad_107 original\"],\"varied\":[\"headline and opening structure\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if revised ad_107 lowers cost per first_completed_assigned_test_mode_checkout and live_mode_misrouting_rate stays at or below 2% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_107\",\"detail\":\"ad_107 spent $223.68 with 0 qualifying outcomes and a secondary misrouting rate of 0.0% across 564 checks.\"},{\"source_id\":\"ad_108\",\"detail\":\"ad_108 achieved 52 qualifying outcomes at $5.11 per outcome and a secondary rate of 0.0% under ad limit ad-limit_124.\"}],\"rationale\":\"Commit $70.00 to ad_108 in scope_632 under ad-limit_124 as it generated 52 qualifying outcomes at $5.11 each with a 0.0% live mode misrouting rate. Do not run ad_107 today because it has zero confirmed qualifying outcomes. Since ad_107 has a settled count of zero, a follow-up creative test is recommended per the account note. There is $70.00 in unallocated money remaining in scope_632 that cannot be deployed to ad_107 due to its lack of confirmed outcomes.\"}"
   },
   {
-   "t": 1797119672.85,
+   "t": 1797124730.983,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

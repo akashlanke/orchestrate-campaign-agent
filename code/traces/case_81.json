@@ -2,7 +2,7 @@
  "case_id": "case_81",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-17",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.763,
+   "t": 1797124729.079,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118567.763,
+   "t": 1797124729.079,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.764,
+   "t": 1797124729.079,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.769,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.77,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.77,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797118567.77,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.77,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.77,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118567.77,
+   "t": 1797124729.084,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.776,
+   "t": 1797124729.094,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -159,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{\"ad_123\":42.0,\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118567.776,
+   "t": 1797124729.094,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -168,7 +168,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118567.776,
+   "t": 1797124729.094,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "t": 1797118567.777,
+   "t": 1797124729.094,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -189,7 +189,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.777,
+   "t": 1797124729.094,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.777,
+   "t": 1797124729.094,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -208,16 +208,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.781,
+   "t": 1797124729.105,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 achieved 21 confirmed outcomes at a cost of $4.58 per outcome with a 5.56% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad 124 is restricted by ad-limit_75 with a $77.00 spend ceiling.\"}],\"rationale\":\"Allocate the remaining $155 to ad_123. It is the top performer with 21 confirmed outcomes and a cost per outcome of $4.58, well within the 8% return rate limit. Ad 124 is ineligible for additional funding due to the $77.00 spend ceiling imposed by ad-limit_75.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad ad_123 spent $96.14, generated 21 qualifying outcomes at $4.58 per outcome, and achieved a 5.56% secondary return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad ad_124 spent $96.14, generated 12 qualifying outcomes at $8.01 per outcome, and met the secondary return rate limit with 5.83%.\"}],\"rationale\":\"Commit the full $155 budget to ad_123 today. Ad_123 achieved 21 confirmed outcomes, easily surpassing the minimum requirement of 10 confirmed outcomes, and delivered a superior cost per outcome of $4.58 with a 5.56% return rate. Ad_124 is blocked from taking more spend due to ad-limit_75, which caps its spend at $77.00. There is $0.0 unallocated money remaining. Funding ad_123 maximizes net contribution from retained Coastal Collection orders.\"}"
   },
   {
-   "t": 1797118567.784,
+   "t": 1797124729.107,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

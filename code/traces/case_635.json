@@ -2,7 +2,7 @@
  "case_id": "case_635",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-11",
- "elapsed_s": 24.63,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -51,7 +51,7 @@
  },
  "steps": [
   {
-   "t": 1797119860.867,
+   "t": 1797124731.148,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -60,7 +60,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119860.867,
+   "t": 1797124731.148,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -72,7 +72,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119860.867,
+   "t": 1797124731.148,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -81,7 +81,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119860.867,
+   "t": 1797124731.157,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -90,7 +90,7 @@
    "result": "card"
   },
   {
-   "t": 1797119860.868,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119860.868,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -108,7 +108,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119860.868,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -117,7 +117,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119860.868,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -127,7 +127,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119860.868,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -136,7 +136,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119860.868,
+   "t": 1797124731.16,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119861.97,
+   "t": 1797124731.164,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -154,7 +154,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119861.97,
+   "t": 1797124731.164,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -163,7 +163,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119861.97,
+   "t": 1797124731.164,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -171,7 +171,7 @@
    "notes": []
   },
   {
-   "t": 1797119861.97,
+   "t": 1797124731.165,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -181,7 +181,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119861.97,
+   "t": 1797124731.165,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119861.97,
+   "t": 1797124731.165,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -200,16 +200,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119885.495,
+   "t": 1797124731.176,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved 21 confirmed outcomes at a cost of $5.09 per outcome with a 10.53% failure rate.\"},{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 is restricted by a $65.00 spend limit, preventing further scaling despite a 9.82% failure rate.\"}],\"rationale\":\"Allocate the remaining $130 to ad_139. It is the most efficient performer at $5.09 per outcome and meets the 12% verification failure limit. Ad 140 is blocked by a $65.00 spend cap, making it ineligible for additional funding.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Spent $106.94 and achieved 21 confirmed outcomes at $5.09 per outcome with a 10.53% secondary failure rate.\"},{\"source_id\":\"ad_140\",\"detail\":\"Spent $106.94 and achieved 12 confirmed outcomes at $8.91 per outcome with an ad limit ceiling of $65.00.\"}],\"rationale\":\"Commit the remaining $130.00 to ad_139 in scope_654. Ad_139 delivered 21 qualifying outcomes at a cost of $5.09 per outcome and met the secondary failure rate limit at 10.53%, exceeding the minimum threshold of 10 confirmed outcomes. The main alternative, ad_140, is blocked by ad-limit_130, which restricts its spend to $65.00 and has a higher cost of $8.91 per outcome. There is $0.00 unallocated money remaining. Funding ad_139 fully utilizes the budget cap while satisfying all success criteria before the deadline.\"}"
   },
   {
-   "t": 1797119885.499,
+   "t": 1797124731.178,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

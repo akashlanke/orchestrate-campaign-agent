@@ -2,7 +2,7 @@
  "case_id": "case_419",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-28",
- "elapsed_s": 25.77,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797118941.973,
+   "t": 1797124730.336,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118941.973,
+   "t": 1797124730.337,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797118941.973,
+   "t": 1797124730.337,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.348,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.351,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.351,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.351,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.351,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.351,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118941.974,
+   "t": 1797124730.351,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797118944.112,
+   "t": 1797124730.36,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks which creative version to fund, where, and how much based on the performance deck which credits ad_05 for verified eligible kit requests.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118944.113,
+   "t": 1797124730.36,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +172,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797118944.113,
+   "t": 1797124730.36,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +180,7 @@
    "notes": []
   },
   {
-   "t": 1797118944.113,
+   "t": 1797124730.36,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +190,7 @@
    "unallocated": 25.0
   },
   {
-   "t": 1797118944.113,
+   "t": 1797124730.36,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118944.113,
+   "t": 1797124730.36,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,16 +209,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118967.736,
+   "t": 1797124730.375,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain current copy as it is driving the lowest cost per outcome.\",\"reason\":\"Ad_01 achieved a $3.56 cost per outcome in New York City, significantly outperforming ad_05 at $4.98 in the same market.\",\"source_id\":\"ad_01\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad_01 delivered 63 confirmed outcomes at a $3.56 cost per outcome in New York City.\"},{\"source_id\":\"ad_05\",\"detail\":\"Ad_05 delivered 45 confirmed outcomes at a $4.98 cost per outcome in New York City.\"}],\"rationale\":\"Fund ad_01 in New York City up to the $60.00 cap and ad_05 in Chicago up to the $35.00 cap. Ad_01 is the most efficient variant at $3.56 per outcome. All scope caps are reached, leaving $25.00 unallocated; no further spend is possible under current placement constraints.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"image\",\"proposed_change\":\"Highlight the safety drill and family context clearly in the foreground.\",\"reason\":\"ad_01 achieved a lower cost per outcome of $3.56 in New York City compared to ad_05's $4.98.\",\"reference\":\"An older woman holding a power drill with a child playing nearby in a studio setting\",\"source_id\":\"ad_01\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_906\",\"detail\":\"New York City scope cap is $60.00, fully allocated to ad_01.\"},{\"source_id\":\"scope_907\",\"detail\":\"Chicago scope cap is $35.00, fully allocated to ad_05.\"}],\"rationale\":\"Fund ad_01 in New York City with $60.00 and ad_05 in Chicago with $35.00. Ad_01 delivered a lower cost per outcome of $3.56 in New York City while meeting the secondary rejection rate limit at 9.46%. Ad_05 is funded up to its $35.00 cap in Chicago with a cost per outcome of $6.62 and a 9.73% rejection rate. There is $25.00 unallocated across the approved markets due to strict scope spending caps. No alternative variants are available for live deployment today due to regional budget limits.\"}"
   },
   {
-   "t": 1797118967.739,
+   "t": 1797124730.377,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

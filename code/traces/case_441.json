@@ -2,7 +2,7 @@
  "case_id": "case_441",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-20",
- "elapsed_s": 25.53,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119066.988,
+   "t": 1797124730.415,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797119066.988,
+   "t": 1797124730.415,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119066.989,
+   "t": 1797124730.42,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119066.989,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119066.99,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119066.99,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119066.99,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119066.99,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119066.99,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797119066.99,
+   "t": 1797124730.421,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119068.516,
+   "t": 1797124730.428,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119068.516,
+   "t": 1797124730.428,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119068.516,
+   "t": 1797124730.428,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797119068.516,
+   "t": 1797124730.428,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 25.0
   },
   {
-   "t": 1797119068.516,
+   "t": 1797124730.428,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119068.516,
+   "t": 1797124730.428,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,16 +207,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119092.519,
+   "t": 1797124730.433,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad_47 achieved a cost per outcome of $3.62 in the Northeast and $7.30 in the West Coast, both meeting the 8% secondary limit.\"}],\"rationale\":\"Fund ad_47 in both the Northeast and West Coast markets as it is the most efficient performer at $3.62 and $7.30 per outcome respectively. Both placements meet the 8% secondary limit for failed guide deliveries. The remaining $25 of the $120 budget is unallocated due to scope caps in both regions.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Highlight server unit details or NVIDIA branding in the server room corridor image.\",\"reason\":\"ad_47 achieved a lower cost per outcome of $3.62 in scope_921 compared to ad_46 at $5.28, making its server room visuals worth reinforcing.\",\"reference\":\"An indoor server room or data center with raised grated flooring, server racks on the left, and ceiling lighting fixtures.\",\"source_id\":\"ad_47\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Generated 57 qualifying outcomes at $3.62 per outcome in the Northeast scope with a 5.84% secondary rate.\"},{\"source_id\":\"ad_46\",\"detail\":\"Generated 39 qualifying outcomes at $5.28 per outcome in the Northeast scope with a 6.06% secondary rate.\"}],\"rationale\":\"Fund ad_47 with $60.00 in scope_921 and $35.00 in scope_922, as specified in the solver plan. Ad_47 outperforms ad_46 in the Northeast with a lower cost per outcome of $3.62 versus $5.28, while keeping the failed guide delivery rate at 5.84%, well below the 8% limit. Ad_46 is blocked from funding by its lower efficiency and ad limit constraints. There is $25.00 in unallocated budget remaining, but scope caps prevent deploying it further today.\"}"
   },
   {
-   "t": 1797119092.522,
+   "t": 1797124730.435,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

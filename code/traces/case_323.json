@@ -2,7 +2,7 @@
  "case_id": "case_323",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-29",
- "elapsed_s": 25.74,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118663.54,
+   "t": 1797124729.962,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118663.54,
+   "t": 1797124729.962,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118663.54,
+   "t": 1797124729.964,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.967,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.971,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.971,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.971,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.971,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.971,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.971,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.972,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.972,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.972,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118663.541,
+   "t": 1797124729.972,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,16 +188,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118689.275,
+   "t": 1797124729.985,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_05 (Current)\",\"ad_01 (Test)\"],\"varied\":[\"Creative imagery\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_01 lowers cost per confirmed_eligible_kit_request and secondary rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_2199\",\"detail\":\"Confirmed 17 eligible kit requests for ad_05 at a cost of $6.58 per outcome.\"},{\"source_id\":\"secondary-report_1131\",\"detail\":\"Ad_05 achieved a 9.62% rejection rate, well within the 12% limit.\"}],\"rationale\":\"Allocate the full $120 to ad_05. It is the most efficient performer at $6.58 per confirmed kit request, significantly outperforming ad_01's $8.60 cost. Both ads meet the 12% rejection rate limit, but ad_05 maximizes the limited $120 budget for New York City.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_05\",\"element\":\"image\",\"proposed_change\":\"Maintain the woman standing next to the tilted white wooden dresser as the visual focus.\",\"reason\":\"ad_05 achieved a lower cost per confirmed outcome of $6.58 compared to ad_01 at $8.60.\",\"reference\":\"A woman stands next to an unstable white four-drawer dresser that is tipping forward\",\"source_id\":\"ad_05\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_05 copy variant\",\"ad_01 copy variant\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if copy lowers cost per confirmed eligible kit request and rejection rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"ad_05 generated 17 confirmed qualifying outcomes at a cost of $6.58 per outcome with a 9.62% rejection rate.\"},{\"source_id\":\"ad_01\",\"detail\":\"ad_01 generated 13 confirmed qualifying outcomes at a cost of $8.60 per outcome with a 9.30% rejection rate.\"}],\"rationale\":\"Allocate the remaining $120 to ad_05 in New York City. Ad_05 delivers a lower cost per confirmed outcome at $6.58 versus ad_01 at $8.60, while safely meeting the kit eligibility rejection rate limit of 12% at 9.62%. Ad_01 in Toronto is blocked because that scope is not eligible for this request. There is no unallocated money left in the budget.\"}"
   },
   {
-   "t": 1797118689.278,
+   "t": 1797124729.987,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

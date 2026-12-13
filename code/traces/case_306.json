@@ -2,7 +2,7 @@
  "case_id": "case_306",
  "campaign_id": "campaign_14",
  "as_of": "2026-09-19",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118650.559,
+   "t": 1797124729.896,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797118650.559,
+   "t": 1797124729.896,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118650.559,
+   "t": 1797124729.897,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.902,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118650.56,
+   "t": 1797124729.914,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118650.561,
+   "t": 1797124729.914,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_63\",\"detail\":\"Ad 63 achieved a $4.86 cost per outcome in scope_1232 with a 2.56% rejection rate, well within the 5% limit.\"}],\"rationale\":\"Continue spending the full $140 budget on ad_63 in scope_1232. Ad 63 is the most efficient eligible option at $4.86 per outcome, outperforming ad_64's $6.15 cost. No unallocated money remains to test further, and all other scopes are ineligible for this request.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2172\",\"detail\":\"Delivery 2172 is not a valid benchmark because it ran on an ineligible scope (scope_1231) that only tracked outbound clicks and lacks outcome data.\"}],\"rationale\":\"The past campaign report in delivery_2172 is not a valid benchmark because it ran on scope_1231, which is ineligible for this request and only recorded outbound clicks without outcome data. Spend $140.00 on ad_63 in scope_1232, which is fully allocated with a cost of $4.86 per eligible first app open and a secondary rejection rate of 2.56% meeting the 5% limit. Alternative ad_64 in scope_1232 is blocked from spending due to the $140.00 budget cap. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118650.563,
+   "t": 1797124729.916,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

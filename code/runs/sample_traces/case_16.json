@@ -2,7 +2,7 @@
  "case_id": "case_16",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-17",
- "elapsed_s": 87.7,
+ "elapsed_s": 16.83,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -80,7 +80,7 @@
  },
  "steps": [
   {
-   "t": 1797120099.735,
+   "t": 1797124773.34,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -89,7 +89,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797120099.735,
+   "t": 1797124773.34,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -101,7 +101,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120184.51,
+   "t": 1797124773.343,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -110,7 +110,7 @@
    "result": "4 played windows"
   },
   {
-   "t": 1797120184.51,
+   "t": 1797124773.344,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -119,7 +119,7 @@
    "result": "card"
   },
   {
-   "t": 1797120184.511,
+   "t": 1797124773.344,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -128,7 +128,7 @@
    "result": "card"
   },
   {
-   "t": 1797120184.511,
+   "t": 1797124773.344,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -137,7 +137,7 @@
    "result": "card"
   },
   {
-   "t": 1797120184.511,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +146,7 @@
    "result": "card"
   },
   {
-   "t": 1797120184.511,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -155,7 +155,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -164,7 +164,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -174,7 +174,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -183,7 +183,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -192,7 +192,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -212,7 +212,7 @@
    "unallocated": 36.0
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -222,7 +222,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120184.512,
+   "t": 1797124773.345,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -231,16 +231,16 @@
    "result": "32 segments"
   },
   {
-   "t": 1797120187.431,
+   "t": 1797124790.163,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_69\",\"element\":\"video opening\",\"proposed_change\":\"Move the 00:02.7-00:04.3 segment to the front. This segment shows a reindeer holding a Red Bull can and the final product sleigh shot with the text 'Red Bull gives you wiiings.'\",\"reason\":\"The current opening has 2.62 CTA clicks per 100 starts, while the 00:02.7-00:04.3 segment achieves 2.89, indicating higher engagement potential.\",\"reference\":\"00:02.7-00:04.3\",\"source_id\":\"video-segment_174\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_05\",\"detail\":\"Ad ad_69 in scope_93 is restricted to $30 of additional spend due to limited stock.\"}],\"rationale\":\"Prioritize ad_69 in Greater London (scope_93) up to its $30 limit, followed by ad_70 in the West Midlands (scope_121) up to its $89 cap, and finally ad_70 in Greater London (scope_93) up to its $45 cap. This exhausts the $164 eligible capacity, leaving $36 unallocated. Other ads are blocked by pending reports, failed secondary limits, or ineligible scope status.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_69\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment from 02.7s-04.3s to the front.\",\"reason\":\"The strongest segment achieved 2.89 CTA clicks per 100 starts compared to 2.62 in the opening.\",\"reference\":\"02.7s-04.3s\",\"source_id\":\"video-segment_174\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_254\",\"detail\":\"Ad ad_69 in scope_93 delivered $58.0 spend with 16 qualifying outcomes.\"},{\"source_id\":\"delivery_262\",\"detail\":\"Ad ad_70 in scope_121 delivered $82.0 spend with 18 qualifying outcomes.\"},{\"source_id\":\"delivery_256\",\"detail\":\"Ad ad_70 in scope_93 delivered $73.0 spend with 11 qualifying outcomes.\"}],\"rationale\":\"Place the ad-specific London top-up of $30.0 for ad_69 in scope_93, the West Midlands buy of $89.0 for ad_70 in scope_121, and the other London booking of $45.0 for ad_70 in scope_93. This allocates $164.0 total across the three placements. Reconciling what remains after all three leaves an unallocated budget of $36.0 out of the $200.0 total budget. Ad ad_69 in scope_93 hits its ad limit of $30.0, and ad_70 in scope_121 hits its scope cap of $89.0, while ad_70 in scope_93 uses the remaining $45.0 up to its scope cap.\"}"
   },
   {
-   "t": 1797120187.434,
+   "t": 1797124790.166,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

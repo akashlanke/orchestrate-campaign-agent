@@ -2,7 +2,7 @@
  "case_id": "case_289",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-09",
- "elapsed_s": 25.63,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118633.846,
+   "t": 1797124729.826,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118633.846,
+   "t": 1797124729.826,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797118633.846,
+   "t": 1797124729.826,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.834,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.847,
+   "t": 1797124729.836,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118659.472,
+   "t": 1797124729.845,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_136\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize the $3.11 cost efficiency observed in the Northeast desktop segment.\",\"reason\":\"Ad_136 is the most efficient performer at $3.11 per outcome, significantly outperforming ad_135 in the same scope.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Achieved a cost per outcome of $3.11 in scope_822, the lowest across all eligible segments.\"}],\"rationale\":\"Allocate the remaining $125 budget to ad_136 in scope_822. This ad is the most efficient, delivering outcomes at $3.11 compared to $6.78 for ad_135 in the same scope. No other eligible scopes remain for further spend as scope_821 is capped and scope_823 is ineligible.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_136\",\"element\":\"primary copy\",\"proposed_change\":\"Use copy highlighting the starter repository workflow and exercise tests.\",\"reason\":\"ad_136 achieved a strong cost per outcome of $3.11 in scope_822.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 desktop\",\"ad_135 desktop\"],\"varied\":[\"ad variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per qualifying outcome and first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1579\",\"detail\":\"ad_136 in scope_822 delivered 96 qualifying outcomes at $3.11 per outcome with a 9.41% failure rate.\"}],\"rationale\":\"Allocate the next spend to ad_136 in scope_822 for desktop users in the US Northeast, which delivered qualifying outcomes at $3.11 each with a 9.41% secondary failure rate that meets the 12% limit. The device breakdown matters because scope_822 on desktop achieves a $3.11 cost per outcome compared to $6.22 on mobile for ad_136. Alternative scope_821 is blocked by a $0.0 scope cap, and West Coast scopes are ineligible. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118659.475,
+   "t": 1797124729.847,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

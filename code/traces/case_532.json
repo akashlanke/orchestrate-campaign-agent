@@ -2,7 +2,7 @@
  "case_id": "case_532",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-16",
- "elapsed_s": 25.21,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119474.673,
+   "t": 1797124730.76,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119474.673,
+   "t": 1797124730.76,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119474.673,
+   "t": 1797124730.76,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119474.673,
+   "t": 1797124730.765,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119474.673,
+   "t": 1797124730.77,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119474.673,
+   "t": 1797124730.77,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119474.674,
+   "t": 1797124730.77,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119474.674,
+   "t": 1797124730.77,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119474.674,
+   "t": 1797124730.77,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797119474.674,
+   "t": 1797124730.77,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119476.145,
+   "t": 1797124730.78,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -159,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_09\":18,\"ad_11\":25},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Maximize contribution from retained eligible units while preserving service limit.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119476.145,
+   "t": 1797124730.78,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -168,7 +168,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119476.145,
+   "t": 1797124730.78,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -176,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797119476.145,
+   "t": 1797124730.78,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -186,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119476.145,
+   "t": 1797124730.78,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -196,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119476.145,
+   "t": 1797124730.78,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -205,16 +205,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119499.883,
+   "t": 1797124730.791,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Delivered 240 qualifying outcomes at a cost of $5.26 per outcome with a 3.61% late fulfillment rate.\"},{\"source_id\":\"ad_11\",\"detail\":\"Delivered 192 qualifying outcomes at a cost of $6.57 per outcome with a 3.85% late fulfillment rate.\"}],\"rationale\":\"Allocate the $125 to ad_11. While ad_09 has a lower cost per outcome, ad_11 generates a higher net contribution of $25 per unit compared to $18 for ad_09. Both ads remain well within the 6% late fulfillment limit, ensuring service quality is preserved.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2449\",\"detail\":\"ad_09 achieved $5.26 cost per outcome with 240 qualifying outcomes and 3.61% late gift fulfillment rate.\"},{\"source_id\":\"delivery_2450\",\"detail\":\"ad_11 achieved $6.57 cost per outcome with 192 qualifying outcomes and 3.85% late gift fulfillment rate.\"}],\"rationale\":\"Lead with ad_11 for the $125 block in Twin Cities, as specified by the solver plan. Both ads meet the late gift fulfillment rate limit of 6.00% or below, with ad_09 at 3.61% and ad_11 at 3.85%. Although ad_09 has a lower cost per outcome at $5.26 compared to ad_11 at $6.57, the signed contribution per qualifying unit effective on 2026-12-15 is $25 for ad_11 and $18 for ad_09. Factoring in these unit values to maximize net value contribution, ad_11 delivers superior net return per unit despite its higher acquisition cost. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797119499.885,
+   "t": 1797124730.794,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_360",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-20",
- "elapsed_s": 25.05,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118706.717,
+   "t": 1797124730.096,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118706.717,
+   "t": 1797124730.096,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118706.718,
+   "t": 1797124730.096,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118706.719,
+   "t": 1797124730.113,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118706.719,
+   "t": 1797124730.119,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118706.719,
+   "t": 1797124730.119,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.119,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.119,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.119,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.12,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.12,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.12,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.12,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118706.72,
+   "t": 1797124730.12,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118731.764,
+   "t": 1797124730.121,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 failed the 8% cancellation limit with a 9.0% rate in Greater London.\"},{\"source_id\":\"ad_68\",\"detail\":\"Ad 68 passed the 8% cancellation limit with a 6.0% rate in Greater London.\"}],\"rationale\":\"Allocate the remaining $145 to ad_68 in Greater London. This ad is the only eligible option that meets the 8% stock-related cancellation limit. Ad 67 is blocked due to its 9.0% cancellation rate, and there is no unallocated budget remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_68\",\"detail\":\"Ad 68 achieved a cost per outcome of $3.19 with a 6.0% secondary rate, meeting the 8% limit.\"},{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 missed the client limit with a 9.0% secondary rate despite a lower cost per outcome of $2.52.\"}],\"rationale\":\"Use ad_68 for the next $145 in Greater London. Ad 68 meets the client limit with a 6.0% stock-related cancellation rate and a cost per outcome of $3.19. The main alternative, ad_67, is blocked because its secondary metric reaches 9.0%, missing the client limit of 8%. There is $0 unallocated money in today's plan.\"}"
   },
   {
-   "t": 1797118731.767,
+   "t": 1797124730.123,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

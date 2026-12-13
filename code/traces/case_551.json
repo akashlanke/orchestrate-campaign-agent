@@ -2,7 +2,7 @@
  "case_id": "case_551",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-10",
- "elapsed_s": 26.92,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797119546.973,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797119546.973,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119546.973,
+   "t": 1797124730.837,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119546.974,
+   "t": 1797124730.86,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119546.975,
+   "t": 1797124730.862,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119573.891,
+   "t": 1797124730.865,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize the exercise test requirements: 'Run one prompt across multiple models. Check that your agent’s change passes the exercise tests before submitting your review.'\",\"reason\":\"Ad ad_135 currently fails the 12% secondary metric limit (13% failure rate); aligning the copy with the successful ad_136 messaging may improve compliance.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 (Control)\",\"ad_135 (Modified Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per outcome and the first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad ad_136 is the only eligible creative currently meeting the 12% secondary metric limit with a 10% failure rate.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad ad_135 is currently blocked from the Northeast scope due to a 13% failure rate on the secondary metric.\"}],\"rationale\":\"Allocate the next $125 to ad_136 as it is the only creative meeting the 12% secondary metric limit. Ad_135 is currently blocked due to a 13% failure rate. A test is proposed to align ad_135's copy with ad_136 to see if compliance improves, as there is no unallocated budget remaining for further experimentation.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the office setting showing the wooden desk and laptop from the later scene to highlight the product context immediately.\",\"reason\":\"ad_135 achieved a low cost per outcome of $4.66 but failed the secondary limit at 13.0% failure rate.\",\"reference\":\"00:00.0-00:02.8\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136\",\"ad_135-optimized\"],\"varied\":[\"video opening and CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimization lowers cost per outcome and the first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1248\",\"detail\":\"ad_135 spent $307.74 in Northeast scope and achieved a 13.0% secondary failure rate, missing the 12% limit.\"},{\"source_id\":\"delivery_1249\",\"detail\":\"ad_136 spent $307.74 in Northeast scope and achieved a 10.0% secondary failure rate, meeting the limit at $6.03 per outcome.\"}],\"rationale\":\"Run ad_136 to earn the next $125 in the Northeast scope. Ad_136 delivered 51 qualifying outcomes at $6.03 each with a 10.0% failure rate, successfully meeting the 12% limit. The main alternative, ad_135, is blocked because its 13.0% secondary failure rate misses the client limit of 12%. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797119573.894,
+   "t": 1797124730.867,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

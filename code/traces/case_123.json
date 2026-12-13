@@ -2,7 +2,7 @@
  "case_id": "case_123",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-25",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118568.0,
+   "t": 1797124729.221,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797118568.0,
+   "t": 1797124729.221,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118568.0,
+   "t": 1797124729.221,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118568.001,
+   "t": 1797124729.226,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118568.001,
+   "t": 1797124729.226,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.227,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.227,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.227,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.227,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.227,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.227,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.228,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.228,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.228,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118568.002,
+   "t": 1797124729.228,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,7 +197,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118568.003,
+   "t": 1797124729.235,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -206,7 +206,7 @@
    "result": "card"
   },
   {
-   "t": 1797118568.003,
+   "t": 1797124729.242,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -215,16 +215,16 @@
    "result": "card"
   },
   {
-   "t": 1797118568.004,
+   "t": 1797124729.259,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy\",\"Added 'Learn More' CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_123\",\"finding\":\"The treatment (ad_176) outperformed the control (ad_102) with a cost per outcome of $3.74 versus $7.77. Both ads met the 8% cancellation limit, with the treatment at 7.5% and the control at 6.6%. This change is confirmed and drives the current plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_123\",\"detail\":\"The treatment ad_176 achieved 162 outcomes compared to 78 for the control ad_102 at identical spend levels.\"}],\"rationale\":\"Use ad_176 in Los Angeles as it reduced the cost per outcome to $3.74, a 51.87% improvement over the control. The test successfully isolated the impact of the new opening line and CTA. No unallocated money remains, and the plan is fully optimized for the current scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_176\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Picking up one tiramisu tea? Check which drinks your shop has available.' and use the 'Learn More' CTA.\",\"reason\":\"Adding this opening line and CTA improved the outcome count to 162 and lowered cost per outcome to $3.74, compared to $7.77 for ad_102.\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"source_id\":\"ad_176\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"The CTA changed from no label to 'Learn More'.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_123\",\"decision_rule\":null,\"finding\":\"Arm A (ad_102) spent $606.06, delivered 78 qualifying outcomes at $7.77 per outcome, with a 6.60% secondary rate passing the 8% limit. Arm B (ad_176) spent $606.06, delivered 162 qualifying outcomes at $3.74 per outcome, with a 7.50% secondary rate passing the 8% limit. Nothing is pending, and this result directly establishes ad_176 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_123\",\"detail\":\"Comparison ab-test_123 isolated the primary copy opening and CTA change in Los Angeles on 2026-07-12.\"},{\"source_id\":\"ad_176\",\"detail\":\"Ad ad_176 achieved 162 qualifying outcomes at $3.74 per outcome with a 7.50% secondary rate.\"}],\"rationale\":\"Run ad_176 in Los Angeles under scope_217 with the $135.00 budget allocation from the solver plan. The account team can claim that adding the opening copy line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' button improved performance, dropping the cost per outcome from $7.77 to $3.74 while keeping the cancellation rate at 7.50%, well within the 8% limit. We can repeat this edited creative format anywhere within eligible scopes. Ad_101 is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118568.006,
+   "t": 1797124729.261,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

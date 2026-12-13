@@ -2,7 +2,7 @@
  "case_id": "case_318",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-07",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.06,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118659.481,
+   "t": 1797124729.943,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797118659.481,
+   "t": 1797124729.943,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118659.481,
+   "t": 1797124729.943,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118659.481,
+   "t": 1797124729.964,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.969,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118659.482,
+   "t": 1797124729.988,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118659.483,
+   "t": 1797124730.001,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line: 'Check whether your Android model qualifies before starting an estimate.'\",\"reason\":\"This addition significantly improved performance, lowering the cost per outcome to $3.83 compared to $8.71 for the control.\",\"reference\":\"Check whether your Android model qualifies before starting an estimate.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"CTA label\",\"spend\"],\"comparison_id\":\"ab-test_318\",\"finding\":\"The treatment (ad_154) outperformed the control (ad_37) with a cost per outcome of $3.83 versus $8.71, while maintaining a secondary rate of 6.9% against the 8% limit. No further testing is required as the current allocation is optimized.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_318\",\"detail\":\"The treatment ad_154 achieved 150 qualifying outcomes compared to 66 for the control ad_37.\"}],\"rationale\":\"Scale ad_154 in California as it successfully lowered the cost per outcome to $3.83 while remaining well within the 8% invalid estimate limit. The control ad_37 is underperforming and should be phased out. There is no unallocated budget remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the qualification line 'Check whether your Android model qualifies before starting an estimate.'\",\"reason\":\"Adding this opening line successfully reduced cost per completed trade-in estimate to $3.83 compared to $8.71 for ad_37.\",\"reference\":\"Check whether your Android model qualifies before starting an estimate.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_318\",\"decision_rule\":null,\"finding\":\"Arm A (ad_37) spent $574.98 with 66 outcomes at $8.71 per outcome and a 7.02% secondary rate passing the 8% limit with no pending items. Arm B (ad_154) spent $574.98 with 150 outcomes at $3.83 per outcome and a 6.9% secondary rate passing the 8% limit with no pending items. Nothing is pending, and this result directly establishes ad_154 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_318\",\"detail\":\"Comparison ab-test_318 isolated the primary copy addition in California on 2026-10-23.\"}],\"rationale\":\"Deploy ad_154 in California with the $155.0 budget allocation from the solver plan. We can claim that adding the qualification opening line to the copy improves performance, yielding 150 qualifying outcomes at $3.83 per outcome with a passing 6.9% secondary rate, whereas control ad_37 cost $8.71 per outcome. We can repeat this primary copy edit across similar Android trade-in campaigns. The main alternative ad_38 is blocked because its scope is not eligible for this request. There is no unallocated money.\"}"
   },
   {
-   "t": 1797118659.485,
+   "t": 1797124730.003,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

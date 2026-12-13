@@ -2,7 +2,7 @@
  "case_id": "case_276",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-21",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -64,7 +64,7 @@
  },
  "steps": [
   {
-   "t": 1797118633.814,
+   "t": 1797124729.793,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -73,7 +73,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118633.814,
+   "t": 1797124729.793,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -85,7 +85,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118633.814,
+   "t": 1797124729.794,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -94,7 +94,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118633.814,
+   "t": 1797124729.798,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.814,
+   "t": 1797124729.811,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.814,
+   "t": 1797124729.812,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +121,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.814,
+   "t": 1797124729.812,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -130,7 +130,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.812,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -139,7 +139,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.812,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.812,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -158,7 +158,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.812,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +167,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.821,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -176,7 +176,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_47\",\"scope_id\":null,\"reason\":\"The creative for ad_47 lacks the required AI factory build and infrastructure guide message, as it shows no brand logos or promotional text.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use AI factory build and infrastructure guide message.\",\"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.821,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +185,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.822,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -193,7 +193,7 @@
    "notes": []
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.822,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -203,7 +203,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.822,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -213,7 +213,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.815,
+   "t": 1797124729.822,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -222,16 +222,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118633.816,
+   "t": 1797124729.823,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Update the image to include a clear overlay or caption explicitly stating 'AI Factory Build & Infrastructure Guide' to better align with the required messaging.\",\"reason\":\"While ad_46 is the only eligible ad for the Northeast scope, the current image lacks explicit text regarding the guide, which is a requirement for placement approval.\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad_46 achieved a 5.0% failed guide delivery rate, well within the 8% limit, and a cost per outcome of $4.45.\"}],\"rationale\":\"Fund ad_46 in the Northeast scope as it is the only eligible creative that meets the infrastructure guide messaging requirement. Ad_47 is excluded for lacking brand and promotional text, and ad_49 is ineligible due to its scope. With $120 allocated to ad_46, the scope budget is fully utilized.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Include the visible NVIDIA logo and AI factory build messaging on the server unit handles as seen in ad_46.\",\"reason\":\"Placement approval requires the shipped creative to use the AI factory build and infrastructure guide message, which ad_47 currently lacks.\",\"reference\":\"No visible brand logos, trademarks, or promotional text\",\"source_id\":\"ad_47\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad_46 achieved a cost per outcome of $4.45 with a secondary rate of 5.0% meeting the limit in the Northeast.\"}],\"rationale\":\"Fund ad_46 under scope_1204 with $120.00 as determined by the solver plan. Keep the woman opening a server rack with the visible NVIDIA logo and AI factory build message clearly visible. Ad_47 is blocked because its creative lacks the required AI factory build and infrastructure guide message, showing no brand logos or promotional text. Ad_49 is blocked because its scope is not eligible for this request. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797118633.818,
+   "t": 1797124729.825,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

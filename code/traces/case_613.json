@@ -2,7 +2,7 @@
  "case_id": "case_613",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-07",
- "elapsed_s": 26.19,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797119787.267,
+   "t": 1797124731.073,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119787.267,
+   "t": 1797124731.073,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119787.268,
+   "t": 1797124731.077,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119787.268,
+   "t": 1797124731.085,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797119787.268,
+   "t": 1797124731.09,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.102,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.102,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797119787.269,
+   "t": 1797124731.103,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119813.45,
+   "t": 1797124731.104,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_113\",\"ad_180\"],\"varied\":[\"ad_copy opening line\",\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"media asset\",\"total spend\"],\"comparison_id\":\"ab-test_613\",\"finding\":\"The treatment (ad_180) significantly outperformed the control (ad_113) with a cost per outcome of $4.48 versus $10.17. Both ads met the 10% secondary verification failure limit, with ad_180 at 9.38% and ad_113 at 8.8%. This change is confirmed and drives the current plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_613\",\"detail\":\"The addition of the 'Run the required workflow' opening line and 'Learn More' CTA in ad_180 reduced cost per outcome by 55.95%.\"}],\"rationale\":\"Use ad_180 for all Northeast traffic as it is the most efficient performer at $4.48 per outcome. The control ad_113 is retired due to its higher cost. There is no unallocated money remaining for this scope, and no further testing is required as the current treatment meets all secondary verification limits.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_180\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Run the required workflow before publishing your first project.' and set the CTA button to 'Learn More'.\",\"reason\":\"ad_180 achieved a lower cost per outcome of $4.48 compared to ad_113 at $10.17 while maintaining a secondary failure rate of 9.38% below the 10% limit.\",\"reference\":\"Run the required workflow before publishing your first project.\",\"source_id\":\"delivery_673\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to caption\",\"CTA changed from no label to Learn More\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement\",\"Delivery dates\",\"Media asset\",\"Offer\",\"Original body copy\",\"Total arm spend\"],\"comparison_id\":\"ab-test_613\",\"decision_rule\":null,\"finding\":\"Arm A (ad_113) spent $783.37 with 77 outcomes, costing $10.17 per outcome, with an 8.8% secondary rate passing the limit. Arm B (ad_180) spent $783.37 with 175 outcomes, costing $4.48 per outcome, with a 9.38% secondary rate passing the limit. Nothing is pending, and this test confirms ad_180 should run today.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 delivered in the Northeast scope with 175 qualifying outcomes at $4.48 per outcome and a 9.38% secondary failure rate.\"}],\"rationale\":\"Run ad_180 in the Northeast scope for $145.00. We can claim 175 verified first published working projects at $4.48 per outcome with a 9.38% secondary failure rate, which meets the 10% limit. The account team credits the added opening line and the Learn More CTA for the improvement over ad_113, which cost $10.17 per outcome. We can repeat this creative setup in eligible scopes. Alternative ad_114 is blocked because its scope is not eligible for this request.\"}"
   },
   {
-   "t": 1797119813.453,
+   "t": 1797124731.106,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

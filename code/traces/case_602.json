@@ -2,7 +2,7 @@
  "case_id": "case_602",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-28",
- "elapsed_s": 24.71,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119740.762,
+   "t": 1797124731.026,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119740.762,
+   "t": 1797124731.026,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119740.762,
+   "t": 1797124731.027,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119740.762,
+   "t": 1797124731.029,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.046,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.046,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119740.763,
+   "t": 1797124731.047,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,16 +191,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119765.47,
+   "t": 1797124731.05,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 achieved a cost per outcome of $3.49 in scope_1047, outperforming ad_132 at $5.49.\"}],\"rationale\":\"Allocate the remaining $120 budget to ad_131 within scope_1047. This ad is the most efficient option for verified sandbox campaigns in the Texas mobile feed, delivering at $3.49 per outcome. No other scopes are eligible for this request, and there is no unallocated money remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1905\",\"detail\":\"Ad ad_131 generated 110 qualifying outcomes with a cost per outcome of $3.49 and a secondary failure rate of 4.88% in scope scope_1047.\"}],\"rationale\":\"Allocate the next spend to ad_131 in scope_1047, which achieved a cost per outcome of $3.49 with a secondary failure rate of 4.88%, comfortably below the 10% limit. The breakdown by device and platform matters because only scope_1047 is eligible for this request, while other scopes are blocked as ineligible. Ad_132 in Texas is blocked by its higher cost per outcome of $5.49. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797119765.474,
+   "t": 1797124731.052,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

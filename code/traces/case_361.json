@@ -2,7 +2,7 @@
  "case_id": "case_361",
  "campaign_id": "campaign_19",
  "as_of": "2026-11-21",
- "elapsed_s": 24.26,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118711.938,
+   "t": 1797124730.1,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797118711.938,
+   "t": 1797124730.1,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118711.938,
+   "t": 1797124730.1,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.105,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.108,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.109,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,7 +188,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.124,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -197,7 +197,7 @@
    "result": "card"
   },
   {
-   "t": 1797118711.939,
+   "t": 1797124730.133,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -206,7 +206,7 @@
    "result": "card"
   },
   {
-   "t": 1797118711.94,
+   "t": 1797124730.134,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -215,7 +215,7 @@
    "result": "card"
   },
   {
-   "t": 1797118711.94,
+   "t": 1797124730.134,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -224,16 +224,16 @@
    "result": "card"
   },
   {
-   "t": 1797118736.196,
+   "t": 1797124730.134,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 achieved a cost per outcome of $3.79 with a 10.0% delivery failure rate in Hyderabad.\"},{\"source_id\":\"ad_86\",\"detail\":\"Ad 86 achieved a cost per outcome of $5.37 with an 8.0% delivery failure rate in Hyderabad.\"}],\"rationale\":\"Allocate the full $120 to ad_85 for the Hyderabad scope. Ad 85 is the most efficient performer at $3.79 per outcome, meeting the 10% delivery failure limit. Ad 86 is significantly more expensive at $5.37 per outcome, and there is no unallocated budget remaining to test further variations.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"image\",\"proposed_change\":\"Highlight the apparel model against a plain studio backdrop with the Nike logo visible.\",\"reason\":\"Ad_85 achieves a lower cost per outcome of $3.79 compared to ad_86 at $5.37 while meeting the 10.0% delivery failure rate limit.\",\"reference\":\"A young Black male model with short twisted hair framed in a half-length shot\",\"source_id\":\"ad_85\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Spent $708.62 in Hyderabad with 187 qualifying outcomes at $3.79 each and a 10.0% failure rate.\"},{\"source_id\":\"ad_86\",\"detail\":\"Spent $708.62 in Hyderabad with 132 qualifying outcomes at $5.37 each and an 8.0% failure rate.\"}],\"rationale\":\"Allocate the next $120 to ad_85 in Hyderabad scope_513. Ad_85 delivers a lower cost per outcome of $3.79 versus ad_86 at $5.37, while meeting the delivery failure rate limit at exactly 10.0% with 87 failures out of 870 starts. Ad_86 is blocked from top allocation due to its higher cost per outcome. Pune scope_514 is ineligible for this request. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797118736.2,
+   "t": 1797124730.136,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_164",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-29",
- "elapsed_s": 21.17,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Ad_05 is currently 35% more expensive per outcome, so we will prioritize the pro"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -57,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118570.302,
+   "t": 1797124729.362,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +64,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118570.302,
+   "t": 1797124729.362,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118570.302,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118570.302,
+   "t": 1797124729.363,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +140,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.303,
+   "t": 1797124729.365,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,23 +188,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118591.472,
+   "t": 1797124729.389,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize the safety benefit shown in the image, using the line 'Anchoring furniture keeps homes safer' as the primary hook.\",\"reason\":\"Ad_01 is the top performer with a $4.86 cost per outcome, and aligning the copy with the visual safety message may further improve conversion efficiency.\",\"reference\":\"Anchoring furniture keeps homes safer\",\"source_id\":\"ad_01\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_01\",\"ad_05\"],\"varied\":[\"creative imagery\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_05 lowers cost per confirmed kit request and the rejection rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad_01 achieved 23 confirmed outcomes at a $4.86 cost per outcome with a 9.3% rejection rate.\"}],\"rationale\":\"Allocate the remaining $120 to ad_01. It is the most efficient creative at $4.86 per confirmed kit request, well within the 12% rejection limit. Ad_05 is currently 35% more expensive per outcome, so we will prioritize the proven performer while proposing a test to optimize future spend.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"image\",\"proposed_change\":\"Maintain the current visual showing an older woman holding a power drill with a child playing nearby.\",\"reason\":\"ad_01 achieved a lower cost per confirmed outcome of $4.86 compared to ad_05 at $6.58.\",\"reference\":\"An image ad showing an older woman holding a power drill with a child playing nearby in a studio setting, featuring the text \\\"Anchoring furniture keeps homes safer\\\".\",\"source_id\":\"ad_01\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_01\",\"ad_05\"],\"varied\":[\"creative imagery\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_05 lowers cost per confirmed_eligible_kit_request and kit_eligibility_rejection_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_923\",\"detail\":\"ad_01 spent $111.83 in New York City with 23 confirmed outcomes and a 9.30% rejection rate.\"},{\"source_id\":\"delivery_924\",\"detail\":\"ad_05 spent $111.83 in New York City with 17 confirmed outcomes and a 9.62% rejection rate.\"}],\"rationale\":\"Use ad_01 for the $120 budget in New York City. Ad_01 achieved 23 confirmed eligible kit requests at $4.86 per outcome with a 9.30% rejection rate, outperforming ad_05 which cost $6.58 per outcome with a 9.62% rejection rate. Toronto is blocked because that scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118591.476,
+   "t": 1797124729.391,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Ad_05 is currently 35% more expensive per outcome, so we will prioritize the pro"
-   ]
+   "notes": []
   }
  ]
 }

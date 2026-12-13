@@ -2,7 +2,7 @@
  "case_id": "case_77",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-22",
- "elapsed_s": 0.04,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.739,
+   "t": 1797124729.061,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118567.74,
+   "t": 1797124729.061,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.74,
+   "t": 1797124729.067,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.752,
+   "t": 1797124729.069,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.759,
+   "t": 1797124729.07,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.769,
+   "t": 1797124729.083,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118567.769,
+   "t": 1797124729.083,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.769,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118567.769,
+   "t": 1797124729.083,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.771,
+   "t": 1797124729.088,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_46\",\"ad_158\"],\"varied\":[\"opening line\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_77\",\"finding\":\"The test cannot isolate the element because both the opening line and CTA were changed simultaneously. ad_158 (treatment) achieved a cost per outcome of $4.45 compared to $9.23 for ad_46 (control), both meeting the 8% secondary limit.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_77\",\"detail\":\"The treatment ad_158 outperformed the control ad_46 by reducing the cost per outcome by 51.79%.\"}],\"rationale\":\"Use ad_158 for all Northeast traffic as it significantly lowered the cost per outcome to $4.45 while maintaining a 7.14% secondary rate. The test cannot isolate whether the opening line or the 'See Details' CTA drove the improvement. With no unallocated budget remaining for scope_167, the current plan is locked.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_158\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' and update CTA to 'See Details'.\",\"reason\":\"Adding the introductory copy line and updating the CTA improved unique confirmed AI factory guide downloads, lowering the cost per outcome from $9.23 to $4.45 while keeping the secondary rate at 7.14%.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_158\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_77\",\"decision_rule\":null,\"finding\":\"Arm A (ad_46) spent $720.12 with 78 qualifying outcomes, costing $9.23 per outcome and achieving a secondary rate of 7.14% which passed the 8.00% limit. Arm B (ad_158) spent $720.12 with 162 qualifying outcomes, costing $4.45 per outcome and achieving a secondary rate of 7.14% which passed the 8.00% limit. There are no pending outcomes or reports. This analysis changes today's plan by validating ad_158 for allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_77\",\"detail\":\"Completed test comparing control ad_46 and treatment ad_158 in the Northeast scope.\"}],\"rationale\":\"Allocate the full $120.0 budget to ad_158 in scope_167 as determined by the solver plan. The account team can claim that adding the opening copy line 'Start here if you are planning AI factory infrastructure.' and changing the CTA to 'See Details' successfully improved performance, dropping cost per outcome from $9.23 to $4.45 while maintaining a 7.14% failed guide delivery rate that meets the 8.00% limit. This edit can be repeated anywhere the same audience and placement are targeted. Alternative ad_46 is blocked by its higher cost per outcome of $9.23, and ad_47 is excluded because its scope is not eligible for this request. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.775,
+   "t": 1797124729.09,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

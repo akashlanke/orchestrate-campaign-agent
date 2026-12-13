@@ -2,7 +2,7 @@
  "case_id": "case_537",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-14",
- "elapsed_s": 24.54,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119496.48,
+   "t": 1797124730.784,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797119496.48,
+   "t": 1797124730.784,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119496.48,
+   "t": 1797124730.788,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.795,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.806,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.806,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.806,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.806,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.806,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797119496.481,
+   "t": 1797124730.806,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119497.686,
+   "t": 1797124730.825,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119497.686,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119497.686,
+   "t": 1797124730.825,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797119497.686,
+   "t": 1797124730.825,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 30.0
   },
   {
-   "t": 1797119497.686,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119497.686,
+   "t": 1797124730.825,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,16 +207,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119521.015,
+   "t": 1797124730.831,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad_55 achieved a cost per outcome of $7.39 in the Northeast, significantly outperforming ad_54 at $13.72.\"}],\"rationale\":\"Fund ad_55 in both the Northeast and West Coast markets as it is the most efficient creative for driving qualified demos. Ad_55 delivered at $7.39 per outcome in the Northeast, while ad_54 was 85.66% more expensive. Both scope caps are fully utilized, leaving $30 unallocated; no further spend is possible within current scope constraints.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_55\",\"element\":\"headline\",\"proposed_change\":\"Highlight AI spend visibility and demo CTA clearly on the static image.\",\"reason\":\"ad_55 achieved a lower cost per qualifying outcome at $7.39 in the Northeast compared to ad_54 at $13.72.\",\"reference\":\"AI spend changed. Know why.\",\"source_id\":\"ad_55\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"ad_55 achieved $7.39 cost per outcome in scope_996 with a 15.56% secondary rate.\"},{\"source_id\":\"ad_54\",\"detail\":\"ad_54 recorded a higher cost per outcome of $13.72 in scope_996.\"}],\"rationale\":\"Fund ad_55 in both the Northeast and West Coast markets using the full available room per the solver plan. Allocate $65.00 to scope_996 and $35.00 to scope_997, leaving $30.00 unallocated due to strict scope spending caps. Ad_55 is the winning variant because it delivered qualifying outcomes at a significantly lower cost of $7.39 in the Northeast compared to ad_54 at $13.72, while maintaining a strong secondary no-show rate of 15.56% below the 20.00% limit. Ad_54 is blocked from funding due to its higher cost per outcome. Unallocated money cannot be deployed today because all approved regional scope caps are fully reached.\"}"
   },
   {
-   "t": 1797119521.018,
+   "t": 1797124730.833,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_281",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-06",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118633.822,
+   "t": 1797124729.801,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118633.822,
+   "t": 1797124729.801,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118633.822,
+   "t": 1797124729.805,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.811,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 63.0
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.823,
+   "t": 1797124729.823,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118633.824,
+   "t": 1797124729.838,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the demo-focused segment from 00:12.5-00:16.5 showing the laptop and parallel model execution.\",\"reason\":\"The current opening lacks a clear product hook; moving the demo-heavy segment to the front will better align with the goal of driving agent-change reviews.\",\"reference\":\"00:12.5-00:16.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Original ad_135\",\"Revised ad_135\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the revised opening lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 is currently the only performer with a $11.88 cost per outcome, but it is capped at $62.\"}],\"rationale\":\"Focus spend on ad_136 while it remains within its $62 limit. Ad_135 has zero qualifying outcomes, so we are proposing a creative test to improve its performance. We have $63 in unallocated budget that will be deployed once the ad_135 creative test shows a positive trend.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"reason\":\"Ad_135 had zero confirmed qualifying outcomes in the Northeast scope, so a follow-up creative test is recommended per the account note.\",\"reference\":null,\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136\",\"ad_135\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Ad_135 delivered $440.28 in scope_469 with zero qualifying outcomes.\"},{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 delivered $522.84 in scope_469, generating 44 qualifying outcomes at $11.88 each.\"}],\"rationale\":\"Commit $62.00 to ad_136 in scope_469 as specified by the solver plan and ad limit ad-limit_100, achieving a cost per outcome of $11.88 with a 10.47% failure rate. Ad_135 is blocked in scope_469 due to having zero confirmed qualifying outcomes. There remains $63.00 in unallocated budget that cannot be spent today due to ad limits. Because ad_135 recorded a settled count of zero qualifying outcomes, recommend a follow-up creative test for ad_135 as noted in the account instructions.\"}"
   },
   {
-   "t": 1797118633.826,
+   "t": 1797124729.84,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

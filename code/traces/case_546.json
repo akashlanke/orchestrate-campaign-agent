@@ -2,7 +2,7 @@
  "case_id": "case_546",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-12",
- "elapsed_s": 25.69,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797119530.323,
+   "t": 1797124730.819,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797119530.324,
+   "t": 1797124730.819,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119530.324,
+   "t": 1797124730.819,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119530.324,
+   "t": 1797124730.829,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797119530.325,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797119530.325,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119530.325,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119530.325,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119530.325,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797119530.325,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119531.585,
+   "t": 1797124730.85,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119531.585,
+   "t": 1797124730.85,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119531.585,
+   "t": 1797124730.85,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797119531.585,
+   "t": 1797124730.85,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 38.0
   },
   {
-   "t": 1797119531.585,
+   "t": 1797124730.85,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119531.585,
+   "t": 1797124730.85,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,16 +207,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119556.01,
+   "t": 1797124730.868,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"Ad_29 achieved a cost per outcome of $4.12 in Dallas–Fort Worth, significantly outperforming ad_28 at $5.67.\"}],\"rationale\":\"Prioritize ad_29 across all available scope capacity in Dallas–Fort Worth and Houston. Ad_29 is the most efficient creative with a cost per outcome of $4.12, well below the $5.67 seen with ad_28. All scope caps are currently reached, leaving no room for additional spend despite the $38.00 in unallocated budget.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1850\",\"detail\":\"Ad ad_29 in Dallas-Fort Worth achieved 88 qualifying outcomes at $4.12 per outcome with an 8.51% secondary rate.\"},{\"source_id\":\"delivery_1851\",\"detail\":\"Ad ad_29 in Houston achieved 52 qualifying outcomes at $7.42 per outcome with a 5.88% secondary rate.\"}],\"rationale\":\"Fund ad_29 with $72.00 in Dallas–Fort Worth and $35.00 in Houston. Ad_29 delivered 88 qualifying outcomes at $4.12 per outcome in Dallas–Fort Worth and 52 qualifying outcomes at $7.42 per outcome in Houston, both meeting the secondary rate limit of 10% or below. Ad_28 is blocked because its cost per outcome of $5.67 is higher than ad_29 in the same market. There is $38.00 unallocated, but scope caps prevent spending more in the approved markets. Spending all $145.00 would change the plan, but no further room exists under scope_1008 and scope_1009.\"}"
   },
   {
-   "t": 1797119556.013,
+   "t": 1797124730.871,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

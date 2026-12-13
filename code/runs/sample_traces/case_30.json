@@ -2,7 +2,7 @@
  "case_id": "case_30",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-21",
- "elapsed_s": 44.15,
+ "elapsed_s": 17.84,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,7 @@
  },
  "steps": [
   {
-   "t": 1797120199.922,
+   "t": 1797124832.648,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +82,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797120199.922,
+   "t": 1797124832.648,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +94,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120233.036,
+   "t": 1797124832.652,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +103,7 @@
    "result": "4 played windows"
   },
   {
-   "t": 1797120233.037,
+   "t": 1797124832.652,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797120233.037,
+   "t": 1797124832.653,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +121,7 @@
    "result": "card"
   },
   {
-   "t": 1797120233.037,
+   "t": 1797124832.653,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -130,7 +130,7 @@
    "result": "card"
   },
   {
-   "t": 1797120233.038,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -139,7 +139,7 @@
    "result": "card"
   },
   {
-   "t": 1797120233.038,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -148,7 +148,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120233.038,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -157,7 +157,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120233.038,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -167,7 +167,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120233.038,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -176,7 +176,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797120233.038,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +185,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120233.039,
+   "t": 1797124832.654,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "t": 1797120233.039,
+   "t": 1797124832.654,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +205,7 @@
    "unallocated": 36.0
   },
   {
-   "t": 1797120233.039,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +215,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120233.039,
+   "t": 1797124832.654,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,16 +224,16 @@
    "result": "32 segments"
   },
   {
-   "t": 1797120244.069,
+   "t": 1797124850.481,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_137\",\"element\":\"video opening\",\"proposed_change\":\"Open with the segment from 00:03.7-00:10.3 showing the man explaining the workflow and gesturing at his laptop.\",\"reason\":\"The current opening has 1.03 clicks per 100 starts, while the 00:03.7-00:10.3 segment achieves 6.39 clicks per 100 starts.\",\"reference\":\"00:03.7-00:10.3\",\"source_id\":\"video-segment_404\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control Copy\",\"Test Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per first verified agent-change review and the starter review test failure rate stays at or below 16% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"video-segment_404\",\"detail\":\"The segment 00:03.7-00:10.3 of ad_137 in scope_03 delivered 6.39 clicks per 100 starts.\"}],\"rationale\":\"Continue with ad_137 in the Northeast and ad_135 in the West Coast as they are the only eligible ads meeting the 16% failure rate limit. Ad_136 and ad_138 are blocked by pending reports. Run the starter tests immediately after the agent change is implemented, and switch copy if the new version achieves a lower cost per review while maintaining the 16% failure rate threshold.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_137\",\"ad_136\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per qualifying outcome and starter_review_test_failure_rate stays at or below 16% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"scope_27\",\"detail\":\"Northeast scope cap is USD 81.0, fully utilized by ad_137 at $3.93 cost per outcome.\"},{\"source_id\":\"scope_71\",\"detail\":\"West Coast scope cap is USD 71.0, fully utilized by ad_135 at $3.62 cost per outcome.\"}],\"rationale\":\"To secure the Northeast and West Coast booking before the deadline, allocate $81.0 to ad_137 in the Northeast and $71.0 to ad_135 on the West Coast, achieving qualifying reviews within the USD 188.0 budget. Ad_137 clears in the Northeast at $3.93 per outcome with a 6.67% failure rate, while ad_135 clears on the West Coast at $3.62 per outcome with a 5.88% failure rate. Alternative ads in these regions are blocked because their secondary metrics miss the 16% limit or remain pending past the cutoff date. Developers should run the starter tests upon repository setup, and switch copy to ad_136 if its settled review failure rate clears below 16%.\"}"
   },
   {
-   "t": 1797120244.072,
+   "t": 1797124850.483,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

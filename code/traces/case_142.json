@@ -2,7 +2,7 @@
  "case_id": "case_142",
  "campaign_id": "campaign_27",
  "as_of": "2026-05-09",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118569.882,
+   "t": 1797124729.285,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118569.886,
+   "t": 1797124729.285,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118569.886,
+   "t": 1797124729.291,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.295,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.302,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.302,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118569.887,
+   "t": 1797124729.303,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118569.893,
+   "t": 1797124729.315,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Ad 127 achieved a cost per outcome of $4.74 in the Northeast, outperforming ad 128 at $5.79.\"},{\"source_id\":\"delivery_2039\",\"detail\":\"Delivery 2039 confirms 3,345 outbound clicks for ad 127, establishing a high-intent baseline for the Northeast audience.\"}],\"rationale\":\"Allocate the full $160 budget to ad 127 in scope 1136. Ad 127 is the most efficient performer at $4.74 per retained order, comfortably meeting the 10% substitution limit at 8.11%. No other eligible scopes remain for additional spend.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2039\",\"detail\":\"Reference delivery 2039 recorded 110505 impressions and 3345 clicks for ad_127 on scope_1135.\"}],\"rationale\":\"Spend $160.0 on ad_127 in scope_1136. Delivery_2039 is not a valid benchmark because it occurred on scope_1135, which is ineligible for this request and lacks outcome data. Ad_127 achieved a cost per retained order of $4.74 with a secondary substitution rate of 8.11%, meeting the 10% limit. Ad_128 in scope_1136 is blocked by zero cap. There is no unallocated money.\"}"
   },
   {
-   "t": 1797118569.895,
+   "t": 1797124729.318,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

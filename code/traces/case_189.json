@@ -2,7 +2,7 @@
  "case_id": "case_189",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-13",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -64,7 +64,7 @@
  },
  "steps": [
   {
-   "t": 1797118586.55,
+   "t": 1797124729.451,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -73,7 +73,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797118586.55,
+   "t": 1797124729.451,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -85,7 +85,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118586.55,
+   "t": 1797124729.451,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -94,7 +94,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118586.55,
+   "t": 1797124729.457,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.551,
+   "t": 1797124729.467,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.551,
+   "t": 1797124729.467,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118586.551,
+   "t": 1797124729.467,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.551,
+   "t": 1797124729.467,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118586.551,
+   "t": 1797124729.467,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797118586.551,
+   "t": 1797124729.467,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.48,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -167,7 +167,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_140\",\"scope_id\":\"scope_415\",\"reason\":\"The secondary metric audit is pending at the cutoff date of 2026-11-13, and the request requires deferring ads with pending audits.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 140 is excluded per request instructions to defer ads with pending secondary metric audits.\",\"Ad 139 is eligible for scope 415 as it meets the 82% secondary metric threshold (83.33%).\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.48,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -176,7 +176,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.48,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -184,7 +184,7 @@
    "notes": []
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.48,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -194,7 +194,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.48,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -204,7 +204,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.48,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -213,16 +213,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118586.552,
+   "t": 1797124729.492,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved a verified practice-organization share of 83.33%, meeting the 82% requirement.\"},{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 has a pending secondary metric report that does not settle until 2026-11-18.\"}],\"rationale\":\"Fund ad_139 in the Northeast scope as it is the only eligible ad meeting the 82% practice-organization audit requirement. Ad_140 is blocked because its secondary metric audit is pending. There is no unallocated money remaining for this scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad ad_139 achieved a confirmed secondary rate of 83.33%, meeting the 82% limit.\"},{\"source_id\":\"ad_140\",\"detail\":\"Ad ad_140 had a pending secondary metric audit settling on 2026-11-18, blocking its use.\"}],\"rationale\":\"Book $130 on ad_139 for the Northeast scope as specified by the solver plan. Ad_139 delivers a confirmed secondary rate of 83.33% at $6.66 per outcome, which successfully satisfies the 82% audit requirement. The main alternative, ad_140, cannot be booked today because its secondary metric report remains pending until November 18, 2026, violating the requirement to defer ads with pending audits. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118586.555,
+   "t": 1797124729.494,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

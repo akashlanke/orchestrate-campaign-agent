@@ -2,7 +2,7 @@
  "case_id": "case_168",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-11",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.07,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -59,7 +59,7 @@
  },
  "steps": [
   {
-   "t": 1797118570.317,
+   "t": 1797124729.378,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +68,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797118570.317,
+   "t": 1797124729.378,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +80,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118570.317,
+   "t": 1797124729.378,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +89,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.38,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +98,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.403,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.403,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -116,7 +116,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.403,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -125,7 +125,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.403,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -135,7 +135,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.403,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -144,7 +144,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797118570.318,
+   "t": 1797124729.403,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -153,7 +153,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.412,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -162,7 +162,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_405\",\"reason\":\"Scope scope_405 is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_404\",\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.\",\"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.413,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -171,7 +171,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.413,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -181,7 +181,7 @@
    ]
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.413,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -191,7 +191,7 @@
    "unallocated": 73.0
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.413,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -201,7 +201,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.413,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -210,16 +210,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118570.319,
+   "t": 1797124729.441,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_28\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Keep your phones, keep your numbers, and get AT&T unlimited for $25/mo per line when you bring 4 lines. Check compatibility today.'\",\"reason\":\"The current static ad failed to generate qualifying outcomes; emphasizing the ease of keeping existing numbers may improve conversion intent.\",\"source_id\":\"ad_28\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_28_original\",\"ad_28_revised\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if ad_28_revised lowers cost per outcome and secondary rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_28\",\"detail\":\"Ad 28 generated 254 switches but zero qualifying outcomes in scope_404.\"},{\"source_id\":\"ad_29\",\"detail\":\"Ad 29 achieved a $9.32 cost per outcome with a 7.55% transfer failure rate.\"}],\"rationale\":\"Continue with ad_29 in Dallas–Fort Worth until the $72.00 cap is reached. Ad 28 is currently blocked due to zero qualifying outcomes, so we propose a copy test to improve conversion intent. There is $73.00 in unallocated budget available to fund this test once the current cohort settles.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_28\",\"element\":\"headline\",\"proposed_change\":\"Change primary copy to 'Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.'\",\"reason\":\"ad_28 had zero confirmed qualifying outcomes on $470.70 spend, whereas ad_29 achieved $9.32 cost per outcome using clearer switch-readiness messaging.\",\"reference\":\"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\"source_id\":\"ad_29\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_28 Variant A\",\"ad_28 Variant B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_28 variant B lowers cost per household with all four lines active and number transfer failure rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_28\",\"detail\":\"Spent $470.70 in Dallas-Fort Worth with 0 qualifying outcomes and a secondary transfer failure rate of 7.87%.\"},{\"source_id\":\"ad_29\",\"detail\":\"Spent $558.95 in Dallas-Fort Worth, generating 60 qualifying outcomes at $9.32 each with a secondary transfer failure rate of 7.55%.\"}],\"rationale\":\"Commit $72.00 to ad_29 in Dallas-Fort Worth per the solver plan, leveraging its proven $9.32 cost per outcome and 7.55% transfer failure rate. Do not commit spend to ad_28 because it generated zero qualifying outcomes across $470.70 in spend. A follow-up creative test for ad_28 is recommended since its current cohort settled with zero outcomes. There is $73.00 in unallocated money remaining, which cannot be deployed until ad_28's creative is revised. Implement the suggested copy update on ad_28 to align it with ad_29's successful device compatibility angle before resuming testing.\"}"
   },
   {
-   "t": 1797118570.321,
+   "t": 1797124729.443,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

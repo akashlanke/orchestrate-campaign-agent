@@ -2,7 +2,7 @@
  "case_id": "case_26",
  "campaign_id": "campaign_25",
  "as_of": "2026-07-23",
- "elapsed_s": 49.35,
+ "elapsed_s": 17.19,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -80,7 +80,7 @@
  },
  "steps": [
   {
-   "t": 1797120156.244,
+   "t": 1797124815.459,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -89,7 +89,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797120156.244,
+   "t": 1797124815.459,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -101,7 +101,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120202.664,
+   "t": 1797124815.475,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -110,7 +110,7 @@
    "result": "4 played windows"
   },
   {
-   "t": 1797120202.666,
+   "t": 1797124815.477,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -119,7 +119,7 @@
    "result": "card"
   },
   {
-   "t": 1797120202.669,
+   "t": 1797124815.48,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -128,7 +128,7 @@
    "result": "card"
   },
   {
-   "t": 1797120202.671,
+   "t": 1797124815.483,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -137,7 +137,7 @@
    "result": "card"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -146,7 +146,7 @@
    "result": "card"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -155,7 +155,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -164,7 +164,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -174,7 +174,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -183,7 +183,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -192,7 +192,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -212,7 +212,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -222,7 +222,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120202.674,
+   "t": 1797124815.485,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -231,16 +231,16 @@
    "result": "32 segments"
   },
   {
-   "t": 1797120205.592,
+   "t": 1797124832.645,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_117\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:02.4-00:04.4) to the front of the video.\",\"reason\":\"The strongest CTA segment achieves 14.72 clicks per 100 starts compared to 6.74 for the current opening, indicating a significant opportunity to improve conversion efficiency.\",\"reference\":\"00:02.4-00:04.4\",\"source_id\":\"video-segment_324\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_06\",\"detail\":\"Florida stock for ad_120 is capped at $25 additional spend.\"}],\"rationale\":\"Prioritize ad_120 in California for $87, then exhaust the $25 Florida stock limit for ad_120. Allocate the remaining $50 to ad_117 in Florida to reach the $162 total. Other Florida options are blocked by pending secondary metrics or failed return rate limits, and California is at its scope cap.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_70\",\"detail\":\"Florida scope cap is USD 105.0.\"},{\"source_id\":\"scope_113\",\"detail\":\"California scope cap is USD 87.0.\"}],\"rationale\":\"Allocate the USD 162.0 budget by first filling the best California slot with ad_120 in scope_113 for USD 87.0, hitting its scope cap. Next, apply the Florida ad cap of USD 25.0 to ad_120 in scope_70. Finally, take the remaining Florida delivery for ad_117 in scope_70 to absorb the USD 50.0 balance, reaching the total USD 162.0 budget. Moving all money to California is blocked because California's scope cap is fully utilized at USD 87.0 and cannot take additional funds. Ad_118 and ad_121 in Florida are blocked due to a pending secondary report settling on 2026-07-24 and failing the return rate limit respectively.\"}"
   },
   {
-   "t": 1797120205.596,
+   "t": 1797124832.648,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

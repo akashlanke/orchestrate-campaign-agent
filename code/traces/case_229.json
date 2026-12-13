@@ -2,7 +2,7 @@
  "case_id": "case_229",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-13",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797118603.402,
+   "t": 1797124729.612,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797118603.403,
+   "t": 1797124729.612,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118603.403,
+   "t": 1797124729.612,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118603.403,
+   "t": 1797124729.613,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797118603.403,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797118603.403,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.614,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118603.404,
+   "t": 1797124729.62,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +199,7 @@
    "result": "card"
   },
   {
-   "t": 1797118603.405,
+   "t": 1797124729.631,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797118603.405,
+   "t": 1797124729.631,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -217,16 +217,16 @@
    "result": "found"
   },
   {
-   "t": 1797118603.405,
+   "t": 1797124729.652,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"headline\",\"proposed_change\":\"Incorporate a direct engagement hook like 'Wrapped, ready and delivered' inspired by the Lindt peer ad.\",\"reason\":\"The Lindt peer ad (ad_20) achieved 1,710 interactions in delivery_2096, suggesting that emphasizing the 'ready-to-gift' aspect drives higher engagement than the current 'secret' messaging.\",\"reference\":\"Lindt brand logo and text overlay: 'Chocolate Gifts Delivered to your Door'\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Secret Santa Kiosk (ad_21)\",\"Gift-Ready Messaging (New Variant)\"],\"varied\":[\"Primary copy\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new variant lowers cost per confirmed gift claim and the rejected area claim rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Current performance shows a $8.03 cost per confirmed gift claim with a 4.0% rejection rate.\"},{\"source_id\":\"delivery_2096\",\"detail\":\"The Lindt peer ad generated 1,710 interactions, providing a benchmark for engagement-focused creative.\"}],\"rationale\":\"Continue using ad_21 in Greater London as it maintains a healthy $8.03 cost per confirmed gift claim and a 4.0% rejection rate, well within the 8% limit. No unallocated money remains to expand spend. The Lindt peer ad demonstrates that high-intent gift messaging drives significant engagement, justifying the proposed test to optimize our conversion efficiency.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"image\",\"proposed_change\":\"Incorporate wrapped holiday gift boxes with branded ribbons inspired by the Lindt peer ad.\",\"reason\":\"Lindt ad_20 generated 1,710 interactions and 80 fulfilled orders in Greater London under delivery_2096, showing strong visual engagement for gift delivery.\",\"reference\":\"A festive indoor setting with a red wall, red curtains on the left, a decorated Christmas tree in the center, and wrapped holiday gifts stacked on the floor.\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative visual format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_23 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2096\",\"detail\":\"Lindt ad_20 in Greater London achieved 1,710 interactions and 80 fulfilled paid chocolate gift orders on $895.70 spend.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 achieved 126 confirmed outcomes at $8.03 per outcome with a 4.0% secondary rate.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.00 based on the solver plan. Ad_21 achieved a cost per outcome of $8.03 and a secondary rate of 4.0%, meeting the 8% limit. Lindt ad_20 cannot set a direct gift claim target because its reference delivery_2096 measures paid chocolate gift orders rather than free-gift claims. Client spend of $135.00 still makes sense for confirmed free-gift claims as it exhausts scope_1177 cleanly with zero unallocated funds. Ad_23 is blocked from live deployment here due to scope eligibility constraints in the primary plan. Lindt ad_20 serves as a valid peer benchmark for engagement within Greater London on iOS mobile.\"}"
   },
   {
-   "t": 1797118603.407,
+   "t": 1797124729.654,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

@@ -2,7 +2,7 @@
  "case_id": "case_82",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-06",
- "elapsed_s": 0.02,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -72,7 +72,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.768,
+   "t": 1797124729.087,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -81,7 +81,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.088,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -93,7 +93,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.768,
+   "t": 1797124729.088,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -102,7 +102,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.771,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -111,7 +111,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.775,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -120,7 +120,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.775,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -129,7 +129,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.775,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -138,7 +138,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118567.775,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.775,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -157,7 +157,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797118567.776,
+   "t": 1797124729.102,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118567.785,
+   "t": 1797124729.109,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -175,7 +175,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":110.0,\"scope_ids\":[],\"source\":\"The shared cap published and effective on 2026-10-05 is $110.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ad show a passing test result before the demo preview?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 left to allocate in the current window.\",\"Effective shared cap on 2026-10-05 is $110.\",\"Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118567.786,
+   "t": 1797124729.109,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -184,7 +184,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118567.786,
+   "t": 1797124729.109,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -192,7 +192,7 @@
    "notes": []
   },
   {
-   "t": 1797118567.786,
+   "t": 1797124729.11,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -202,7 +202,7 @@
    "unallocated": 15.0
   },
   {
-   "t": 1797118567.786,
+   "t": 1797124729.11,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -212,7 +212,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.786,
+   "t": 1797124729.11,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -221,16 +221,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.789,
+   "t": 1797124729.117,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"video opening\",\"proposed_change\":\"Create a new ad variant that opens with a screen recording of the passing test result (green checkmark) before transitioning to the demo preview.\",\"reason\":\"Testing the visual confirmation of a passing test result directly addresses the client's hypothesis that showing success early improves engagement.\",\"reference\":\"00:00-00:03\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Demo Preview)\",\"Test (Passing Test Result First)\"],\"varied\":[\"Opening scene\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the test variant lowers cost per first submitted review and the first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Current performance shows a $5.09 cost per outcome with a 9.09% failure rate.\"},{\"source_id\":\"ad_136\",\"detail\":\"Current performance shows a $8.15 cost per outcome with a 10.47% failure rate.\"}],\"rationale\":\"Allocate $72 to ad_135 and $38 to ad_136, leaving $15 unallocated for next week. Ad_135 is the primary driver at $5.09 per outcome, while ad_136 is constrained by the $110 shared cap. The proposed test should wait until the current budget cycle concludes to ensure sufficient data for statistical significance.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 variant A\",\"ad_136 variant B\"],\"varied\":[\"show a passing test result before the demo preview\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing a passing test result lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_490\",\"detail\":\"Current signed spend clearance for ad_135 on scope_1381 is max $72.0.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"Current signed spend clearance for ad_136 on scope_1382 is max $53.0.\"}],\"rationale\":\"For the current rollout, allocate $72.0 to ad_135 in the Northeast and $38.0 to ad_136 on the West Coast under the shared cap of $110.0. This leaves $15.0 unallocated out of the $125.0 budget, which can go into next week's budget to support first submitted reviews. Ad_136 is capped by the shared cap of $110.0 rather than its full $53.0 limit. To test the second variant later, run a test comparing the current version of ad_136 against a new variant showing a passing test result before the demo preview. The test is currently awaiting approval and should wait until the next window since the draft creative question is not yet live.\"}"
   },
   {
-   "t": 1797118567.791,
+   "t": 1797124729.119,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

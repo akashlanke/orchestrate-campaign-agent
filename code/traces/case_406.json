@@ -2,7 +2,7 @@
  "case_id": "case_406",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-04",
- "elapsed_s": 25.93,
+ "elapsed_s": 0.02,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118890.754,
+   "t": 1797124730.278,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118890.754,
+   "t": 1797124730.278,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118890.754,
+   "t": 1797124730.279,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118890.755,
+   "t": 1797124730.279,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118890.755,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118890.755,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 73.0
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118890.756,
+   "t": 1797124730.285,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118916.682,
+   "t": 1797124730.293,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_113_original\",\"ad_113_new_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per verified first published project and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved a cost per outcome of $8.37 with a 7.48% failure rate, confirming the current creative approach is viable.\"}],\"rationale\":\"Maintain ad_114 in the Northeast scope up to its $72 limit. Ad 113 remains blocked pending outcome verification, so no immediate creative revision is possible until that cohort settles. The proposed test for ad_113 should wait until the current outcome count is confirmed as zero, ensuring we do not disrupt pending data.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_113\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to match ad_114 by emphasizing starting with the example brief and checking the starter workflow before publishing.\",\"reason\":\"ad_113 has a settled count of zero qualifying outcomes with outcome status pending, making a creative revision and follow-up test appropriate.\",\"reference\":\"Ready to share your first Lovable project?\",\"source_id\":\"ad_113\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_113 copy variant A\",\"ad_113 copy variant B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if variant B lowers cost per verified first published working project and post_publish_verification_failure_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"ad_113 has 352.45 USD spend with outcome status pending at cutoff.\"},{\"source_id\":\"ad_114\",\"detail\":\"ad_114 achieved 50 qualifying outcomes at 8.37 USD per outcome under scope_534.\"}],\"rationale\":\"Commit $72 to ad_114 in the Northeast scope based on its confirmed cost of $8.37 per verified first published project and approved ad limit. We cannot commit ad_113 today because its qualifying outcome is pending at cutoff with a settled count of zero. Account rules require a follow-up creative test for ad_113 since its cohort count is zero. There is $73 in unallocated money remaining in scope_534, but no additional spend can go live until outcomes settle. The proposed test will evaluate updated copy for ad_113 once eligible.\"}"
   },
   {
-   "t": 1797118916.685,
+   "t": 1797124730.295,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

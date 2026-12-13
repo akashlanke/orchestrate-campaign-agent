@@ -2,7 +2,7 @@
  "case_id": "case_309",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-08",
- "elapsed_s": 25.37,
+ "elapsed_s": 0.0,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118650.571,
+   "t": 1797124729.908,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797118650.571,
+   "t": 1797124729.908,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118650.571,
+   "t": 1797124729.909,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118650.571,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -170,7 +170,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -180,7 +180,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118650.572,
+   "t": 1797124729.91,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -189,16 +189,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118675.939,
+   "t": 1797124729.91,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_37\",\"detail\":\"Ad 37 failed the secondary metric limit with a 9.0% invalid estimate rate, exceeding the 8% cap.\"},{\"source_id\":\"ad_38\",\"detail\":\"Ad 38 is the only eligible creative for scope_484, maintaining a 6.0% invalid estimate rate.\"}],\"rationale\":\"Allocate the remaining $155 to ad_38 in California. Ad 38 is the only eligible creative that meets the 8% invalid estimate rate limit. Ad 37 is blocked due to its 9.0% invalid estimate rate, and no other options are available for this scope.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_38\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to highlight the specific upgrade benefit seen in ad_37 while preserving the winning compliance rate.\",\"reason\":\"ad_38 safely meets the invalid estimate rate limit at 6.0%, whereas ad_37 misses the limit at 9.0% despite its lower cost per outcome.\",\"source_id\":\"ad_38\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"ad_38 achieved 196 qualifying outcomes at $7.40 per outcome and a 6.0% invalid estimate rate in California.\"},{\"source_id\":\"ad_37\",\"detail\":\"ad_37 was blocked in California because its 9.0% invalid estimate rate missed the 8% client limit.\"}],\"rationale\":\"Allocate the next $155 to ad_38 in California because it meets all success criteria with a valid invalid estimate rate of 6.0% and costs $7.40 per outcome. The main alternative, ad_37, is blocked in California because its secondary invalid estimate rate of 9.0% misses the client limit of 8%. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118675.942,
+   "t": 1797124729.912,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

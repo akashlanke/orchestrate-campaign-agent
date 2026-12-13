@@ -2,7 +2,7 @@
  "case_id": "case_347",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-07",
- "elapsed_s": 26.01,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118672.21,
+   "t": 1797124730.048,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797118672.21,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.049,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.056,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.061,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -121,7 +121,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -140,7 +140,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -149,7 +149,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -158,7 +158,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -168,7 +168,7 @@
    ]
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -178,7 +178,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.062,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -188,7 +188,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118672.211,
+   "t": 1797124730.063,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -197,16 +197,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118698.214,
+   "t": 1797124730.077,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_155\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line 'Check whether your Android model qualifies before starting an estimate.'\",\"reason\":\"This addition contributed to a significantly lower cost per outcome of $3.17 compared to $7.21 for the control.\",\"reference\":\"Check whether your Android model qualifies before starting an estimate.\",\"source_id\":\"ad_155\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_347\",\"finding\":\"Arm 02 (ad_155) outperformed Arm 01 (ad_37) with a cost per outcome of $3.17 versus $7.21. Both arms met the 8% secondary limit, with Arm 02 at 6.8% and Arm 01 at 7.02%. The test cannot isolate the element because both the copy and CTA were changed simultaneously.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_347\",\"detail\":\"The treatment ad (ad_155) achieved 150 qualifying outcomes compared to 66 for the control (ad_37) at the same spend level.\"}],\"rationale\":\"Use ad_155 for all California traffic as it reduced the cost per outcome to $3.17. The test cannot isolate whether the copy or the CTA drove the improvement, so we maintain the current winning combination. No unallocated money remains to test further variations at this time.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_155\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Check whether your Android model qualifies before starting an estimate.' to the existing ad copy.\",\"reason\":\"Adding this qualifying opening line lowered cost per outcome from $7.21 in ad_37 to $3.17 in ad_155 while keeping invalid estimate rates below the 8% limit at 6.8%.\",\"reference\":\"Check whether your Android model qualifies before starting an estimate.\",\"source_id\":\"delivery_571\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_347\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_37) spent $475.92, generated 66 qualifying outcomes at $7.21 each, with a 7.02% secondary rate meeting the limit. Arm 02 (ad_155) spent $475.92, generated 150 qualifying outcomes at $3.17 each, with a 6.8% secondary rate meeting the limit. Nothing is pending, and this test supports running ad_155 today.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_571\",\"detail\":\"ad_155 delivered in California on 2026-10-20, generating 150 outcomes at $3.17 per outcome and a 6.8% secondary rate.\"},{\"source_id\":\"delivery_570\",\"detail\":\"ad_37 delivered in California on 2026-10-20, generating 66 outcomes at $7.21 per outcome and a 7.02% secondary rate.\"}],\"rationale\":\"Run ad_155 in California for scope_158 with the full $155.00 budget. We can claim that adding the qualifying opening line 'Check whether your Android model qualifies before starting an estimate' and updating the CTA to 'Learn More' improved performance. This change successfully lowered the cost per first completed eligible trade-in estimate to $3.17 compared to $7.21 for the control ad_37, while maintaining an invalid estimate rate of 6.8%, which meets the 8% secondary limit. We can repeat this messaging across eligible mobile placements. Alternative ad_38 is blocked because its New York scope is not eligible for this request, and there is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118698.216,
+   "t": 1797124730.079,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

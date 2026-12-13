@@ -2,7 +2,7 @@
  "case_id": "case_46",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-11",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.586,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.587,
+   "t": 1797124728.958,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118567.593,
+   "t": 1797124728.963,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1963\",\"detail\":\"Historical delivery data for ad_58 shows 1,415 outbound clicks in the US Eastern region.\"}],\"rationale\":\"Allocate the full $135 budget to ad_58 in scope_1082. This ad achieved a cost per outcome of $4.14 with a 10.42% failure rate, successfully meeting the 12% limit. Ad_61 is less efficient at $5.64 per outcome, and no other scopes are eligible for this campaign.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1963\",\"detail\":\"Delivery 1963 is not a valid benchmark because its scope is not eligible for this request and it lacks outcome data.\"},{\"source_id\":\"ad_58\",\"detail\":\"Ad 58 in scope_1082 achieved 75 qualifying outcomes at $4.14 per outcome with a 10.42% secondary failure rate.\"}],\"rationale\":\"Delivery 1963 is not a valid benchmark for this client because it comes from an ineligible scope and measures outbound clicks rather than confirmed cross-posts. Spend the entire $135 budget on ad_58 in scope_1082. Ad 58 delivers first verified two-channel cross-posts at $4.14 per outcome with a 10.42% failure rate, which meets the 12% limit. Ad 61 is blocked from today's plan by the solver allocation. There is no unallocated money.\"}"
   },
   {
-   "t": 1797118567.596,
+   "t": 1797124728.966,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

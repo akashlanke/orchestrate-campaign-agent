@@ -2,7 +2,7 @@
  "case_id": "case_608",
  "campaign_id": "campaign_06",
  "as_of": "2026-03-14",
- "elapsed_s": 26.32,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -54,7 +54,7 @@
  },
  "steps": [
   {
-   "t": 1797119765.474,
+   "t": 1797124731.052,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -63,7 +63,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797119765.474,
+   "t": 1797124731.052,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -75,7 +75,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797119765.474,
+   "t": 1797124731.055,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -84,7 +84,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.065,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -93,7 +93,7 @@
    "result": "card"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.069,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -102,7 +102,7 @@
    "result": "card"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.07,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -111,7 +111,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.07,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -120,7 +120,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.07,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -130,7 +130,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.07,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -139,7 +139,7 @@
    "result": "1081 chars"
   },
   {
-   "t": 1797119765.475,
+   "t": 1797124731.07,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -148,7 +148,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119766.841,
+   "t": 1797124731.076,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -157,7 +157,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119766.841,
+   "t": 1797124731.076,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -166,7 +166,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119766.841,
+   "t": 1797124731.076,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -174,7 +174,7 @@
    "notes": []
   },
   {
-   "t": 1797119766.841,
+   "t": 1797124731.076,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -184,7 +184,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119766.841,
+   "t": 1797124731.076,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -194,7 +194,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119766.841,
+   "t": 1797124731.076,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -203,16 +203,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119791.793,
+   "t": 1797124731.081,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_29\",\"element\":\"video opening\",\"proposed_change\":\"Move the 00:06-00:11 segment to the start of the video.\",\"reason\":\"The current opening is a logo transition; moving the offer-heavy segment to the front will immediately present the $25/mo price point to viewers.\",\"reference\":\"00:06-00:11\",\"source_id\":\"ad_29\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Static Image (ad_28)\",\"Video (ad_29)\"],\"varied\":[\"Creative format\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if video lowers cost per outcome and secondary rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"Video ad_29 achieved a $4.94 cost per outcome in scope_1056, outperforming the static ad_28 at $9.88.\"}],\"rationale\":\"Allocate the remaining $145 to ad_29 in scope_1056. This ad is the most efficient performer at $4.94 per outcome, well within the 10% failure limit. No other eligible scopes remain for this budget.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1923\",\"detail\":\"ad_29 on scope_1056 achieved 156 qualifying outcomes at a cost per outcome of $4.94 and a secondary rate of 7.47%.\"}],\"rationale\":\"Allocate the $145 budget entirely to ad_29 on scope_1056 in Dallas–Fort Worth desktop web, as it delivers the most efficient qualified cost per outcome at $4.94 while meeting the transfer failure rate limit at 7.47%. The geographic and device breakdown matters because mobile traffic in Dallas–Fort Worth on scope_1055 costs $9.18 per outcome with ad_29, making desktop significantly more efficient. Houston scopes are excluded as ineligible. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119791.796,
+   "t": 1797124731.083,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

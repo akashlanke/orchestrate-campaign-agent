@@ -2,7 +2,7 @@
  "case_id": "case_200",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-04",
- "elapsed_s": 26.04,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797118586.621,
+   "t": 1797124729.498,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118586.621,
+   "t": 1797124729.498,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797118586.621,
+   "t": 1797124729.498,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118586.622,
+   "t": 1797124729.509,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.622,
+   "t": 1797124729.515,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.622,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797118586.622,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +141,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +150,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -169,7 +169,7 @@
    ]
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -179,7 +179,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -189,7 +189,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797118586.623,
+   "t": 1797124729.529,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -198,16 +198,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118612.655,
+   "t": 1797124729.533,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_200\",\"finding\":\"Arm 02 (ad_170) achieved a lower cost per outcome of $5.99 compared to $10.13 for Arm 01 (ad_81). Arm 01 passed the substitution rate limit at 8.85%, while Arm 02's secondary metric is pending until 2026-07-09. This pending status prevents immediate adoption of the creative edit.\"},{\"status\":\"proposed\",\"arms\":[\"ad_170\",\"ad_81\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_170 lowers cost per fulfilled first grocery order and substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_200\",\"detail\":\"The comparison confirms ad_170 is significantly more efficient at $5.99 per outcome versus $10.13 for ad_81.\"}],\"rationale\":\"Continue using ad_81 in Atlanta for now. While ad_170 shows a superior cost per outcome of $5.99, its substitution rate is pending until July 9, blocking its use under the 10% limit requirement. Once the secondary report settles, we will re-evaluate the switch; there is no unallocated budget remaining to test further.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (\\\"Check grocery delivery for your ZIP code before building a basket.\\\")\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_200\",\"decision_rule\":null,\"finding\":\"Arm A (ad_81) spent $790.32, delivered 78 qualifying outcomes at $10.13 per outcome, and achieved an 8.85% secondary rate which passes the 10% limit. Arm B (ad_170) spent $790.32, delivered 132 qualifying outcomes at $5.99 per outcome, but its secondary rate is pending until July 9, 2026. The pending report blocks ad_170 from going live today.\"},{\"status\":\"proposed\",\"arms\":[\"Control Copy\",\"Variant Copy\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if variant copy lowers cost per fulfilled_eligible_first_grocery_order and secondary stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_634\",\"detail\":\"Arm A (ad_81) delivered 78 qualifying outcomes at a cost of $10.13 per outcome with an 8.85% secondary rate.\"},{\"source_id\":\"delivery_635\",\"detail\":\"Arm B (ad_170) delivered 132 qualifying outcomes at a cost of $5.99 per outcome with secondary metrics pending settlement until July 9, 2026.\"}],\"rationale\":\"Reviewing the A/B report for fulfilled first grocery orders, the team cannot apply the proposed creative edit in Atlanta before the next flight today because ad_170's secondary metric is pending at cutoff. Ad_170 achieved 132 outcomes at $5.99 per outcome, but its secondary report settles on 2026-07-09. Meanwhile, ad_81 delivered 78 qualifying outcomes at $10.13 per outcome with a confirmed 8.85% secondary rate meeting the 10% limit, making ad_81 the only eligible option to run for the $160.0 budget allocation. There is $0.0 unallocated money remaining. The proposed creative edit for ad_170 remains blocked until its report clears.\"}"
   },
   {
-   "t": 1797118612.658,
+   "t": 1797124729.536,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

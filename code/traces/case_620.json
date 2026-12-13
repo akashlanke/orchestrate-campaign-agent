@@ -2,7 +2,7 @@
  "case_id": "case_620",
  "campaign_id": "campaign_14",
  "as_of": "2026-09-16",
- "elapsed_s": 24.35,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797119809.596,
+   "t": 1797124731.097,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797119809.596,
+   "t": 1797124731.097,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.104,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.111,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.12,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.12,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.12,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.12,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.12,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "667 chars"
   },
   {
-   "t": 1797119809.597,
+   "t": 1797124731.12,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119810.831,
+   "t": 1797124731.122,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -163,7 +163,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Use the available room in each approved market where the delivery-level results support it.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119810.831,
+   "t": 1797124731.122,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -172,7 +172,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797119810.831,
+   "t": 1797124731.122,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -180,7 +180,7 @@
    "notes": []
   },
   {
-   "t": 1797119810.831,
+   "t": 1797124731.122,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -190,7 +190,7 @@
    "unallocated": 35.0
   },
   {
-   "t": 1797119810.831,
+   "t": 1797124731.122,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -200,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119810.831,
+   "t": 1797124731.122,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -209,16 +209,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119833.945,
+   "t": 1797124731.133,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_64\",\"detail\":\"Ad_64 achieved a cost per outcome of $5.84 in designated area A, significantly outperforming ad_63 at $9.73.\"}],\"rationale\":\"Fund ad_64 in designated area A and designated area B up to their respective scope caps of $70 and $35. Ad_64 is the clear winner with a $5.84 cost per outcome in area A, while ad_63 is inefficient. There is $35 in unallocated budget, but no remaining capacity in the current scopes to deploy it.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_64\",\"detail\":\"Ad 64 achieved a cost per outcome of $5.84 in designated area A and $15.51 in designated area B while meeting the secondary limit.\"},{\"source_id\":\"ad_63\",\"detail\":\"Ad 63 cost $9.73 per outcome in designated area A with a 2.56% secondary rate.\"}],\"rationale\":\"Fund ad_64 in designated area A with $70.00 and in designated area B with $35.00 based on the solver plan, leaving $35.00 unallocated because scope caps prevent further spending. Ad_64 delivered qualifying outcomes at $5.84 per outcome in area A and $15.51 in area B, both meeting the secondary install eligibility rejection rate limit of 5.00% with rates of 2.61% and 1.89% respectively. Ad_63 is blocked from funding because ad_64 outperforms it at a lower cost per outcome of $5.84 versus $9.73 in area A. No alternative variants or tests are funded today.\"}"
   },
   {
-   "t": 1797119833.948,
+   "t": 1797124731.135,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

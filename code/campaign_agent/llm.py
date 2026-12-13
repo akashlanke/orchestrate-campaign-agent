@@ -146,6 +146,8 @@ class GeminiClient:
         self.model = self.models[0]
         self._exhausted: set[str] = set()
         self.writer_chain: list[str] | None = None
+        self._rr = 0
+        self._rr_lock = threading.Lock()
         keys = api_key or os.environ.get("GEMINI_API_KEYS") or os.environ.get("GEMINI_API_KEY") \
             or os.environ.get("GOOGLE_API_KEY") or ""
         # several keys (e.g. one per free-tier project) are tried in turn for each model
@@ -207,7 +209,10 @@ class GeminiClient:
             "generationConfig": gen_cfg,
         }
         last_error: Exception | None = None
-        for m, k in [(m, k) for m in chain for k in self.api_keys]:
+        with self._rr_lock:
+            self._rr = (self._rr + 1) % max(len(self.api_keys), 1)
+            keys = self.api_keys[self._rr:] + self.api_keys[:self._rr]  # spread load across keys
+        for m, k in [(m, k) for m in chain for k in keys]:
             if (m, k) in self._exhausted:
                 continue
             start = time.time()

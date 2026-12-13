@@ -2,7 +2,7 @@
  "case_id": "case_28",
  "campaign_id": "campaign_27",
  "as_of": "2026-05-18",
- "elapsed_s": 64.24,
+ "elapsed_s": 17.6,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -73,7 +73,7 @@
  },
  "steps": [
   {
-   "t": 1797120170.373,
+   "t": 1797124824.262,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -82,7 +82,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797120170.373,
+   "t": 1797124824.262,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -94,7 +94,7 @@
    "result": "16 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797120219.714,
+   "t": 1797124824.265,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -103,7 +103,7 @@
    "result": "4 played windows"
   },
   {
-   "t": 1797120219.715,
+   "t": 1797124824.266,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -112,7 +112,7 @@
    "result": "card"
   },
   {
-   "t": 1797120219.715,
+   "t": 1797124824.266,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -121,7 +121,7 @@
    "result": "card"
   },
   {
-   "t": 1797120219.716,
+   "t": 1797124824.266,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -130,7 +130,7 @@
    "result": "card"
   },
   {
-   "t": 1797120219.716,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -139,7 +139,7 @@
    "result": "card"
   },
   {
-   "t": 1797120219.716,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -148,7 +148,7 @@
    "result": "4 scopes"
   },
   {
-   "t": 1797120219.716,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -157,7 +157,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120219.716,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -167,7 +167,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120219.716,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -176,7 +176,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797120219.717,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -185,7 +185,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797120219.717,
+   "t": 1797124824.267,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "t": 1797120219.717,
+   "t": 1797124824.267,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -205,7 +205,7 @@
    "unallocated": 23.0
   },
   {
-   "t": 1797120219.717,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -215,7 +215,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797120219.717,
+   "t": 1797124824.267,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -224,16 +224,16 @@
    "result": "32 segments"
   },
   {
-   "t": 1797120234.61,
+   "t": 1797124841.861,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_130\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (02:30-06:00) to the front of the video.\",\"reason\":\"The current opening has 0.57 CTA clicks per 100 starts, while the strongest segment (02:30-06:00) achieves 2.02, indicating a higher conversion potential for the opening.\",\"reference\":\"02:30-06:00\",\"source_id\":\"video-segment_352\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Creative\",\"Optimized Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimized opening lowers cost per retained order and substitution rate stays at or below 9% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_128\",\"detail\":\"Ad 128 in scope_22 met the substitution limit with a 4.76% rate and cost $4.10 per outcome.\"}],\"rationale\":\"Continue with ad_128 in scope_22 and ad_127 in scope_81 as they are the only eligible ads meeting the 9% substitution limit. Ad 130 is currently blocked by a pending secondary metric report. There is $23.00 in unallocated budget remaining.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_128\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment from 00:02.8-00:04.2 to the front, featuring three women dancing and raising their hands inside a subway car.\",\"reason\":\"The strongest segment achieved 2.93 CTA clicks per 100 starts compared to 1.54 for the opening.\",\"reference\":\"00:02.8-00:04.2\",\"source_id\":\"video-segment_366\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_127\",\"ad_128\"],\"varied\":[\"creative copy and media\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_127 lowers cost per retained order and substitution rate stays at or below 9% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"scope_81\",\"detail\":\"Scope 81 in the Northeast has max spend of $76.0.\"},{\"source_id\":\"scope_22\",\"detail\":\"Scope 22 in the Midwest has max spend of $78.0.\"}],\"rationale\":\"Commit $76.0 to ad_127 in the Northeast and $78.0 to ad_128 in the Midwest based on the solver plan. Ad_127 in scope 81 achieves a $2.70 cost per outcome with a passing secondary substitution rate of 4.76%. Ad_128 in scope 22 meets the limit at 4.76% substitution and $4.10 cost per outcome. Alternative placements in Midwest scope 22 like ad_127 failed the substitution limit at 17.86%, while ad_130 is blocked because its secondary metric report is pending until May 19, 2026. There is $23.0 unallocated money remaining which cannot be deployed without violating scope caps. This plan respects all client limits and deadlines.\"}"
   },
   {
-   "t": 1797120234.614,
+   "t": 1797124841.864,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

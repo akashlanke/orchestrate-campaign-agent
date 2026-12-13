@@ -2,7 +2,7 @@
  "case_id": "case_283",
  "campaign_id": "campaign_09",
  "as_of": "2026-03-28",
- "elapsed_s": 0.0,
+ "elapsed_s": 0.08,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797118633.83,
+   "t": 1797124729.807,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797118633.83,
+   "t": 1797124729.808,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118633.83,
+   "t": 1797124729.808,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118633.83,
+   "t": 1797124729.821,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "749 chars"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.832,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.841,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +199,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.86,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797118633.831,
+   "t": 1797124729.86,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -217,16 +217,16 @@
    "result": "found"
   },
   {
-   "t": 1797118633.832,
+   "t": 1797124729.881,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_41\",\"element\":\"headline\",\"proposed_change\":\"Incorporate a 'glowing' visual indicator or notification-focused copy similar to the Google Pixel peer ad.\",\"reason\":\"The peer ad ad_44 successfully drives high engagement (4,140 clicks) by highlighting messaging notifications, which aligns with our goal of simplifying the switch experience.\",\"reference\":\"You're glowing 10:01 AM\",\"source_id\":\"ad_44\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Messaging-focused copy\",\"Feature-focused copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if messaging-focused copy lowers cost per retained Fold8 switcher order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Currently achieving a $6.92 cost per outcome with a 7.69% return rate, well within the 10% limit.\"},{\"source_id\":\"ad_44\",\"detail\":\"Peer ad ad_44 generated 4,140 clicks in California, demonstrating strong interest in messaging-centric creative.\"}],\"rationale\":\"Maintain full budget allocation to ad_41 in California, as it delivers a strong $6.92 cost per outcome while remaining safely under the 10% return rate limit. Ad_42 is excluded from further spend due to higher costs and no remaining scope budget. The proposed test against messaging-focused copy should wait until additional budget is allocated to ensure statistical significance.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_41\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to reference messaging glow features inspired by Google Pixel ad_44.\",\"reason\":\"Peer ad_44 successfully engaged Fold8 shoppers with a messaging feature preview, achieving 4140 clicks in delivery_2143.\",\"reference\":\"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp\",\"source_id\":\"ad_44\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"arm_1\",\"arm_2\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if messaging-focused copy lowers cost per retained Fold8 switcher order and eligible_fold8_return_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2143\",\"detail\":\"Google Pixel peer ad delivery_2143 generated 4140 clicks with $1080.0 spend in California.\"},{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 achieved a cost per outcome of $6.92 with a 7.69% return rate in scope_1210.\"}],\"rationale\":\"Use ad_41 in California with the $160.0 budget as specified in solver_plan, delivering a cost per retained outcome of $6.92 and a 7.69% return rate that meets the 10% limit. Google Pixel delivery_2143 provides a valid benchmark for engagement on iOS in California, recording 4140 outbound clicks and 80 messaging feature demos, which can set an engagement target for future tests. Ad_42 in Texas is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797118633.834,
+   "t": 1797124729.883,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

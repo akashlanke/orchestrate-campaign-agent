@@ -2,7 +2,7 @@
  "case_id": "case_372",
  "campaign_id": "campaign_25",
  "as_of": "2026-07-17",
- "elapsed_s": 35.53,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118749.056,
+   "t": 1797124730.137,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797118749.056,
+   "t": 1797124730.137,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118749.056,
+   "t": 1797124730.145,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118749.061,
+   "t": 1797124730.153,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "622 chars"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118749.067,
+   "t": 1797124730.163,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,16 +191,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118784.583,
+   "t": 1797124730.173,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_118\",\"detail\":\"ad_118 achieved a cost per outcome of $4.69 in scope_886, significantly outperforming ad_117 at $14.84.\"}],\"rationale\":\"Allocate the remaining $150 to ad_118 in scope_886. This ad is the most efficient performer at $4.69 per retained order, well within the 10% return rate limit at 6.0%. Other scopes are ineligible for this request, and there is no unallocated budget remaining.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_886\",\"detail\":\"Scope 886 is the only eligible scope for this request with a max spend of $150.0.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad 118 on scope_886 achieved a cost per outcome of $4.69 with a 6.00% return rate.\"}],\"rationale\":\"Allocate the next spend to ad_118 on scope_886 for $150.0 as computed by the solver plan. This delivery yields retained Soundgear Clips orders at $4.69 per outcome while maintaining a 6.00% return rate, comfortably below the 10% limit. All other scopes are blocked because they are not eligible for this request. The geographic and device breakdown matters most here because eligibility and cost efficiency vary strictly across state and device combinations. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797118784.585,
+   "t": 1797124730.175,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

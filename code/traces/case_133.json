@@ -2,7 +2,7 @@
  "case_id": "case_133",
  "campaign_id": "campaign_12",
  "as_of": "2026-01-17",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118569.822,
+   "t": 1797124729.256,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118569.822,
+   "t": 1797124729.256,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.257,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.262,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.291,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.291,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "733 chars"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118569.827,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118569.828,
+   "t": 1797124729.292,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118569.829,
+   "t": 1797124729.295,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 achieved a $4.60 cost per outcome in the Northeast, outperforming ad 55's $5.75.\"}],\"rationale\":\"Continue spending the full $130 budget on ad_54 in the Northeast. It is the most efficient performer at $4.60 per outcome, well within the 20% no-show limit. No other eligible scopes remain for this campaign, and there is no unallocated budget to test further.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2031\",\"detail\":\"Delivery 2031 is not a valid benchmark because it measures landing page sessions rather than attended qualified demos and ran on an ineligible scope.\"}],\"rationale\":\"Spend $130 on ad_54 in the Northeast scope_1130. Delivery 2031 is not a valid benchmark for this review because it measures landing page sessions instead of attended qualified demos and ran on an ineligible scope. Ad_54 delivered 60 qualifying outcomes at $4.60 per outcome with an 18.42% no-show rate meeting the 20% limit. Ad_55 in scope_1130 is blocked because the solver allocated the entire $130 budget to ad_54 based on its lower cost per outcome. There is no unallocated money.\"}"
   },
   {
-   "t": 1797118569.836,
+   "t": 1797124729.298,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

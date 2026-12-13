@@ -2,7 +2,7 @@
  "case_id": "case_364",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-21",
- "elapsed_s": 26.22,
+ "elapsed_s": 0.0,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118720.107,
+   "t": 1797124730.108,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118720.107,
+   "t": 1797124730.108,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118720.107,
+   "t": 1797124730.108,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118720.108,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118720.108,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118720.108,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118720.108,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118720.109,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118720.109,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118720.109,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.11,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-06-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders?\"},\"reference_delivery_ids\":[\"delivery_2207\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Reference delivery ID requested: delivery_2207.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.11,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.111,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.111,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.111,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.111,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,7 +207,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118721.529,
+   "t": 1797124730.111,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -216,16 +216,16 @@
    "result": "found"
   },
   {
-   "t": 1797118746.326,
+   "t": 1797124730.111,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_123 (Static)\",\"ad_124 (Video)\"],\"varied\":[\"Creative format\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_124 lowers cost per outcome below $4.32 and secondary rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2207\",\"detail\":\"Historical delivery for ad_123 in New York shows 13,566 landing page sessions, providing a baseline for engagement.\"}],\"rationale\":\"Continue spending the full $155 budget on ad_123 in scope_1258, as it currently delivers a lower cost per outcome of $4.32 compared to ad_124's $5.47. The proposed test between ad_123 and ad_124 is necessary to determine if the video format can improve efficiency while maintaining the 8% return limit. No unallocated money remains for further expansion.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_123\",\"ad_124\"],\"varied\":[\"ad creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_124 lowers cost per qualifying_outcomes and coastal_collection_return_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2207\",\"detail\":\"Delivery 2207 is not a valid benchmark because it measured landing page sessions and engaged sessions on an ineligible scope rather than fulfilled Coastal Collection orders.\"}],\"rationale\":\"Spend the full $155 budget on ad_123 in New York scope_1258. Reference delivery_2207 is not a valid benchmark for this client because it measured landing page sessions on an ineligible scope rather than paid, fulfilled Coastal Collection orders. Ad_123 achieved a cost per outcome of $4.32 with a secondary return rate of 4.55%, easily passing the 8% limit. Ad_124 is blocked from live deployment in New York under the current solver allocation plan and budget cap of $155.0. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118746.329,
+   "t": 1797124730.113,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

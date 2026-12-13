@@ -2,7 +2,7 @@
  "case_id": "case_325",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-23",
- "elapsed_s": 24.21,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797118669.179,
+   "t": 1797124729.966,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118669.179,
+   "t": 1797124729.966,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118669.18,
+   "t": 1797124729.967,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118669.18,
+   "t": 1797124729.973,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118669.181,
+   "t": 1797124729.98,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -200,16 +200,16 @@
    "result": "found"
   },
   {
-   "t": 1797118693.386,
+   "t": 1797124729.995,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"CTA\",\"proposed_change\":\"Update CTA from 'Learn more' to 'Download'.\",\"reason\":\"Ad ad_47 uses 'Download' and achieves a higher conversion volume, suggesting a more direct call to action aligns better with the guide download objective.\",\"source_id\":\"ad_47\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad ad_46 achieved a $4.86 cost per outcome in scope_1238 with a 4.08% failed delivery rate.\"},{\"source_id\":\"delivery_2180\",\"detail\":\"Reference delivery_2180 shows high engagement (2,193 sessions) but lacks confirmed outcome data for benchmarking.\"}],\"rationale\":\"Allocate the full $120 budget to ad_46 in scope_1238. It is the most efficient eligible option at $4.86 per outcome, well within the 8% secondary limit. Ad ad_47 is excluded from further spend due to its higher $6.07 cost per outcome. No unallocated money remains.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Maintain the server room image featuring a woman opening a textured server rack with a visible NVIDIA logo.\",\"reason\":\"Ad 46 successfully drives unique confirmed AI factory guide downloads at $4.86 per outcome with a 4.08% secondary rate.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2180\",\"detail\":\"Delivery 2180 is not a valid benchmark for this request because its scope is not eligible and it measures landing sessions rather than unique confirmed guide downloads.\"}],\"rationale\":\"Spend $120 on ad_46 in scope_1238 to drive unique confirmed AI factory guide downloads. Delivery 2180 is not a valid benchmark for this client because it comes from an ineligible scope and measures engaged sessions rather than confirmed guide downloads. Ad 46 achieves a cost per outcome of $4.86 and meets the secondary limit with a 4.08% failed delivery rate. Ad 47 is blocked in scope_1238 because solver allocations favor ad_46, and other placements like scope_1239 are ineligible. There is $0 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797118693.389,
+   "t": 1797124729.997,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

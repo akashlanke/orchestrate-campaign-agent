@@ -2,7 +2,7 @@
  "case_id": "case_609",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-11",
- "elapsed_s": 25.9,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 10,
@@ -36,7 +36,9 @@
   "source": "llm+rules"
  },
  "interpreter_notes": [],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Funding ad_139 today would violate the rule against funding unproven options bef"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797119770.281,
+   "t": 1797124731.055,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119770.281,
+   "t": 1797124731.055,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797119770.281,
+   "t": 1797124731.055,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119770.281,
+   "t": 1797124731.065,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797119770.281,
+   "t": 1797124731.08,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797119770.281,
+   "t": 1797124731.08,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797119770.282,
+   "t": 1797124731.08,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119770.282,
+   "t": 1797124731.08,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119770.282,
+   "t": 1797124731.08,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119770.282,
+   "t": 1797124731.081,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119771.468,
+   "t": 1797124731.085,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -158,7 +160,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119771.468,
+   "t": 1797124731.085,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +169,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797119771.468,
+   "t": 1797124731.085,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -175,7 +177,7 @@
    "notes": []
   },
   {
-   "t": 1797119771.468,
+   "t": 1797124731.085,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -185,7 +187,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797119771.468,
+   "t": 1797124731.085,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -195,7 +197,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119771.468,
+   "t": 1797124731.085,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -204,21 +206,23 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119796.176,
+   "t": 1797124731.097,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 achieved 12 confirmed outcomes at a cost of $8.84 per outcome with a 9.82% verification failure rate.\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 is currently blocked from further funding due to pending outcome reports at the cutoff.\"}],\"rationale\":\"We cannot commit the full $130 today because ad_140 is restricted by a $65 ad-level spending cap and ad_139 has pending outcome data. Ad 140 is the only eligible performer, meeting the 12% verification failure limit at 9.82%. The remaining $65 is unallocated until the pending outcomes for ad_139 are confirmed.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 achieved 12 confirmed qualifying outcomes at $8.84 per outcome and a 9.82% secondary failure rate.\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 is blocked because its qualifying outcomes are pending at cutoff.\"}],\"rationale\":\"We cannot commit the full $130 today because ad_140 is capped at $65.00 by ad-limit_126 and ad_139 is blocked since its qualifying outcome is pending at cutoff. Ad 140 delivered 12 confirmed outcomes at $8.84 per outcome with a 9.82% secondary failure rate, meeting the 12% limit. Ad 139 remains unproven due to its pending status and cannot receive funding given the requirement for at least 10 confirmed outcomes. This leaves $65.00 unallocated in scope_646. Funding ad_139 today would violate the rule against funding unproven options before verification closes.\"}"
   },
   {
-   "t": 1797119796.179,
+   "t": 1797124731.099,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Funding ad_139 today would violate the rule against funding unproven options bef"
+   ]
   }
  ]
 }

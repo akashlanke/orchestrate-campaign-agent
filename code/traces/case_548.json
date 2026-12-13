@@ -2,7 +2,7 @@
  "case_id": "case_548",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-06",
- "elapsed_s": 25.97,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,7 +36,9 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Allocate the next $145 entirely to ad_113 in scope_609, as it achieved a lower c"
+ ],
  "plan": {
   "allocations": [
    {
@@ -55,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797119538.502,
+   "t": 1797124730.828,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +66,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119538.502,
+   "t": 1797124730.828,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119538.502,
+   "t": 1797124730.828,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.839,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +142,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.848,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.849,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -159,7 +161,7 @@
    ]
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.849,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -169,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119538.503,
+   "t": 1797124730.849,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -179,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119538.504,
+   "t": 1797124730.849,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -188,21 +190,23 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119564.469,
+   "t": 1797124730.856,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 achieved a cost per outcome of $3.55 in the Northeast, significantly outperforming ad 114 at $5.32.\"}],\"rationale\":\"Allocate the full $145 to ad_113 in the Northeast. It is the most efficient performer at $3.55 per verified project while maintaining a 7.29% failure rate, well within the 10% limit. No other eligible options exist for this scope.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 generated 480 starter projects created and 180 qualifying outcomes at a cost per outcome of $3.55.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 generated 1,000 starter projects created and 120 qualifying outcomes at a cost per outcome of $5.32.\"}],\"rationale\":\"Starter projects created and qualifying outcomes disagree because creating a draft starter project happens earlier in the funnel than the final verified first published project. Ad 113 generated 480 starter projects and 180 qualifying outcomes, whereas ad 114 produced 1,000 starter projects but only 120 qualifying outcomes due to lower conversion post-creation. Allocate the next $145 entirely to ad_113 in scope_609, as it achieved a lower cost per outcome of $3.55 compared to $5.32 for ad_114 while safely meeting the secondary verification failure rate limit at 7.29%. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797119564.474,
+   "t": 1797124730.858,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": []
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Allocate the next $145 entirely to ad_113 in scope_609, as it achieved a lower c"
+   ]
   }
  ]
 }

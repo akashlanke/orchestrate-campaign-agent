@@ -2,7 +2,7 @@
  "case_id": "case_601",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-06",
- "elapsed_s": 25.9,
+ "elapsed_s": 0.05,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797119736.036,
+   "t": 1797124731.024,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797119736.036,
+   "t": 1797124731.024,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119736.036,
+   "t": 1797124731.024,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119736.036,
+   "t": 1797124731.024,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797119736.037,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797119736.037,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119736.037,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119736.037,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119736.037,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797119736.037,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.028,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.028,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.028,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.046,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +199,7 @@
    "result": "card"
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.061,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797119736.038,
+   "t": 1797124731.061,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -217,16 +217,16 @@
    "result": "found"
   },
   {
-   "t": 1797119761.931,
+   "t": 1797124731.07,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"headline\",\"proposed_change\":\"Update the opening text to 'Everything you want in one breakfast deal: $6 Meal Deal' to mirror the Dunkin' peer ad strategy.\",\"reason\":\"The Dunkin' peer ad (ad_17) successfully uses a clear, price-anchored value proposition in its on-screen text to drive engagement.\",\"source_id\":\"ad_17\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Price-Anchored Headline\",\"Current Convenience Headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the price-anchored headline lowers cost per first fulfilled order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_13\",\"detail\":\"Current video ad performance shows a cost per outcome of $4.58 with a 6.52% uninstall rate.\"},{\"source_id\":\"ad_17\",\"detail\":\"Peer ad from Dunkin' achieved 70 first fulfilled orders using a specific $6 price-point callout.\"}],\"rationale\":\"Allocate the full $130 to ad_13 in Seattle, as it is the most efficient performer at $4.58 per outcome and remains well within the 10% uninstall limit. The Boston scope is ineligible for this request, leaving no unallocated budget. A price-anchored creative test is proposed to determine if Dunkin'-style value messaging can further improve conversion rates.\"}"
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"headline\",\"proposed_change\":\"Incorporate a clear value bundle or pricing angle inspired by the Dunkin' reference extract.\",\"reason\":\"Dunkin' ad_17 achieved 1134 outbound clicks at delivery_2348, demonstrating strong engagement for bundled breakfast deals.\",\"reference\":\"trying Dunkin's $6 Meal Deal\",\"source_id\":\"ad_17\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_13\",\"ad_12\"],\"varied\":[\"media_path\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if video ad_13 lowers cost per first fulfilled order and seven_day_uninstall_rate stays at or below 10.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2348\",\"detail\":\"Reference delivery for Dunkin' ad_17 showing 1134 outbound clicks and 70 qualifying outcomes on $486.43 spend.\"},{\"source_id\":\"ad_13\",\"detail\":\"Video ad_13 in Seattle achieved 160 qualifying outcomes at $4.58 cost per outcome and a 6.52% secondary rate.\"}],\"rationale\":\"Use video ad_13 in Seattle with $130.0 spend. Reference delivery delivery_2348 is not a valid benchmark for Starbucks because it measures a different brand, Dunkin', with distinct offer terms and no shared measurement window. We cannot use Dunkin' to set an engagement target for the next creative test due to differing brand categories and lack of direct comparability. Ad_13 is the active choice because it meets the outcome objective at $4.58 per outcome with a 6.52% uninstall rate, satisfying the 10.00% limit. Ad_12 in Boston is ineligible and blocked because the scope is not eligible for this request. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797119761.934,
+   "t": 1797124731.072,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

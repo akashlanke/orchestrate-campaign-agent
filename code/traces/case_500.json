@@ -2,7 +2,7 @@
  "case_id": "case_500",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-11",
- "elapsed_s": 26.37,
+ "elapsed_s": 0.04,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -71,7 +71,7 @@
  },
  "steps": [
   {
-   "t": 1797119366.909,
+   "t": 1797124730.653,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -80,7 +80,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119366.909,
+   "t": 1797124730.653,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -92,7 +92,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797119366.909,
+   "t": 1797124730.653,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -101,7 +101,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797119366.911,
+   "t": 1797124730.654,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797119366.911,
+   "t": 1797124730.668,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -119,7 +119,7 @@
    "result": "card"
   },
   {
-   "t": 1797119366.911,
+   "t": 1797124730.668,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -128,7 +128,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797119366.911,
+   "t": 1797124730.668,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -137,7 +137,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119366.911,
+   "t": 1797124730.668,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -147,7 +147,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119366.911,
+   "t": 1797124730.668,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -156,7 +156,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797119366.912,
+   "t": 1797124730.668,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119368.988,
+   "t": 1797124730.676,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -174,7 +174,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_139\",\"ad_140\"],\"cap_usd\":130.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-14\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"can a result verification cue improve completed practice runs?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $130 left for the current budget.\",\"The shared cap published and effective on 2026-11-10 is $130.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797119368.988,
+   "t": 1797124730.676,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -183,7 +183,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797119368.989,
+   "t": 1797124730.676,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -191,7 +191,7 @@
    "notes": []
   },
   {
-   "t": 1797119368.989,
+   "t": 1797124730.676,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -201,7 +201,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797119368.989,
+   "t": 1797124730.676,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -211,7 +211,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797119368.989,
+   "t": 1797124730.676,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -220,16 +220,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797119393.271,
+   "t": 1797124730.686,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_139\",\"element\":\"primary copy\",\"proposed_change\":\"Add a specific callout for result verification: 'Run the assigned steps and verify your output to complete the practice workflow.'\",\"reason\":\"The current copy focuses on running steps, but adding a verification cue directly addresses the goal of improving verified workflow completion rates.\",\"source_id\":\"ad_139\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (ad_139)\",\"Verification Cue (ad_139 variant)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the verification cue variant lowers cost per verified workflow and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Current performance shows a $5.21 cost per outcome with a 9.15% failure rate, well within the 12% limit.\"}],\"rationale\":\"The current $130 shared cap is fully allocated to ad_139 and ad_140, leaving $0 for next week's budget. Maintain the current rollout as both ads are performing within the 12% verification failure limit. The proposed test should wait until additional budget is cleared for the next allocation window starting 2026-11-15.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_139\",\"ad_140\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_140 lowers cost per first_verified_assigned_workflow_after_install and workflow_verification_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_594\",\"detail\":\"Current signed spend clearance for ad_139 is $75.0.\"},{\"source_id\":\"ad-limit_595\",\"detail\":\"Current signed spend clearance for ad_140 is $55.0.\"}],\"rationale\":\"The client has $130 left for the current allocation, leaving $0 into next week's budget because the shared cap of $130 is fully utilized by ad_139 at $75.0 and ad_140 at $55.0. To test the second variant later, run a test comparing ad_139 and ad_140 keeping the audience, placement, offer, and CTA fixed while varying the ad copy. Switch if ad_140 lowers cost per qualifying outcome and the verification failure rate stays at or below 12%. Alternate caps like ad-limit_596 provide $130 for ad_139 starting November 15, but the immediate $130 shared cap constrains today's total rollout.\"}"
   },
   {
-   "t": 1797119393.274,
+   "t": 1797124730.688,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

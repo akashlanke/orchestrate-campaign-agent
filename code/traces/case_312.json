@@ -2,7 +2,7 @@
  "case_id": "case_312",
  "campaign_id": "campaign_15",
  "as_of": "2026-12-17",
- "elapsed_s": 0.01,
+ "elapsed_s": 0.0,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -55,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118655.687,
+   "t": 1797124729.916,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -64,7 +64,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118655.687,
+   "t": 1797124729.916,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -76,7 +76,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118655.688,
+   "t": 1797124729.917,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -85,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118655.688,
+   "t": 1797124729.918,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -94,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118655.689,
+   "t": 1797124729.918,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -103,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118655.689,
+   "t": 1797124729.918,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -112,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118655.689,
+   "t": 1797124729.918,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -121,7 +121,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118655.689,
+   "t": 1797124729.919,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -131,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118655.689,
+   "t": 1797124729.919,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -140,7 +140,7 @@
    "result": "638 chars"
   },
   {
-   "t": 1797118655.689,
+   "t": 1797124729.919,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -149,7 +149,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -158,7 +158,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request budget is 145 USD, which is the sum of the available ad limits for ad_67 (145 USD) and ad_68 (72 USD), though the total campaign budget is 720 USD. The solver will respect the individual ad limits provided in the evidence pack.\",\"Ad_67 is limited to 145 USD per ad-limit_269.\",\"Ad_68 is limited to 72 USD per ad-limit_271.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -167,7 +167,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -175,7 +175,7 @@
    "notes": []
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -185,7 +185,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -195,7 +195,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -204,16 +204,16 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118655.69,
+   "t": 1797124729.919,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_269\",\"detail\":\"Greater London ad_67 is capped at $145.00 per the latest operations approval.\"},{\"source_id\":\"ad-limit_271\",\"detail\":\"West Midlands ad_68 is capped at $72.00 per approved local backup capacity.\"}],\"rationale\":\"No additional spend is available for fulfilled featured multipack orders. Both ad_67 and ad_68 have reached their respective local fulfillment caps of $145.00 and $72.00. As availability is strictly local and cannot be transferred, the unallocated budget is $0.00.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_269\",\"detail\":\"Ad ad_67 has an approved limit of $145.0 on scope scope_838 effective on 2026-12-16.\"}],\"rationale\":\"We can allocate $145.0 of additional spend to ad_67 on scope scope_838 for fulfilled featured multipack orders before the operating cutoff. This is supported by ad-limit_269, which provides an updated operations approval of $145.0 for Greater London. Ad ad_68 in the West Midlands is blocked because its cap is $72.0 and has already been utilized. There is no unallocated money remaining. The secondary rate for ad_67 is 5.56%, meeting the 8% limit.\"}"
   },
   {
-   "t": 1797118655.693,
+   "t": 1797124729.921,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},

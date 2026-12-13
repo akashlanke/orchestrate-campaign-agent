@@ -2,7 +2,7 @@
  "case_id": "case_67",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-19",
- "elapsed_s": 0.05,
+ "elapsed_s": 0.03,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -36,9 +36,7 @@
  "interpreter_notes": [
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
- "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Allocate the remaining $155 to ad_124, which maintains a superior cost per outco"
- ],
+ "writer_notes": [],
  "plan": {
   "allocations": [
    {
@@ -57,7 +55,7 @@
  },
  "steps": [
   {
-   "t": 1797118567.687,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +64,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118567.687,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +76,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797118567.688,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +85,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797118567.702,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +94,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +103,7 @@
    "result": "card"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +112,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +121,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +131,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.026,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +140,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.027,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +149,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.027,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +159,7 @@
    ]
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.027,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +169,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.027,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +179,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797118567.713,
+   "t": 1797124729.027,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,23 +188,21 @@
    "result": "0 segments"
   },
   {
-   "t": 1797118567.73,
+   "t": 1797124729.059,
    "kind": "llm",
    "name": "write_plan",
    "args": {
     "model": "gemini-3.5-flash-lite"
    },
-   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_1696\",\"detail\":\"ad_123 generated 488 orders but only 80 were confirmed as retained eligible outcomes.\"},{\"source_id\":\"outcome-report_1695\",\"detail\":\"ad_124 generated 190 orders with 112 confirmed as retained eligible outcomes.\"}],\"rationale\":\"The discrepancy between orders placed and final results is due to high return rates on ad_123, which converted 488 orders into only 80 retained outcomes. Allocate the remaining $155 to ad_124, which maintains a superior cost per outcome of $8.55 compared to $11.98 for ad_123. No unallocated money remains to test further.\"}"
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_844\",\"detail\":\"ad_124 achieved 190 coastal_order_placed and 112 qualifying outcomes with a 6.32% return rate.\"}],\"rationale\":\"Allocate the next $155 to ad_124 in New York, as ordered in the solver plan. The initial coastal collection orders placed (190) and the final qualifying outcomes (112) differ because qualifying outcomes measure paid, fulfilled orders after accounting for returns. ad_124 delivered 112 qualifying outcomes at $8.55 per outcome with a 6.32% return rate, successfully meeting the 8% limit. ad_123 is blocked in New York by its higher cost per outcome of $11.98, and ad_123 in Osaka is excluded because that scope is not eligible for this request. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797118567.733,
+   "t": 1797124729.061,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
-   "notes": [
-    "dropped rationale sentence contradicting the plan: Allocate the remaining $155 to ad_124, which maintains a superior cost per outco"
-   ]
+   "notes": []
   }
  ]
 }
