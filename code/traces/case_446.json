@@ -1,0 +1,241 @@
+{
+ "case_id": "case_446",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-22",
+ "elapsed_s": 25.82,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 27.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_323",
+   "result_needed_by": "2026-07-24",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "whether a larger product crop helps people place and collect an oolong tiramisu drink order"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Test slot in Los Angeles using the balance after rollout allocations.",
+   "A useful comparison requires at least $27 of media per arm."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "allocation_usd": 51
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_usd": 54.0,
+  "excluded": {
+   "ad_101@scope_323": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119084.267,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119084.267,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_446",
+    "as_of": "2026-07-22",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119084.268,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119084.268,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119084.268,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119084.268,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119084.268,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119084.268,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_446",
+    "as_of": "2026-07-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119084.269,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119084.269,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119084.269,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119086.221,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_323\",\"result_needed_by\":\"2026-07-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"whether a larger product crop helps people place and collect an oolong tiramisu drink order\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Test slot in Los Angeles using the balance after rollout allocations.\",\"A useful comparison requires at least $27 of media per arm.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119086.221,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119086.221,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_323\",\"result_needed_by\":\"2026-07-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"whether a larger product crop helps people place and collect an oolong tiramisu drink order\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Test slot in Los Angeles using the balance after rollout allocations.\",\"A useful comparison requires at least $27 of media per arm.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119086.221,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_102\",\"scope_323\",51.0,\"ad_limit\"],[\"ad_101\",\"scope_324\",71.0,\"scope_cap\"]]",
+   "unallocated": 54.0
+  },
+  {
+   "t": 1797119086.221,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_446",
+    "as_of": "2026-07-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119086.221,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119110.083,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard Crop\",\"Large Product Crop\"],\"varied\":[\"image crop\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the large crop lowers cost per fulfilled order and the cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 is currently the only eligible creative in Los Angeles that meets the 8% cancellation limit.\"}],\"rationale\":\"Continue the rollout of ad_102 in Los Angeles and ad_101 in Orange County per the solver plan. Use the remaining $54 in Los Angeles to fund the proposed crop test, splitting the budget equally between arms. This test is feasible as it meets the $27 per arm minimum and fits within the available budget.\"}"
+  },
+  {
+   "t": 1797119110.086,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

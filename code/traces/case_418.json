@@ -1,0 +1,231 @@
+{
+ "case_id": "case_418",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-19",
+ "elapsed_s": 24.81,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 8,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": null,
+    "reason": "The creative for ad_71 shows an address in Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136) which mismatches the target market Nashik in scope_543.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad ad_71 is excluded because its creative references a store address in Sambhajinagar rather than Nashik."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_542"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_71@scope_543": "The creative for ad_71 shows an address in Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136) which mismatches the target market Nashik in scope_543."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118938.491,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118938.491,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_418",
+    "as_of": "2026-05-19",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118938.492,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118938.492,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118938.493,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118938.493,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118938.493,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118938.493,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_418",
+    "as_of": "2026-05-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118938.493,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118938.493,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118939.841,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":null,\"reason\":\"The creative for ad_71 shows an address in Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136) which mismatches the target market Nashik in scope_543.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_71 is excluded because its creative references a store address in Sambhajinagar rather than Nashik.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118939.841,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118939.842,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":null,\"reason\":\"The creative for ad_71 shows an address in Sambhajinagar (PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136) which mismatches the target market Nashik in scope_543.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_71 is excluded because its creative references a store address in Sambhajinagar rather than Nashik.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118939.842,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_72\",\"scope_542\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118939.842,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_418",
+    "as_of": "2026-05-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118939.842,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118963.295,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_72\",\"detail\":\"Ad_72 achieved 19 confirmed outcomes at a cost of $3.78 per outcome, well within the secondary limit.\"},{\"source_id\":\"ad_71\",\"detail\":\"Ad_71 is excluded because the creative displays a Sambhajinagar address, which mismatches the Nashik scope.\"}],\"rationale\":\"Allocate the remaining $78.16 to ad_72 in Parbhani to maximize verified in-store purchases. Ad_72 is the only eligible option, as ad_71 contains a geographic address mismatch for the Nashik market. No unallocated money remains after this deployment.\"}"
+  },
+  {
+   "t": 1797118963.299,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

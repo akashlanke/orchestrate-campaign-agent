@@ -1,0 +1,282 @@
+{
+ "case_id": "case_490",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-22",
+ "elapsed_s": 26.51,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": 28.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_317",
+   "result_needed_by": "2026-04-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Recommend an A/B test of a clearer booking cue."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to their applicable caps.",
+   "Assess a separate test slot in Greater London using the balance after rollout allocations.",
+   "A useful comparison requires at least $28 of media per arm."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_usd": 41.0,
+  "excluded": {
+   "ad_76@scope_317": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119332.529,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797119332.529,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119332.529,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119332.53,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Rollout Allocations and Test Slot\",\"lines\":[{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_317\",\"amount_usd\":85.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_76\",\"scope_id\":\"scope_318\",\"amount_usd\":78.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_317\",\"amount_usd\":41.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_rollout_and_test_balance\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":28.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_317\",\"result_needed_by\":\"2026-04-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Recommend an A/B test of a clearer booking cue.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to their applicable caps.\",\"Assess a separate test slot in Greater London using the balance after rollout allocations.\",\"A useful comparison requires at least $28 of media per arm.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":28.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_317\",\"result_needed_by\":\"2026-04-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Recommend an A/B test of a clearer booking cue.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to their applicable caps.\",\"Assess a separate test slot in Greater London using the balance after rollout allocations.\",\"A useful comparison requires at least $28 of media per arm.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_75\",\"scope_317\",85.0,\"ad_limit\"],[\"ad_76\",\"scope_318\",78.0,\"scope_cap\"]]",
+   "unallocated": 41.0
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_490"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119335.044,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119335.045,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119335.045,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119335.045,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119359.04,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_76\",\"element\":\"CTA\",\"proposed_change\":\"Update the CTA from 'Book Now' to 'Book Your Test Drive' to align with the specific action requested by small-fleet buyers.\",\"reason\":\"The current 'Book Now' CTA is associated with a 20.69% no-show rate, which exceeds the 18% limit; a more descriptive cue may improve lead quality.\",\"source_id\":\"ad_76\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Book Now)\",\"Test (Book Your Test Drive)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers the cost per attended test drive and the dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 in Greater London achieved a $3.47 cost per outcome but failed the secondary metric with a 20.69% no-show rate.\"}],\"rationale\":\"Continue with ad_75 in Greater London and ad_76 in West Midlands per the solver plan. Ad_76 is currently blocked in Greater London due to the 20.69% no-show rate. The proposed test is currently unaffordable with the $41 unallocated balance, as it requires $56 to meet the $28 per arm minimum.\"}"
+  },
+  {
+   "t": 1797119359.043,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

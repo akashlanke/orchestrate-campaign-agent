@@ -1,0 +1,262 @@
+{
+ "case_id": "case_435",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-03",
+ "elapsed_s": 26.66,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_221",
+    "scope_id": "scope_1289",
+    "reason": "Ad ad_221 played window 4.9s-10.5s showing children at a family table, violating the effective ad limit note from 2026-07-02 (ad-limit_945) requiring the solo kitchen-counter sequence for pantry-restock placement.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1289",
+   "result_needed_by": "2026-07-07",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "What is the impact of shifting from family-table footage to solo kitchen-counter footage on cost per first grocery order?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2249",
+   "delivery_2250"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad_220 satisfied the kitchen-counter playback window requirement per ad-limit_946 and is the rollout-ready creative."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_221@scope_1289": "Ad ad_221 played window 4.9s-10.5s showing children at a family table, violating the effective ad limit note from 2026-07-02 (ad-limit_945) requiring the solo kitchen-counter sequence for pantry-restock placement.",
+   "ad_83@scope_1290": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119045.459,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119045.459,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_435",
+    "as_of": "2026-07-03",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119045.461,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797119045.462,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119045.462,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119045.462,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119045.462,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119045.462,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119045.463,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_435",
+    "as_of": "2026-07-03"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119045.463,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119045.463,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_221\",\"scope_id\":\"scope_1289\",\"reason\":\"Ad ad_221 played window 4.9s-10.5s showing children at a family table, violating the effective ad limit note from 2026-07-02 (ad-limit_945) requiring the solo kitchen-counter sequence for pantry-restock placement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1289\",\"result_needed_by\":\"2026-07-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What is the impact of shifting from family-table footage to solo kitchen-counter footage on cost per first grocery order?\"},\"reference_delivery_ids\":[\"delivery_2249\",\"delivery_2250\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_220 satisfied the kitchen-counter playback window requirement per ad-limit_946 and is the rollout-ready creative.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_221\",\"scope_id\":\"scope_1289\",\"reason\":\"Ad ad_221 played window 4.9s-10.5s showing children at a family table, violating the effective ad limit note from 2026-07-02 (ad-limit_945) requiring the solo kitchen-counter sequence for pantry-restock placement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1289\",\"result_needed_by\":\"2026-07-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What is the impact of shifting from family-table footage to solo kitchen-counter footage on cost per first grocery order?\"},\"reference_delivery_ids\":[\"delivery_2249\",\"delivery_2250\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_220 satisfied the kitchen-counter playback window requirement per ad-limit_946 and is the rollout-ready creative.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_220\",\"scope_1289\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_435",
+    "as_of": "2026-07-03"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2249"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119047.178,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2250"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119072.115,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_220\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:08.9-00:10.5) to the front of the video.\",\"reason\":\"The strongest CTA segment achieves 0.98 clicks per 100 starts compared to 0.46 for the current opening, providing a more effective hook for the kitchen-counter sequence.\",\"reference\":\"00:08.9-00:10.5\",\"source_id\":\"video-segment_626\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_221 (family table footage)\",\"ad_220 (kitchen-counter footage)\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_435\",\"finding\":\"ad_220 performed better at $6.04 per outcome versus $8.10 for ad_221. Both passed the 10% substitution rate limit. ad_221 is now blocked due to the kitchen-counter footage requirement.\"},{\"status\":\"proposed\",\"arms\":[\"Original Opening\",\"Strongest CTA Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per fulfilled first grocery order and substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_946\",\"detail\":\"Effective July 2, 2026, the pantry-restock placement requires the solo kitchen-counter sequence.\"}],\"rationale\":\"Use ad_220 for the Atlanta grocery account as it is the only variant compliant with the kitchen-counter footage requirement. It achieved a superior cost per outcome of $6.04. ad_221 is blocked due to the family table footage violation. With no unallocated budget remaining, we will optimize the ad_220 opening to further improve performance.\"}"
+  },
+  {
+   "t": 1797119072.118,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

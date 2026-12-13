@@ -1,0 +1,225 @@
+{
+ "case_id": "case_44",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-16",
+ "elapsed_s": 0.09,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_50": 22.0,
+   "ad_51": 25.0
+  },
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 8.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Maximize contribution from retained eligible units while preserving our service limit."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.564,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118567.567,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_44",
+    "as_of": "2026-12-16",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.569,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.577,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.603,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.603,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118567.603,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.603,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_44",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.603,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118567.603,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.619,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":22.0,\"ad_51\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Maximize contribution from retained eligible units while preserving our service limit.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.619,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.619,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":22.0,\"ad_51\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Maximize contribution from retained eligible units while preserving our service limit.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.619,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_1380\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.619,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_44",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.619,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.636,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"Delivered 200 qualifying outcomes at a cost of $3.88 per outcome.\"},{\"source_id\":\"ad_51\",\"detail\":\"Delivered 160 qualifying outcomes at a cost of $4.84 per outcome.\"}],\"rationale\":\"Allocate the final $125 to ad_50. With a contribution of $22 per unit and a cost of $3.88, ad_50 yields a higher net value than ad_51, which costs $4.84 per unit despite a higher $25 contribution. No unallocated money remains to test further.\"}"
+  },
+  {
+   "t": 1797118567.639,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

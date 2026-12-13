@@ -1,0 +1,295 @@
+{
+ "case_id": "case_536",
+ "campaign_id": "campaign_23",
+ "as_of": "2026-10-23",
+ "elapsed_s": 26.99,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 2.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": 140.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1333",
+   "result_needed_by": "2026-10-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element."
+  },
+  "reference_delivery_ids": [
+   "delivery_2309",
+   "delivery_2310"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Stripe needs one US Eastern Payment Link placement.",
+   "Credit the merchant's first completed checkout on the assigned Payment Link in test mode."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_205 for the US Eastern placement as it achieved a superior $7.87 cost per"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_178@scope_1334": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119491.392,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797119491.392,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_536",
+    "as_of": "2026-10-23",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "live_mode_misrouting_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119491.394,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797119491.396,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119491.396,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119491.397,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119491.397,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119491.397,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119491.398,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_536",
+    "as_of": "2026-10-23"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119491.398,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797119491.398,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":2.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":140.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1333\",\"result_needed_by\":\"2026-10-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element.\"},\"reference_delivery_ids\":[\"delivery_2310\",\"delivery_2309\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Stripe needs one US Eastern Payment Link placement.\",\"Credit the merchant's first completed checkout on the assigned Payment Link in test mode.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":2.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":140.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1333\",\"result_needed_by\":\"2026-10-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element.\"},\"reference_delivery_ids\":[\"delivery_2309\",\"delivery_2310\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Stripe needs one US Eastern Payment Link placement.\",\"Credit the merchant's first completed checkout on the assigned Payment Link in test mode.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_205\",\"scope_1333\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_536",
+    "as_of": "2026-10-23"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2309"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119493.592,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2310"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119518.38,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_205\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:24.4-00:25.8) to the front of the video.\",\"reason\":\"The current opening has 0.23 CTA clicks per 100 starts, while the strongest segment achieves 0.52, indicating a higher conversion potential if moved forward.\",\"reference\":\"00:24.4-00:25.8\",\"source_id\":\"video-segment_590\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_536\",\"finding\":\"ad_205 (arm_02) outperformed ad_204 (arm_01) with a cost per outcome of $7.87 versus $10.65. Both passed the 2% misrouting limit at 0.0%. This result is final and dictates the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"Current ad_205\",\"ad_205 with reordered opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if reordering the opening lowers cost per outcome and the misrouting rate stays at or below 2% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_5244\",\"detail\":\"ad_205 confirmed 46 qualifying outcomes at a cost of $7.87 per outcome.\"}],\"rationale\":\"Use ad_205 for the US Eastern placement as it achieved a superior $7.87 cost per outcome compared to $10.65 for ad_204. Both ads met the 2% misrouting limit. The proposed test for reordering the opening should wait until additional budget is allocated, as the current $140 budget is fully committed.\"}"
+  },
+  {
+   "t": 1797119518.383,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_205 for the US Eastern placement as it achieved a superior $7.87 cost per"
+   ]
+  }
+ ]
+}

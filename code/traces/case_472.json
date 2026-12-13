@@ -1,0 +1,229 @@
+{
+ "case_id": "case_472",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-17",
+ "elapsed_s": 59.71,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Use available room in each approved market where delivery-level results support it."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_950"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 28.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119238.573,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797119238.573,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_472",
+    "as_of": "2026-12-17",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119238.573,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119238.574,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119238.575,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119238.575,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119238.575,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119238.575,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_472",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119238.575,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797119238.575,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119239.871,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119239.871,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119239.871,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119239.871,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_51\",\"scope_949\",62.0,\"scope_cap\"],[\"ad_51\",\"scope_950\",35.0,\"scope_cap\"]]",
+   "unallocated": 28.0
+  },
+  {
+   "t": 1797119239.871,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_472",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119239.871,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119298.284,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_51\",\"detail\":\"Ad 51 achieved a $3.01 cost per outcome in the Northeast and $5.25 in the Midwest, both meeting the 8% late delivery limit.\"}],\"rationale\":\"Fund ad_51 in both the Northeast and Midwest at the maximum scope capacity of $62 and $35 respectively. Ad 51 is the top performer with a $3.01 cost per outcome in the Northeast, significantly outperforming ad_50. There is $28 in unallocated budget remaining, but no further room exists in the current approved scopes.\"}"
+  },
+  {
+   "t": 1797119298.287,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

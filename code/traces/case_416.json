@@ -1,0 +1,277 @@
+{
+ "case_id": "case_416",
+ "campaign_id": "campaign_23",
+ "as_of": "2026-10-21",
+ "elapsed_s": 25.16,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_107",
+     "ad_108"
+    ],
+    "cap_usd": 125.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-10-20"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-10-24",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should test mode be shown before the first payment interaction?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The shared cap effective on 2026-10-20 is $125.",
+   "The client has $140 left in total budget.",
+   "Ad limit for ad_107 is $80.0 and for ad_108 is $60.0."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1429"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1430"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated_usd": 15.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118930.177,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797118930.177,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_416",
+    "as_of": "2026-10-21",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "live_mode_misrouting_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118930.177,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118930.18,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118930.181,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118930.181,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118930.181,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118930.181,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_416",
+    "as_of": "2026-10-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118930.181,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797118930.181,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_107\",\"ad_108\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"Request and in-force limit notes for 2026-10-20\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should test mode be shown before the first payment interaction?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap effective on 2026-10-20 is $125.\",\"The client has $140 left in total budget.\",\"Ad limit for ad_107 is $80.0 and for ad_108 is $60.0.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_107\",\"ad_108\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-10-20\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-24\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should test mode be shown before the first payment interaction?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap effective on 2026-10-20 is $125.\",\"The client has $140 left in total budget.\",\"Ad limit for ad_107 is $80.0 and for ad_108 is $60.0.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_107\",\"scope_1429\",80.0,\"ad_limit\"],[\"ad_108\",\"scope_1430\",45.0,\"shared_cap\"]]",
+   "unallocated": 15.0
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_416",
+    "as_of": "2026-10-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118931.804,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118931.805,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118955.332,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_107\",\"element\":\"headline\",\"proposed_change\":\"Add 'Test mode first' to the opening headline.\",\"reason\":\"The current ad lacks a clear prompt to engage with test mode before the payment interaction, which is the core of the draft creative question.\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Test mode shown before payment\",\"Standard payment flow\"],\"varied\":[\"Creative flow\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the test-mode-first variant lowers cost per first completed checkout and the misrouting rate stays at or below 2% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_107\",\"detail\":\"Achieved a $3.62 cost per outcome with 100 confirmed checkouts.\"},{\"source_id\":\"ad_108\",\"detail\":\"Achieved a $4.76 cost per outcome with 76 confirmed checkouts.\"}],\"rationale\":\"Allocate $15 to next week's budget as the current shared cap of $125 is fully utilized by the $80 and $45 spend on ad_107 and ad_108. Ad_107 is the primary driver at $3.62 per outcome. The proposed test should wait until the current shared cap constraints are resolved in the next allocation window.\"}"
+  },
+  {
+   "t": 1797118955.335,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

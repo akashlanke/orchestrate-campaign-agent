@@ -1,0 +1,282 @@
+{
+ "case_id": "case_320",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-14",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Can the first shot show the ear fit while holding the use case fixed?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The budget of $150 is to be split across the two approved markets (California and Florida).",
+   "The test is currently awaiting approval; the proposed creative comparison should be evaluated for its potential impact on current spend.",
+   "The primary metric is cost per retained Soundgear Clips order."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_121@None"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "allocation_usd": 55
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1408"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated_usd": 10.0,
+  "excluded": {
+   "ad_121@scope_1407": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118659.49,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118659.49,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_320",
+    "as_of": "2026-07-14",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118659.491,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118659.494,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.499,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.501,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.501,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118659.501,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118659.501,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_320",
+    "as_of": "2026-07-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118659.501,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118659.501,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118659.502,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_121\",\"scope_id\":null,\"reason\":\"The ad's secondary metric (14.94%) exceeds the client's limit of 10%.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the first shot show the ear fit while holding the use case fixed?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The budget of $150 is to be split across the two approved markets (California and Florida).\",\"The test is currently awaiting approval; the proposed creative comparison should be evaluated for its potential impact on current spend.\",\"The primary metric is cost per retained Soundgear Clips order.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118659.502,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118659.502,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the first shot show the ear fit while holding the use case fixed?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The budget of $150 is to be split across the two approved markets (California and Florida).\",\"The test is currently awaiting approval; the proposed creative comparison should be evaluated for its potential impact on current spend.\",\"The primary metric is cost per retained Soundgear Clips order.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_121@None"
+   ]
+  },
+  {
+   "t": 1797118659.502,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_117\",\"scope_1407\",55.0,\"ad_limit\"],[\"ad_118\",\"scope_1408\",85.0,\"ad_limit\"]]",
+   "unallocated": 10.0
+  },
+  {
+   "t": 1797118659.502,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_320",
+    "as_of": "2026-07-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118659.502,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118659.503,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.503,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.503,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.503,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118659.503,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_117\",\"element\":\"video opening\",\"proposed_change\":\"Open with a close-up shot of the JBL Soundgear Clips being placed on the ear, similar to the Anker ad_119 style.\",\"reason\":\"The current opening of sisters hugging is generic; focusing on the product fit immediately addresses the user's interest in how the clips look and sit on the ear.\",\"reference\":\"00:00-00:01\",\"source_id\":\"ad_117\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Product-first opening\",\"Lifestyle-first opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the product-first opening lowers cost per retained order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_119\",\"detail\":\"Anker ad_119 uses an extreme close-up of the earbud fit as the opening, providing a clear visual of the product on the ear.\"}],\"rationale\":\"Maintain current spend of $55 on ad_117 and $85 on ad_118 as both are constrained by signed spend limits. Ad_121 remains blocked due to a 14.94% return rate exceeding the 10% limit. The proposed creative test should proceed to determine if a product-focused opening improves performance, though it must wait for the next allocation window.\"}"
+  },
+  {
+   "t": 1797118659.506,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "case_id": "case_180",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-20",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": 0.08,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request specifies an objective of net contribution, which is calculated as (outcomes * outcome_value_usd) - spend_usd.",
+   "The primary metric is net contribution from retained eligible playset orders.",
+   "The secondary metric is late_gift_delivery_rate <= 8%.",
+   "The budget for this specific request is $125.00, which is a subset of the total campaign budget."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_50=26.0",
+  "dropped ungrounded unit value ad_51=26.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_50@scope_412": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118582.15,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118582.15,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_180",
+    "as_of": "2026-12-20",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118582.15,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118582.151,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.152,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.152,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118582.153,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118582.153,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_180",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118582.153,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118582.153,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118582.153,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":26.0,\"ad_51\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.08,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies an objective of net contribution, which is calculated as (outcomes * outcome_value_usd) - spend_usd.\",\"The primary metric is net contribution from retained eligible playset orders.\",\"The secondary metric is late_gift_delivery_rate <= 8%.\",\"The budget for this specific request is $125.00, which is a subset of the total campaign budget.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118582.153,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118582.154,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.08,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies an objective of net contribution, which is calculated as (outcomes * outcome_value_usd) - spend_usd.\",\"The primary metric is net contribution from retained eligible playset orders.\",\"The secondary metric is late_gift_delivery_rate <= 8%.\",\"The budget for this specific request is $125.00, which is a subset of the total campaign budget.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_50=26.0",
+    "dropped ungrounded unit value ad_51=26.0"
+   ]
+  },
+  {
+   "t": 1797118582.154,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_411\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118582.154,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_180",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118582.154,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118582.154,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_50\",\"element\":\"video opening\",\"proposed_change\":\"Move the final product showcase (00:11.8-00:15.0) to the opening.\",\"reason\":\"The current opening is generic; moving the retail box and full set display to the front provides immediate clarity on the product being sold.\",\"reference\":\"00:11.8-00:15.0\",\"source_id\":\"ad_50\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"Ad 50 achieved a $5.01 cost per outcome with an 8.0% late delivery rate, meeting the 8% limit.\"},{\"source_id\":\"ad_51\",\"detail\":\"Ad 51 had a higher cost per outcome of $6.81 compared to Ad 50's $5.01.\"}],\"rationale\":\"Allocate the remaining $125 to ad_50. It is the most efficient creative at $5.01 per outcome while remaining exactly at the 8% late delivery limit. Ad 51 is excluded due to its higher cost per outcome of $6.81.\"}"
+  },
+  {
+   "t": 1797118582.157,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

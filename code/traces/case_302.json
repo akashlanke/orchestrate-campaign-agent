@@ -1,0 +1,254 @@
+{
+ "case_id": "case_302",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-17",
+ "elapsed_s": 26.58,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_181@scope_229": "secondary metric is pending at cutoff",
+   "ad_118@scope_230": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118642.595,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118642.595,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118642.595,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_302"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118642.598,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118642.6,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_302"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_302"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_302"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_117\",\"scope_229\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_302"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118642.603,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118669.176,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_302\",\"finding\":\"Arm 02 (ad_181) achieved a lower cost per outcome of $6.10 compared to $10.67 for Arm 01 (ad_117), but the secondary return rate for Arm 02 is pending until 2026-07-21. Arm 01 met the 10% return limit at 9.32%.\"},{\"status\":\"proposed\",\"arms\":[\"Control (ad_117)\",\"Treatment (ad_181)\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch to ad_181 if it lowers cost per outcome and the return rate stays at or below 10% after the report settles.\"}],\"extra_evidence\":[{\"source_id\":\"ad_181\",\"detail\":\"The treatment ad (ad_181) delivered 147 outcomes at $6.10 per outcome, significantly outperforming the control.\"}],\"rationale\":\"Continue with ad_117 in California while the secondary metric report for ad_181 remains pending until July 21. Ad_181 shows a superior cost per outcome of $6.10, but we cannot authorize the edit until the return rate is confirmed to be under 10%. There is no unallocated money to shift until the pending report validates the treatment's performance.\"}"
+  },
+  {
+   "t": 1797118669.179,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

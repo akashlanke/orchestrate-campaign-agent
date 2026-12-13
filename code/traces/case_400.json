@@ -1,0 +1,226 @@
+{
+ "case_id": "case_400",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-20",
+ "elapsed_s": 24.36,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Used effective ad limits as of cutoff 2026-08-20. Ad limit ad-limit_326 on ad_46 is effective 2026-08-24 and thus ignored."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_902"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118874.729,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118874.729,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_400",
+    "as_of": "2026-08-20",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118874.729,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118874.73,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118874.731,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118874.731,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118874.731,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118874.731,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_400",
+    "as_of": "2026-08-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118874.731,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118874.731,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118876.587,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1\",\"lines\":[{\"ad_id\":\"ad_46\",\"scope_id\":\"scope_902\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_47\",\"scope_id\":\"scope_903\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Ad limits: ad-limit_325 for ad_46 caps at 120.0 USD; ad-limit_327 for ad_47 caps at 60.0 USD.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Used effective ad limits as of cutoff 2026-08-20. Ad limit ad-limit_326 on ad_46 is effective 2026-08-24 and thus ignored.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118876.588,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118876.588,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Used effective ad limits as of cutoff 2026-08-20. Ad limit ad-limit_326 on ad_46 is effective 2026-08-24 and thus ignored.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118876.588,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_46\",\"scope_902\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118876.588,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_400",
+    "as_of": "2026-08-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118876.588,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118899.09,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_325\",\"detail\":\"Ad ad_46 is capped at $120.00 for the Northeast region due to verified response capacity.\"},{\"source_id\":\"ad-limit_327\",\"detail\":\"Ad ad_47 is capped at $60.00 for the West Coast region as approved local backup capacity.\"}],\"rationale\":\"Allocate the full $120.00 to ad_46 in the Northeast, as it is the only ad with remaining capacity under the current operations approval. Ad ad_47 in the West Coast is blocked by its $60.00 local backup cap, which is already fully utilized. No unallocated money remains to shift between regions.\"}"
+  },
+  {
+   "t": 1797118899.093,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

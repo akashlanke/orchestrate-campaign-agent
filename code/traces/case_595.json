@@ -1,0 +1,241 @@
+{
+ "case_id": "case_595",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-21",
+ "elapsed_s": 25.26,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1355",
+    "reason": "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative, but ad_71 creative lists address in Sambhajinagar (Waluj Mahanagar), Maharashtra.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1356",
+    "reason": "ad_72 targets scope_1356 in Parbhani, whereas the request specifies placement approval for Panchvati, Nashik parlour wording and storefront creative.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 71 is excluded because its creative lists an address in Sambhajinagar rather than Panchvati, Nashik.",
+   "Ad 72 is excluded because it targets Parbhani instead of Nashik."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 150.0,
+  "excluded": {
+   "ad_71@scope_1355": "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative, but ad_71 creative lists address in Sambhajinagar (Waluj Mahanagar), Maharashtra.",
+   "ad_72@scope_1356": "ad_72 targets scope_1356 in Parbhani, whereas the request specifies placement approval for Panchvati, Nashik parlour wording and storefront creative.",
+   "ad_73@scope_1357": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119710.781,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797119710.781,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_595",
+    "as_of": "2026-05-21",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119710.781,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_595",
+    "as_of": "2026-05-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797119710.782,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119712.666,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_1355\",\"reason\":\"Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative, but ad_71 creative lists address in Sambhajinagar (Waluj Mahanagar), Maharashtra.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_72\",\"scope_id\":\"scope_1356\",\"reason\":\"ad_72 targets scope_1356 in Parbhani, whereas the request specifies placement approval for Panchvati, Nashik parlour wording and storefront creative.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 71 is excluded because its creative lists an address in Sambhajinagar rather than Panchvati, Nashik.\",\"Ad 72 is excluded because it targets Parbhani instead of Nashik.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119712.666,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119712.666,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_1355\",\"reason\":\"Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative, but ad_71 creative lists address in Sambhajinagar (Waluj Mahanagar), Maharashtra.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_72\",\"scope_id\":\"scope_1356\",\"reason\":\"ad_72 targets scope_1356 in Parbhani, whereas the request specifies placement approval for Panchvati, Nashik parlour wording and storefront creative.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 71 is excluded because its creative lists an address in Sambhajinagar rather than Panchvati, Nashik.\",\"Ad 72 is excluded because it targets Parbhani instead of Nashik.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119712.666,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 150.0
+  },
+  {
+   "t": 1797119712.666,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_595",
+    "as_of": "2026-05-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119712.666,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119736.033,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_71\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour at Panchvati and pick a flavour at the counter.'\",\"reason\":\"The current creative lists the wrong address (Sambhajinagar), which violates the placement approval requirement for Panchvati, Nashik storefronts.\",\"reference\":\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\"source_id\":\"ad_71\"},{\"ad_variant_id\":\"ad_71\",\"element\":\"image\",\"proposed_change\":\"Replace the current storefront image with a verified photograph of the Panchvati, Nashik parlour.\",\"reason\":\"Placement approval requires specific storefront creative for the Panchvati location to ensure customers identify the correct parlour.\",\"reference\":\"A light blue upper frame showing the Amul brand logo alongside a photograph of a modern Amul Ice-cream Parlour storefront.\",\"source_id\":\"ad_71\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"Current ad_71 creative lists the address in Sambhajinagar (Waluj Mahanagar), Maharashtra, failing the Panchvati, Nashik requirement.\"}],\"rationale\":\"No existing ads are currently eligible for funding because they fail the specific Panchvati, Nashik storefront and address requirements. You must update ad_71 with the correct Panchvati address and storefront imagery to meet placement approval. Once updated, the $150 unallocated budget can be deployed to scope_1355.\"}"
+  },
+  {
+   "t": 1797119736.036,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

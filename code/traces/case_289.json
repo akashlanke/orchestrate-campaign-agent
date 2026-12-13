@@ -1,0 +1,209 @@
+{
+ "case_id": "case_289",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-09",
+ "elapsed_s": 25.63,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_135@scope_823": "scope is not eligible for this request",
+   "ad_136@scope_823": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118633.846,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118633.846,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_289",
+    "as_of": "2026-10-09",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "6 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797118633.846,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_289",
+    "as_of": "2026-10-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_136\",\"scope_822\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_289",
+    "as_of": "2026-10-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118633.847,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118659.472,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_136\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize the $3.11 cost efficiency observed in the Northeast desktop segment.\",\"reason\":\"Ad_136 is the most efficient performer at $3.11 per outcome, significantly outperforming ad_135 in the same scope.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Achieved a cost per outcome of $3.11 in scope_822, the lowest across all eligible segments.\"}],\"rationale\":\"Allocate the remaining $125 budget to ad_136 in scope_822. This ad is the most efficient, delivering outcomes at $3.11 compared to $6.78 for ad_135 in the same scope. No other eligible scopes remain for further spend as scope_821 is capped and scope_823 is ineligible.\"}"
+  },
+  {
+   "t": 1797118659.475,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

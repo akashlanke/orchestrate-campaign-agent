@@ -1,0 +1,256 @@
+{
+ "case_id": "case_115",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-17",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "Twin Cities Allocation",
+    "lines": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_704",
+      "amount_usd": 125.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_155"
+   },
+   {
+    "name": "Chicago Allocation",
+    "lines": [
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_705",
+      "amount_usd": 62.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_157"
+   }
+  ],
+  "max_options": 2,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Budget is constrained by individual ad-limit caps: ad_09 (125 USD) and ad_11 (62 USD).",
+   "Total available spend across these specific ad-scope pairs is 187 USD, which is within the total campaign budget of 650 USD."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.96,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118567.961,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_115",
+    "as_of": "2026-12-17",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.961,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.962,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.963,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.963,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.963,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118567.963,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_115",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.963,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118567.963,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118567.964,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Twin Cities Allocation\",\"lines\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_704\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_155\"},{\"name\":\"Chicago Allocation\",\"lines\":[{\"ad_id\":\"ad_11\",\"scope_id\":\"scope_705\",\"amount_usd\":62.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_157\"}],\"max_options\":2,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget is constrained by individual ad-limit caps: ad_09 (125 USD) and ad_11 (62 USD).\",\"Total available spend across these specific ad-scope pairs is 187 USD, which is within the total campaign budget of 650 USD.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.964,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118567.964,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Twin Cities Allocation\",\"lines\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_704\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_155\"},{\"name\":\"Chicago Allocation\",\"lines\":[{\"ad_id\":\"ad_11\",\"scope_id\":\"scope_705\",\"amount_usd\":62.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_157\"}],\"max_options\":2,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget is constrained by individual ad-limit caps: ad_09 (125 USD) and ad_11 (62 USD).\",\"Total available spend across these specific ad-scope pairs is 187 USD, which is within the total campaign budget of 650 USD.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.964,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_09\",\"scope_704\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.964,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_115",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.964,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.965,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_155\",\"detail\":\"The Twin Cities scope (ad_09) has a $125.00 limit effective as of 2026-12-16.\"},{\"source_id\":\"ad-limit_157\",\"detail\":\"The Chicago scope (ad_11) has a $62.00 limit effective as of 2026-12-16.\"}],\"rationale\":\"No additional spend is available for these scopes. Both ad_09 and ad_11 have reached their respective operational caps of $125.00 and $62.00, and there is no unallocated budget remaining. The plan remains unchanged as all eligible capacity is fully utilized.\"}"
+  },
+  {
+   "t": 1797118567.968,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

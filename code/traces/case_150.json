@@ -1,0 +1,239 @@
+{
+ "case_id": "case_150",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-17",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 3,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Budget allocation based on available room in approved markets where delivery-level results support it.",
+   "Success event is retained eligible playset order.",
+   "Secondary metric limit is late_gift_delivery_rate <= 8%."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_50=26.0",
+  "dropped ungrounded unit value ad_51=26.0",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 28.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118569.919,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118569.919,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_150",
+    "as_of": "2026-12-17",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118569.92,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118569.92,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.921,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.921,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.921,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118569.921,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_150",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.921,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118569.921,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":26.0,\"ad_51\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Northeast_CozyCottage\",\"lines\":[{\"ad_id\":\"ad_50\",\"scope_id\":\"scope_723\",\"amount_usd\":62.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"historical_rate_floor\"},{\"name\":\"Northeast_CountryHome\",\"lines\":[{\"ad_id\":\"ad_51\",\"scope_id\":\"scope_723\",\"amount_usd\":62.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"historical_rate_floor\"},{\"name\":\"Midwest_CountryHome\",\"lines\":[{\"ad_id\":\"ad_51\",\"scope_id\":\"scope_724\",\"amount_usd\":35.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"historical_rate_floor\"}],\"max_options\":3,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget allocation based on available room in approved markets where delivery-level results support it.\",\"Success event is retained eligible playset order.\",\"Secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":3,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget allocation based on available room in approved markets where delivery-level results support it.\",\"Success event is retained eligible playset order.\",\"Secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_50=26.0",
+    "dropped ungrounded unit value ad_51=26.0",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_723\",62.0,\"scope_cap\"],[\"ad_51\",\"scope_724\",35.0,\"scope_cap\"]]",
+   "unallocated": 28.0
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_150",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118569.927,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_51\",\"element\":\"video opening\",\"proposed_change\":\"Move the girl cuddling the figure (00:25.5-00:26.8) to the opening.\",\"reason\":\"The current opening is a blurred transition; moving the emotional connection shot to the front will likely improve engagement based on the high performance of similar human-centric segments.\",\"reference\":\"00:25.5-00:26.8\",\"source_id\":\"ad_51\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"Achieved the lowest cost per outcome at $3.20 in the Northeast.\"},{\"source_id\":\"ad_51\",\"detail\":\"Maintained a 5.43% late delivery rate in the Midwest, well within the 8% limit.\"}],\"rationale\":\"Continue funding ad_50 in the Northeast and ad_51 in the Midwest at their current scope caps. Ad_50 is the most efficient at $3.20 per outcome. All scope capacity is exhausted, leaving $28.00 unallocated; no further spend is possible without expanding scope eligibility.\"}"
+  },
+  {
+   "t": 1797118569.929,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

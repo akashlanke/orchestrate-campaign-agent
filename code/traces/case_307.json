@@ -1,0 +1,283 @@
+{
+ "case_id": "case_307",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-26",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_41 block in scope_480",
+    "lines": [
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_480",
+      "amount_usd": 75.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_716"
+   },
+   {
+    "name": "ad_42 block in scope_480",
+    "lines": [
+     {
+      "ad_id": "ad_42",
+      "scope_id": "scope_480",
+      "amount_usd": 151.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_718"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.",
+   "ad_41: (75 / 1041.5) * 190 = 13.68 -> 13",
+   "ad_42: (151 / 1041.5) * 130 = 18.85 -> 18"
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 151
+   }
+  ],
+  "unallocated_usd": 9.0,
+  "excluded": {
+   "ad_41@scope_481": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_41 block in scope_480",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 13.0,
+    "net_value": null
+   },
+   {
+    "name": "ad_42 block in scope_480",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 18.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797118650.563,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118650.563,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_307",
+    "as_of": "2026-03-26",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118650.563,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118650.563,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_307",
+    "as_of": "2026-03-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.564,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1: ad_41\",\"lines\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_480\",\"amount_usd\":75.0,\"projected_outcomes\":13,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_716\"},{\"name\":\"Option 2: ad_42\",\"lines\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_480\",\"amount_usd\":151.0,\"projected_outcomes\":18,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_718\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"ad_41: (75 / 1041.5) * 190 = 13.68 -> 13\",\"ad_42: (151 / 1041.5) * 130 = 18.85 -> 18\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118650.565,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.565,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_41 block in scope_480\",\"lines\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_480\",\"amount_usd\":75.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_716\"},{\"name\":\"ad_42 block in scope_480\",\"lines\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_480\",\"amount_usd\":151.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_718\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"ad_41: (75 / 1041.5) * 190 = 13.68 -> 13\",\"ad_42: (151 / 1041.5) * 130 = 18.85 -> 18\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118650.565,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_42\",\"scope_480\",151.0,\"option\"]]",
+   "unallocated": 9.0
+  },
+  {
+   "t": 1797118650.565,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_307",
+    "as_of": "2026-03-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118650.565,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118650.565,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_42\",\"detail\":\"Historical performance for ad_42 in California shows 130 qualifying outcomes from $1041.50 spend, resulting in 18 projected outcomes for the $151 block.\"},{\"source_id\":\"ad_41\",\"detail\":\"Historical performance for ad_41 in California shows 190 qualifying outcomes from $1041.50 spend, resulting in 13 projected outcomes for the $75 block.\"}],\"rationale\":\"Book the ad_42 block in California to maximize confirmed outcomes. This selection delivers 18 projected outcomes compared to 13 from ad_41. Both ads meet the 10% secondary rate limit, and the remaining $9 of the budget is unallocated as no other eligible blocks are available.\"}"
+  },
+  {
+   "t": 1797118650.567,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

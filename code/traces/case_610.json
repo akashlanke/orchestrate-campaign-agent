@@ -1,0 +1,242 @@
+{
+ "case_id": "case_610",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-19",
+ "elapsed_s": 25.75,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still, but ad_124 features QuietComfort over-ear headphones instead of open-ear earbuds.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 123 uses the required Coastal Collection open-ear earbuds and fits the placement approval criteria.",
+   "Ad 124 features over-ear headphones instead of open-ear earbuds and is excluded."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_124@scope_1369": "Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still, but ad_124 features QuietComfort over-ear headphones instead of open-ear earbuds.",
+   "ad_126@scope_1370": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119774.141,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119774.141,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_610",
+    "as_of": "2026-06-19",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119774.141,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119774.142,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119774.142,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119774.143,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119774.143,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119774.143,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119774.143,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_610",
+    "as_of": "2026-06-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119774.143,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119774.143,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119776.066,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_124\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still, but ad_124 features QuietComfort over-ear headphones instead of open-ear earbuds.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 123 uses the required Coastal Collection open-ear earbuds and fits the placement approval criteria.\",\"Ad 124 features over-ear headphones instead of open-ear earbuds and is excluded.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119776.066,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119776.067,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_124\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still, but ad_124 features QuietComfort over-ear headphones instead of open-ear earbuds.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 123 uses the required Coastal Collection open-ear earbuds and fits the placement approval criteria.\",\"Ad 124 features over-ear headphones instead of open-ear earbuds and is excluded.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119776.067,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_123\",\"scope_1369\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119776.067,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_610",
+    "as_of": "2026-06-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119776.067,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119799.888,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_123\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Check availability for Bose Sport Open Earbuds in the Coastal Collection. Looking for the open-ear option?'\",\"reason\":\"Moving availability to the front of the message directly addresses the user's interest in stock status before the collection branding.\",\"reference\":\"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"source_id\":\"ad_123\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 is the only eligible creative for the New York scope that features the required open-ear earbuds.\"}],\"rationale\":\"Fund ad_123 in New York with the full $155 budget. This ad is the only eligible creative meeting the open-ear requirement, as ad_124 features over-ear headphones. Ad 126 is ineligible due to scope restrictions. No unallocated money remains.\"}"
+  },
+  {
+   "t": 1797119799.891,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

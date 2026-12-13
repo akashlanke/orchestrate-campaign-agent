@@ -1,0 +1,245 @@
+{
+ "case_id": "case_226",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-26",
+ "elapsed_s": 25.73,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_75@scope_433": "secondary metric misses the client limit",
+   "ad_75@scope_434": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118599.361,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797118599.361,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_226",
+    "as_of": "2026-04-26",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118599.361,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118599.361,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_226",
+    "as_of": "2026-04-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_76\",\"scope_433\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_226",
+    "as_of": "2026-04-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.362,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.09,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_76\",\"element\":\"CTA\",\"proposed_change\":\"Maintain the 'Book Now' CTA as it is currently driving the highest conversion rate among eligible ads.\",\"reason\":\"Ad_76 is the only creative currently meeting the 18% dealer no-show limit, making its 'Book Now' CTA essential for performance.\",\"source_id\":\"ad_76\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_76_current\",\"ad_76_new_headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per attended test drive and the dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_76\",\"detail\":\"Ad_76 achieved a 16.0% dealer no-show rate, successfully meeting the 18% limit.\"},{\"source_id\":\"ad_75\",\"detail\":\"Ad_75 failed the secondary metric limit with a 19.0% dealer no-show rate.\"}],\"rationale\":\"Allocate the remaining $155 to ad_76 in Greater London. Ad_76 is the only eligible creative that meets the 18% dealer no-show limit, whereas ad_75 failed at 19%. There is no unallocated money remaining for this scope.\"}"
+  },
+  {
+   "t": 1797118625.093,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

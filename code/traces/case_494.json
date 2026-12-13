@@ -1,0 +1,237 @@
+{
+ "case_id": "case_494",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-20",
+ "elapsed_s": 25.43,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2290"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_11@scope_1319": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119346.281,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119346.281,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_494",
+    "as_of": "2026-12-20",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119346.281,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_494",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2290\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_09\",\"scope_1318\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_494",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119346.282,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119346.283,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119346.283,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119346.283,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2290"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119371.711,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"headline\",\"proposed_change\":\"Add a clear value-based offer overlay, such as 'Save $50' or a specific holiday discount, directly on the product image.\",\"reason\":\"The peer ad (ad_10) uses a prominent 'Save $250' tag to drive engagement, which contributed to 3,072 interactions in delivery_2290.\",\"reference\":\"Save $250\",\"source_id\":\"ad_10\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Image Ad\",\"Discount-Overlay Ad\"],\"varied\":[\"On-screen promotional text\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the discount-overlay ad lowers cost per net fulfilled unit and the late gift fulfillment rate stays at or below 6% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2290\",\"detail\":\"The peer ad (ad_10) achieved 3,072 interactions and 108 fulfilled units in the Twin Cities region.\"}],\"rationale\":\"Allocate the remaining $125 to ad_09 in the Twin Cities, as it maintains a strong $3.74 cost per outcome and meets the 6% fulfillment limit. Ad_11 is less efficient at $4.67 per outcome. The proposed test should wait until the next budget cycle as current scope capacity is fully exhausted.\"}"
+  },
+  {
+   "t": 1797119371.714,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

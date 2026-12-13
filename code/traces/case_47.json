@@ -1,0 +1,217 @@
+{
+ "case_id": "case_47",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-10",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_61@scope_178": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.596,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_47",
+    "as_of": "2026-04-10",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_47"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_162"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_47"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_47"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_47",
+    "as_of": "2026-04-10"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_47"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_162\",\"scope_177\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_47",
+    "as_of": "2026-04-10"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.597,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_47"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.62,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_162\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line: 'Open the preview and check both publishing destinations.'\",\"reason\":\"This specific copy addition improved performance by reducing cost per outcome from $9.44 to $4.36 while maintaining a secondary failure rate of 10.75%.\",\"source_id\":\"ad_162\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_47\",\"finding\":\"Arm A (ad_58) cost $9.44 per outcome with 11.24% failure rate. Arm B (ad_162) cost $4.36 per outcome with 10.75% failure rate. Both passed the 12% limit. This change is the primary driver of current performance and is already fully implemented in the plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_47\",\"detail\":\"The addition of the preview-focused opening line in ad_162 significantly outperformed the control ad_58.\"}],\"rationale\":\"The creative edit in ad_162 is the clear winner, reducing cost per outcome to $4.36. We will continue to use ad_162 in scope_177 as it is the most efficient performer. No further testing is required as the current allocation fully utilizes the available budget.\"}"
+  },
+  {
+   "t": 1797118567.623,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

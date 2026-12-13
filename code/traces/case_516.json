@@ -1,0 +1,241 @@
+{
+ "case_id": "case_516",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-18",
+ "elapsed_s": 25.86,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1325",
+    "reason": "The request explicitly states that placement approval requires the shipped creative to use AirPods Max 2 creative, but ad_09 features Apple Watch Series 12.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "ad_11 uses the required AirPods Max 2 creative and meets all criteria."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_09@scope_1325": "The request explicitly states that placement approval requires the shipped creative to use AirPods Max 2 creative, but ad_09 features Apple Watch Series 12.",
+   "ad_145@scope_1326": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119413.95,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119413.951,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_516",
+    "as_of": "2026-12-18",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119413.951,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119413.951,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119413.951,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119413.951,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119413.952,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119413.952,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119413.952,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_516",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119413.952,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119413.952,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119416.544,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_1325\",\"reason\":\"The request explicitly states that placement approval requires the shipped creative to use AirPods Max 2 creative, but ad_09 features Apple Watch Series 12.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"ad_11 uses the required AirPods Max 2 creative and meets all criteria.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119416.544,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119416.544,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_1325\",\"reason\":\"The request explicitly states that placement approval requires the shipped creative to use AirPods Max 2 creative, but ad_09 features Apple Watch Series 12.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"ad_11 uses the required AirPods Max 2 creative and meets all criteria.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119416.544,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_11\",\"scope_1325\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119416.544,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_516",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119416.544,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119439.805,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_11\",\"element\":\"primary copy\",\"proposed_change\":\"Lead the ad copy with 'Check holiday pickup availability for your AirPods Max 2 before you order.'\",\"reason\":\"Adding pickup availability information addresses the user's request to highlight holiday convenience while maintaining the required AirPods Max 2 creative.\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"This ad features the required AirPods Max 2 creative and achieved a 2.94% late fulfillment rate, well within the 6% limit.\"}],\"rationale\":\"Fund ad_11 for the Twin Cities scope as it is the only eligible creative featuring AirPods Max 2. It maintains a strong 2.94% late fulfillment rate, comfortably meeting the 6% limit. No other ads are eligible due to creative requirements or scope restrictions, leaving no unallocated budget.\"}"
+  },
+  {
+   "t": 1797119439.808,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

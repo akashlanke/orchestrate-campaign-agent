@@ -1,0 +1,222 @@
+{
+ "case_id": "case_619",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-01",
+ "elapsed_s": 26.76,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 10,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_usd": 80.0,
+  "excluded": {
+   "ad_81@scope_647": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119804.453,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119804.453,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_619",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119804.453,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_619",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119804.454,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119805.87,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119805.871,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119805.871,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119805.871,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_82\",\"scope_647\",80.0,\"ad_limit\"]]",
+   "unallocated": 80.0
+  },
+  {
+   "t": 1797119805.871,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_619",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119805.871,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119831.214,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_82\",\"detail\":\"Ad 82 delivered 12 confirmed outcomes at a cost of $8.91 per fulfilled order with a 7.53% substitution rate.\"},{\"source_id\":\"ad_81\",\"detail\":\"Ad 81 is currently blocked from further funding because its qualifying outcomes are pending at the cutoff.\"}],\"rationale\":\"Continue funding ad_82 up to its $80 limit, as it is the only ad with confirmed outcomes meeting the 10-order threshold. Ad_81 remains ineligible for additional spend until its pending outcomes are confirmed. The remaining $80 in the Atlanta scope cannot be allocated today due to the existing ad-level spending cap on ad_82.\"}"
+  },
+  {
+   "t": 1797119831.217,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

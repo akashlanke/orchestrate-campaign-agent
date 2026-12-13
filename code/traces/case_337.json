@@ -1,0 +1,217 @@
+{
+ "case_id": "case_337",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-21",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_25@scope_145": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118672.181,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118672.181,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_337",
+    "as_of": "2026-02-21",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118672.181,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_337"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118672.181,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_337"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_337"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_337",
+    "as_of": "2026-02-21"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_337"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_149\",\"scope_144\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_337",
+    "as_of": "2026-02-21"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_337"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118672.182,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_149\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Find out who owns each API before your next platform review.'\",\"reason\":\"This addition improved performance significantly, reducing cost per outcome to $3.37 compared to $7.30 for the control.\",\"reference\":\"Find out who owns each API before your next platform review.\",\"source_id\":\"ad_149\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_337\",\"finding\":\"The treatment (ad_149) achieved a $3.37 cost per outcome with a 7.26% secondary rate, outperforming the control (ad_24) which cost $7.30 per outcome with a 7.45% secondary rate. Both passed the 8% secondary limit. This result confirms the copy edit is the primary driver of efficiency.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_337\",\"detail\":\"The treatment ad_149 delivered 156 outcomes versus 72 for the control ad_24 under identical spend.\"}],\"rationale\":\"Use ad_149 for all US platform engineering lead targeting. The addition of the specific opening line reduced the cost per outcome by 53.84% while maintaining a safe secondary delivery rate of 7.26%. No unallocated budget remains to test further variations at this time.\"}"
+  },
+  {
+   "t": 1797118672.185,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

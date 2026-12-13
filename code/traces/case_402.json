@@ -1,0 +1,241 @@
+{
+ "case_id": "case_402",
+ "campaign_id": "campaign_15",
+ "as_of": "2026-12-16",
+ "elapsed_s": 30.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-12-19",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should retailer availability appear before the festive montage?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The test is awaiting approval.",
+   "Give the current rollout allocation and recommend a comparison if it addresses the question."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated_usd": 10.0,
+  "excluded": {
+   "ad_70@scope_1425": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118882.86,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118882.86,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_402",
+    "as_of": "2026-12-16",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary_metric": "stock_related_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118882.86,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118882.861,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_402",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118882.862,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118884.545,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-19\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should retailer availability appear before the festive montage?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval.\",\"Give the current rollout allocation and recommend a comparison if it addresses the question.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118884.545,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118884.545,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-19\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should retailer availability appear before the festive montage?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval.\",\"Give the current rollout allocation and recommend a comparison if it addresses the question.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118884.546,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_67\",\"scope_1425\",52.0,\"ad_limit\"],[\"ad_68\",\"scope_1426\",83.0,\"ad_limit\"]]",
+   "unallocated": 10.0
+  },
+  {
+   "t": 1797118884.546,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_402",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118884.546,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118912.865,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_67\",\"element\":\"video opening\",\"proposed_change\":\"Move the reindeer holding the Red Bull can (00:02-00:03) to the opening of the video.\",\"reason\":\"The current opening is purely illustrative; moving the product-focused segment to the front provides a clearer call to action for shoppers.\",\"reference\":\"00:02-00:03\",\"source_id\":\"ad_67\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Retailer Availability First\",\"Festive Montage First\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the Retailer Availability First arm lowers cost per fulfilled multipack order and the stock-related cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 is currently the most efficient performer in Greater London at $7.02 per outcome.\"}],\"rationale\":\"Maintain the current allocation of $52 to ad_67 in Greater London and $83 to ad_68 in the West Midlands, as both are constrained by signed spend limits. Ad 70 remains blocked due to a 13.04% cancellation rate, exceeding the 8% limit. The proposed creative test should wait until the current booking cycle concludes, as the test is not yet approved and current spend is capped.\"}"
+  },
+  {
+   "t": 1797118912.868,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

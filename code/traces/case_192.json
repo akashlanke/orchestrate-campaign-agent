@@ -1,0 +1,288 @@
+{
+ "case_id": "case_192",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-16",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_200",
+    "scope_id": "scope_1161",
+    "reason": "The ad limit note for ad_200 states the fit placement requires a side-on view showing the blue clip while moving. The played window (0.4s-4.4s) shows a forward-facing jogger, failing the side-on requirement.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_201",
+    "scope_id": "scope_1161",
+    "reason": "The ad limit note for ad_201 states the fit placement requires a side-on view showing the blue clip while moving. The played window (31.7s-35.8s) is a POV selfie where the product is not visible, failing the requirement.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 140.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1161",
+   "result_needed_by": "2026-07-19",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "How does a side-on view of the blue open-ear clip while the wearer is moving compare to the current forward-facing training footage in terms of cost per retained order?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The current trial variants (ad_200 and ad_201) failed the fit placement requirement as documented in the ad_limit notes.",
+   "The completed trial established that ad_201 (9.94 USD CPO) outperformed ad_200 (13.45 USD CPO) in the California scope.",
+   "The proposed follow-up test should focus on a creative edit that explicitly captures a side-on view of the blue open-ear clip while the wearer is in motion to satisfy the trafficking handoff requirements."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_181@scope_1162",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_201 for the California placement as it achieved a lower cost per outcome "
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 150.0,
+  "excluded": {
+   "ad_200@scope_1161": "The ad limit note for ad_200 states the fit placement requires a side-on view showing the blue clip while moving. The played window (0.4s-4.4s) shows a forward-facing jogger, failing the side-on requirement.",
+   "ad_201@scope_1161": "The ad limit note for ad_201 states the fit placement requires a side-on view showing the blue clip while moving. The played window (31.7s-35.8s) is a POV selfie where the product is not visible, failing the requirement.",
+   "ad_181@scope_1162": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118586.57,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118586.57,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_192",
+    "as_of": "2026-07-16",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118586.577,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118586.579,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.582,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.585,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.585,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118586.585,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118586.585,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_192",
+    "as_of": "2026-07-16"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118586.585,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118586.585,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118586.586,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_200\",\"scope_id\":\"scope_1161\",\"reason\":\"The ad limit note for ad_200 states the fit placement requires a side-on view showing the blue clip while moving. The played window (0.4s-4.4s) shows a forward-facing jogger, failing the side-on requirement.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_201\",\"scope_id\":\"scope_1161\",\"reason\":\"The ad limit note for ad_201 states the fit placement requires a side-on view showing the blue clip while moving. The played window (31.7s-35.8s) is a POV selfie where the product is not visible, failing the requirement.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_181\",\"scope_id\":\"scope_1162\",\"reason\":\"Scope is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":140.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1161\",\"result_needed_by\":\"2026-07-19\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"How does a side-on view of the blue open-ear clip while the wearer is moving compare to the current forward-facing training footage in terms of cost per retained order?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The current trial variants (ad_200 and ad_201) failed the fit placement requirement as documented in the ad_limit notes.\",\"The completed trial established that ad_201 (9.94 USD CPO) outperformed ad_200 (13.45 USD CPO) in the California scope.\",\"The proposed follow-up test should focus on a creative edit that explicitly captures a side-on view of the blue open-ear clip while the wearer is in motion to satisfy the trafficking handoff requirements.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118586.586,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118586.586,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_200\",\"scope_id\":\"scope_1161\",\"reason\":\"The ad limit note for ad_200 states the fit placement requires a side-on view showing the blue clip while moving. The played window (0.4s-4.4s) shows a forward-facing jogger, failing the side-on requirement.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_201\",\"scope_id\":\"scope_1161\",\"reason\":\"The ad limit note for ad_201 states the fit placement requires a side-on view showing the blue clip while moving. The played window (31.7s-35.8s) is a POV selfie where the product is not visible, failing the requirement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":140.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1161\",\"result_needed_by\":\"2026-07-19\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"How does a side-on view of the blue open-ear clip while the wearer is moving compare to the current forward-facing training footage in terms of cost per retained order?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The current trial variants (ad_200 and ad_201) failed the fit placement requirement as documented in the ad_limit notes.\",\"The completed trial established that ad_201 (9.94 USD CPO) outperformed ad_200 (13.45 USD CPO) in the California scope.\",\"The proposed follow-up test should focus on a creative edit that explicitly captures a side-on view of the blue open-ear clip while the wearer is in motion to satisfy the trafficking handoff requirements.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_181@scope_1162",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118586.586,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 150.0
+  },
+  {
+   "t": 1797118586.586,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_192",
+    "as_of": "2026-07-16"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118586.586,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118586.587,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.587,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.587,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.587,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.587,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_201\",\"element\":\"video opening\",\"proposed_change\":\"Open with the segment 00:34.6-00:35.8 showing the woman smiling and talking while walking outdoors.\",\"reason\":\"This segment achieves 0.68 CTA clicks per 100 starts, significantly outperforming the current 0.32 opening.\",\"reference\":\"00:34.6-00:35.8\",\"source_id\":\"video-segment_563\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":\"ab-test_192\",\"finding\":\"ad_201 performed better at $9.94 per outcome compared to $13.45 for ad_200. Both passed the 10% return rate limit. This test cannot isolate a single element as the presentation varied significantly.\"},{\"status\":\"proposed\",\"arms\":[\"Control\",\"Test\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_201\",\"detail\":\"The current ad_201 delivered a cost per outcome of $9.94 with a 6.35% return rate.\"}],\"rationale\":\"Use ad_201 for the California placement as it achieved a lower cost per outcome of $9.94. The proposed test is currently infeasible due to a $130 budget shortfall. We will proceed with the current ad_201 while monitoring the $150 unallocated budget for future testing opportunities.\"}"
+  },
+  {
+   "t": 1797118586.59,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_201 for the California placement as it achieved a lower cost per outcome "
+   ]
+  }
+ ]
+}

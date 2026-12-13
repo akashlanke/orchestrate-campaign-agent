@@ -1,0 +1,242 @@
+{
+ "case_id": "case_451",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-18",
+ "elapsed_s": 60.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy, but ad_51 features the Country Home playset.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 50 features the Cozy Cottage unboxing and meets placement requirements.",
+   "Ad 51 features the Country Home instead of the Cozy Cottage and is excluded."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_51@scope_1294": "Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy, but ad_51 features the Country Home playset.",
+   "ad_53@scope_1295": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119110.087,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797119110.087,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_451",
+    "as_of": "2026-12-18",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119110.088,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119110.089,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119110.09,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119110.091,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119110.091,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119110.091,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119110.091,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_451",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119110.091,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797119110.091,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119111.643,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_51\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy, but ad_51 features the Country Home playset.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 50 features the Cozy Cottage unboxing and meets placement requirements.\",\"Ad 51 features the Country Home instead of the Cozy Cottage and is excluded.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119111.643,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119111.643,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_51\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy, but ad_51 features the Country Home playset.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 50 features the Cozy Cottage unboxing and meets placement requirements.\",\"Ad 51 features the Country Home instead of the Cozy Cottage and is excluded.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119111.643,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_1294\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119111.643,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_451",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119111.643,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119170.101,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_50\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Shopping for a Calico Critters fan? Gift the Cozy Cottage playset this season. Order now for guaranteed holiday delivery.'\",\"reason\":\"The current copy lacks a specific delivery promise, and updating it to focus on gift-giving aligns with the placement requirements while addressing the shopper's need for timely arrival.\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"Ad 50 is the only eligible creative for scope_1294 that features the required Cozy Cottage playset.\"}],\"rationale\":\"Fund ad_50 in scope_1294 as it is the only creative meeting the Cozy Cottage unboxing requirement. It maintains a strong cost per outcome of $8.17 and meets the secondary delivery rate limit of 5.77%. Ad_51 is excluded for featuring the wrong playset, and there is no unallocated budget to test new copy variations at this time.\"}"
+  },
+  {
+   "t": 1797119170.105,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

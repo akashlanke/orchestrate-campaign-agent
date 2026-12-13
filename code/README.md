@@ -39,6 +39,12 @@ arithmetic and time cut-offs. The agent splits the work along that line:
   this fill order is optimal. Fixed-options mode projects each block and checks caps and the
   secondary limit (historical, or projected when the request gives counts). It then books the
   best feasible block whole, or none.
+* **Grounding verifier** (`interpreter.ground_llm_spec`) keeps an LLM term only if the request
+  or an in-force limit note states it. Numbers must appear verbatim. Exclusions must rest on a
+  stated requirement, not on facts the solver already knows (pending reports, failed limits).
+* **Played-window inspection.** Several ads cut different windows from one master video. For
+  each delivery with segment data, the agent cuts the window that actually played with
+  `ffmpeg` and inspects that clip, so creative requirements are judged on what viewers saw.
 * **Writer** (`writer.py`) does two kinds of work:
   * **Computed directly:** allocations, decision metrics, evidence citations, A/B arm readouts,
     and test cost and fit.
@@ -46,7 +52,8 @@ arithmetic and time cut-offs. The agent splits the work along that line:
     rationale.
 
   Each LLM draft passes `verify_llm_sections`. That step drops unknown IDs and arms, and
-  overwrites test numbers with the computed values.
+  overwrites test numbers with the computed values. If the rationale contradicts the solver
+  (it funds an ad the plan does not), a rationale built from the solver's facts replaces it.
 
 ### Rules the metric layer enforces
 
@@ -85,12 +92,29 @@ arithmetic and time cut-offs. The agent splits the work along that line:
 * **Peer ads** provide creative ideas only. Peer performance is used as a benchmark only when
   the goal, audience and measurement window match.
 
+## Models
+
+| Role | Default chain (first model that has quota wins) |
+| --- | --- |
+| Creative inspection (VLM, images and video clips) | `gemini-3.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` |
+| Request interpretation | `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemma-4-26b-a4b-it` |
+| Plan writing | `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` → `gemma-4-26b-a4b-it` |
+| Evaluator judge (optional) | `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` |
+
+The submitted run used Google AI Studio **free-tier** quotas only. The client has a per-model
+rate limiter and detects daily-quota errors. It rotates across `model × API key` pairs, so
+interpretation and writing draw on separate quotas. The interpretation call is **routed**: it
+runs only when the request or an in-force limit note contains contractual or creative terms.
+Without such terms the grounding check would discard anything the model added, so the call
+could not change the plan.
+
 ## Setup
 
-Requires Python 3.10+. Only the standard library is used, so there is nothing to `pip install`.
+Requires Python 3.10+ and `ffmpeg`, which cuts the played window of a video. Only the standard
+library is used, so there is nothing to `pip install`.
 
 ```bash
-export GEMINI_API_KEY=...            # paid tier recommended (free tier allows ~20 req/day)
+export GEMINI_API_KEY=...                  # or GEMINI_API_KEYS=key1,key2 to rotate free-tier projects
 ```
 
 ## Reproduce `output.csv`
@@ -133,8 +157,12 @@ own queries, so it does not grade the agent with the agent's code.
 | Judge (`--judge`) | Optional LLM review of request coverage, rationale consistency and claim support. |
 | Gold (`--gold`) | Exact agreement with the 37 worked sample plans on allocations, unallocated budget, and metric values and statuses. |
 
-Results on the worked samples: **37/37 allocations, 37/37 unallocated amounts and 270/270
-decision-metric rows match exactly.**
+Results:
+
+- **Worked samples** (`evaluation/sample_evaluation.md`): 37/37 allocations, 37/37
+  unallocated amounts and 270/270 decision-metric rows match exactly.
+- **Scored requests** (`evaluation/evaluation.md`): all 500 cases pass the evidence, reasoning
+  and decision checks.
 
 ## Repository layout
 
@@ -156,7 +184,9 @@ code/
 │   ├── main.py                 evaluator
 │   ├── usage_report.py         builds usage_report.md from the run ledger
 │   ├── evaluation.md           verdict per scored case
+│   ├── sample_evaluation.md    agreement with the 37 worked plans
 │   └── usage_report.md         tokens and cost for the submitted run
+├── scripts/package_submission.py   builds code.zip and chat_transcript.zip (with a secret scan)
 ├── cache/creative_cards.json   VLM creative cards used by the run
 ├── traces/                     one JSON trace per scored case
 └── tests/                      unit tests for metrics and solver

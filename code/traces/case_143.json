@@ -1,0 +1,241 @@
+{
+ "case_id": "case_143",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-04",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_113",
+     "ad_114"
+    ],
+    "cap_usd": 145.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-02-03"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": 0.1,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1385",
+   "result_needed_by": "2026-02-07",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The shared cap of $145 is effective as of 2026-02-03.",
+   "The client has $145 remaining for the current budget period.",
+   "The test question is: 'when should the workflow check appear in the ad?'"
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118569.891,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118569.891,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_143",
+    "as_of": "2026-02-04",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118569.895,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_143",
+    "as_of": "2026-02-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118569.896,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_113\",\"ad_114\"],\"cap_usd\":145.0,\"scope_ids\":[],\"source\":\"\"}],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1385\",\"result_needed_by\":\"2026-02-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $145 is effective as of 2026-02-03.\",\"The client has $145 remaining for the current budget period.\",\"The test question is: 'when should the workflow check appear in the ad?'\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_113\",\"ad_114\"],\"cap_usd\":145.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-02-03\"}],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1385\",\"result_needed_by\":\"2026-02-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $145 is effective as of 2026-02-03.\",\"The client has $145 remaining for the current budget period.\",\"The test question is: 'when should the workflow check appear in the ad?'\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_113\",\"scope_1385\",82.0,\"ad_limit\"],[\"ad_114\",\"scope_1386\",63.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_143",
+    "as_of": "2026-02-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118569.897,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_113\",\"element\":\"video opening\",\"proposed_change\":\"Move the product interface demonstration (00:06-00:11) to the opening of the video.\",\"reason\":\"The current opening focuses on the problem, but moving the product interface to the front allows users to see the solution immediately, which may improve engagement for first-time builders.\",\"reference\":\"00:06-00:11\",\"source_id\":\"ad_113\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Product-First Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the product-first opening lowers cost per verified first published project and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 currently achieves a cost per outcome of $6.08 with a 7.69% failure rate.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 currently achieves a cost per outcome of $9.40 with a 7.45% failure rate.\"}],\"rationale\":\"Allocate the full $145 budget to the current rollout: $82 to ad_113 and $63 to ad_114. Ad 113 is significantly more efficient at $6.08 per outcome compared to $9.40 for ad_114. There is no unallocated money remaining for next week's budget.\"}"
+  },
+  {
+   "t": 1797118569.9,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

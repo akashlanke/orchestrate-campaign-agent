@@ -1,0 +1,220 @@
+{
+ "case_id": "case_574",
+ "campaign_id": "campaign_07",
+ "as_of": "2026-05-14",
+ "elapsed_s": 27.59,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119628.543,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797119628.543,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_574",
+    "as_of": "2026-05-14",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary_metric": "eligible_case_return_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_574"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_574"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_574"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_574",
+    "as_of": "2026-05-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797119628.544,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_574"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119629.882,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119629.882,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_574"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119629.883,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119629.883,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_33\",\"scope_1027\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119629.883,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_574",
+    "as_of": "2026-05-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119629.883,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_574"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119656.126,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_33\",\"detail\":\"Mumbai performance shows a $4.55 cost per outcome with a 5.71% return rate.\"},{\"source_id\":\"ad_34\",\"detail\":\"Delhi NCR performance shows a $7.03 cost per outcome with a 7.14% return rate.\"}],\"rationale\":\"No additional spend is available for Mumbai as ad_33 has reached its $150.00 cap. Delhi NCR (ad_34) has $75.00 in remaining capacity, but the current cost per outcome is significantly higher at $7.03 compared to Mumbai's $4.55. We recommend holding all unallocated funds until the next stock release on 2026-05-17 to prioritize more efficient outcomes.\"}"
+  },
+  {
+   "t": 1797119656.131,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

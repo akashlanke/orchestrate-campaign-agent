@@ -1,0 +1,241 @@
+{
+ "case_id": "case_392",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-18",
+ "elapsed_s": 25.62,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_24",
+     "ad_25"
+    ],
+    "cap_usd": 125.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-02-17"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "could finance-specific examples make the right guide easier to recognize?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Client has $140 left for the current rollout allocation.",
+   "Shared cap covering ad_24 and ad_25 together is $125 as of 2026-02-17.",
+   "Test is awaiting approval."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated_usd": 15.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118835.425,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118835.426,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_392",
+    "as_of": "2026-02-18",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118835.426,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118835.426,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118835.427,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118835.427,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118835.427,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118835.427,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_392",
+    "as_of": "2026-02-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118835.427,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118835.427,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118840.063,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_24\",\"ad_25\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"Request statement of shared cap effective on 2026-02-17\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"could finance-specific examples make the right guide easier to recognize?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Client has $140 left for the current rollout allocation.\",\"Shared cap covering ad_24 and ad_25 together is $125 as of 2026-02-17.\",\"Test is awaiting approval.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118840.063,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118840.064,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_24\",\"ad_25\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-02-17\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"could finance-specific examples make the right guide easier to recognize?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Client has $140 left for the current rollout allocation.\",\"Shared cap covering ad_24 and ad_25 together is $125 as of 2026-02-17.\",\"Test is awaiting approval.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118840.064,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_24\",\"scope_1421\",80.0,\"ad_limit\"],[\"ad_25\",\"scope_1422\",45.0,\"shared_cap\"]]",
+   "unallocated": 15.0
+  },
+  {
+   "t": 1797118840.064,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_392",
+    "as_of": "2026-02-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118840.064,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118861.041,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_25\",\"element\":\"headline\",\"proposed_change\":\"Update headline to 'Finance-specific API governance: Tame sprawl with Postman.'\",\"reason\":\"The current copy is generic; testing finance-specific examples may improve recognition and conversion for the FinServ edition.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide\",\"source_id\":\"ad_25\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_24 (General Guide)\",\"ad_25 (FinServ Guide)\"],\"varied\":[\"creative copy and guide focus\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the FinServ-specific copy lowers cost per unique confirmed guide download and the failed guide delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_24\",\"detail\":\"Current cost per outcome is $5.69 with a 4.6% failed delivery rate.\"},{\"source_id\":\"ad_25\",\"detail\":\"Current cost per outcome is $8.14 with a 5.68% failed delivery rate.\"}],\"rationale\":\"Allocate $125 to the current shared cap for ad_24 and ad_25, leaving $15 unallocated for next week. Ad_24 remains the priority due to its lower cost per outcome of $5.69. The proposed test is currently awaiting approval and should proceed once the shared cap allows for further spend.\"}"
+  },
+  {
+   "t": 1797118861.044,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

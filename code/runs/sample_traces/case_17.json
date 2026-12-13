@@ -1,0 +1,278 @@
+{
+ "case_id": "case_17",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-10",
+ "elapsed_s": 18.69,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_114",
+    "reason": "The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_02.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_74",
+    "scope_id": "scope_114",
+    "reason": "The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_03.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_63",
+    "reason": "The ad creative names Parbhani while running in scope_63 (Nashik), violating the cross-market restriction per ad-limit_04.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "allocation_usd": 59
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_71@scope_13": "scope is not eligible for this request",
+   "ad_72@scope_13": "scope is not eligible for this request",
+   "ad_73@scope_13": "scope is not eligible for this request",
+   "ad_74@scope_13": "scope is not eligible for this request",
+   "ad_72@scope_63": "secondary metric misses the client limit",
+   "ad_74@scope_63": "secondary metric is pending at cutoff",
+   "ad_71@scope_84": "scope is not eligible for this request",
+   "ad_72@scope_84": "scope is not eligible for this request",
+   "ad_73@scope_84": "scope is not eligible for this request",
+   "ad_74@scope_84": "scope is not eligible for this request",
+   "ad_71@scope_114": "secondary metric is pending at cutoff",
+   "ad_72@scope_114": "secondary metric misses the client limit",
+   "ad_74@scope_114": "The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_03."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120106.98,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797120106.98,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_17",
+    "as_of": "2026-05-10",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "parlour_code_rejection_rate"
+   },
+   "result": "16 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797120106.981,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797120106.981,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_74"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_17",
+    "as_of": "2026-05-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797120106.982,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797120124.381,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_114\",\"reason\":\"The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_02.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_74\",\"scope_id\":\"scope_114\",\"reason\":\"The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_03.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_72\",\"scope_id\":\"scope_63\",\"reason\":\"The ad creative names Parbhani while running in scope_63 (Nashik), violating the cross-market restriction per ad-limit_04.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797120124.381,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797120124.381,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_114\",\"reason\":\"The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_02.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_74\",\"scope_id\":\"scope_114\",\"reason\":\"The ad creative names Sambhajinagar/Waluj Mahanagar address while running in scope_114 (Parbhani), violating the cross-market restriction per ad-limit_03.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_72\",\"scope_id\":\"scope_63\",\"reason\":\"The ad creative names Parbhani while running in scope_63 (Nashik), violating the cross-market restriction per ad-limit_04.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797120124.381,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_73\",\"scope_114\",69.0,\"scope_cap\"],[\"ad_71\",\"scope_63\",59.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797120124.381,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_17",
+    "as_of": "2026-05-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120124.381,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797120125.67,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_02\",\"detail\":\"Ad ad_71 is blocked in scope_114 because the creative references a Sambhajinagar/Waluj Mahanagar address.\"},{\"source_id\":\"ad-limit_04\",\"detail\":\"Ad ad_72 is blocked in scope_63 because the creative references a Parbhani address.\"}],\"rationale\":\"You cannot swap these creatives because they contain hard-coded addresses specific to their original markets, triggering automatic ad limits. Ad ad_73 remains the only viable option for Parbhani (scope_114), while ad_71 is the only eligible performer for Nashik (scope_63). All other ads are blocked by either secondary metric failures or cross-market address violations.\"}"
+  },
+  {
+   "t": 1797120125.673,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

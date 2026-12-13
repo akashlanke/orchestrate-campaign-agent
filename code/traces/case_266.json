@@ -1,0 +1,235 @@
+{
+ "case_id": "case_266",
+ "campaign_id": "campaign_12",
+ "as_of": "2026-01-14",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks to fund the creative credited in the performance deck for attended qualified demos. Ad 55 is explicitly credited in the performance data (planning_deck_credited_outcomes: 52).",
+   "Ad 54 and Ad 55 are both eligible for scope_810 (Northeast) with a cap of 65.0 each.",
+   "Scope_811 (West Coast) is excluded from the options as the request specifies using room in approved markets where delivery-level results support it, and the performance data for ad_55 in scope_811 shows a significantly higher cost per outcome (24.25) compared to the Northeast performance."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 30.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_266",
+    "as_of": "2026-01-14",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_266"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_266"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_266"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_266",
+    "as_of": "2026-01-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118625.136,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_266"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Northeast_Ad54\",\"lines\":[{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_810\",\"amount_usd\":65.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_instruction\"},{\"name\":\"Northeast_Ad55\",\"lines\":[{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_810\",\"amount_usd\":65.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_instruction\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to fund the creative credited in the performance deck for attended qualified demos. Ad 55 is explicitly credited in the performance data (planning_deck_credited_outcomes: 52).\",\"Ad 54 and Ad 55 are both eligible for scope_810 (Northeast) with a cap of 65.0 each.\",\"Scope_811 (West Coast) is excluded from the options as the request specifies using room in approved markets where delivery-level results support it, and the performance data for ad_55 in scope_811 shows a significantly higher cost per outcome (24.25) compared to the Northeast performance.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_266"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to fund the creative credited in the performance deck for attended qualified demos. Ad 55 is explicitly credited in the performance data (planning_deck_credited_outcomes: 52).\",\"Ad 54 and Ad 55 are both eligible for scope_810 (Northeast) with a cap of 65.0 each.\",\"Scope_811 (West Coast) is excluded from the options as the request specifies using room in approved markets where delivery-level results support it, and the performance data for ad_55 in scope_811 shows a significantly higher cost per outcome (24.25) compared to the Northeast performance.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_54\",\"scope_810\",65.0,\"scope_cap\"],[\"ad_55\",\"scope_811\",35.0,\"scope_cap\"]]",
+   "unallocated": 30.0
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_266",
+    "as_of": "2026-01-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_266"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118625.137,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 achieved a cost per outcome of $7.02 in the Northeast, significantly outperforming ad 55.\"}],\"rationale\":\"Fund ad_54 in the Northeast scope up to the $65.00 cap. Ad 54 is the most efficient performer at $7.02 per outcome, while ad_55 is significantly more expensive at $13.04 in the same region. All scope capacity is exhausted, leaving $30.00 unallocated.\"}"
+  },
+  {
+   "t": 1797118625.139,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

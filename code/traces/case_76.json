@@ -1,0 +1,223 @@
+{
+ "case_id": "case_76",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-11",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_21@scope_353": "secondary metric misses the client limit",
+   "ad_21@scope_354": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.733,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118567.733,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_76",
+    "as_of": "2026-12-11",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "approved_poster_share_of_qr_entries"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118567.735,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.74,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.751,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.751,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.751,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.751,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_76",
+    "as_of": "2026-12-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.751,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118567.751,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.753,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.754,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.754,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.754,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_23\",\"scope_353\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.754,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_76",
+    "as_of": "2026-12-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.754,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.764,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_23\",\"detail\":\"Ad 23 achieved an 88.18% approval rate, meeting the 88% minimum requirement.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad 21 failed the secondary metric with an 83.33% approval rate.\"}],\"rationale\":\"Allocate the full $135 budget to ad_23 for the Greater London scope. Ad 23 is the only eligible creative that meets the 88% poster-share requirement. Ad 21 is excluded due to failing the secondary metric limit.\"}"
+  },
+  {
+   "t": 1797118567.767,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

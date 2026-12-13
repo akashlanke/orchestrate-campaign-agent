@@ -1,0 +1,227 @@
+{
+ "case_id": "case_466",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-20",
+ "elapsed_s": 26.13,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_09@scope_562": "secondary metric misses the client limit",
+   "ad_09@scope_563": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119208.305,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119208.305,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_466",
+    "as_of": "2026-12-20",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119208.305,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_466",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_11\",\"scope_562\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_466",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119208.306,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119208.307,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119208.307,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119234.436,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_11\",\"element\":\"headline\",\"proposed_change\":\"Add a clear value proposition or discount offer to the image, such as 'Save 5% with Target Circle Card'.\",\"reason\":\"The peer ad ad_10 uses a high-visibility 'Save $250' tag to drive engagement, whereas ad_11 currently lacks any on-screen promotional text to anchor the viewer's attention.\",\"reference\":\"Apple AirPods Max 2\",\"source_id\":\"ad_11\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Ad_11 is the only eligible creative in Twin Cities that meets the 6% late gift fulfillment limit with a 4.0% rate.\"},{\"source_id\":\"ad_09\",\"detail\":\"Ad_09 failed the secondary metric limit with a 7.0% late gift fulfillment rate in the Twin Cities.\"}],\"rationale\":\"Allocate the full $125 to ad_11 for the Twin Cities scope. Ad_11 is the only eligible creative that satisfies the 6% late gift fulfillment limit, as ad_09 exceeded it at 7.0%. No unallocated money remains.\"}"
+  },
+  {
+   "t": 1797119234.439,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "case_id": "case_401",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-19",
+ "elapsed_s": 25.92,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_46",
+     "ad_47"
+    ],
+    "cap_usd": 120.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-08-18"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should the sizing guide show its audience more explicitly?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1423"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1424"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118877.957,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118877.957,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_401",
+    "as_of": "2026-08-19",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118877.957,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118877.957,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118877.957,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118877.957,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118877.958,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118877.958,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_401",
+    "as_of": "2026-08-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118877.958,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118877.958,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118880.313,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_46\",\"ad_47\"],\"cap_usd\":120.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the sizing guide show its audience more explicitly?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118880.313,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118880.313,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_46\",\"ad_47\"],\"cap_usd\":120.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-08-18\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the sizing guide show its audience more explicitly?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118880.313,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_46\",\"scope_1423\",70.0,\"ad_limit\"],[\"ad_47\",\"scope_1424\",50.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118880.313,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_401",
+    "as_of": "2026-08-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118880.313,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118903.878,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Incorporate a clear visual representation of the sizing guide, such as a document overlay or a person holding the guide, to make the offer more explicit.\",\"reason\":\"The current image lacks human elements and explicit branding, which may contribute to the higher cost per outcome of $6.03 compared to ad_46 at $4.52.\",\"reference\":\"No people are visible in this image.\",\"source_id\":\"ad_47\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_47_control\",\"ad_47_explicit_guide\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the explicit guide image lowers cost per unique confirmed AI factory guide download and the failed guide delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"Ad_46 currently achieves a cost per outcome of $4.52 with a 3.03% failed guide delivery rate.\"}],\"rationale\":\"The current $120 budget is fully allocated to ad_46 ($70) and ad_47 ($50), leaving $0 for next week. Ad_46 is the more efficient performer at $4.52 per outcome. The proposed test for ad_47 is feasible but should wait until additional budget is cleared, as the current shared cap of $120 is fully exhausted.\"}"
+  },
+  {
+   "t": 1797118903.881,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

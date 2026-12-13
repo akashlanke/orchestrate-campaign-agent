@@ -1,0 +1,235 @@
+{
+ "case_id": "case_256",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-18",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Total budget of 120 USD allocated across available scope capacity.",
+   "Ad 86 is prioritized for Hyderabad and Pune based on lower cost per outcome.",
+   "Ad 85 is allocated remaining budget in Hyderabad."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 25.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118625.106,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118625.106,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_256",
+    "as_of": "2026-11-18",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118625.106,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_256"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118625.106,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_256"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_256"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_256",
+    "as_of": "2026-11-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_256"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Hyderabad_Pune_Allocation\",\"lines\":[{\"ad_id\":\"ad_86\",\"scope_id\":\"scope_800\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_86\",\"scope_id\":\"scope_801\",\"amount_usd\":35.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_85\",\"scope_id\":\"scope_800\",\"amount_usd\":25.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_instruction\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Total budget of 120 USD allocated across available scope capacity.\",\"Ad 86 is prioritized for Hyderabad and Pune based on lower cost per outcome.\",\"Ad 85 is allocated remaining budget in Hyderabad.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_256"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Total budget of 120 USD allocated across available scope capacity.\",\"Ad 86 is prioritized for Hyderabad and Pune based on lower cost per outcome.\",\"Ad 85 is allocated remaining budget in Hyderabad.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_86\",\"scope_800\",60.0,\"scope_cap\"],[\"ad_86\",\"scope_801\",35.0,\"scope_cap\"]]",
+   "unallocated": 25.0
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_256",
+    "as_of": "2026-11-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.107,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_256"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118625.108,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_86\",\"detail\":\"Ad_86 achieved a cost per outcome of $4.08 in Hyderabad and $7.58 in Pune, both meeting the 10% delivery failure rate limit.\"}],\"rationale\":\"Fund ad_86 in both Hyderabad and Pune at the maximum scope caps of $60 and $35 respectively. Ad_86 is the top performer with a $4.08 cost per outcome in Hyderabad, significantly outperforming ad_85. All scope capacity is exhausted, leaving $25 unallocated.\"}"
+  },
+  {
+   "t": 1797118625.109,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

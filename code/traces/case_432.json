@@ -1,0 +1,227 @@
+{
+ "case_id": "case_432",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-09",
+ "elapsed_s": 56.3,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_usd": 68.0,
+  "excluded": {
+   "ad_21@scope_552": "qualifying outcome is pending at cutoff",
+   "ad_21@scope_553": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119002.662,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797119002.662,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_432",
+    "as_of": "2026-12-09",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119002.662,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119002.663,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119002.663,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119002.663,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_432",
+    "as_of": "2026-12-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_23\",\"scope_552\",67.0,\"ad_limit\"]]",
+   "unallocated": 68.0
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_432",
+    "as_of": "2026-12-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119002.664,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119058.955,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"headline\",\"proposed_change\":\"Update headline to 'Send a free gift secretly to someone special.'\",\"reason\":\"The current ad_21 headline is generic, whereas ad_23 uses a more direct, benefit-led headline that has already achieved a confirmed cost per outcome of $8.13.\",\"reference\":\"00:01.0 - 00:04.0\",\"source_id\":\"ad_21\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21_original\",\"ad_21_new_headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"decision_rule\":\"Switch if the new headline lowers cost per confirmed free-gift claim and the rejected claim rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_23\",\"detail\":\"Ad_23 achieved a confirmed cost per outcome of $8.13 with a 6.06% rejected claim rate, meeting the 8% limit.\"}],\"rationale\":\"Maintain ad_23 in Greater London until its $67.00 cap is reached. Ad_21 remains blocked due to pending outcomes, preventing a performance comparison. A creative test for ad_21 is proposed to improve its performance once the current cohort settles, utilizing the $68.00 in unallocated budget.\"}"
+  },
+  {
+   "t": 1797119058.959,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

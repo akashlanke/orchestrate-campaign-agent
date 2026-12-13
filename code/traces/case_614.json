@@ -1,0 +1,242 @@
+{
+ "case_id": "case_614",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-11",
+ "elapsed_s": 26.67,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 116
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 19
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_18@scope_1374": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119791.796,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797119791.796,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_614",
+    "as_of": "2026-12-11",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119791.797,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_614",
+    "as_of": "2026-12-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_21\",\"scope_1373\",116.0,\"ad_limit\"],[\"ad_23\",\"scope_1373\",19.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_614",
+    "as_of": "2026-12-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119791.798,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": "7 segments"
+  },
+  {
+   "t": 1797119791.799,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119791.799,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119818.468,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"video opening\",\"proposed_change\":\"Open with the postal worker holding the 'Send a free gift secretly' sign, currently at 00:03.3-00:04.8.\",\"reason\":\"The strongest CTA segment achieves 1.47 clicks per 100 starts compared to 0.49 for the current opening, significantly improving engagement.\",\"reference\":\"00:03.3-00:04.8\",\"source_id\":\"video-segment_465\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Current performance shows a cost per outcome of $5.35 with a 5.0% rejection rate, well within the 8% limit.\"},{\"source_id\":\"video-segment_501\",\"detail\":\"The animated ad (ad_23) shows a high 3.4 clicks per 100 starts in its final segment, suggesting high interest in the shushing Santa character.\"}],\"rationale\":\"Continue running ad_21 and ad_23 in Greater London as both meet the 8% rejection limit. Ad_21 is capped at $116.00 due to the talent window, leaving $19.00 for ad_23 to exhaust the $135.00 scope budget. Future cuts should prioritize the high-performing CTA segments identified in the video segment analysis.\"}"
+  },
+  {
+   "t": 1797119818.47,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

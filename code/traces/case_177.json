@@ -1,0 +1,263 @@
+{
+ "case_id": "case_177",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-16",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": 11,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_408",
+    "reason": "The ad has a hard spend limit of $62.00 per ad-limit_89, which is insufficient to meet the minimum confirmed outcomes requirement of 11 based on historical cost per outcome of $9.21.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [
+   {
+    "name": "Full Budget Allocation",
+    "lines": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_408",
+      "amount_usd": 125.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "request"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request requires at least 11 confirmed outcomes before funding an unproven option. Ad 50 has 22 confirmed outcomes, meeting this requirement. Ad 51 has 13 confirmed outcomes but is restricted by a $62.00 spend limit, making it ineligible for the remaining $125.00 budget allocation.",
+   "The objective is net_value, calculated as (outcomes * 26.0) - spend."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_50=26.0",
+  "dropped ungrounded unit value ad_51=26.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_51@scope_408": "The ad has a hard spend limit of $62.00 per ad-limit_89, which is insufficient to meet the minimum confirmed outcomes requirement of 11 based on historical cost per outcome of $9.21."
+  },
+  "option_results": [
+   {
+    "name": "Full Budget Allocation",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 22.0,
+    "net_value": 447.0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797118574.349,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118574.349,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_177",
+    "as_of": "2026-12-16",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118574.349,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118574.35,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_177",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":11,\"unit_values\":{\"ad_50\":26.0,\"ad_51\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_51\",\"scope_id\":\"scope_408\",\"reason\":\"The ad has a hard spend limit of $62.00 per ad-limit_89, which is insufficient to meet the minimum confirmed outcomes requirement of 11 based on historical cost per outcome of $9.21.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Full Budget Allocation\",\"lines\":[{\"ad_id\":\"ad_50\",\"scope_id\":\"scope_408\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 11 confirmed outcomes before funding an unproven option. Ad 50 has 22 confirmed outcomes, meeting this requirement. Ad 51 has 13 confirmed outcomes but is restricted by a $62.00 spend limit, making it ineligible for the remaining $125.00 budget allocation.\",\"The objective is net_value, calculated as (outcomes * 26.0) - spend.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118574.351,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118574.352,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_51\",\"scope_id\":\"scope_408\",\"reason\":\"The ad has a hard spend limit of $62.00 per ad-limit_89, which is insufficient to meet the minimum confirmed outcomes requirement of 11 based on historical cost per outcome of $9.21.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Full Budget Allocation\",\"lines\":[{\"ad_id\":\"ad_50\",\"scope_id\":\"scope_408\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 11 confirmed outcomes before funding an unproven option. Ad 50 has 22 confirmed outcomes, meeting this requirement. Ad 51 has 13 confirmed outcomes but is restricted by a $62.00 spend limit, making it ineligible for the remaining $125.00 budget allocation.\",\"The objective is net_value, calculated as (outcomes * 26.0) - spend.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_50=26.0",
+    "dropped ungrounded unit value ad_51=26.0"
+   ]
+  },
+  {
+   "t": 1797118574.352,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_50\",\"scope_408\",125.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118574.352,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_177",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118574.352,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118574.352,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_50\",\"detail\":\"ad_50 delivered 22 confirmed outcomes at a cost of $5.44 per outcome, well within the secondary delivery rate limit.\"},{\"source_id\":\"ad_51\",\"detail\":\"ad_51 is restricted by ad-limit_89 to $62.00, which is insufficient to reach the 11-outcome threshold at its $9.21 cost per outcome.\"}],\"rationale\":\"Allocate the full $125 to ad_50. It is the only option that meets the 11-outcome requirement while maintaining a healthy $5.44 cost per outcome. ad_51 is ineligible due to its $62.00 spend cap, which prevents it from reaching the necessary volume of confirmed outcomes.\"}"
+  },
+  {
+   "t": 1797118574.354,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

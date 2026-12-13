@@ -21,9 +21,33 @@ def main() -> int:
     p.add_argument("--usage", default=str(HERE.parent / "runs" / "usage.json"))
     p.add_argument("--judge-usage", default=str(HERE / "judge_usage.json"))
     p.add_argument("--out", default=str(HERE / "usage_report.md"))
+    p.add_argument("--cache-dir", default=str(HERE.parent / "cache" / "llm"),
+                   help="response cache, used to account for creative cards built before the run")
     args = p.parse_args()
 
     run = json.loads(Path(args.usage).read_text(encoding="utf-8"))
+    if args.cache_dir and Path(args.cache_dir).exists():
+        # whole-asset creative cards are built once (before the run) and read from
+        # cache/creative_cards.json, so add their original calls from the response cache
+        have = {p for m in run["models"].values() for p in m["by_purpose"]}
+        if "creative_inspection" not in have:
+            for f in Path(args.cache_dir).glob("*.json"):
+                d = json.loads(f.read_text(encoding="utf-8"))
+                if d.get("purpose") != "creative_inspection":
+                    continue
+                m = run["models"].setdefault(d["model"], {"calls": 0, "cache_hits": 0, "input_tokens": 0,
+                                                          "output_tokens": 0, "by_purpose": {}, "est_cost_usd": 0.0})
+                u = d["usage"]
+                m["calls"] += 1
+                m["input_tokens"] += u["input_tokens"]
+                m["output_tokens"] += u["output_tokens"]
+                bp = m["by_purpose"].setdefault("creative_inspection", {"calls": 0, "input_tokens": 0, "output_tokens": 0})
+                bp["calls"] += 1
+                bp["input_tokens"] += u["input_tokens"]
+                bp["output_tokens"] += u["output_tokens"]
+            for model, m in run["models"].items():
+                pin, pout = PRICES.get(model, (0.0, 0.0))
+                m["est_cost_usd"] = round(m["input_tokens"] / 1e6 * pin + m["output_tokens"] / 1e6 * pout, 4)
     n = max(run["requests"], 1)
     models = run["models"]
     lines = ["# Token usage and cost", "",
@@ -33,7 +57,9 @@ def main() -> int:
              "1M tokens: " + "; ".join(f"`{m}` ${pin:.2f} in / ${pout:.2f} out" for m, (pin, pout) in PRICES.items()
                                        if m in models) + ". Output tokens include thinking tokens.", "",
              "Calls served from the local response cache are counted with their original token usage so the "
-             "report reflects the full cost of producing this output from scratch.", "",
+             "report reflects the full cost of producing this output from scratch. The run used Google AI "
+             "Studio free-tier quotas (actual spend $0.00); the cost column shows what the same tokens would "
+             "cost at paid list prices.", "",
              "## Per model", "",
              "| Provider | Model | Calls | Input tokens | Output tokens | Total tokens | Est. cost (USD) |",
              "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]

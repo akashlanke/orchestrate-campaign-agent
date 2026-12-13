@@ -1,0 +1,239 @@
+{
+ "case_id": "case_107",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-27",
+ "elapsed_s": 6.41,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_156 for all California bookings as it achieved a superior $3.47 cost per "
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_42@scope_161": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.906,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118567.906,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_107",
+    "as_of": "2026-03-27",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.913,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_107"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.913,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.913,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_107"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_107"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_107",
+    "as_of": "2026-03-27"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_107"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_156\",\"scope_160\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_107",
+    "as_of": "2026-03-27"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_107"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.914,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.315,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_156\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added caption 'See what happens to your group chats when you switch to the Fold8.'\",\"reason\":\"This addition significantly improved performance, lowering the cost per outcome to $3.47 compared to $7.28 for the incumbent.\",\"reference\":\"See what happens to your group chats when you switch to the Fold8.\",\"source_id\":\"ad_156\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_107\",\"finding\":\"Arm 02 (ad_156) outperformed Arm 01 (ad_41) with a cost per outcome of $3.47 versus $7.28. Both arms met the 10% return rate limit, with Arm 02 at 8.55% and Arm 01 at 8.7%. This result confirms the caption change is effective and should be maintained.\"},{\"status\":\"proposed\",\"arms\":[\"Current Caption\",\"Shortened Headline\"],\"varied\":[\"Primary copy length\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Media\"],\"comparison_id\":null,\"decision_rule\":\"Switch if shortening the headline lowers cost per outcome and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_156\",\"detail\":\"The ad achieved 168 qualifying outcomes at a cost of $3.47 per outcome.\"}],\"rationale\":\"Use ad_156 for all California bookings as it achieved a superior $3.47 cost per outcome compared to $7.28 for ad_41. Both ads passed the 10% return rate limit. No unallocated money remains for this scope, so the plan is fully committed to the winning variant.\"}"
+  },
+  {
+   "t": 1797118574.318,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_156 for all California bookings as it achieved a superior $3.47 cost per "
+   ]
+  }
+ ]
+}

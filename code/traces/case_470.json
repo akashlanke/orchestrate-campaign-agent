@@ -1,0 +1,323 @@
+{
+ "case_id": "case_470",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-24",
+ "elapsed_s": 59.45,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_101": 5.85,
+   "ad_102": 7.1
+  },
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_101 block in scope_564",
+    "lines": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_564",
+      "amount_usd": 135.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_740"
+   },
+   {
+    "name": "ad_102 block in scope_564",
+    "lines": [
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_564",
+      "amount_usd": 135.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_742"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_1172",
+   "delivery_1173"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The Los Angeles CHAGEE pickup campaign is evaluated via two full-budget $135 alternatives.",
+   "Contribution values are $5.85 for ad_101 and $7.10 for ad_102 before subtracting the $0.60 per-order incentive.",
+   "Projections use historical outcomes per dollar with rounding down."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 135.0,
+  "excluded": {
+   "ad_101@scope_564": "non-positive net value",
+   "ad_102@scope_564": "non-positive net value",
+   "ad_102@scope_565": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_101 block in scope_564",
+    "feasible": false,
+    "reasons": [
+     "net value is not positive"
+    ],
+    "projected_outcomes": 19.0,
+    "net_value": -35.25
+   },
+   {
+    "name": "ad_102 block in scope_564",
+    "feasible": false,
+    "reasons": [
+     "net value is not positive"
+    ],
+    "projected_outcomes": 14.0,
+    "net_value": -44.0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797119230.324,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119230.324,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_470",
+    "as_of": "2026-07-24",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119230.324,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_470",
+    "as_of": "2026-07-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119230.325,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119232.407,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_101\":5.85,\"ad_102\":7.1},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1: Ad 101 Booking\",\"lines\":[{\"ad_id\":\"ad_101\",\"scope_id\":\"scope_564\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fixed reservation alternative 1\"},{\"name\":\"Option 2: Ad 102 Booking\",\"lines\":[{\"ad_id\":\"ad_102\",\"scope_id\":\"scope_564\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fixed reservation alternative 2\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1173\",\"delivery_1172\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The Los Angeles CHAGEE pickup campaign is evaluated via two full-budget $135 alternatives.\",\"Contribution values are $5.85 for ad_101 and $7.10 for ad_102 before subtracting the $0.60 per-order incentive.\",\"Projections use historical outcomes per dollar with rounding down.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119232.407,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_101\":5.85,\"ad_102\":7.1},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_101 block in scope_564\",\"lines\":[{\"ad_id\":\"ad_101\",\"scope_id\":\"scope_564\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_740\"},{\"name\":\"ad_102 block in scope_564\",\"lines\":[{\"ad_id\":\"ad_102\",\"scope_id\":\"scope_564\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_742\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1172\",\"delivery_1173\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The Los Angeles CHAGEE pickup campaign is evaluated via two full-budget $135 alternatives.\",\"Contribution values are $5.85 for ad_101 and $7.10 for ad_102 before subtracting the $0.60 per-order incentive.\",\"Projections use historical outcomes per dollar with rounding down.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[]",
+   "unallocated": 135.0
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_470",
+    "as_of": "2026-07-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1172"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119232.408,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1173"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119289.773,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_740\",\"detail\":\"Contribution for ad_101 is $5.85 per qualifying order before the $0.60 incentive.\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"Contribution for ad_102 is $7.10 per qualifying order before the $0.60 incentive.\"}],\"rationale\":\"Neither ad is worth reserving as both result in negative net value after accounting for the $0.60 per-order incentive and the $135 reservation cost. Ad_101 projects a net value of -$35.25, while ad_102 projects -$44.00. Consequently, the budget remains unallocated.\"}"
+  },
+  {
+   "t": 1797119289.776,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "case_id": "case_27",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-27",
+ "elapsed_s": 48.67,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 7.0,
+  "projection_rule": "given",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Selected New York and Massachusetts variants for Bose Coastal Collection reservations.",
+   "Observed net contribution computed at the stated unit value of 42.0 USD per qualifying outcome after ad spend.",
+   "Evaluated paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_123=42.0",
+  "dropped ungrounded unit value ad_124=42.0",
+  "dropped ungrounded unit value ad_125=42.0",
+  "dropped ungrounded unit value ad_126=42.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "allocation_usd": 84
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated_usd": 27.0,
+  "excluded": {
+   "ad_124@scope_07": "secondary metric misses the client limit",
+   "ad_125@scope_07": "secondary metric is pending at cutoff",
+   "ad_126@scope_07": "secondary metric misses the client limit",
+   "ad_123@scope_26": "secondary metric is pending at cutoff",
+   "ad_125@scope_26": "secondary metric misses the client limit",
+   "ad_126@scope_26": "secondary metric misses the client limit",
+   "ad_123@scope_49": "scope is not eligible for this request",
+   "ad_124@scope_49": "scope is not eligible for this request",
+   "ad_125@scope_49": "scope is not eligible for this request",
+   "ad_126@scope_49": "scope is not eligible for this request",
+   "ad_123@scope_120": "scope is not eligible for this request",
+   "ad_124@scope_120": "scope is not eligible for this request",
+   "ad_125@scope_120": "scope is not eligible for this request",
+   "ad_126@scope_120": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120160.316,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797120160.317,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_27",
+    "as_of": "2026-06-27",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "16 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797120181.186,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797120181.186,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120181.187,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120181.187,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120181.187,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120181.187,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120181.188,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120181.188,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_27",
+    "as_of": "2026-06-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120181.188,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797120181.188,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120205.863,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":42.0,\"ad_124\":42.0,\"ad_125\":42.0,\"ad_126\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":7.0,\"projection_rule\":\"given\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Selected New York and Massachusetts variants for Bose Coastal Collection reservations.\",\"Observed net contribution computed at the stated unit value of 42.0 USD per qualifying outcome after ad spend.\",\"Evaluated paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797120205.863,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120205.864,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":7.0,\"projection_rule\":\"given\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Selected New York and Massachusetts variants for Bose Coastal Collection reservations.\",\"Observed net contribution computed at the stated unit value of 42.0 USD per qualifying outcome after ad spend.\",\"Evaluated paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_123=42.0",
+    "dropped ungrounded unit value ad_124=42.0",
+    "dropped ungrounded unit value ad_125=42.0",
+    "dropped ungrounded unit value ad_126=42.0"
+   ]
+  },
+  {
+   "t": 1797120205.864,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_124\",\"scope_26\",84.0,\"scope_cap\"],[\"ad_123\",\"scope_07\",86.0,\"scope_cap\"]]",
+   "unallocated": 27.0
+  },
+  {
+   "t": 1797120205.864,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_27",
+    "as_of": "2026-06-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120205.864,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": "16 segments"
+  },
+  {
+   "t": 1797120208.982,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_126\",\"element\":\"video opening\",\"proposed_change\":\"Move the segment 01:40-05:33 to the front of the video.\",\"reason\":\"The strongest CTA segment (1.7 clicks per 100 starts) outperforms the current opening (0.87 clicks per 100 starts) in New York, showing the woman dancing and wearing the headphones.\",\"reference\":\"01:40-05:33\",\"source_id\":\"video-segment_332\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad ad_123 in Massachusetts (scope_07) achieved 14 outcomes at $3.71 cost per outcome with a 6.67% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad ad_124 in New York (scope_26) achieved 16 outcomes at $3.25 cost per outcome with a 5.88% return rate.\"}],\"rationale\":\"Fund ad_123 in Massachusetts and ad_124 in New York as they are the only variants meeting the 7% return rate limit. In Massachusetts, ad_123 generated 14 orders with a $588 net contribution; in New York, ad_124 generated 16 orders with a $672 net contribution. Reversing one order in either cohort would reduce net contribution by $42. Other variants are blocked by failed return limits or pending reports.\"}"
+  },
+  {
+   "t": 1797120208.985,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

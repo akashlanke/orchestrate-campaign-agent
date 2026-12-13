@@ -1,0 +1,248 @@
+{
+ "case_id": "case_153",
+ "campaign_id": "campaign_12",
+ "as_of": "2026-01-13",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 24.0,
+   "arms": 2,
+   "fixed_fee_usd": 12.0,
+   "slot_scope_id": "scope_309",
+   "result_needed_by": "2026-01-17",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does a concrete cost-ownership example make the offer clearer for finance teams?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Rollout placements are limited by the signed ad-limit of $80 for ad_54 in scope_309 and the scope cap of $73 for scope_310.",
+   "The test requires a minimum of $24 per arm plus a $12 setup fee, totaling $60 for the test component.",
+   "The total budget for this plan is $196."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_55@scope_309",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_usd": 43.0,
+  "excluded": {
+   "ad_55@scope_309": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118570.262,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118570.262,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_153",
+    "as_of": "2026-01-13",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118570.263,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118570.263,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_153",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118570.264,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118570.266,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_309\",\"reason\":\"The ad failed the secondary metric limit (qualified_demo_no_show_rate <= 20%) in the Northeast scope (23.33%).\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout and Test\",\"lines\":[{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_309\",\"amount_usd\":80.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_310\",\"amount_usd\":73.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_309\",\"amount_usd\":24.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_309\",\"amount_usd\":19.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request to fund rollout placements up to caps and allocate remaining balance to a test slot in Northeast.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":12.0,\"slot_scope_id\":\"scope_309\",\"result_needed_by\":\"2026-01-17\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a concrete cost-ownership example make the offer clearer for finance teams?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout placements are limited by the signed ad-limit of $80 for ad_54 in scope_309 and the scope cap of $73 for scope_310.\",\"The test requires a minimum of $24 per arm plus a $12 setup fee, totaling $60 for the test component.\",\"The total budget for th"
+  },
+  {
+   "t": 1797118570.266,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118570.266,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":12.0,\"slot_scope_id\":\"scope_309\",\"result_needed_by\":\"2026-01-17\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a concrete cost-ownership example make the offer clearer for finance teams?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout placements are limited by the signed ad-limit of $80 for ad_54 in scope_309 and the scope cap of $73 for scope_310.\",\"The test requires a minimum of $24 per arm plus a $12 setup fee, totaling $60 for the test component.\",\"The total budget for this plan is $196.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_55@scope_309",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118570.266,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_54\",\"scope_309\",80.0,\"ad_limit\"],[\"ad_55\",\"scope_310\",73.0,\"scope_cap\"]]",
+   "unallocated": 43.0
+  },
+  {
+   "t": 1797118570.266,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_153",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118570.266,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118570.267,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_54\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them. Example: See exactly which department triggered a $50k spike in Claude usage.'\",\"reason\":\"Adding a concrete cost-ownership example clarifies the value proposition for finance teams, addressing the need for more specific messaging.\",\"source_id\":\"ad_54\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Test (Concrete Example Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the Test arm lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 is currently the only eligible ad in the Northeast scope, delivering at $4.08 per outcome.\"}],\"rationale\":\"Roll out ad_54 in the Northeast up to the $80 limit and ad_55 in the West Coast up to the $73 cap. The proposed test is currently unaffordable as it requires $60 but only $43 remains unallocated. The test should wait until additional budget is available or scope caps are increased to meet the $24 per arm requirement.\"}"
+  },
+  {
+   "t": 1797118570.269,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

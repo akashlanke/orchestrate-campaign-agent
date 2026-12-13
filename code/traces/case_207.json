@@ -1,0 +1,241 @@
+{
+ "case_id": "case_207",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-25",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_131",
+     "ad_132"
+    ],
+    "cap_usd": 105.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-08-24"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should the draft-to-publish step appear before the high-level benefit?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The shared cap of $105 is effective as of 2026-08-24.",
+   "The total budget for the current booking is $120.",
+   "Ad limits are $70 for ad_131 and $50 for ad_132, totaling $120."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 15.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118591.492,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797118591.492,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_207",
+    "as_of": "2026-08-25",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118591.492,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_207",
+    "as_of": "2026-08-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797118591.493,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118591.494,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_131\",\"ad_132\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"request\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the draft-to-publish step appear before the high-level benefit?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $105 is effective as of 2026-08-24.\",\"The total budget for the current booking is $120.\",\"Ad limits are $70 for ad_131 and $50 for ad_132, totaling $120.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118591.494,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118591.494,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_131\",\"ad_132\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-08-24\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the draft-to-publish step appear before the high-level benefit?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $105 is effective as of 2026-08-24.\",\"The total budget for the current booking is $120.\",\"Ad limits are $70 for ad_131 and $50 for ad_132, totaling $120.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118591.494,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_131\",\"scope_1394\",70.0,\"ad_limit\"],[\"ad_132\",\"scope_1395\",35.0,\"shared_cap\"]]",
+   "unallocated": 15.0
+  },
+  {
+   "t": 1797118591.494,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_207",
+    "as_of": "2026-08-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118591.494,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118591.495,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Move the 'draft-to-publish' benefit to the beginning of the copy.\",\"reason\":\"Testing whether highlighting the specific sandbox action before the general benefit improves conversion rates.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Benefit-First Copy\",\"Draft-to-Publish-First Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the draft-to-publish-first copy lowers cost per verified first sandbox campaign published and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Current cost per outcome is $5.82 with an 8.33% failure rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"Current cost per outcome is $8.15 with a 6.94% failure rate.\"}],\"rationale\":\"Allocate $70 to ad_131 and $35 to ad_132, leaving $15 unallocated. Ad_131 is the clear performer at $5.82 per outcome compared to $8.15 for ad_132. The proposed copy test is currently awaiting approval and should be implemented once the budget allows to address the draft-to-publish sequence question.\"}"
+  },
+  {
+   "t": 1797118591.497,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

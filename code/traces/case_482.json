@@ -1,0 +1,227 @@
+{
+ "case_id": "case_482",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-22",
+ "elapsed_s": 26.33,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_usd": 68.0,
+  "excluded": {
+   "ad_102@scope_574": "no confirmed qualifying outcomes",
+   "ad_102@scope_575": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119302.574,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119302.574,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_482",
+    "as_of": "2026-07-22",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119302.574,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119302.574,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119302.574,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119302.574,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_482",
+    "as_of": "2026-07-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_101\",\"scope_574\",67.0,\"ad_limit\"]]",
+   "unallocated": 68.0
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_482",
+    "as_of": "2026-07-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119302.575,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119328.905,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"CTA\",\"proposed_change\":\"Add a clear 'Order for Pickup' button to the creative.\",\"reason\":\"Ad_102 currently lacks a CTA and has zero qualifying outcomes despite 324 orders placed, suggesting a need for stronger conversion guidance.\",\"reference\":null,\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_102_original\",\"ad_102_with_cta\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if adding a CTA lowers cost per fulfilled order and the cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"Ad_102 generated 324 orders placed but zero fulfilled paid orders in Los Angeles.\"}],\"rationale\":\"Continue with ad_101 in Los Angeles as it is the only ad delivering confirmed outcomes at $11.25. Ad_102 is currently blocked due to zero qualifying outcomes. We propose a CTA test for ad_102 to improve conversion, as the current cohort has zero settled outcomes.\"}"
+  },
+  {
+   "t": 1797119328.907,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

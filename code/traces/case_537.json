@@ -1,0 +1,227 @@
+{
+ "case_id": "case_537",
+ "campaign_id": "campaign_12",
+ "as_of": "2026-01-14",
+ "elapsed_s": 24.54,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_996"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_997"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 30.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119496.48,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797119496.48,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_537",
+    "as_of": "2026-01-14",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119496.48,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_537",
+    "as_of": "2026-01-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797119496.481,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119497.686,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119497.686,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119497.686,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119497.686,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_55\",\"scope_996\",65.0,\"scope_cap\"],[\"ad_55\",\"scope_997\",35.0,\"scope_cap\"]]",
+   "unallocated": 30.0
+  },
+  {
+   "t": 1797119497.686,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_537",
+    "as_of": "2026-01-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119497.686,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119521.015,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad_55 achieved a cost per outcome of $7.39 in the Northeast, significantly outperforming ad_54 at $13.72.\"}],\"rationale\":\"Fund ad_55 in both the Northeast and West Coast markets as it is the most efficient creative for driving qualified demos. Ad_55 delivered at $7.39 per outcome in the Northeast, while ad_54 was 85.66% more expensive. Both scope caps are fully utilized, leaving $30 unallocated; no further spend is possible within current scope constraints.\"}"
+  },
+  {
+   "t": 1797119521.018,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "case_id": "case_492",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-18",
+ "elapsed_s": 25.47,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_usd": 78.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119341.436,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119341.436,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_492",
+    "as_of": "2026-06-18",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119341.436,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119341.436,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119341.437,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119341.437,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119341.437,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119341.437,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_492",
+    "as_of": "2026-06-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119341.437,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119341.437,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119342.604,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119342.605,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119342.605,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119342.605,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_124\",\"scope_967\",77.0,\"ad_limit\"]]",
+   "unallocated": 78.0
+  },
+  {
+   "t": 1797119342.605,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_492",
+    "as_of": "2026-06-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119342.605,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119366.906,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_387\",\"detail\":\"Ad ad_123 in New York is blocked with $0 remaining capacity due to local stock constraints.\"},{\"source_id\":\"ad-limit_389\",\"detail\":\"Ad ad_124 in Massachusetts has $77.00 in approved local backup capacity.\"}],\"rationale\":\"Allocate the remaining $77.00 to ad_124 in Massachusetts, as it is the only eligible ad with available capacity. Ad_123 in New York is currently blocked by a $0 spend limit due to local stock unavailability. There is $78.00 in unallocated budget that cannot be deployed until the next stock release on 2026-06-22.\"}"
+  },
+  {
+   "t": 1797119366.909,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

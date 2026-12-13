@@ -1,0 +1,219 @@
+{
+ "case_id": "case_433",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-22",
+ "elapsed_s": 52.2,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_usd": 30.0,
+  "excluded": {
+   "ad_25@scope_254": "scope is not eligible for this request",
+   "ad_27@scope_255": "scope is not eligible for this request",
+   "ad_24@scope_256": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119010.848,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797119010.848,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_433",
+    "as_of": "2026-02-22",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "4 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119010.848,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119010.849,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_433",
+    "as_of": "2026-02-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797119010.85,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119010.851,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119010.851,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_24\",\"scope_253\",110.0,\"scope_cap\"]]",
+   "unallocated": 30.0
+  },
+  {
+   "t": 1797119010.851,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_433",
+    "as_of": "2026-02-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119010.851,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119063.049,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"primary copy\",\"proposed_change\":\"Update the first line to: 'Platform engineering leads: Stop building the same API twice.'\",\"reason\":\"Directly addressing the target audience in the opening line improves relevance for platform engineering leads, who are the primary focus of the US rollout.\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard Delivery\",\"Accelerated Delivery\"],\"varied\":[\"delivery_pacing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend_per_arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch to the pacing strategy that lowers cost per unique confirmed guide download while keeping the failed guide delivery rate at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_698\",\"detail\":\"The accelerated slot requires 16 users per arm and delivers 16 per arm per day, while the standard slot requires 24 users per arm and delivers 12 per arm per day.\"}],\"rationale\":\"Use the accelerated delivery slot for ad_24 to maximize reach within the $110 scope cap. This slot is feasible for the February 25 deadline, whereas the standard slot requires more time to settle. No other scopes are eligible for this US-focused rollout.\"}"
+  },
+  {
+   "t": 1797119063.052,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "case_id": "case_426",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-09",
+ "elapsed_s": 25.87,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 23.0,
+   "arms": 1,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-12-13",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Can Cadbury put the poster instructions earlier in the booth cut and have a result by that review?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Test media is $23 per arm with no setup charge.",
+   "The slot takes 19 unique eligible people per arm.",
+   "Allow two days after delivery for the claims review."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_297"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_298"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_usd": 46.0,
+  "excluded": {
+   "ad_23@scope_297": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118972.553,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118972.553,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_426",
+    "as_of": "2026-12-09",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118972.553,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118972.554,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118972.555,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118972.555,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118972.555,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118972.555,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_426",
+    "as_of": "2026-12-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118972.555,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118972.555,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118973.879,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":23.0,\"arms\":1,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-13\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can Cadbury put the poster instructions earlier in the booth cut and have a result by that review?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Test media is $23 per arm with no setup charge.\",\"The slot takes 19 unique eligible people per arm.\",\"Allow two days after delivery for the claims review.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118973.879,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118973.879,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":23.0,\"arms\":1,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-13\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can Cadbury put the poster instructions earlier in the booth cut and have a result by that review?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Test media is $23 per arm with no setup charge.\",\"The slot takes 19 unique eligible people per arm.\",\"Allow two days after delivery for the claims review.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118973.879,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_21\",\"scope_297\",58.0,\"ad_limit\"],[\"ad_23\",\"scope_298\",77.0,\"scope_cap\"]]",
+   "unallocated": 46.0
+  },
+  {
+   "t": 1797118973.879,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_426",
+    "as_of": "2026-12-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118973.879,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118998.415,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"video opening\",\"proposed_change\":\"Move the postal worker holding the 'Send a free gift secretly' sign (00:01.0-00:04.0) to the opening of the video.\",\"reason\":\"The current opening is a static shutter reveal; moving the CTA-focused segment to the front will clarify the offer immediately for viewers.\",\"reference\":\"00:01.0-00:04.0\",\"source_id\":\"ad_21\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Booth Cut\",\"Revised Booth Cut\"],\"varied\":[\"Poster instruction placement\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the revised cut lowers cost per confirmed gift claim and the rejected claim rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Current performance shows a 5.88% rejected claim rate, which is well within the 8% limit.\"},{\"source_id\":\"ad-limit_25\",\"detail\":\"The current booth cut is approved for rollout, and the review process requires two days after delivery.\"}],\"rationale\":\"Continue using ad_21 in London as it meets the 8% secondary limit, unlike ad_23. You can test the revised booth cut immediately; with a two-day delivery and two-day review window, results will be available by the December 13 review. There is $46 in unallocated budget available to fund this test.\"}"
+  },
+  {
+   "t": 1797118998.418,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "case_id": "case_518",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-07",
+ "elapsed_s": 25.71,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_127": 8.15,
+   "ad_128": 6.1
+  },
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_127 block in scope_594",
+    "lines": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_594",
+      "amount_usd": 160.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_764"
+   },
+   {
+    "name": "ad_128 block in scope_594",
+    "lines": [
+     {
+      "ad_id": "ad_128",
+      "scope_id": "scope_594",
+      "amount_usd": 160.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_766"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Evaluated options using signed contribution per order minus incentive cost and reservation price."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_127@scope_595": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_127 block in scope_594",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 31.0,
+    "net_value": 70.95000000000002
+   },
+   {
+    "name": "ad_128 block in scope_594",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 39.0,
+    "net_value": 50.599999999999966
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797119422.49,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119422.49,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_518",
+    "as_of": "2026-05-07",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119422.49,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_518",
+    "as_of": "2026-05-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119422.492,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119424.548,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_127\":8.15,\"ad_128\":6.1},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option A (Ad 127)\",\"lines\":[{\"ad_id\":\"ad_127\",\"scope_id\":\"scope_594\",\"amount_usd\":160.0,\"projected_outcomes\":32,\"projected_secondary_numerator\":44.0,\"projected_secondary_denominator\":572.0}],\"projected_secondary_numerator\":44.0,\"projected_secondary_denominator\":572.0,\"source\":\"case_518\"},{\"name\":\"Option B (Ad 128)\",\"lines\":[{\"ad_id\":\"ad_128\",\"scope_id\":\"scope_594\",\"amount_usd\":160.0,\"projected_outcomes\":39,\"projected_secondary_numerator\":35.0,\"projected_secondary_denominator\":469.0}],\"projected_secondary_numerator\":35.0,\"projected_secondary_denominator\":469.0,\"source\":\"case_518\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Evaluated options using signed contribution per order minus incentive cost and reservation price.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119424.548,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119424.548,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_127\":8.15,\"ad_128\":6.1},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_127 block in scope_594\",\"lines\":[{\"ad_id\":\"ad_127\",\"scope_id\":\"scope_594\",\"amount_usd\":160.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_764\"},{\"name\":\"ad_128 block in scope_594\",\"lines\":[{\"ad_id\":\"ad_128\",\"scope_id\":\"scope_594\",\"amount_usd\":160.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_766\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Evaluated options using signed contribution per order minus incentive cost and reservation price.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119424.548,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_127\",\"scope_594\",160.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119424.548,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_518",
+    "as_of": "2026-05-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119424.548,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119448.201,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_764\",\"detail\":\"ad_127 provides a contribution of $8.15 per qualifying order before the $0.70 incentive.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"ad_128 provides a contribution of $6.10 per qualifying order before the $0.70 incentive.\"}],\"rationale\":\"Allocate the full $160 budget to ad_127. It generates a higher net value of $70.95 compared to $50.60 for ad_128, based on the signed finance terms for the Northeast scope. Both ads meet the substitution rate limit of 10%.\"}"
+  },
+  {
+   "t": 1797119448.204,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

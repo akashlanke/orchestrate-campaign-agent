@@ -1,0 +1,229 @@
+{
+ "case_id": "case_419",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-28",
+ "elapsed_s": 25.77,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks which creative version to fund, where, and how much based on the performance deck which credits ad_05 for verified eligible kit requests."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_907"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 25.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118941.973,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118941.973,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_419",
+    "as_of": "2026-01-28",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118941.973,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_419",
+    "as_of": "2026-01-28"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118941.974,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118944.112,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks which creative version to fund, where, and how much based on the performance deck which credits ad_05 for verified eligible kit requests.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118944.113,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118944.113,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks which creative version to fund, where, and how much based on the performance deck which credits ad_05 for verified eligible kit requests.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118944.113,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_01\",\"scope_906\",60.0,\"scope_cap\"],[\"ad_05\",\"scope_907\",35.0,\"scope_cap\"]]",
+   "unallocated": 25.0
+  },
+  {
+   "t": 1797118944.113,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_419",
+    "as_of": "2026-01-28"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118944.113,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118967.736,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_01\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain current copy as it is driving the lowest cost per outcome.\",\"reason\":\"Ad_01 achieved a $3.56 cost per outcome in New York City, significantly outperforming ad_05 at $4.98 in the same market.\",\"source_id\":\"ad_01\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad_01 delivered 63 confirmed outcomes at a $3.56 cost per outcome in New York City.\"},{\"source_id\":\"ad_05\",\"detail\":\"Ad_05 delivered 45 confirmed outcomes at a $4.98 cost per outcome in New York City.\"}],\"rationale\":\"Fund ad_01 in New York City up to the $60.00 cap and ad_05 in Chicago up to the $35.00 cap. Ad_01 is the most efficient variant at $3.56 per outcome. All scope caps are reached, leaving $25.00 unallocated; no further spend is possible under current placement constraints.\"}"
+  },
+  {
+   "t": 1797118967.739,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

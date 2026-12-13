@@ -1,0 +1,282 @@
+{
+ "case_id": "case_412",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-05",
+ "elapsed_s": 25.62,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_135",
+   "result_needed_by": "2026-06-07",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment?"
+  },
+  "reference_delivery_ids": [
+   "delivery_535",
+   "delivery_536",
+   "delivery_537"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Reviewing delivery blocks for ad_13 and ad_146 in scope_135 for completed test comparison ab-test_412."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_12@scope_136": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118912.869,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797118912.869,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_412",
+    "as_of": "2026-06-05",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118912.87,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_412"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118912.87,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_412"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_412"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_412",
+    "as_of": "2026-06-05"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797118912.872,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_412"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118914.405,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_135\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment?\"},\"reference_delivery_ids\":[\"delivery_535\",\"delivery_536\",\"delivery_537\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Reviewing delivery blocks for ad_13 and ad_146 in scope_135 for completed test comparison ab-test_412.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118914.405,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_412"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118914.405,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_135\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment?\"},\"reference_delivery_ids\":[\"delivery_535\",\"delivery_536\",\"delivery_537\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Reviewing delivery blocks for ad_13 and ad_146 in scope_135 for completed test comparison ab-test_412.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118914.405,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_146\",\"scope_135\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118914.405,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_412",
+    "as_of": "2026-06-05"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118914.405,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_412"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118914.406,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118914.406,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118914.406,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_535"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118914.406,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118914.406,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_537"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118938.487,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption\"],\"held_fixed\":[\"offer\",\"CTA\",\"media\",\"market\",\"channel\",\"dates\"],\"comparison_id\":\"ab-test_412\",\"finding\":\"Ad_146 (arm_02) outperformed ad_13 (arm_01) with a cost per outcome of $4.58 versus $8.46. Both ads met the 10% uninstall limit, with ad_146 at 8.89% and ad_13 at 8.73%. This result is conclusive and informs the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"Headline Test A\",\"Headline Test B\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per first fulfilled attributed app order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_412\",\"detail\":\"The caption addition in ad_146 significantly improved efficiency, reducing cost per outcome by 45.8% compared to the incumbent.\"}],\"rationale\":\"Promote ad_146 in Seattle as it achieved a superior $4.58 cost per outcome while remaining well within the 10% uninstall limit. The incumbent ad_13 is significantly less efficient at $8.46. With no unallocated budget remaining for this scope, the plan is locked to ad_146 until the proposed headline test is executed.\"}"
+  },
+  {
+   "t": 1797118938.491,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "case_id": "case_371",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-26",
+ "elapsed_s": 33.28,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2211"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_76@scope_1262": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118746.33,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797118746.33,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_371",
+    "as_of": "2026-04-26",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118746.33,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118746.33,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_371",
+    "as_of": "2026-04-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2211\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_75\",\"scope_1261\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_371",
+    "as_of": "2026-04-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118746.331,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2211"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118779.611,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_75\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to include a specific incentive or benefit, such as 'Book your test drive today and see how the Kangoo E-Tech fits your business needs.'\",\"reason\":\"Inspired by the Ford Pro UK peer ad ad_78, which effectively uses a clear value proposition ('Eligible for the £5,000 Gov Plug-in Van Grant') to drive qualified enquiries.\",\"reference\":\"The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant.\",\"source_id\":\"ad_78\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Incentive-Focused Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the incentive-focused copy lowers cost per attended test drive and the dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Current performance in Greater London shows a cost per outcome of $5.01 with a 14.29% no-show rate.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Ford Pro UK peer ad ad_78 achieved 8 qualified enquiries from 270 outbound clicks.\"}],\"rationale\":\"Continue with ad_75 in Greater London as it maintains a healthy 14.29% no-show rate, well within the 18% limit. The $155 budget is fully allocated to this scope. Future tests should incorporate specific value propositions similar to the Ford Pro UK peer creative to improve conversion efficiency.\"}"
+  },
+  {
+   "t": 1797118779.614,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "case_id": "case_88",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-27",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 22.0,
+   "arms": 2,
+   "fixed_fee_usd": 6.0,
+   "slot_scope_id": "scope_289",
+   "result_needed_by": "2026-01-31",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Can the balance buy the model-check opening test in New York City?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The test result date is calculated as start date (Jan 28) + 1 day delivery + 2 days fulfillment/eligibility = Jan 31.",
+   "The test requires 15 distinct eligible recipients per arm."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_usd": 17.0,
+  "excluded": {
+   "ad_05@scope_289": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.806,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118567.806,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_88",
+    "as_of": "2026-01-27",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.807,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.807,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.808,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.808,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.808,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.808,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_88",
+    "as_of": "2026-01-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.808,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118567.808,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.81,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"IKEA_Bookings\",\"lines\":[{\"ad_id\":\"ad_01\",\"scope_id\":\"scope_289\",\"amount_usd\":81.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_05\",\"scope_id\":\"scope_290\",\"amount_usd\":68.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":22.0,\"arms\":2,\"fixed_fee_usd\":6.0,\"slot_scope_id\":\"scope_289\",\"result_needed_by\":\"2026-01-31\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the balance buy the model-check opening test in New York City?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"The test result date is calculated as start date (Jan 28) + 1 day delivery + 2 days fulfillment/eligibility = Jan 31.\",\"The test requires 15 distinct eligible recipients per arm.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.81,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.811,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":22.0,\"arms\":2,\"fixed_fee_usd\":6.0,\"slot_scope_id\":\"scope_289\",\"result_needed_by\":\"2026-01-31\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the balance buy the model-check opening test in New York City?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"The test result date is calculated as start date (Jan 28) + 1 day delivery + 2 days fulfillment/eligibility = Jan 31.\",\"The test requires 15 distinct eligible recipients per arm.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118567.811,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_01\",\"scope_289\",81.0,\"ad_limit\"],[\"ad_05\",\"scope_290\",68.0,\"scope_cap\"]]",
+   "unallocated": 17.0
+  },
+  {
+   "t": 1797118567.811,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_88",
+    "as_of": "2026-01-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.811,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.817,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Model-Check Opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if model-check opening lowers cost per confirmed eligible kit request and the rejection rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_13\",\"detail\":\"The test setup requires $6 plus $22 per arm, totaling $50, which exceeds the $17 unallocated budget.\"}],\"rationale\":\"Approve $81 for ad_01 in New York City and $68 for ad_05 in Chicago. The model-check opening test is currently infeasible because the $50 cost exceeds the $17 unallocated budget. The January 31 result deadline cannot be met under the current budget constraints.\"}"
+  },
+  {
+   "t": 1797118567.822,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

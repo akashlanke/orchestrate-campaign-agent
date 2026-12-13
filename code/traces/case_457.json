@@ -1,0 +1,264 @@
+{
+ "case_id": "case_457",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-22",
+ "elapsed_s": 26.34,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_617",
+   "delivery_618",
+   "delivery_619"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Nashik receipt pilot opening reservation requested using historical data under scope_189."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_72@scope_190": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119170.105,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797119170.105,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_457",
+    "as_of": "2026-05-22",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119170.106,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119170.106,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_457",
+    "as_of": "2026-05-22"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797119170.107,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_617\",\"delivery_618\",\"delivery_619\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Nashik receipt pilot opening reservation requested using historical data under scope_189.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_617\",\"delivery_618\",\"delivery_619\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Nashik receipt pilot opening reservation requested using historical data under scope_189.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_167\",\"scope_189\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_457",
+    "as_of": "2026-05-22"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_617"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_618"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119171.376,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_619"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119196.444,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_167\",\"element\":\"image\",\"proposed_change\":\"Display only the top 76% of the storefront photo, ensuring the Amul logo and storefront signage remain visible while excluding the address details.\",\"reason\":\"The storefront artwork clearance for the next Nashik booking mandates this crop to comply with the approved render.\",\"reference\":\"top 76% of its height\",\"source_id\":\"ad-limit_706\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_457\",\"finding\":\"Arm 02 (ad_167) outperformed the incumbent with a cost per outcome of $4.35 versus $7.34 for Arm 01 (ad_71). Both arms met the 10% invalid campaign code rate limit (8.41% vs 9.17%).\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_457\",\"detail\":\"The independent post-flight roster reconciliation confirmed one eligible assignment per subject across both arms.\"}],\"rationale\":\"Use ad_167 for the Nashik placement as it achieved a superior cost per outcome of $4.35. The storefront artwork must be cropped to the top 76% of the image per the clearance mandate. No further testing is required as the current data confirms the caption's effectiveness and the budget is fully allocated.\"}"
+  },
+  {
+   "t": 1797119196.447,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "case_id": "case_384",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-27",
+ "elapsed_s": 27.92,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2225"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_93@scope_1272": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118801.429,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118801.429,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_384",
+    "as_of": "2026-09-27",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118801.429,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118801.43,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_384",
+    "as_of": "2026-09-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2225\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_92\",\"scope_1271\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_384",
+    "as_of": "2026-09-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118801.431,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118801.432,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118801.432,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2225"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118829.341,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to include a clear promotional incentive: 'Take up to 40% off select styles. See available sizes for the Nike Air Monarch IV.'\",\"reason\":\"The peer ad ad_95 achieved a 3.02% outbound click-through rate using a clear discount incentive, which can help drive engagement for the Air Monarch IV.\",\"reference\":\"Take up to 40% off select styles.\",\"source_id\":\"ad_95\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Incentive Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the incentive copy lowers cost per retained order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2225\",\"detail\":\"The New Balance peer ad achieved 705 outbound clicks from 23,360 impressions, demonstrating strong engagement potential for footwear offers.\"}],\"rationale\":\"Continue allocating the full $125 budget to ad_92 in California, as it maintains a healthy 6.25% return rate well below the 10% limit. Ad_93 is excluded from the current scope due to eligibility constraints. The proposed creative test will leverage the discount-driven engagement strategy observed in the New Balance peer ad to improve performance.\"}"
+  },
+  {
+   "t": 1797118829.344,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

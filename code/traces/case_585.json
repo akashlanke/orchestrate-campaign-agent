@@ -1,0 +1,290 @@
+{
+ "case_id": "case_585",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-15",
+ "elapsed_s": 26.62,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_1885",
+   "delivery_1886"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Use available room in each approved market where delivery-level results support it."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 40.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119672.85,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797119672.85,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_585",
+    "as_of": "2026-07-15",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119672.85,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119672.854,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119672.857,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119672.857,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119672.857,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119672.857,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_585",
+    "as_of": "2026-07-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119672.857,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797119672.857,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119675.515,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1\",\"lines\":[{\"ad_id\":\"ad_117\",\"scope_id\":\"scope_1035\",\"amount_usd\":75.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_118\",\"scope_id\":\"scope_1035\",\"amount_usd\":75.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"case_585\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1885\",\"delivery_1886\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119675.515,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1885\",\"delivery_1886\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_118\",\"scope_1035\",75.0,\"scope_cap\"],[\"ad_118\",\"scope_1036\",35.0,\"scope_cap\"]]",
+   "unallocated": 40.0
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_585",
+    "as_of": "2026-07-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1885"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119675.516,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1886"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119699.468,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_118\",\"element\":\"primary copy\",\"proposed_change\":\"Emphasize the 'everyday setting' and 'workout' utility in the opening line to mirror the high-performing lifestyle narrative.\",\"reason\":\"Ad_118 achieved a $3.58 cost per outcome, significantly outperforming ad_117's $5.37, by focusing on relatable training scenarios.\",\"reference\":\"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\"source_id\":\"ad_118\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_118\",\"detail\":\"Ad_118 delivered 234 qualifying outcomes at a $3.58 cost per outcome with a 6.67% return rate.\"},{\"source_id\":\"ad_117\",\"detail\":\"Ad_117 delivered 156 qualifying outcomes at a $5.37 cost per outcome with a 7.59% return rate.\"}],\"rationale\":\"Fund ad_118 in California and Florida as it is the most efficient creative at $3.58 per outcome. Ad_117 is blocked by its higher cost per outcome and lower performance. There is $40 in unallocated budget, but all scope caps are currently reached, preventing further spend until the next reporting cycle.\"}"
+  },
+  {
+   "t": 1797119699.471,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

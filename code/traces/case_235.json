@@ -1,0 +1,209 @@
+{
+ "case_id": "case_235",
+ "campaign_id": "campaign_12",
+ "as_of": "2026-01-13",
+ "elapsed_s": 25.19,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {
+   "ad_54@scope_442": "qualifying outcome is pending at cutoff",
+   "ad_54@scope_443": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118608.626,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118608.626,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_235",
+    "as_of": "2026-01-13",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118608.626,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_235",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_55\",\"scope_442\",65.0,\"ad_limit\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_235",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118608.627,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118633.811,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_55\",\"element\":\"headline\",\"proposed_change\":\"Update headline to 'AI spend changed. Know why.' to match the high-performing messaging in ad_55.\",\"reason\":\"Ad_55 is currently delivering at $9.86 per outcome, while ad_54 remains pending; aligning messaging may improve conversion consistency.\",\"reference\":\"AI spend changed. Know why.\",\"source_id\":\"ad_55\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_54_original\",\"ad_54_new_headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_54_new_headline lowers cost per attended qualified demo and qualified_demo_no_show_rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Ad_55 achieved a cost per outcome of $9.86 with a 18.06% no-show rate, meeting the 20% limit.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad_54 outcomes are pending at the cutoff, preventing a definitive performance comparison.\"}],\"rationale\":\"Continue with ad_55 in the Northeast, as it is the only ad with confirmed outcomes at $9.86. Ad_54 is blocked by pending outcome reports, so we cannot commit to it yet. The proposed test for ad_54 should wait until its current cohort settles to ensure we have a clean baseline for comparison.\"}"
+  },
+  {
+   "t": 1797118633.813,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

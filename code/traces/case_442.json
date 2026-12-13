@@ -1,0 +1,312 @@
+{
+ "case_id": "case_442",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-02",
+ "elapsed_s": 24.99,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "Seattle video",
+    "lines": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_293",
+      "amount_usd": 60.0,
+      "projected_outcomes": 12,
+      "projected_secondary_numerator": 3.0,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": 20.0,
+    "source": "request"
+   },
+   {
+    "name": "Boston text",
+    "lines": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_294",
+      "amount_usd": 60.0,
+      "projected_outcomes": 8,
+      "projected_secondary_numerator": 1.0,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": 20.0,
+    "source": "request"
+   },
+   {
+    "name": "Two-market bundle",
+    "lines": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_293",
+      "amount_usd": 42.0,
+      "projected_outcomes": 10,
+      "projected_secondary_numerator": 1.0,
+      "projected_secondary_denominator": null
+     },
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_294",
+      "amount_usd": 58.0,
+      "projected_outcomes": 7,
+      "projected_secondary_numerator": 1.0,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": 30.0,
+    "source": "request"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "given",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts.",
+   "There is also a 12% uninstall cap in every funded market.",
+   "Buy each option at most once."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "allocation_usd": 42
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_usd": 20.0,
+  "excluded": {
+   "ad_12@scope_293": "secondary metric misses the client limit"
+  },
+  "option_results": [
+   {
+    "name": "Seattle video",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 12.0,
+    "net_value": null
+   },
+   {
+    "name": "Boston text",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 8.0,
+    "net_value": null
+   },
+   {
+    "name": "Two-market bundle",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 17.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797119072.119,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797119072.119,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_442",
+    "as_of": "2026-06-02",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119072.119,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": "1 played windows"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_442",
+    "as_of": "2026-06-02"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797119072.12,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119074.419,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Seattle video\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_293\",\"amount_usd\":60.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":3.0,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":20.0,\"source\":\"request\"},{\"name\":\"Boston text\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_294\",\"amount_usd\":60.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":1.0,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":20.0,\"source\":\"request\"},{\"name\":\"Two-market bundle\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_293\",\"amount_usd\":42.0,\"projected_outcomes\":10,\"projected_secondary_numerator\":1.0,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_294\",\"amount_usd\":58.0,\"projected_outcomes\":7,\"projected_secondary_numerator\":1.0,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":30.0,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts.\",\"There is also a 12% uninstall cap in every funded market.\",\"Buy each option at most once.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119074.419,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119074.419,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Seattle video\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_293\",\"amount_usd\":60.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":3.0,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":20.0,\"source\":\"request\"},{\"name\":\"Boston text\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_294\",\"amount_usd\":60.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":1.0,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":20.0,\"source\":\"request\"},{\"name\":\"Two-market bundle\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_293\",\"amount_usd\":42.0,\"projected_outcomes\":10,\"projected_secondary_numerator\":1.0,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_294\",\"amount_usd\":58.0,\"projected_outcomes\":7,\"projected_secondary_numerator\":1.0,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":30.0,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts.\",\"There is also a 12% uninstall cap in every funded market.\",\"Buy each option at most once.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119074.419,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_13\",\"scope_293\",42.0,\"option\"],[\"ad_12\",\"scope_294\",58.0,\"option\"]]",
+   "unallocated": 20.0
+  },
+  {
+   "t": 1797119074.419,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_442",
+    "as_of": "2026-06-02"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119074.419,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": "2 segments"
+  },
+  {
+   "t": 1797119097.104,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the app pickup time scheduling graphic (00:03-00:04) instead of the current woman-with-drink scene.\",\"reason\":\"The scheduling segment achieves 5.31 CTA clicks per 100 starts compared to 1.54 for the current opening, indicating higher intent.\",\"reference\":\"00:03-00:04\",\"source_id\":\"video-segment_448\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"video-segment_448\",\"detail\":\"The 00:03-00:04 segment features the interactive app pickup time scheduling graphic and delivers a 5.31% CTA click rate.\"}],\"rationale\":\"Book the two-market bundle for $100 to secure 17 projected outcomes, as it maximizes volume within the $120 budget. The Seattle video (ad_13) is cleared for use, while the Boston text (ad_12) remains eligible. The remaining $20 is unallocated as the fixed bundle options do not allow for further proration.\"}"
+  },
+  {
+   "t": 1797119097.107,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

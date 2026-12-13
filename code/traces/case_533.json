@@ -1,0 +1,284 @@
+{
+ "case_id": "case_533",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-24",
+ "elapsed_s": 26.07,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "would showing the exact workflow earlier change qualified orders?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2451",
+   "delivery_2452"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The test is awaiting approval and should not affect today's spend.",
+   "Ad 45 is blocked by solver due to secondary metric missing the client limit."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_usd": 10.0,
+  "excluded": {
+   "ad_45@scope_1442": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119478.253,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797119478.253,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_533",
+    "as_of": "2026-03-24",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119478.253,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119478.254,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119478.254,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119478.255,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119478.255,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119478.255,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119478.255,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_533",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119478.255,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797119478.255,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119480.81,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Current Rollout Allocation\",\"lines\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_1442\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_1443\",\"amount_usd\":90.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_606 and ad-limit_607 current signed spend clearance\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would showing the exact workflow earlier change qualified orders?\"},\"reference_delivery_ids\":[\"delivery_2451\",\"delivery_2452\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Ad 45 is blocked by solver due to secondary metric missing the client limit.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would showing the exact workflow earlier change qualified orders?\"},\"reference_delivery_ids\":[\"delivery_2451\",\"delivery_2452\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Ad 45 is blocked by solver due to secondary metric missing the client limit.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_41\",\"scope_1442\",60.0,\"ad_limit\"],[\"ad_42\",\"scope_1443\",90.0,\"ad_limit\"]]",
+   "unallocated": 10.0
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_533",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2451"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119480.811,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2452"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119504.325,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Workflow-First\",\"Standard-Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Workflow-First lowers cost per retained Fold8 switcher order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 is currently the most efficient performer at $4.63 per outcome with a 5.56% return rate.\"}],\"rationale\":\"Maintain the current $160 allocation: $60 to ad_41 in California and $90 to ad_42 in Texas, with $10 unallocated. Ad 45 remains blocked due to a 15% return rate exceeding the 10% limit. The proposed creative test should not change today's spend as it is currently awaiting approval and requires further evidence to validate if workflow-focused openings improve conversion.\"}"
+  },
+  {
+   "t": 1797119504.327,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

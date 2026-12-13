@@ -1,0 +1,304 @@
+{
+ "case_id": "case_440",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-13",
+ "elapsed_s": 25.4,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_28 block in scope_556",
+    "lines": [
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_556",
+      "amount_usd": 65.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_710"
+   },
+   {
+    "name": "ad_29 block in scope_556",
+    "lines": [
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_556",
+      "amount_usd": 138.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_712"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_1160",
+   "delivery_1161"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Book at most one complete block at its signed amount. No partial blocks.",
+   "For ad_28: spend = 447.08, qualifying_outcomes = 88. Budget 65.0 / 447.08 * 88 = 12.79 -> 12 outcomes.",
+   "For ad_29: spend = 447.08, qualifying_outcomes = 64. Budget 138.0 / 447.08 * 64 = 19.75 -> 19 outcomes."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 138
+   }
+  ],
+  "unallocated_usd": 7.0,
+  "excluded": {
+   "ad_28@scope_557": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_28 block in scope_556",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 12.0,
+    "net_value": null
+   },
+   {
+    "name": "ad_29 block in scope_556",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 19.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797119063.053,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797119063.053,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_440",
+    "as_of": "2026-03-13",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119063.053,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119063.054,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119063.054,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119063.054,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119063.054,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119063.054,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_440",
+    "as_of": "2026-03-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119063.054,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797119063.055,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119063.055,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block ad_28\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_556\",\"amount_usd\":65.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":36.0,\"projected_secondary_denominator\":468.0}],\"projected_secondary_numerator\":36.0,\"projected_secondary_denominator\":468.0,\"source\":\"ad-limit_710\"},{\"name\":\"Block ad_29\",\"lines\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_556\",\"amount_usd\":138.0,\"projected_outcomes\":19,\"projected_secondary_numerator\":20.0,\"projected_secondary_denominator\":268.0}],\"projected_secondary_numerator\":20.0,\"projected_secondary_denominator\":268.0,\"source\":\"ad-limit_712\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1160\",\"delivery_1161\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Book at most one complete block at its signed amount. No partial blocks.\",\"For ad_28: spend = 447.08, qualifying_outcomes = 88. Budget 65.0 / 447.08 * 88 = 12.79 -> 12 outcomes.\",\"For ad_29: spend = 447.08, qualifying_outcomes = 64. Budget 138.0 / 447.08 * 64 = 19.75 -> 19 outcomes.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_28 block in scope_556\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_556\",\"amount_usd\":65.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_710\"},{\"name\":\"ad_29 block in scope_556\",\"lines\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_556\",\"amount_usd\":138.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_712\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1160\",\"delivery_1161\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Book at most one complete block at its signed amount. No partial blocks.\",\"For ad_28: spend = 447.08, qualifying_outcomes = 88. Budget 65.0 / 447.08 * 88 = 12.79 -> 12 outcomes.\",\"For ad_29: spend = 447.08, qualifying_outcomes = 64. Budget 138.0 / 447.08 * 64 = 19.75 -> 19 outcomes.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_29\",\"scope_556\",138.0,\"option\"]]",
+   "unallocated": 7.0
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_440",
+    "as_of": "2026-03-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1160"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119065.082,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1161"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119088.451,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_710\",\"detail\":\"The signed indivisible booking for ad_28 in Dallas–Fort Worth is $65.\"},{\"source_id\":\"ad-limit_712\",\"detail\":\"The signed indivisible booking for ad_29 in Dallas–Fort Worth is $138.\"},{\"source_id\":\"outcome-report_2424\",\"detail\":\"ad_28 delivered 88 qualifying outcomes from $447.08 spend.\"},{\"source_id\":\"outcome-report_2426\",\"detail\":\"ad_29 delivered 64 qualifying outcomes from $447.08 spend.\"}],\"rationale\":\"Book the ad_29 block for $138. This generates 19 projected outcomes, outperforming the 12 outcomes projected for the $65 ad_28 block. Both ads meet the 10% transfer failure rate limit. There is $7 in unallocated budget remaining.\"}"
+  },
+  {
+   "t": 1797119088.454,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

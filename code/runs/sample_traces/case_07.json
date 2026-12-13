@@ -1,0 +1,262 @@
+{
+ "case_id": "case_07",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-10",
+ "elapsed_s": 30.21,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Approve Dallas–Fort Worth and Houston bookings from the $200 available.",
+   "Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_usd": 57.0,
+  "excluded": {
+   "ad_28@scope_31": "scope is not eligible for this request",
+   "ad_29@scope_31": "scope is not eligible for this request",
+   "ad_30@scope_31": "scope is not eligible for this request",
+   "ad_31@scope_31": "scope is not eligible for this request",
+   "ad_29@scope_48": "secondary metric misses the client limit",
+   "ad_30@scope_48": "secondary metric misses the client limit",
+   "ad_31@scope_48": "secondary metric is pending at cutoff",
+   "ad_28@scope_52": "scope is not eligible for this request",
+   "ad_29@scope_52": "scope is not eligible for this request",
+   "ad_30@scope_52": "scope is not eligible for this request",
+   "ad_31@scope_52": "scope is not eligible for this request",
+   "ad_28@scope_92": "secondary metric misses the client limit",
+   "ad_29@scope_92": "secondary metric is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120054.416,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797120054.417,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_07",
+    "as_of": "2026-03-10",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "port_completion_failure_rate"
+   },
+   "result": "16 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_07"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_30"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_31"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_07"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_07"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_07",
+    "as_of": "2026-03-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120065.076,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797120065.077,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_07"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120081.083,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Approve Dallas–Fort Worth and Houston bookings from the $200 available.\",\"Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797120081.083,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_07"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120081.083,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Approve Dallas–Fort Worth and Houston bookings from the $200 available.\",\"Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797120081.083,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_31\",\"scope_92\",65.0,\"scope_cap\"],[\"ad_28\",\"scope_48\",78.0,\"scope_cap\"]]",
+   "unallocated": 57.0
+  },
+  {
+   "t": 1797120081.083,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_07",
+    "as_of": "2026-03-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120081.083,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_07"
+   },
+   "result": "16 segments"
+  },
+  {
+   "t": 1797120084.624,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_29\",\"element\":\"video opening\",\"proposed_change\":\"Open with the hand holding four fanned-out smartphones (00:03.5-00:06.0) instead of the logo.\",\"reason\":\"The strongest CTA segment (00:01.3-00:04.1) achieves 6.03 clicks per 100 starts compared to 2.14 for the current opening, indicating that showing the product earlier drives higher engagement.\",\"reference\":\"00:03.5-00:06.0\",\"source_id\":\"video-segment_80\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_31\",\"detail\":\"Ad 31 in Dallas–Fort Worth (scope_92) achieved a 7.14% port failure rate, well within the 14% limit.\"},{\"source_id\":\"ad_28\",\"detail\":\"Ad 28 in Houston (scope_48) achieved a 7.14% port failure rate, meeting the 14% limit.\"}],\"rationale\":\"Approve ad_31 in Dallas–Fort Worth and ad_28 in Houston as they are the only eligible ads meeting the 14% port failure limit. Other ads are blocked by pending reports, failed secondary metrics, or ineligible scope. With $57 unallocated, we will prioritize these confirmed performers to maximize household switches.\"}"
+  },
+  {
+   "t": 1797120084.627,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

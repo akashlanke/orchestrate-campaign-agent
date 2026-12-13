@@ -1,0 +1,209 @@
+{
+ "case_id": "case_231",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-22",
+ "elapsed_s": 25.39,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_24@scope_438": "secondary metric misses the client limit",
+   "ad_24@scope_439": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118603.408,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118603.408,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_231",
+    "as_of": "2026-02-22",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118603.408,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118603.408,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.408,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.408,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_231",
+    "as_of": "2026-02-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_25\",\"scope_438\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_231",
+    "as_of": "2026-02-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118603.409,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118628.793,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_25\",\"detail\":\"Ad_25 achieved a 6.0% failed guide delivery rate, successfully meeting the 8% limit.\"},{\"source_id\":\"ad_24\",\"detail\":\"Ad_24 was excluded from the plan because its 9.0% failed guide delivery rate exceeds the 8% limit.\"}],\"rationale\":\"Allocate the next $140 to ad_25 for the US audience. Ad_25 is the only eligible creative that meets the 8% failed guide delivery limit, as ad_24 failed with a 9.0% rate. There is no unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797118628.795,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

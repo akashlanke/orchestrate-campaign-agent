@@ -1,0 +1,242 @@
+{
+ "case_id": "case_64",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-27",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 131 is excluded because it does not use the required views-without-conversions creative and copy.",
+   "Ad 132 uses the correct views-without-conversions creative and copy."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_131@scope_1089": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.",
+   "ad_134@scope_1090": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.675,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797118567.675,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_64",
+    "as_of": "2026-08-27",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_64",
+    "as_of": "2026-08-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797118567.683,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.689,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_131\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 131 is excluded because it does not use the required views-without-conversions creative and copy.\",\"Ad 132 uses the correct views-without-conversions creative and copy.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.689,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.689,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_131\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 131 is excluded because it does not use the required views-without-conversions creative and copy.\",\"Ad 132 uses the correct views-without-conversions creative and copy.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.689,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_132\",\"scope_1089\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.689,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_64",
+    "as_of": "2026-08-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.689,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.699,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_132\",\"detail\":\"Ad_132 uses the required 'views-without-conversions' creative and copy, meeting the placement approval criteria.\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad_131 is excluded because it uses the 'designed-to-work' creative and copy, which does not meet the placement requirement.\"}],\"rationale\":\"Fund ad_132 in Texas as it is the only eligible ad that meets the 'views-without-conversions' creative requirement. It maintains a 6.35% failure rate, well within the 10% limit. Ad_131 is blocked due to creative non-compliance, and there is no unallocated budget remaining for further testing.\"}"
+  },
+  {
+   "t": 1797118567.702,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

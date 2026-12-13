@@ -1,0 +1,238 @@
+{
+ "case_id": "case_193",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-26",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2078"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_102@scope_1163": "scope is not eligible for this request",
+   "ad_101@scope_1165": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118586.59,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797118586.59,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118586.59,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_193"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_193"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_193"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_193"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2078\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_102\",\"scope_1164\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118586.591,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_193"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118586.592,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.592,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.592,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2078"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118586.592,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"CTA\",\"proposed_change\":\"Add a clear 'Order Now' button to the image.\",\"reason\":\"The current creative lacks a CTA, and adding one would provide a direct engagement target similar to the clear product-focused presentation seen in the Gong cha Vietnam peer ad.\",\"reference\":null,\"source_id\":\"ad_105\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Static Image\",\"Carousel\"],\"varied\":[\"Format\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the carousel lowers cost per fulfilled order and the cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_102\",\"detail\":\"ad_102 achieved a cost per outcome of $3.92 in Los Angeles, outperforming ad_101 at $4.97.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer ad uses a clear, festive product-first visual style that effectively highlights the drink series.\"}],\"rationale\":\"Continue allocating the full $135 budget to ad_102 in Los Angeles, as it is the most efficient performer at $3.92 per fulfilled order. All other scopes are ineligible for this request. The proposed carousel test should wait until the current budget cycle concludes to ensure sufficient data for a statistically significant comparison.\"}"
+  },
+  {
+   "t": 1797118586.595,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

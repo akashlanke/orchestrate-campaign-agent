@@ -1,0 +1,217 @@
+{
+ "case_id": "case_251",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-08",
+ "elapsed_s": 26.56,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_128@scope_236": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118620.575,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118620.575,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_251",
+    "as_of": "2026-05-08",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118620.576,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118620.576,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118620.577,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118620.577,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118620.577,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118620.577,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118620.577,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_251",
+    "as_of": "2026-05-08"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118620.577,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118620.578,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118620.578,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118620.578,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_183\",\"scope_235\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118620.578,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_251",
+    "as_of": "2026-05-08"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118620.578,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118647.129,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_183\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"reason\":\"This copy variant significantly outperformed the control, reducing cost per outcome from $6.09 to $3.70 while maintaining a secondary substitution rate of 8.77%.\",\"reference\":\"Look for the Affogato Creme Bar in your retailer’s current stock.\",\"source_id\":\"ad_183\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_251\",\"finding\":\"Arm 02 (ad_183) achieved a $3.70 cost per outcome compared to $6.09 for Arm 01 (ad_127). Both arms met the 10% substitution limit (8.77% vs 8.79%). This result confirms the copy change is effective and should be adopted.\"},{\"status\":\"proposed\",\"arms\":[\"Creative Refresh\",\"Current Winner\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new video opening lowers cost per outcome and the substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_251\",\"detail\":\"The treatment ad (ad_183) outperformed the control (ad_127) by 39% in cost efficiency.\"}],\"rationale\":\"Apply the creative edit in Northeast immediately as ad_183 is the clear winner with a $3.70 cost per outcome. The control ad failed to match this efficiency, and the substitution rate for the winner is well within the 10% limit. No unallocated money remains, so we will proceed with the optimized copy across the full $160 budget.\"}"
+  },
+  {
+   "t": 1797118647.131,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

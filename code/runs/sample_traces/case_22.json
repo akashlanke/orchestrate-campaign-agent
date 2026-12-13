@@ -1,0 +1,244 @@
+{
+ "case_id": "case_22",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-16",
+ "elapsed_s": 6.24,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_23"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_100",
+    "scope": {
+     "scope_id": "scope_109"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_usd": 44.0,
+  "excluded": {
+   "ad_100@scope_23": "secondary metric misses the client limit",
+   "ad_97@scope_23": "secondary metric is pending at cutoff",
+   "ad_100@scope_87": "scope is not eligible for this request",
+   "ad_97@scope_87": "scope is not eligible for this request",
+   "ad_98@scope_87": "scope is not eligible for this request",
+   "ad_99@scope_87": "scope is not eligible for this request",
+   "ad_100@scope_106": "scope is not eligible for this request",
+   "ad_97@scope_106": "scope is not eligible for this request",
+   "ad_98@scope_106": "scope is not eligible for this request",
+   "ad_99@scope_106": "scope is not eligible for this request",
+   "ad_97@scope_109": "secondary metric is pending at cutoff",
+   "ad_98@scope_109": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120141.009,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797120141.009,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_22",
+    "as_of": "2026-10-16",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "16 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797120141.01,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797120141.01,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_100"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_22",
+    "as_of": "2026-10-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_99\",\"scope_23\",78.0,\"scope_cap\"],[\"ad_100\",\"scope_109\",78.0,\"scope_cap\"]]",
+   "unallocated": 44.0
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_22",
+    "as_of": "2026-10-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120141.011,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797120147.246,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_99\",\"ad_98\"],\"varied\":[\"ad_variant_id\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_98 lowers cost per fulfilled first app order and seven-day uninstall rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_99\",\"detail\":\"Achieved a 3.12% uninstall rate in Texas, well within the 8% limit.\"},{\"source_id\":\"ad_98\",\"detail\":\"Achieved a 1.96% uninstall rate in Texas, demonstrating strong secondary metric performance.\"}],\"rationale\":\"Continue with ad_99 in Texas and ad_100 in Colorado as they are the only eligible, compliant options currently hitting their scope caps. Ad_98 is a strong candidate for future testing given its low 1.96% uninstall rate, but it is currently blocked in Colorado by a failed secondary limit. There is $44 in unallocated budget pending further performance readouts.\"}"
+  },
+  {
+   "t": 1797120147.249,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

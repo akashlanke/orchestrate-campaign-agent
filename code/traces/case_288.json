@@ -1,0 +1,243 @@
+{
+ "case_id": "case_288",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-15",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2155"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks for a benchmark review using delivery_2155 as a reference, but delivery_2155 is associated with ad_28 in scope_1219, which is ineligible for this request.",
+   "Budget for this request is 145.0 USD, constrained by the scope_1220 max_spend_usd."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_28@scope_1219",
+  "dropped solver-known exclusion ad_29@scope_1221"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_28@scope_1219": "scope is not eligible for this request",
+   "ad_29@scope_1221": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118633.842,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118633.842,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_288",
+    "as_of": "2026-03-15",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118633.842,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118633.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118633.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118633.842,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_288",
+    "as_of": "2026-03-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_1219\",\"reason\":\"scope_1219 is not eligible for this request\",\"basis\":\"market_closed\"},{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_1221\",\"reason\":\"scope_1221 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for a benchmark review using delivery_2155 as a reference, but delivery_2155 is associated with ad_28 in scope_1219, which is ineligible for this request.\",\"Budget for this request is 145.0 USD, constrained by the scope_1220 max_spend_usd.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2155\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for a benchmark review using delivery_2155 as a reference, but delivery_2155 is associated with ad_28 in scope_1219, which is ineligible for this request.\",\"Budget for this request is 145.0 USD, constrained by the scope_1220 max_spend_usd.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_28@scope_1219",
+    "dropped solver-known exclusion ad_29@scope_1221"
+   ]
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_28\",\"scope_1220\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_288",
+    "as_of": "2026-03-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2155"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118633.843,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2155\",\"detail\":\"Reference delivery 2155 for ad_28 in Dallas–Fort Worth generated 145 engaged sessions from 880 clicks.\"},{\"source_id\":\"outcome-report_4520\",\"detail\":\"Ad_28 in scope_1220 achieved 105 qualifying outcomes at a cost of $5.40 per outcome.\"}],\"rationale\":\"Continue spending the full $145 budget on ad_28 in scope_1220, as it is the only eligible and high-performing option. Ad_28 maintains a strong $5.40 cost per outcome with a 6.67% failure rate, well within the 10% limit. No other options are eligible for this scope, and the budget is fully allocated.\"}"
+  },
+  {
+   "t": 1797118633.845,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

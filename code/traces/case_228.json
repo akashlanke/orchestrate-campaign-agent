@@ -1,0 +1,248 @@
+{
+ "case_id": "case_228",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-06",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_199",
+    "scope_id": "scope_1174",
+    "reason": "The played window (0.0s-5.2s) shows only the prompt and group chat, failing the requirement to show the populated weekly shift schedule.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1174",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad 198 is the only eligible creative as it displays the populated weekly shift schedule (6.3s-11.5s) required by the trafficking handoff.",
+   "Ad 199 is excluded because its played window (0.0s-5.2s) only shows the prompt and group chat, which is insufficient per ad-limit_813.",
+   "The test readout confirms that showing the populated schedule (Ad 198) outperforms the prompt-only view (Ad 199) in qualifying outcomes.",
+   "Proposed follow-up test: A/B test the CTA placement within the schedule interface view of Ad 198."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_199@scope_1174": "The played window (0.0s-5.2s) shows only the prompt and group chat, failing the requirement to show the populated weekly shift schedule.",
+   "ad_116@scope_1175": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118603.396,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118603.397,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_228",
+    "as_of": "2026-02-06",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_228",
+    "as_of": "2026-02-06"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118603.398,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_199\",\"scope_id\":\"scope_1174\",\"reason\":\"The played window (0.0s-5.2s) shows only the prompt and group chat, failing the requirement to show the populated weekly shift schedule.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Northeast Lovable Workspace Reservation\",\"lines\":[{\"ad_id\":\"ad_198\",\"scope_id\":\"scope_1174\",\"amount_usd\":145.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request to reserve one workspace creative for the Northeast Lovable account.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1174\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 198 is the only eligible creative as it displays the populated weekly shift schedule (6.3s-11.5s) required by the trafficking handoff.\",\"Ad 199 is excluded because its played window (0.0s-5.2s) only shows the prompt and group chat, which is insufficient per ad-limit_813.\",\"The test readout confirms that showing the populated schedule (Ad 198) outperforms the prompt-only view (Ad 199) in qualifying outcomes.\",\"Proposed follow-up test: A/B test the CTA placement within the schedule interface view of Ad 198.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_199\",\"scope_id\":\"scope_1174\",\"reason\":\"The played window (0.0s-5.2s) shows only the prompt and group chat, failing the requirement to show the populated weekly shift schedule.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1174\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 198 is the only eligible creative as it displays the populated weekly shift schedule (6.3s-11.5s) required by the trafficking handoff.\",\"Ad 199 is excluded because its played window (0.0s-5.2s) only shows the prompt and group chat, which is insufficient per ad-limit_813.\",\"The test readout confirms that showing the populated schedule (Ad 198) outperforms the prompt-only view (Ad 199) in qualifying outcomes.\",\"Proposed follow-up test: A/B test the CTA placement within the schedule interface view of Ad 198.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_198\",\"scope_1174\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_228",
+    "as_of": "2026-02-06"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118603.399,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118603.4,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_198\",\"element\":\"video opening\",\"proposed_change\":\"Open the video with the segment 00:10.0-00:11.5 showing the populated weekly shift schedule interface.\",\"reason\":\"This segment achieves 0.84 CTA clicks per 100 starts, significantly outperforming the current opening's 0.39 clicks per 100 starts.\",\"reference\":\"00:10.0-00:11.5\",\"source_id\":\"video-segment_551\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation of the workflow results\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_228\",\"finding\":\"Arm 02 (ad_199) achieved a lower cost per outcome of $15.13 compared to $20.56 for Arm 01 (ad_198), with both passing the 10% secondary failure rate limit. The test cannot isolate a single element as the presentation changed significantly between variants.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Strongest Segment Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"decision_rule\":\"Switch if the new opening lowers cost per verified first published project and the secondary failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_199\",\"detail\":\"Ad 199 is currently excluded from the plan because its played window failed to show the required populated weekly shift schedule.\"},{\"source_id\":\"video-segment_551\",\"detail\":\"This segment shows the Damson & Rye schedule interface with the text 'One schedule the whole team can see' and a cursor clicking 'Approve'.\"}],\"rationale\":\"Use ad_198 for the Northeast account as it is the only variant currently compliant with the workflow-results slot requirement. While ad_199 was more cost-efficient at $15.13, it is blocked for failing to display the required schedule interface. Unallocated money is $0.00, and the plan will update once the proposed opening test confirms if the stronger segment improves conversion.\"}"
+  },
+  {
+   "t": 1797118603.402,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

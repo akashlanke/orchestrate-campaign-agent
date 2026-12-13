@@ -1,0 +1,276 @@
+{
+ "case_id": "case_158",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-17",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_123": 22.0,
+   "ad_124": 25.0
+  },
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "Bose_Coastal_Option_123",
+    "lines": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_1387",
+      "amount_usd": 155.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "request"
+   },
+   {
+    "name": "Bose_Coastal_Option_124",
+    "lines": [
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_1387",
+      "amount_usd": 155.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "request"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks to maximize contribution from retained eligible units for a $155 block.",
+   "Unit values provided are $22 for ad_123 and $25 for ad_124.",
+   "Values already reflect returns and offer credits.",
+   "Secondary limit of 8% return rate applies."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": [
+   {
+    "name": "Bose_Coastal_Option_123",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 34.0,
+    "net_value": 593.0
+   },
+   {
+    "name": "Bose_Coastal_Option_124",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 27.0,
+    "net_value": 520.0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797118570.283,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118570.283,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_158",
+    "as_of": "2026-06-17",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118570.283,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118570.284,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.288,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.288,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118570.288,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118570.288,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_158",
+    "as_of": "2026-06-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118570.288,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118570.288,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118570.289,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":22.0,\"ad_124\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Bose_Coastal_Option_123\",\"lines\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1387\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"},{\"name\":\"Bose_Coastal_Option_124\",\"lines\":[{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1387\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to maximize contribution from retained eligible units for a $155 block.\",\"Unit values provided are $22 for ad_123 and $25 for ad_124.\",\"Values already reflect returns and offer credits.\",\"Secondary limit of 8% return rate applies.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118570.289,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118570.289,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":22.0,\"ad_124\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Bose_Coastal_Option_123\",\"lines\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1387\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"},{\"name\":\"Bose_Coastal_Option_124\",\"lines\":[{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1387\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to maximize contribution from retained eligible units for a $155 block.\",\"Unit values provided are $22 for ad_123 and $25 for ad_124.\",\"Values already reflect returns and offer credits.\",\"Secondary limit of 8% return rate applies.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118570.29,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_123\",\"scope_1387\",155.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118570.29,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_158",
+    "as_of": "2026-06-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118570.29,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118570.293,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Delivered 220 qualifying outcomes at a cost of $4.53 per outcome with a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"Delivered 176 qualifying outcomes at a cost of $5.66 per outcome with a 4.17% return rate.\"}],\"rationale\":\"Allocate the full $155 to ad_123. This option projects a net value of $593 compared to $520 for ad_124, driven by higher volume despite the lower per-unit contribution. Both ads remain well within the 8% return rate limit.\"}"
+  },
+  {
+   "t": 1797118570.296,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

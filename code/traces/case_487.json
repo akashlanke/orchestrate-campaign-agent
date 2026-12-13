@@ -1,0 +1,222 @@
+{
+ "case_id": "case_487",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-27",
+ "elapsed_s": 25.74,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 9,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_usd": 60.0,
+  "excluded": {
+   "ad_01@scope_576": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119324.336,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797119324.336,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797119324.337,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119325.5,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119325.5,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119325.5,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119325.5,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_05\",\"scope_576\",60.0,\"ad_limit\"]]",
+   "unallocated": 60.0
+  },
+  {
+   "t": 1797119325.5,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119325.5,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119350.076,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_01\",\"ad_05\"],\"varied\":[\"creative_visuals\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_01 lowers cost per confirmed eligible kit request and the rejection rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Confirmed 11 eligible kit requests at a cost of $8.12 per outcome with a 9.88% rejection rate.\"},{\"source_id\":\"ad_01\",\"detail\":\"Currently blocked due to pending outcome reports, despite a 9.52% rejection rate on 105 starts.\"}],\"rationale\":\"Continue funding ad_05 up to its $60 limit. Ad_01 remains blocked pending outcome confirmation, preventing a direct performance comparison today. The remaining $60 is unallocated until ad_01's outcomes are verified or the proposed test is initiated.\"}"
+  },
+  {
+   "t": 1797119350.079,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "case_id": "case_242",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-16",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1188",
+    "reason": "The ad copy and creative do not contain the required early-access drop wording or visual elements.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_1188",
+    "reason": "The ad copy and creative do not contain the required early-access drop wording or visual elements.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1188",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Placement approval requires the shipped creative to use early-access drop wording and visual.",
+   "The request asks to test if moving the first-order cue earlier reduces low-intent installs."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_99@scope_1189",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 130.0,
+  "excluded": {
+   "ad_97@scope_1188": "The ad copy and creative do not contain the required early-access drop wording or visual elements.",
+   "ad_98@scope_1188": "The ad copy and creative do not contain the required early-access drop wording or visual elements.",
+   "ad_99@scope_1189": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118616.38,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797118616.38,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_242",
+    "as_of": "2026-10-16",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_242",
+    "as_of": "2026-10-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797118616.381,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_1188\",\"reason\":\"The ad copy and creative do not contain the required early-access drop wording or visual elements.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_98\",\"scope_id\":\"scope_1188\",\"reason\":\"The ad copy and creative do not contain the required early-access drop wording or visual elements.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_99\",\"scope_id\":\"scope_1189\",\"reason\":\"Scope is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[{\"name\":\"fixed_budget_option\",\"lines\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_1188\",\"amount_usd\":130.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_budget\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1188\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Placement approval requires the shipped creative to use early-access drop wording and visual.\",\"The request asks to test if moving the first-order cue earlier reduces low-intent installs.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_1188\",\"reason\":\"The ad copy and creative do not contain the required early-access drop wording or visual elements.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_98\",\"scope_id\":\"scope_1188\",\"reason\":\"The ad copy and creative do not contain the required early-access drop wording or visual elements.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1188\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Placement approval requires the shipped creative to use early-access drop wording and visual.\",\"The request asks to test if moving the first-order cue earlier reduces low-intent installs.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_99@scope_1189",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 130.0
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_242",
+    "as_of": "2026-10-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118616.382,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_97\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Get early-access to our latest drops. Check what’s available in the PUMA app before placing your first order.'\",\"reason\":\"The current copy lacks the mandatory early-access drop wording required for placement approval.\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"source_id\":\"ad_97\"},{\"ad_variant_id\":\"ad_98\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Shop early-access PUMA drops on your phone. Open the app to browse exclusive items and place your first app order.'\",\"reason\":\"The current copy does not meet the required early-access drop wording criteria for this placement.\",\"reference\":\"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\"source_id\":\"ad_98\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_97_updated\",\"ad_98_updated\"],\"varied\":[\"creative_format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend_per_arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the updated ad lowers cost per fulfilled first app order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Current performance shows a $4.27 cost per outcome with a 7.41% uninstall rate, meeting the 10% limit.\"},{\"source_id\":\"ad_98\",\"detail\":\"Current performance shows a $4.27 cost per outcome with a 7.02% uninstall rate, meeting the 10% limit.\"}],\"rationale\":\"Both ad_97 and ad_98 are currently ineligible due to missing early-access drop wording in their copy. Once updated, both ads are viable as they maintain a 7.41% and 7.02% uninstall rate respectively, well under the 10% limit. There is $130 in unallocated budget available for scope_1188 to fund these tests.\"}"
+  },
+  {
+   "t": 1797118616.385,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

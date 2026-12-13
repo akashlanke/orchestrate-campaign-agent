@@ -1,0 +1,225 @@
+{
+ "case_id": "case_366",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-11",
+ "elapsed_s": 26.73,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 1,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-03-15",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Whether to revise the next creative after a disappointing launch for households with four active lines and completed ports."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_usd": 73.0,
+  "excluded": {
+   "ad_28@scope_517": "qualifying outcome is pending at cutoff",
+   "ad_28@scope_518": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118728.387,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118728.387,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_366",
+    "as_of": "2026-03-11",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118728.387,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_366",
+    "as_of": "2026-03-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118728.388,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118731.508,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":1,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Whether to revise the next creative after a disappointing launch for households with four active lines and completed ports.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118731.508,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118731.508,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":1,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Whether to revise the next creative after a disappointing launch for households with four active lines and completed ports.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118731.508,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_29\",\"scope_517\",72.0,\"ad_limit\"]]",
+   "unallocated": 73.0
+  },
+  {
+   "t": 1797118731.508,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_366",
+    "as_of": "2026-03-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118731.508,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118755.117,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_28\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Bring your four phones to AT&T and see if your household qualifies for our unlimited plan. Check compatibility and transfer your numbers to get started.'\",\"reason\":\"The current copy is underperforming in qualifying outcomes compared to ad_29, and this revision emphasizes the required compatibility check to improve lead quality.\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"Achieved a cost per outcome of $10.26 in Dallas–Fort Worth with a 7.55% failure rate.\"},{\"source_id\":\"ad_28\",\"detail\":\"Currently pending qualifying outcomes in Dallas–Fort Worth with 635 household switches started.\"}],\"rationale\":\"Continue with ad_29 in Dallas–Fort Worth as it is the only ad with confirmed qualifying outcomes at $10.26. Ad_28 remains blocked due to pending outcomes, and no further testing is recommended until the current cohort settles. There is $73.00 in unallocated budget available for future scaling once ad_29's limit is adjusted.\"}"
+  },
+  {
+   "t": 1797118755.119,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

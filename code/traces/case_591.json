@@ -1,0 +1,229 @@
+{
+ "case_id": "case_591",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-18",
+ "elapsed_s": 23.1,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Use available room in each approved market where delivery-level results support it."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1039"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1040"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 43.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119699.472,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119699.472,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_591",
+    "as_of": "2026-06-18",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119699.472,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119699.472,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119699.473,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119699.473,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119699.473,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119699.473,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_591",
+    "as_of": "2026-06-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119699.473,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119699.473,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119700.705,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119700.705,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119700.705,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119700.706,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_124\",\"scope_1039\",77.0,\"scope_cap\"],[\"ad_124\",\"scope_1040\",35.0,\"scope_cap\"]]",
+   "unallocated": 43.0
+  },
+  {
+   "t": 1797119700.706,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_591",
+    "as_of": "2026-06-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119700.706,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119722.572,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_124\",\"detail\":\"Ad ad_124 achieved a cost per outcome of $7.28 in New York, significantly outperforming ad_123 at $11.65.\"}],\"rationale\":\"Prioritize ad_124 in both New York and Massachusetts as it is the most efficient driver of net contribution. Ad_124 is currently capped at its maximum spend in both regions, leaving no room for further allocation. There is $43.00 in unallocated budget remaining, but no eligible scope room to deploy it.\"}"
+  },
+  {
+   "t": 1797119722.575,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

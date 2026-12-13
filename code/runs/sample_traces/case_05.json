@@ -1,0 +1,273 @@
+{
+ "case_id": "case_05",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-07",
+ "elapsed_s": 110.49,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_usd": 21.0,
+  "excluded": {
+   "ad_18@scope_33": "scope is not eligible for this request",
+   "ad_19@scope_33": "scope is not eligible for this request",
+   "ad_21@scope_33": "scope is not eligible for this request",
+   "ad_22@scope_33": "scope is not eligible for this request",
+   "ad_23@scope_33": "scope is not eligible for this request",
+   "ad_18@scope_67": "scope is not eligible for this request",
+   "ad_19@scope_67": "scope is not eligible for this request",
+   "ad_21@scope_67": "scope is not eligible for this request",
+   "ad_22@scope_67": "scope is not eligible for this request",
+   "ad_23@scope_67": "scope is not eligible for this request",
+   "ad_19@scope_88": "secondary metric misses the client limit",
+   "ad_22@scope_88": "secondary metric is pending at cutoff",
+   "ad_19@scope_117": "secondary metric is pending at cutoff",
+   "ad_23@scope_117": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120049.839,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797120049.839,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_05",
+    "as_of": "2026-12-07",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "gift_claim_rejection_rate"
+   },
+   "result": "20 ad-scope pairs, 6 fundable"
+  },
+  {
+   "t": 1797120155.5,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": "5 played windows"
+  },
+  {
+   "t": 1797120155.501,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120155.501,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_19"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120155.501,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_22"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_05",
+    "as_of": "2026-12-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_21\",\"scope_117\",87.0,\"scope_cap\"],[\"ad_23\",\"scope_88\",74.0,\"scope_cap\"]]",
+   "unallocated": 21.0
+  },
+  {
+   "t": 1797120155.502,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_05",
+    "as_of": "2026-12-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120155.503,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": "40 segments"
+  },
+  {
+   "t": 1797120155.503,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120155.503,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120160.313,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:00.6-00:04.7) to the front of the video.\",\"reason\":\"The strongest CTA segment (video-segment_54) achieves 5.04 clicks per 100 starts, significantly outperforming the current opening (0.71 clicks per 100 starts).\",\"reference\":\"00:00.6-00:04.7\",\"source_id\":\"video-segment_54\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Ad 21 in West Midlands (scope_117) achieved 22 confirmed claims at a cost of $2.41 per outcome.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad 23 in Greater London (scope_88) achieved 22 confirmed claims at a cost of $3.50 per outcome.\"}],\"rationale\":\"Prioritize the West Midlands booking (ad_21) as it delivers a lower cost per outcome of $2.41 compared to $3.50 in Greater London. Both scopes are fully allocated at their respective caps of $87 and $74. With $21 in unallocated budget, we recommend optimizing the ad_21 opening to further improve efficiency before the promotion closes.\"}"
+  },
+  {
+   "t": 1797120160.316,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

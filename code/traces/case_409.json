@@ -1,0 +1,263 @@
+{
+ "case_id": "case_409",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-29",
+ "elapsed_s": 26.3,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_212",
+    "scope_id": "scope_1281",
+    "reason": "Ad limit ad-limit_898 states: The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. ad_212 shows the tilted dresser and open drawers.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 12.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1281",
+   "result_needed_by": "2026-02-01",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does swapping the creative from the family context drill visual (ad_213) to the demonstration tilt visual (ad_212) or vice-versa affect the kit request rate under the model-check education slot?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2238",
+   "delivery_2239"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad ad_213 is approved because its media shows the family context and power drill, matching the requirement for the model-check education slot.",
+   "Ad ad_212 is excluded because its media features the demonstration-only tilt visual which is barred from this slot per the signed trafficking handoff."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_212@scope_1281": "Ad limit ad-limit_898 states: The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. ad_212 shows the tilted dresser and open drawers.",
+   "ad_02@scope_1282": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118903.881,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118903.881,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_409",
+    "as_of": "2026-01-29",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118903.882,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118903.884,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118903.884,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118903.885,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118903.885,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118903.885,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118903.885,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_409",
+    "as_of": "2026-01-29"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118903.885,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118903.885,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118905.772,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_212\",\"scope_id\":\"scope_1281\",\"reason\":\"Ad limit ad-limit_898 states: The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. ad_212 shows the tilted dresser and open drawers.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1281\",\"result_needed_by\":\"2026-02-01\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does swapping the creative from the family context drill visual (ad_213) to the demonstration tilt visual (ad_212) or vice-versa affect the kit request rate under the model-check education slot?\"},\"reference_delivery_ids\":[\"delivery_2238\",\"delivery_2239\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad ad_213 is approved because its media shows the family context and power drill, matching the requirement for the model-check education slot.\",\"Ad ad_212 is excluded because its media features the demonstration-only tilt visual which is barred from this slot per the signed trafficking handoff.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_212\",\"scope_id\":\"scope_1281\",\"reason\":\"Ad limit ad-limit_898 states: The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. ad_212 shows the tilted dresser and open drawers.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1281\",\"result_needed_by\":\"2026-02-01\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does swapping the creative from the family context drill visual (ad_213) to the demonstration tilt visual (ad_212) or vice-versa affect the kit request rate under the model-check education slot?\"},\"reference_delivery_ids\":[\"delivery_2238\",\"delivery_2239\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad ad_213 is approved because its media shows the family context and power drill, matching the requirement for the model-check education slot.\",\"Ad ad_212 is excluded because its media features the demonstration-only tilt visual which is barred from this slot per the signed trafficking handoff.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_213\",\"scope_1281\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_409",
+    "as_of": "2026-01-29"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2238"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118905.773,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2239"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118930.173,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_213\",\"element\":\"headline\",\"proposed_change\":\"Update headline to 'Verify your dresser model for a free wall-anchoring kit.'\",\"reason\":\"The current ad is the top performer at $14.07 per outcome, and a more direct call-to-action may further improve conversion rates.\",\"reference\":\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\"source_id\":\"ad_213\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_213 (family context image)\",\"ad_212 (tilted dresser image)\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":\"ab-test_409\",\"finding\":\"ad_213 performed better at $14.07 per outcome compared to $19.15 for ad_212. Both passed the 12% rejection rate limit, with ad_213 at 8.82% and ad_212 at 9.8%. This confirms ad_213 as the winner for the New York placement.\"},{\"status\":\"proposed\",\"arms\":[\"Headline Test A\",\"Headline Test B\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per confirmed eligible kit request and the rejection rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_898\",\"detail\":\"Ad limit explicitly restricts the use of the tilted dresser visual (ad_212) in the current model-check education slot.\"}],\"rationale\":\"Use ad_213 for the New York placement as it achieved a superior $14.07 cost per outcome. Ad_212 is blocked by ad-limit_898 due to its demonstration-only tilt visual. There is no unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797118930.176,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

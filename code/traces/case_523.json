@@ -1,0 +1,276 @@
+{
+ "case_id": "case_523",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-17",
+ "elapsed_s": 26.09,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_85",
+     "ad_86"
+    ],
+    "cap_usd": 105.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-11-16"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-11-20",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "would stating PIN-code eligibility reduce mismatched clicks?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The shared cap published and effective on 2026-11-16 is $105.",
+   "The draft creative question is would stating PIN-code eligibility reduce mismatched clicks?"
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 15.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119444.177,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119444.177,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_523"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_523"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_523"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119444.178,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119444.179,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_523"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119445.863,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_85\",\"ad_86\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"The shared cap published and effective on 2026-11-16 is $105.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-20\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would stating PIN-code eligibility reduce mismatched clicks?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap published and effective on 2026-11-16 is $105.\",\"The draft creative question is would stating PIN-code eligibility reduce mismatched clicks?\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119445.863,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_523"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119445.863,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_85\",\"ad_86\"],\"cap_usd\":105.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-11-16\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-20\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would stating PIN-code eligibility reduce mismatched clicks?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap published and effective on 2026-11-16 is $105.\",\"The draft creative question is would stating PIN-code eligibility reduce mismatched clicks?\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119445.863,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_85\",\"scope_1439\",70.0,\"ad_limit\"],[\"ad_86\",\"scope_1440\",35.0,\"shared_cap\"]]",
+   "unallocated": 15.0
+  },
+  {
+   "t": 1797119445.863,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119445.863,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_523"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119445.864,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119445.864,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119445.864,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119445.864,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119470.264,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code. Enter your PIN at checkout to confirm eligibility.'\",\"reason\":\"Explicitly mentioning PIN-code entry at checkout may reduce mismatched clicks from users in non-serviceable areas, addressing the draft creative question.\",\"source_id\":\"ad_85\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Test (PIN-code Eligibility Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the PIN-code copy lowers cost per first paid delivered eligible app order and the first_order_delivery_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Current performance is $2.19 per outcome with a 7.97% failure rate.\"}],\"rationale\":\"Allocate $15 of unallocated funds to next week's budget. Ad_85 is the primary driver at $2.19 per outcome, while ad_86 is constrained by the $105 shared cap. The proposed test regarding PIN-code eligibility should wait until the current $105 shared cap is cleared to ensure sufficient spend for statistical significance.\"}"
+  },
+  {
+   "t": 1797119470.267,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

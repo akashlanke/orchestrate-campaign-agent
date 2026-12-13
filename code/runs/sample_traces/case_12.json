@@ -1,0 +1,258 @@
+{
+ "case_id": "case_12",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-16",
+ "elapsed_s": 78.82,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_50@scope_41": "scope is not eligible for this request",
+   "ad_51@scope_41": "scope is not eligible for this request",
+   "ad_52@scope_41": "scope is not eligible for this request",
+   "ad_53@scope_41": "scope is not eligible for this request",
+   "ad_51@scope_46": "secondary metric misses the client limit",
+   "ad_52@scope_46": "secondary metric is pending at cutoff",
+   "ad_51@scope_101": "secondary metric misses the client limit",
+   "ad_52@scope_101": "secondary metric is pending at cutoff",
+   "ad_50@scope_102": "scope is not eligible for this request",
+   "ad_51@scope_102": "scope is not eligible for this request",
+   "ad_52@scope_102": "scope is not eligible for this request",
+   "ad_53@scope_102": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120072.88,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797120072.881,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_12",
+    "as_of": "2026-12-16",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "playset_return_rate"
+   },
+   "result": "16 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797120116.593,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_12"
+   },
+   "result": "4 played windows"
+  },
+  {
+   "t": 1797120116.593,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120116.594,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120116.594,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120116.595,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120116.595,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_12"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120116.595,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_12"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120116.595,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_12",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120116.595,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797120116.595,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_12"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120141.044,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797120141.044,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_12"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120141.044,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797120141.044,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_53\",\"scope_101\",75.0,\"scope_cap\"],[\"ad_53\",\"scope_46\",50.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797120141.044,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_12",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120141.044,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_12"
+   },
+   "result": "32 segments"
+  },
+  {
+   "t": 1797120151.697,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_52\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:01.6-00:05.1) to the front of the video.\",\"reason\":\"The strongest CTA segment achieves 3.64 clicks per 100 starts compared to 1.44 in the current opening, indicating a significant opportunity to improve engagement.\",\"reference\":\"00:01.6-00:05.1\",\"source_id\":\"video-segment_164\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_53\",\"detail\":\"Ad 53 is the top performer in both eligible regions, maintaining a return rate well within the 13% limit.\"},{\"source_id\":\"scope_101\",\"detail\":\"Midwest inventory is fully exhausted by ad_53 at the $75 cap.\"}],\"rationale\":\"Prioritize ad_53 in the Northeast and Midwest as it is the only eligible ad that consistently meets the 13% return rate limit. Ad 51 is blocked by high return rates, and ad 52 is blocked by pending reports. With $39 remaining in the Northeast scope, continue scaling ad_53 there until the budget is exhausted.\"}"
+  },
+  {
+   "t": 1797120151.7,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

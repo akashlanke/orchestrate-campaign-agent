@@ -1,0 +1,268 @@
+{
+ "case_id": "case_121",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-23",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 27.0,
+   "arms": 2,
+   "fixed_fee_usd": 6.0,
+   "slot_scope_id": "scope_319",
+   "result_needed_by": "2026-09-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Propose a test that gives buyers a size cue earlier to improve retention."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Rollout budget for California (ad_92) is capped at 52.0 USD per ad-limit_58.",
+   "Rollout budget for New York (ad_93) is capped at 70.0 USD per scope_320.",
+   "Test budget requires 60.0 USD total (2 arms * 27.0 USD + 6.0 USD fee).",
+   "Total planned spend is 182.0 USD, within the 184.0 USD budget.",
+   "Comparison requires settled returns; decision deadline is 2026-09-26."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_93@scope_319",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_usd": 62.0,
+  "excluded": {
+   "ad_93@scope_319": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.991,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118567.991,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_121",
+    "as_of": "2026-09-23",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_121",
+    "as_of": "2026-09-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.995,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_93\",\"scope_id\":\"scope_319\",\"reason\":\"Secondary metric exceeds the 10% return rate limit (13.11% observed).\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout and Test Allocation\",\"lines\":[{\"ad_id\":\"ad_92\",\"scope_id\":\"scope_319\",\"amount_usd\":52.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_93\",\"scope_id\":\"scope_320\",\"amount_usd\":70.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Rollout placements in California and New York up to their applicable caps.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":6.0,\"slot_scope_id\":\"scope_319\",\"result_needed_by\":\"2026-09-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose a test that gives buyers a size cue earlier to improve retention.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for California (ad_92) is capped at 52.0 USD per ad-limit_58.\",\"Rollout budget for New York (ad_93) is capped at 70.0 USD per scope_320.\",\"Test budget requires 60.0 USD total (2 arms * 27.0 USD + 6.0 USD fee).\",\"Total planned spend is 182.0 USD, within the 184.0 USD budget.\",\"Comparison requires settled returns; decision deadline is 2026-09-26.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":6.0,\"slot_scope_id\":\"scope_319\",\"result_needed_by\":\"2026-09-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose a test that gives buyers a size cue earlier to improve retention.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for California (ad_92) is capped at 52.0 USD per ad-limit_58.\",\"Rollout budget for New York (ad_93) is capped at 70.0 USD per scope_320.\",\"Test budget requires 60.0 USD total (2 arms * 27.0 USD + 6.0 USD fee).\",\"Total planned spend is 182.0 USD, within the 184.0 USD budget.\",\"Comparison requires settled returns; decision deadline is 2026-09-26.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_93@scope_319",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_92\",\"scope_319\",52.0,\"ad_limit\"],[\"ad_93\",\"scope_320\",70.0,\"scope_cap\"]]",
+   "unallocated": 62.0
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_121",
+    "as_of": "2026-09-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.996,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.997,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.997,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"image\",\"proposed_change\":\"Overlay a size availability chart or a 'Check your size' badge directly onto the studio product image.\",\"reason\":\"The current ad lacks a direct size cue, which is necessary to improve retention and reduce returns as requested.\",\"reference\":\"A side profile view of a white leather athletic shoe with navy accents positioned centrally on a seamless white background.\",\"source_id\":\"ad_92\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Image)\",\"Test (Image with Size Badge)\"],\"varied\":[\"Image element (size cue overlay)\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the test arm lowers cost per retained order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_92\",\"detail\":\"Ad 92 is currently performing at a 7.55% return rate, meeting the 10% limit.\"},{\"source_id\":\"ad_93\",\"detail\":\"Ad 93 was excluded from California due to a 13.11% return rate, exceeding the 10% limit.\"}],\"rationale\":\"Roll out ad_92 in California and ad_93 in New York per the solver plan. Ad 93 is blocked in California due to a 13.11% return rate. The proposed test fits the $62 unallocated budget and will help address the size-cue requirement for future retention.\"}"
+  },
+  {
+   "t": 1797118567.999,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

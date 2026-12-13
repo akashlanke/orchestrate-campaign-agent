@@ -1,0 +1,225 @@
+{
+ "case_id": "case_36",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-16",
+ "elapsed_s": 0.04,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_09": 22.0,
+   "ad_11": 25.0
+  },
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 6.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Run one more $125 block for Target to maximize contribution from retained eligible units."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.571,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118567.571,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_36",
+    "as_of": "2026-12-16",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.573,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.577,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.578,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.578,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118567.578,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.578,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_36",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.578,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118567.578,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.579,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_09\":22.0,\"ad_11\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":6.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Run one more $125 block for Target to maximize contribution from retained eligible units.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.579,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.579,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_09\":22.0,\"ad_11\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":6.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Run one more $125 block for Target to maximize contribution from retained eligible units.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.58,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_09\",\"scope_1379\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.58,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_36",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.58,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.58,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Delivered 280 qualifying units at a cost of $4.79 per outcome with a 3.61% late fulfillment rate.\"},{\"source_id\":\"ad_11\",\"detail\":\"Delivered 224 qualifying units at a cost of $5.99 per outcome with a 3.85% late fulfillment rate.\"}],\"rationale\":\"Allocate the $125 budget to ad_09. While ad_11 offers a higher contribution of $25 per unit compared to $22 for ad_09, ad_09's significantly lower cost per outcome of $4.79 generates higher net value. Both ads remain well within the 6% late fulfillment limit.\"}"
+  },
+  {
+   "t": 1797118567.585,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

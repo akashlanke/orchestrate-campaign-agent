@@ -1,0 +1,235 @@
+{
+ "case_id": "case_378",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-25",
+ "elapsed_s": 25.89,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_101@scope_216": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118779.614,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797118779.614,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_378",
+    "as_of": "2026-07-25",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118779.615,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118779.615,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_378",
+    "as_of": "2026-07-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_175\",\"scope_215\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_378",
+    "as_of": "2026-07-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118779.616,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118779.617,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118779.617,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118805.506,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_175\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.'\",\"reason\":\"This copy change significantly improved performance, reducing the cost per outcome from $8.17 to $3.93 while maintaining a secondary rate of 7.41%, well within the 8% limit.\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"source_id\":\"ad_175\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_378\",\"finding\":\"The treatment (ad_175) outperformed the control (ad_102) with a cost per outcome of $3.93 versus $8.17. Both arms met the secondary cancellation rate limit of 8% (7.41% vs 6.6%). This result confirms the copy edit is the primary driver of efficiency.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_378\",\"detail\":\"The treatment ad_175 achieved 162 qualifying outcomes compared to 78 for the control ad_102 under identical spend.\"}],\"rationale\":\"Scale ad_175 in Los Angeles as it is the most efficient asset at $3.93 per outcome. The copy edit is the proven driver of this performance improvement. No further budget is available for additional testing as the scope is fully allocated.\"}"
+  },
+  {
+   "t": 1797118805.509,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

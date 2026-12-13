@@ -1,0 +1,224 @@
+{
+ "case_id": "case_609",
+ "campaign_id": "campaign_30",
+ "as_of": "2026-11-11",
+ "elapsed_s": 25.9,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 10,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_646"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {
+   "ad_139@scope_646": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119770.281,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797119770.281,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_609",
+    "as_of": "2026-11-11",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary_metric": "workflow_verification_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119770.281,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119770.281,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119770.281,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119770.281,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797119770.282,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119770.282,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_609",
+    "as_of": "2026-11-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119770.282,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797119770.282,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119771.468,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119771.468,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119771.468,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119771.468,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_140\",\"scope_646\",65.0,\"ad_limit\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797119771.468,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_609",
+    "as_of": "2026-11-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119771.468,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119796.176,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 achieved 12 confirmed outcomes at a cost of $8.84 per outcome with a 9.82% verification failure rate.\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 is currently blocked from further funding due to pending outcome reports at the cutoff.\"}],\"rationale\":\"We cannot commit the full $130 today because ad_140 is restricted by a $65 ad-level spending cap and ad_139 has pending outcome data. Ad 140 is the only eligible performer, meeting the 12% verification failure limit at 9.82%. The remaining $65 is unallocated until the pending outcomes for ad_139 are confirmed.\"}"
+  },
+  {
+   "t": 1797119796.179,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

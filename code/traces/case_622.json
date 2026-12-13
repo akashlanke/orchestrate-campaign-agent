@@ -1,0 +1,224 @@
+{
+ "case_id": "case_622",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-15",
+ "elapsed_s": 25.66,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: You can utilize $65 in additional spend for ad_98 in Texas, as the current limit"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_622",
+    "as_of": "2026-10-15",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_622",
+    "as_of": "2026-10-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119818.471,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797119818.472,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119819.775,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119819.775,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119819.776,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119819.776,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_97\",\"scope_1070\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119819.776,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_622",
+    "as_of": "2026-10-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119819.776,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119844.126,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_476\",\"detail\":\"Ad ad_97 is capped at $130 for the Colorado scope.\"},{\"source_id\":\"ad-limit_478\",\"detail\":\"Ad ad_98 is capped at $65 for the Texas scope.\"}],\"rationale\":\"You can utilize $65 in additional spend for ad_98 in Texas, as the current limit is $65 against a scope capacity of $115. Ad_97 in Colorado is fully allocated at its $130 limit. No unallocated budget remains for other regions.\"}"
+  },
+  {
+   "t": 1797119844.129,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: You can utilize $65 in additional spend for ad_98 in Texas, as the current limit"
+   ]
+  }
+ ]
+}

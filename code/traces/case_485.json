@@ -1,0 +1,220 @@
+{
+ "case_id": "case_485",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-23",
+ "elapsed_s": 24.99,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2286"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_46@scope_1314": "scope is not eligible for this request",
+   "ad_47@scope_1316": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119316.446,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119316.446,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_485",
+    "as_of": "2026-08-23",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119316.446,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119316.446,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119316.446,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119316.446,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_485",
+    "as_of": "2026-08-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2286\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_46\",\"scope_1315\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_485",
+    "as_of": "2026-08-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119316.447,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2286"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119341.433,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Maintain the current image featuring the data center professional.\",\"reason\":\"Ad ad_46 is currently outperforming ad_47 in cost per outcome ($4.80 vs $6.00) while maintaining a safe secondary rate of 4.08%.\",\"reference\":\"media/nvidia/ai-factory-build-1713723466935127.jpg\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2286\",\"detail\":\"Reference delivery shows 776 outbound clicks in the Northeast region, confirming high engagement for ad_46.\"}],\"rationale\":\"Allocate the full $120 budget to ad_46 in scope_1315. It delivers a superior cost per outcome of $4.80 compared to $6.00 for ad_47, while comfortably meeting the 8% secondary limit at 4.08%. No unallocated money remains to test further variations.\"}"
+  },
+  {
+   "t": 1797119341.435,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "case_id": "case_285",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-21",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2147"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The objective is to maximize net contribution from retained Coastal Collection orders.",
+   "The primary metric is net contribution = (qualifying_outcomes * 42.0) - spend_usd.",
+   "The secondary metric is coastal_collection_return_rate <= 8%.",
+   "The solver should use the provided performance data for ad_123 and ad_124 in scope_1213 to inform the allocation."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_123@scope_1212",
+  "dropped solver-known exclusion ad_124@scope_1214",
+  "dropped ungrounded unit value ad_123=42.0",
+  "dropped ungrounded unit value ad_124=42.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_123@scope_1212": "scope is not eligible for this request",
+   "ad_124@scope_1214": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118633.834,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118633.834,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_285",
+    "as_of": "2026-06-21",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118633.834,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_285",
+    "as_of": "2026-06-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118633.835,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":42.0,\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1212\",\"reason\":\"scope_1212 is not eligible for this request\",\"basis\":\"market_closed\"},{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1214\",\"reason\":\"scope_1214 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2147\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The objective is to maximize net contribution from retained Coastal Collection orders.\",\"The primary metric is net contribution = (qualifying_outcomes * 42.0) - spend_usd.\",\"The secondary metric is coastal_collection_return_rate <= 8%.\",\"The solver should use the provided performance data for ad_123 and ad_124 in scope_1213 to inform the allocation.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2147\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The objective is to maximize net contribution from retained Coastal Collection orders.\",\"The primary metric is net contribution = (qualifying_outcomes * 42.0) - spend_usd.\",\"The secondary metric is coastal_collection_return_rate <= 8%.\",\"The solver should use the provided performance data for ad_123 and ad_124 in scope_1213 to inform the allocation.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_123@scope_1212",
+    "dropped solver-known exclusion ad_124@scope_1214",
+    "dropped ungrounded unit value ad_123=42.0",
+    "dropped ungrounded unit value ad_124=42.0"
+   ]
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_123\",\"scope_1213\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_285",
+    "as_of": "2026-06-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2147"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118633.836,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 achieved a cost per outcome of $4.30 in New York, outperforming ad 124's $5.45.\"}],\"rationale\":\"Allocate the full $155 budget to ad_123 in New York (scope_1213) as it delivers the lowest cost per outcome at $4.30. Ad 124 is less efficient at $5.45 per outcome and is excluded from further spend. No unallocated money remains for this scope.\"}"
+  },
+  {
+   "t": 1797118633.838,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

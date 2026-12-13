@@ -1,0 +1,277 @@
+{
+ "case_id": "case_625",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-24",
+ "elapsed_s": 25.84,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_1375",
+    "reason": "Ad ad_75 uses cta Learn More instead of Book Now and lacks the exact E-Tech Electric trim in the artwork (shows generic RENAULT KANGOO VAN text and license plate), violating the direct-booking flight requirement.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad ad_76 can be reserved because its artwork and copy match the signed conditions (shows exact E-Tech Electric trim and uses Book Now for the direct-booking flight). Future dealer-calendar artwork must show the exact E-Tech Electric trim in the artwork itself along with the participating-dealer invitation."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 128
+   }
+  ],
+  "unallocated_usd": 27.0,
+  "excluded": {
+   "ad_75@scope_1375": "Ad ad_75 uses cta Learn More instead of Book Now and lacks the exact E-Tech Electric trim in the artwork (shows generic RENAULT KANGOO VAN text and license plate), violating the direct-booking flight requirement.",
+   "ad_169@scope_1376": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119825.65,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_625",
+    "as_of": "2026-04-24",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_625",
+    "as_of": "2026-04-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797119825.651,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119827.377,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_1375\",\"reason\":\"Ad ad_75 uses cta Learn More instead of Book Now and lacks the exact E-Tech Electric trim in the artwork (shows generic RENAULT KANGOO VAN text and license plate), violating the direct-booking flight requirement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_76 can be reserved because its artwork and copy match the signed conditions (shows exact E-Tech Electric trim and uses Book Now for the direct-booking flight). Future dealer-calendar artwork must show the exact E-Tech Electric trim in the artwork itself along with the participating-dealer invitation.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119827.377,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_75\",\"scope_id\":\"scope_1375\",\"reason\":\"Ad ad_75 uses cta Learn More instead of Book Now and lacks the exact E-Tech Electric trim in the artwork (shows generic RENAULT KANGOO VAN text and license plate), violating the direct-booking flight requirement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_76 can be reserved because its artwork and copy match the signed conditions (shows exact E-Tech Electric trim and uses Book Now for the direct-booking flight). Future dealer-calendar artwork must show the exact E-Tech Electric trim in the artwork itself along with the participating-dealer invitation.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_76\",\"scope_1375\",128.0,\"ad_limit\"]]",
+   "unallocated": 27.0
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_625",
+    "as_of": "2026-04-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119827.378,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119851.484,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_76\",\"element\":\"artwork\",\"proposed_change\":\"Ensure all future dealer-calendar artwork explicitly displays the 'E-Tech Electric' model name on the vehicle or as a primary graphic element.\",\"reason\":\"Current guidelines require the exact E-Tech Electric trim to be visible in the artwork to qualify for the direct-booking flight, as ad_75 failed this requirement.\",\"reference\":\"RENAULT KANGOO E-TECH ELECTRIC\",\"source_id\":\"ad_76\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_76\",\"detail\":\"Ad ad_76 is the only eligible unit for the Greater London direct-booking flight as it features the E-Tech Electric trim and uses the required Book Now CTA.\"},{\"source_id\":\"ad_75\",\"detail\":\"Ad ad_75 was excluded because it uses Learn More and lacks the specific E-Tech Electric trim in the artwork.\"}],\"rationale\":\"Reserve ad_76 for the Greater London dealer-calendar placement as it is the only unit meeting the E-Tech Electric trim and Book Now CTA requirements. Ad_75 is blocked due to creative non-compliance. There is $27 in unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797119851.487,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "case_id": "case_82",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-06",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_135",
+     "ad_136"
+    ],
+    "cap_usd": 110.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-10-05"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-10-09",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should the ad show a passing test result before the demo preview?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The client has $125 left to allocate in the current window.",
+   "Effective shared cap on 2026-10-05 is $110.",
+   "Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38
+   }
+  ],
+  "unallocated_usd": 15.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.768,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118567.768,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.768,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.771,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.775,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.775,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.775,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118567.775,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.775,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118567.776,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118567.785,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":110.0,\"scope_ids\":[],\"source\":\"The shared cap published and effective on 2026-10-05 is $110.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ad show a passing test result before the demo preview?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 left to allocate in the current window.\",\"Effective shared cap on 2026-10-05 is $110.\",\"Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.786,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118567.786,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":110.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-10-05\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ad show a passing test result before the demo preview?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 left to allocate in the current window.\",\"Effective shared cap on 2026-10-05 is $110.\",\"Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.786,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_135\",\"scope_1381\",72.0,\"ad_limit\"],[\"ad_136\",\"scope_1382\",38.0,\"shared_cap\"]]",
+   "unallocated": 15.0
+  },
+  {
+   "t": 1797118567.786,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.786,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.789,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"video opening\",\"proposed_change\":\"Create a new ad variant that opens with a screen recording of the passing test result (green checkmark) before transitioning to the demo preview.\",\"reason\":\"Testing the visual confirmation of a passing test result directly addresses the client's hypothesis that showing success early improves engagement.\",\"reference\":\"00:00-00:03\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Demo Preview)\",\"Test (Passing Test Result First)\"],\"varied\":[\"Opening scene\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the test variant lowers cost per first submitted review and the first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Current performance shows a $5.09 cost per outcome with a 9.09% failure rate.\"},{\"source_id\":\"ad_136\",\"detail\":\"Current performance shows a $8.15 cost per outcome with a 10.47% failure rate.\"}],\"rationale\":\"Allocate $72 to ad_135 and $38 to ad_136, leaving $15 unallocated for next week. Ad_135 is the primary driver at $5.09 per outcome, while ad_136 is constrained by the $110 shared cap. The proposed test should wait until the current budget cycle concludes to ensure sufficient data for statistical significance.\"}"
+  },
+  {
+   "t": 1797118567.791,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

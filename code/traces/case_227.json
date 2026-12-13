@@ -1,0 +1,239 @@
+{
+ "case_id": "case_227",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-17",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 10,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_435",
+    "reason": "Qualifying outcome is pending at cutoff; request requires at least 10 confirmed outcomes before funding.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 124 is limited by ad-limit_92 to $77.00 spend.",
+   "Ad 123 is excluded as it has 0 confirmed outcomes at the cutoff, failing the requirement for 10 confirmed outcomes.",
+   "Net contribution calculated as (confirmed_outcomes * 42.0) - spend_usd."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_124=42.0",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_usd": 78.0,
+  "excluded": {
+   "ad_123@scope_435": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118603.391,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118603.391,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_227",
+    "as_of": "2026-06-17",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_227",
+    "as_of": "2026-06-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118603.392,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":10,\"unit_values\":{\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_435\",\"reason\":\"Qualifying outcome is pending at cutoff; request requires at least 10 confirmed outcomes before funding.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Coastal Collection Booking\",\"lines\":[{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_435\",\"amount_usd\":77.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_92\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 124 is limited by ad-limit_92 to $77.00 spend.\",\"Ad 123 is excluded as it has 0 confirmed outcomes at the cutoff, failing the requirement for 10 confirmed outcomes.\",\"Net contribution calculated as (confirmed_outcomes * 42.0) - spend_usd.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_435\",\"reason\":\"Qualifying outcome is pending at cutoff; request requires at least 10 confirmed outcomes before funding.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 124 is limited by ad-limit_92 to $77.00 spend.\",\"Ad 123 is excluded as it has 0 confirmed outcomes at the cutoff, failing the requirement for 10 confirmed outcomes.\",\"Net contribution calculated as (confirmed_outcomes * 42.0) - spend_usd.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_124=42.0",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_124\",\"scope_435\",77.0,\"ad_limit\"]]",
+   "unallocated": 78.0
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_227",
+    "as_of": "2026-06-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118603.393,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118603.394,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_124\",\"detail\":\"Confirmed 12 qualifying outcomes at $7.85 cost per outcome with a 5.83% return rate.\"},{\"source_id\":\"ad_123\",\"detail\":\"Qualifying outcomes are pending, failing the requirement of 10 confirmed outcomes for funding.\"}],\"rationale\":\"Continue funding ad_124 up to its $77 limit, as it is the only ad meeting the 10-confirmed-outcome threshold. Ad_123 remains blocked due to pending outcomes. The remaining $78 in the scope cannot be allocated to these ads under current constraints.\"}"
+  },
+  {
+   "t": 1797118603.396,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

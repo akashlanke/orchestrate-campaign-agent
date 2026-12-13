@@ -1,0 +1,244 @@
+{
+ "case_id": "case_222",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-19",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-12-22",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The request asks to review the A/B test between ad_50 and ad_159 in the Northeast to determine if the creative edit (opening line) should be applied.",
+   "The primary metric is net contribution, calculated as (qualifying_outcomes * 26.0) - spend_usd.",
+   "The secondary metric limit is late_gift_delivery_rate <= 8%."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_51@None",
+  "dropped ungrounded unit value ad_50=26.0",
+  "dropped ungrounded unit value ad_159=26.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_159@scope_171": "secondary metric is pending at cutoff",
+   "ad_51@scope_172": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118599.345,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118599.345,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_222",
+    "as_of": "2026-12-19",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118599.345,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118599.346,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_222",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118599.347,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":26.0,\"ad_159\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_51\",\"scope_id\":null,\"reason\":\"The ad is targeted to the Midwest, which is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The request asks to review the A/B test between ad_50 and ad_159 in the Northeast to determine if the creative edit (opening line) should be applied.\",\"The primary metric is net contribution, calculated as (qualifying_outcomes * 26.0) - spend_usd.\",\"The secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-12-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The request asks to review the A/B test between ad_50 and ad_159 in the Northeast to determine if the creative edit (opening line) should be applied.\",\"The primary metric is net contribution, calculated as (qualifying_outcomes * 26.0) - spend_usd.\",\"The secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_51@None",
+    "dropped ungrounded unit value ad_50=26.0",
+    "dropped ungrounded unit value ad_159=26.0"
+   ]
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_171\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_222",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118599.348,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_50\",\"ad_159\"],\"varied\":[\"primary copy opening\"],\"held_fixed\":[\"audience\",\"placement\",\"media asset\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_222\",\"finding\":\"Arm B (ad_159) achieved a lower cost per outcome of $5.38 compared to $8.84 for Arm A (ad_50). Arm A passed the secondary limit at 7.14%, while Arm B's secondary metric is pending until 2026-12-23. This pending status prevents immediate adoption of the new copy.\"},{\"status\":\"proposed\",\"arms\":[\"ad_50\",\"ad_159\"],\"varied\":[\"primary copy opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"media asset\"],\"comparison_id\":null,\"decision_rule\":\"Switch to ad_159 if the secondary delivery rate remains at or below 8% after the report settles on 2026-12-23.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_222\",\"detail\":\"The treatment ad_159 shows a 39.14% reduction in cost per outcome compared to the control ad_50.\"}],\"rationale\":\"Continue using ad_50 in the Northeast as the primary ad. While ad_159 shows a superior cost per outcome of $5.38, its secondary delivery rate is pending until 2026-12-23, making it ineligible for immediate deployment under the 8% limit. Once the secondary report settles, we will re-evaluate the switch to ad_159.\"}"
+  },
+  {
+   "t": 1797118599.351,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

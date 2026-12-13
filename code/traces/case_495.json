@@ -1,0 +1,240 @@
+{
+ "case_id": "case_495",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-25",
+ "elapsed_s": 26.24,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_131",
+     "ad_132"
+    ],
+    "cap_usd": 120.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-08-24"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should the draft-to-publish step appear before the high-level benefit?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The client has $120 left to support verified first sandbox campaigns published.",
+   "The shared cap covering ad_131 and ad_132 effective on 2026-08-24 is $120."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1433"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1434"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119350.079,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797119350.079,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_495",
+    "as_of": "2026-08-25",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_495",
+    "as_of": "2026-08-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797119350.08,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119351.713,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_131\",\"ad_132\"],\"cap_usd\":120.0,\"scope_ids\":[],\"source\":\"The shared cap published and effective on 2026-08-24 is $120.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the draft-to-publish step appear before the high-level benefit?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $120 left to support verified first sandbox campaigns published.\",\"The shared cap covering ad_131 and ad_132 effective on 2026-08-24 is $120.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119351.713,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119351.713,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_131\",\"ad_132\"],\"cap_usd\":120.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-08-24\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the draft-to-publish step appear before the high-level benefit?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $120 left to support verified first sandbox campaigns published.\",\"The shared cap covering ad_131 and ad_132 effective on 2026-08-24 is $120.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119351.713,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_131\",\"scope_1433\",70.0,\"ad_limit\"],[\"ad_132\",\"scope_1434\",50.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119351.713,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_495",
+    "as_of": "2026-08-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119351.713,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119376.311,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Ready to publish? Use the sandbox exercise to take your first campaign from draft to published.'\",\"reason\":\"The current copy is generic; emphasizing the draft-to-publish step directly addresses the client's hypothesis about benefit sequencing.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Draft-first copy\",\"Benefit-first copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if draft-first copy lowers cost per verified sandbox campaign and failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Current cost per outcome is $6.50 with an 8.33% failure rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"Current cost per outcome is $9.10 with a 6.94% failure rate.\"}],\"rationale\":\"Maintain the current $120 allocation split between ad_131 ($70) and ad_132 ($50) as they are constrained by signed spend limits. Ad_131 is the more efficient performer at $6.50 per outcome. There is $0 unallocated money for next week, but the proposed test will evaluate if reordering the copy improves conversion efficiency once the new budget window opens.\"}"
+  },
+  {
+   "t": 1797119376.314,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

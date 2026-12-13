@@ -1,0 +1,283 @@
+{
+ "case_id": "case_308",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-27",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_131 block in scope_482",
+    "lines": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_482",
+      "amount_usd": 112.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_734"
+   },
+   {
+    "name": "ad_132 block in scope_482",
+    "lines": [
+     {
+      "ad_id": "ad_132",
+      "scope_id": "scope_482",
+      "amount_usd": 55.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_736"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.",
+   "Projected secondary numerator calculated as (quoted_budget / historical_spend) * historical_numerator.",
+   "Only Texas scope (scope_482) is eligible for this request."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "allocation_usd": 112
+   }
+  ],
+  "unallocated_usd": 8.0,
+  "excluded": {
+   "ad_131@scope_483": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_131 block in scope_482",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 12.0,
+    "net_value": null
+   },
+   {
+    "name": "ad_132 block in scope_482",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 8.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797118650.567,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797118650.567,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_308",
+    "as_of": "2026-08-27",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118650.567,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_308",
+    "as_of": "2026-08-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block 1\",\"lines\":[{\"ad_id\":\"ad_131\",\"scope_id\":\"scope_482\",\"amount_usd\":112.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":36.6552,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_734\"},{\"name\":\"Block 2\",\"lines\":[{\"ad_id\":\"ad_132\",\"scope_id\":\"scope_482\",\"amount_usd\":55.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":37.93399999999999,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_736\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"Projected secondary numerator calculated as (quoted_budget / historical_spend) * historical_numerator.\",\"Only Texas scope (scope_482) is eligible for this request.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118650.568,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118650.569,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_131 block in scope_482\",\"lines\":[{\"ad_id\":\"ad_131\",\"scope_id\":\"scope_482\",\"amount_usd\":112.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_734\"},{\"name\":\"ad_132 block in scope_482\",\"lines\":[{\"ad_id\":\"ad_132\",\"scope_id\":\"scope_482\",\"amount_usd\":55.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_736\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Projected outcomes calculated as (quoted_budget / historical_spend) * historical_outcomes, rounded down.\",\"Projected secondary numerator calculated as (quoted_budget / historical_spend) * historical_numerator.\",\"Only Texas scope (scope_482) is eligible for this request.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118650.569,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_131\",\"scope_482\",112.0,\"option\"]]",
+   "unallocated": 8.0
+  },
+  {
+   "t": 1797118650.569,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_308",
+    "as_of": "2026-08-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118650.569,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118650.569,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_734\",\"detail\":\"Ad ad_131 has a signed indivisible booking of $112 for Texas.\"},{\"source_id\":\"ad-limit_736\",\"detail\":\"Ad ad_132 has a signed indivisible booking of $55 for Texas.\"}],\"rationale\":\"Book ad_131 for the Texas sandbox enrollment. It is projected to deliver 12 verified publications, outperforming ad_132's 8 projected outcomes. Both ads meet the 10% failure rate limit, but ad_131 maximizes the total confirmed outcomes within the available budget.\"}"
+  },
+  {
+   "t": 1797118650.571,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

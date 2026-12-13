@@ -1,0 +1,224 @@
+{
+ "case_id": "case_480",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-08",
+ "elapsed_s": 24.63,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Allocate $67.00 to ad_61 in the US Pacific region, as it is the only remaining c"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_480",
+    "as_of": "2026-04-08",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_480",
+    "as_of": "2026-04-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797119295.099,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119296.098,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119296.098,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119296.098,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119296.098,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_58\",\"scope_955\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119296.098,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_480",
+    "as_of": "2026-04-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119296.098,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119319.724,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_379\",\"detail\":\"Ad ad_58 is capped at $135.00 for US Eastern.\"},{\"source_id\":\"ad-limit_381\",\"detail\":\"Ad ad_61 is capped at $67.00 for US Pacific.\"}],\"rationale\":\"Allocate $67.00 to ad_61 in the US Pacific region, as it is the only remaining capacity for verified cross-posts. Ad ad_58 in US Eastern is fully exhausted at its $135.00 limit. No further budget is available for this campaign as the total unallocated amount is $0.00.\"}"
+  },
+  {
+   "t": 1797119319.727,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Allocate $67.00 to ad_61 in the US Pacific region, as it is the only remaining c"
+   ]
+  }
+ ]
+}

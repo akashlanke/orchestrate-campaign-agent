@@ -1,0 +1,218 @@
+{
+ "case_id": "case_200",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-04",
+ "elapsed_s": 26.04,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_170@scope_200": "secondary metric is pending at cutoff",
+   "ad_82@scope_201": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118586.621,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118586.621,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_200",
+    "as_of": "2026-07-04",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118586.621,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_200"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118586.622,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.622,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.622,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.622,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_200"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_200"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_200",
+    "as_of": "2026-07-04"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_200"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_81\",\"scope_200\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_200",
+    "as_of": "2026-07-04"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118586.623,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_200"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118612.655,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_200\",\"finding\":\"Arm 02 (ad_170) achieved a lower cost per outcome of $5.99 compared to $10.13 for Arm 01 (ad_81). Arm 01 passed the substitution rate limit at 8.85%, while Arm 02's secondary metric is pending until 2026-07-09. This pending status prevents immediate adoption of the creative edit.\"},{\"status\":\"proposed\",\"arms\":[\"ad_170\",\"ad_81\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_170 lowers cost per fulfilled first grocery order and substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_200\",\"detail\":\"The comparison confirms ad_170 is significantly more efficient at $5.99 per outcome versus $10.13 for ad_81.\"}],\"rationale\":\"Continue using ad_81 in Atlanta for now. While ad_170 shows a superior cost per outcome of $5.99, its substitution rate is pending until July 9, blocking its use under the 10% limit requirement. Once the secondary report settles, we will re-evaluate the switch; there is no unallocated budget remaining to test further.\"}"
+  },
+  {
+   "t": 1797118612.658,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "case_id": "case_592",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-22",
+ "elapsed_s": 26.23,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 28.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_315",
+   "result_needed_by": "2026-04-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does a clearer booking cue increase test drive attendance for small fleets?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to applicable caps.",
+   "Assess a separate test slot in Greater London using the balance after rollout allocations."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_usd": 57.0,
+  "excluded": {
+   "ad_76@scope_315": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119701.418,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797119701.418,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_592",
+    "as_of": "2026-04-22",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119701.418,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_592",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119701.419,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":28.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_315\",\"result_needed_by\":\"2026-04-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a clearer booking cue increase test drive attendance for small fleets?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to applicable caps.\",\"Assess a separate test slot in Greater London using the balance after rollout allocations.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":28.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_315\",\"result_needed_by\":\"2026-04-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a clearer booking cue increase test drive attendance for small fleets?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to applicable caps.\",\"Assess a separate test slot in Greater London using the balance after rollout allocations.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_75\",\"scope_315\",69.0,\"ad_limit\"],[\"ad_76\",\"scope_316\",78.0,\"scope_cap\"]]",
+   "unallocated": 57.0
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_592",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119705.161,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119727.648,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_76\",\"element\":\"CTA\",\"proposed_change\":\"Update the CTA from 'Book Now' to 'Book a Test Drive' to align with the specific action requested by small-fleet buyers.\",\"reason\":\"The current 'Book Now' CTA is generic, whereas peer ads like ad_77 use explicit 'Book a 72HR Test Drive' language to drive higher intent.\",\"source_id\":\"ad_77\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Book Now)\",\"Test (Book a Test Drive)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the 'Book a Test Drive' CTA lowers cost per attended test drive and the dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_77\",\"detail\":\"Peer ad uses a specific 'Book a 72HR Test Drive' CTA to clearly communicate the offer.\"}],\"rationale\":\"Maintain the current rollout with ad_75 in Greater London and ad_76 in West Midlands, as these are the only options meeting the 18% no-show limit. Ad_76 is blocked in Greater London due to a 20.69% no-show rate. The proposed CTA test in Greater London utilizes the $57 unallocated budget to optimize performance against the primary cost-per-outcome objective.\"}"
+  },
+  {
+   "t": 1797119727.65,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

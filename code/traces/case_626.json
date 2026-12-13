@@ -1,0 +1,287 @@
+{
+ "case_id": "case_626",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-03",
+ "elapsed_s": 24.91,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_81": 11.6,
+   "ad_82": 6.75
+  },
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_81 block in scope_649",
+    "lines": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_649",
+      "amount_usd": 160.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_758"
+   },
+   {
+    "name": "ad_82 block in scope_649",
+    "lines": [
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_649",
+      "amount_usd": 160.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_760"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The reservations are full-budget alternatives of $160.",
+   "Use at most one and leave the budget unallocated if neither offers positive net value.",
+   "Subtract the per-order incentive of $1.25 from the signed contribution per qualifying order.",
+   "Project whole qualifying outcomes by multiplying reservation price by historical outcomes per historical ad dollar and rounding down."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_81@scope_650": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_81 block in scope_649",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 26.0,
+    "net_value": 109.09999999999997
+   },
+   {
+    "name": "ad_82 block in scope_649",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 34.0,
+    "net_value": 27.0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797119831.217,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119831.218,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_626",
+    "as_of": "2026-07-03",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119831.218,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_626",
+    "as_of": "2026-07-03"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119831.219,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119833.332,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_81\":11.6,\"ad_82\":6.75},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_81_reservation\",\"lines\":[{\"ad_id\":\"ad_81\",\"scope_id\":\"scope_649\",\"amount_usd\":160.0,\"projected_outcomes\":26,\"projected_secondary_numerator\":17,\"projected_secondary_denominator\":217}],\"projected_secondary_numerator\":17,\"projected_secondary_denominator\":217,\"source\":\"case_626\"},{\"name\":\"ad_82_reservation\",\"lines\":[{\"ad_id\":\"ad_82\",\"scope_id\":\"scope_649\",\"amount_usd\":160.0,\"projected_outcomes\":34,\"projected_secondary_numerator\":13,\"projected_secondary_denominator\":180}],\"projected_secondary_numerator\":13,\"projected_secondary_denominator\":180,\"source\":\"case_626\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The reservations are full-budget alternatives of $160.\",\"Use at most one and leave the budget unallocated if neither offers positive net value.\",\"Subtract the per-order incentive of $1.25 from the signed contribution per qualifying order.\",\"Project whole qualifying outcomes by multiplying reservation price by historical outcomes per historical ad dollar and rounding down.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119833.332,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797119833.332,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_81\":11.6,\"ad_82\":6.75},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_81 block in scope_649\",\"lines\":[{\"ad_id\":\"ad_81\",\"scope_id\":\"scope_649\",\"amount_usd\":160.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_758\"},{\"name\":\"ad_82 block in scope_649\",\"lines\":[{\"ad_id\":\"ad_82\",\"scope_id\":\"scope_649\",\"amount_usd\":160.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_760\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The reservations are full-budget alternatives of $160.\",\"Use at most one and leave the budget unallocated if neither offers positive net value.\",\"Subtract the per-order incentive of $1.25 from the signed contribution per qualifying order.\",\"Project whole qualifying outcomes by multiplying reservation price by historical outcomes per historical ad dollar and rounding down.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119833.332,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_81\",\"scope_649\",160.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119833.332,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_626",
+    "as_of": "2026-07-03"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119833.332,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119856.126,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_758\",\"detail\":\"ad_81 provides a contribution of $11.60 per qualifying order.\"},{\"source_id\":\"ad-limit_760\",\"detail\":\"ad_82 provides a contribution of $6.75 per qualifying order.\"}],\"rationale\":\"Use ad_81 for the Atlanta booking. It yields a projected net value of $109.10, significantly outperforming ad_82's $27.00. Both ads meet the 10% substitution limit, but ad_81's higher contribution per order makes it the optimal choice for the $160 budget.\"}"
+  },
+  {
+   "t": 1797119856.129,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

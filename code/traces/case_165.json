@@ -1,0 +1,245 @@
+{
+ "case_id": "case_165",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-06",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_135",
+     "ad_136"
+    ],
+    "cap_usd": 125.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-10-05"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1388",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The client has $125 remaining for the current booking period.",
+   "The shared cap for ad_135 and ad_136 is $125 effective 2026-10-05.",
+   "The test question is whether the ad should show a passing test result before the demo preview."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118570.307,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118570.307,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_165",
+    "as_of": "2026-10-06",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118570.307,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118570.308,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.309,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.309,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118570.309,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118570.309,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_165",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118570.309,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118570.309,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"\"}],\"exclusions\":[],\"options\":[{\"name\":\"current_rollout\",\"lines\":[{\"ad_id\":\"ad_135\",\"scope_id\":\"scope_1388\",\"amount_usd\":72.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_136\",\"scope_id\":\"scope_1389\",\"amount_usd\":53.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Current signed spend clearance\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1388\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 remaining for the current booking period.\",\"The shared cap for ad_135 and ad_136 is $125 effective 2026-10-05.\",\"The test question is whether the ad should show a passing test result before the demo preview.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":125.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-10-05\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1388\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 remaining for the current booking period.\",\"The shared cap for ad_135 and ad_136 is $125 effective 2026-10-05.\",\"The test question is whether the ad should show a passing test result before the demo preview.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_135\",\"scope_1388\",72.0,\"ad_limit\"],[\"ad_136\",\"scope_1389\",53.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_165",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118570.31,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the 00:24.8-00:27.5 segment showing the Cursor logo animation to immediately anchor the brand identity.\",\"reason\":\"The current opening is a generic interview; moving the high-performing logo animation to the front provides immediate brand recognition.\",\"reference\":\"00:24.8-00:27.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Show passing test result\",\"Show demo preview\"],\"varied\":[\"Creative sequence\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the passing test result variant lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Current cost per outcome is $4.56 with a 9.09% failure rate.\"},{\"source_id\":\"ad_136\",\"detail\":\"Current cost per outcome is $7.30 with a 10.47% failure rate.\"}],\"rationale\":\"The current $125 budget is fully allocated to ad_135 and ad_136, leaving $0 for next week. Ad_135 is the priority as it delivers a lower cost per outcome of $4.56 compared to $7.30 for ad_136. The proposed test should wait until additional budget is cleared, as current spend is constrained by the $125 shared cap.\"}"
+  },
+  {
+   "t": 1797118570.312,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

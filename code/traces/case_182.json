@@ -1,0 +1,253 @@
+{
+ "case_id": "case_182",
+ "campaign_id": "campaign_12",
+ "as_of": "2026-01-13",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_307",
+    "reason": "The ad creative lacks the required 'cost-ownership' example requested for the test comparison.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_308",
+    "reason": "The ad creative lacks the required 'cost-ownership' example requested for the test comparison.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 24.0,
+   "arms": 2,
+   "fixed_fee_usd": 12.0,
+   "slot_scope_id": "scope_307",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does a concrete cost-ownership example make the offer clearer for finance teams?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Rollout placements in Northeast and West Coast are funded up to their applicable caps.",
+   "Test slot in Northeast uses the remaining budget balance.",
+   "Comparison requires at least $24 per arm plus $12 setup fee."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_usd": 136.0,
+  "excluded": {
+   "ad_55@scope_307": "secondary metric misses the client limit",
+   "ad_55@scope_308": "The ad creative lacks the required 'cost-ownership' example requested for the test comparison."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118582.157,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118582.157,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_182",
+    "as_of": "2026-01-13",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118582.157,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_182",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118582.158,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118582.159,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_307\",\"reason\":\"The ad creative lacks the required 'cost-ownership' example requested for the test comparison.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_308\",\"reason\":\"The ad creative lacks the required 'cost-ownership' example requested for the test comparison.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Rollout and Test\",\"lines\":[{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_307\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_308\",\"amount_usd\":73.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_54\",\"scope_id\":\"scope_307\",\"amount_usd\":63.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":12.0,\"slot_scope_id\":\"scope_307\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a concrete cost-ownership example make the offer clearer for finance teams?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout placements in Northeast and West Coast are funded up to their applicable caps.\",\"Test slot in Northeast uses the remaining budget balance.\",\"Comparison requires at least $24 per arm plus $12 setup fee.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118582.159,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118582.159,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_307\",\"reason\":\"The ad creative lacks the required 'cost-ownership' example requested for the test comparison.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_55\",\"scope_id\":\"scope_308\",\"reason\":\"The ad creative lacks the required 'cost-ownership' example requested for the test comparison.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":12.0,\"slot_scope_id\":\"scope_307\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a concrete cost-ownership example make the offer clearer for finance teams?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout placements in Northeast and West Coast are funded up to their applicable caps.\",\"Test slot in Northeast uses the remaining budget balance.\",\"Comparison requires at least $24 per arm plus $12 setup fee.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118582.159,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_54\",\"scope_307\",60.0,\"ad_limit\"]]",
+   "unallocated": 136.0
+  },
+  {
+   "t": 1797118582.159,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_182",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118582.159,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_182"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118582.16,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"primary copy\",\"proposed_change\":\"Update copy to explicitly feature a cost-ownership example: 'See exactly which team owns your AI spend. Ramp Token Spend Management traces costs to specific projects and owners.'\",\"reason\":\"The current creative lacks the concrete cost-ownership example required to test the effectiveness of clearer offer messaging for finance teams.\",\"source_id\":\"ad_54\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Test (Cost-Ownership Example)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the cost-ownership example lowers cost per attended demo and the no-show rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 currently meets the secondary metric limit with a 17.31% no-show rate.\"}],\"rationale\":\"Continue running ad_54 in the Northeast up to its $60 cap. Ad 55 is ineligible due to failing the 20% no-show limit in the Northeast and lacking the required cost-ownership example in the West Coast. The proposed test fits the $136 unallocated budget and will evaluate if specific cost-ownership messaging improves demo attendance.\"}"
+  },
+  {
+   "t": 1797118582.162,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

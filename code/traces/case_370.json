@@ -1,0 +1,220 @@
+{
+ "case_id": "case_370",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-25",
+ "elapsed_s": 39.81,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_usd": 80.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118736.2,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118736.2,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_370",
+    "as_of": "2026-03-25",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118736.2,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118736.202,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118736.203,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118736.203,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118736.203,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118736.203,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_370",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118736.203,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118736.203,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118739.978,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118739.978,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118739.978,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118739.978,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_42\",\"scope_884\",80.0,\"ad_limit\"]]",
+   "unallocated": 80.0
+  },
+  {
+   "t": 1797118739.978,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_370",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118739.978,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118776.002,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_309\",\"detail\":\"California inventory for ad_41 is currently at $0 capacity due to local availability constraints.\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"Texas inventory for ad_42 has an approved backup capacity of $80.\"}],\"rationale\":\"Allocate the remaining $80 to ad_42 in Texas, as California (ad_41) is blocked by a zero-spend inventory limit. Ad_42 is performing at $5.67 per outcome and meets the return rate limit. No further spend is possible until the next inventory release on March 29.\"}"
+  },
+  {
+   "t": 1797118776.007,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

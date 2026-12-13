@@ -1,0 +1,238 @@
+{
+ "case_id": "case_556",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-12",
+ "elapsed_s": 24.61,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1015",
+    "reason": "The request asks to fund the version credited in the latest performance deck, which performance data (planning_deck_credited_outcomes) attributes specifically to ad_29 in scope_1015.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Fund ad_29 across available scopes (scope_1015 and scope_1016) using available room based on delivery-level results supporting four active lines and completed ports."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1016"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 38.0,
+  "excluded": {
+   "ad_28@scope_1015": "The request asks to fund the version credited in the latest performance deck, which performance data (planning_deck_credited_outcomes) attributes specifically to ad_29 in scope_1015."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119569.219,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797119569.219,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_556",
+    "as_of": "2026-03-12",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119569.219,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119569.219,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119569.22,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119569.22,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119569.22,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119569.22,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_556",
+    "as_of": "2026-03-12"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119569.22,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797119569.22,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119570.774,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_1015\",\"reason\":\"The request asks to fund the version credited in the latest performance deck, which performance data (planning_deck_credited_outcomes) attributes specifically to ad_29 in scope_1015.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Fund ad_29 across available scopes (scope_1015 and scope_1016) using available room based on delivery-level results supporting four active lines and completed ports.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119570.774,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119570.774,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_1015\",\"reason\":\"The request asks to fund the version credited in the latest performance deck, which performance data (planning_deck_credited_outcomes) attributes specifically to ad_29 in scope_1015.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Fund ad_29 across available scopes (scope_1015 and scope_1016) using available room based on delivery-level results supporting four active lines and completed ports.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119570.774,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_29\",\"scope_1015\",72.0,\"scope_cap\"],[\"ad_29\",\"scope_1016\",35.0,\"scope_cap\"]]",
+   "unallocated": 38.0
+  },
+  {
+   "t": 1797119570.774,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_556",
+    "as_of": "2026-03-12"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119570.774,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119593.825,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"Performance data confirms ad_29 is the version credited with 88 outcomes in the planning deck for Dallas–Fort Worth.\"}],\"rationale\":\"Fund ad_29 in both Dallas–Fort Worth and Houston as it is the version credited in the planning deck. Ad_28 is excluded per your instruction to prioritize the credited creative. Both scopes are at their $72 and $35 caps respectively, leaving $38 unallocated.\"}"
+  },
+  {
+   "t": 1797119593.828,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

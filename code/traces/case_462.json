@@ -1,0 +1,231 @@
+{
+ "case_id": "case_462",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-17",
+ "elapsed_s": 24.87,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_938",
+    "reason": "Ad ad_09 has a zero max spend limit per ad-limit_355 effective on 2026-12-16 (remaining capacity 0).",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "ad_09 is excluded because its effective max spend limit at cutoff is 0 USD per ad-limit_355."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_usd": 63.0,
+  "excluded": {
+   "ad_09@scope_938": "Ad ad_09 has a zero max spend limit per ad-limit_355 effective on 2026-12-16 (remaining capacity 0)."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119192.445,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119192.445,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_462",
+    "as_of": "2026-12-17",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119192.445,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119192.446,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119192.446,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119192.446,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119192.446,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119192.446,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_462",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119192.446,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797119192.447,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119194.037,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_938\",\"reason\":\"Ad ad_09 has a zero max spend limit per ad-limit_355 effective on 2026-12-16 (remaining capacity 0).\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"ad_09 is excluded because its effective max spend limit at cutoff is 0 USD per ad-limit_355.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119194.037,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119194.037,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_09\",\"scope_id\":\"scope_938\",\"reason\":\"Ad ad_09 has a zero max spend limit per ad-limit_355 effective on 2026-12-16 (remaining capacity 0).\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"ad_09 is excluded because its effective max spend limit at cutoff is 0 USD per ad-limit_355.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119194.037,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_11\",\"scope_939\",62.0,\"ad_limit\"]]",
+   "unallocated": 63.0
+  },
+  {
+   "t": 1797119194.037,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_462",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119194.037,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119217.309,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_355\",\"detail\":\"Ad ad_09 is blocked by a zero spend limit effective 2026-12-16 due to local inventory constraints.\"},{\"source_id\":\"ad-limit_357\",\"detail\":\"Ad ad_11 has a $62.00 spend limit in Chicago which is currently fully utilized.\"}],\"rationale\":\"No additional spend can be utilized for net fulfilled featured Apple units. Ad ad_09 is blocked by a zero-spend limit in the Twin Cities, and ad_11 has exhausted its $62.00 capacity in Chicago. The remaining $63.00 budget is unallocated because no eligible scope has remaining capacity.\"}"
+  },
+  {
+   "t": 1797119217.312,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

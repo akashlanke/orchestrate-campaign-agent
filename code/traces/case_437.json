@@ -1,0 +1,218 @@
+{
+ "case_id": "case_437",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-08",
+ "elapsed_s": 26.11,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_183@scope_237": "secondary metric is pending at cutoff",
+   "ad_128@scope_238": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119054.333,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119054.333,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_437",
+    "as_of": "2026-05-08",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119054.333,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119054.335,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119054.336,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119054.336,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119054.336,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119054.336,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_437",
+    "as_of": "2026-05-08"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_127\",\"scope_237\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_437",
+    "as_of": "2026-05-08"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119054.337,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119080.443,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_437\",\"finding\":\"Arm 02 (ad_183) achieved a lower cost per outcome of $3.55 compared to $5.83 for Arm 01 (ad_127). However, the secondary substitution rate for Arm 02 is pending until 2026-05-13, while Arm 01 passed at 8.79%. This pending status blocks the adoption of the new copy today.\"},{\"status\":\"proposed\",\"arms\":[\"Control (ad_127)\",\"Treatment (ad_183)\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch to the treatment if the secondary substitution rate remains at or below 10% after the pending report settles.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_437\",\"detail\":\"The treatment ad_183 is currently blocked from allocation due to the pending secondary metric report.\"}],\"rationale\":\"Continue using ad_127 in the Northeast. While ad_183 shows a superior cost per outcome of $3.55, its secondary substitution rate is pending, preventing a safe rollout before the deadline. Once the secondary report settles on 2026-05-13, we can re-evaluate the switch if the rate remains under 10%. There is no unallocated budget to shift.\"}"
+  },
+  {
+   "t": 1797119080.446,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

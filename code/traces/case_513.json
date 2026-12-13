@@ -1,0 +1,236 @@
+{
+ "case_id": "case_513",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-24",
+ "elapsed_s": 26.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_102@scope_1323"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_101@scope_1323": "secondary metric misses the client limit",
+   "ad_106@scope_1324": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119401.132,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119401.132,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_513",
+    "as_of": "2026-07-24",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_513",
+    "as_of": "2026-07-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797119401.133,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119403.598,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_102\",\"scope_id\":\"scope_1323\",\"reason\":\"Ad ad_102 features single-serve oolong artwork ('tea'ramisu Da Hong Pao Milk tea with Cap'), which violates the active limit requiring both matcha presentations together, including the green-토pped cup, with single-serve oolong artwork excluded.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119403.598,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119403.598,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_102@scope_1323"
+   ]
+  },
+  {
+   "t": 1797119403.598,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_102\",\"scope_1323\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119403.598,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_513",
+    "as_of": "2026-07-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119403.598,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119427.141,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"image\",\"proposed_change\":\"Maintain the current image showing both matcha presentations together, including the green-topped cup.\",\"reason\":\"This asset complies with the current inventory-approved pickup card requirements, whereas ad_101 is blocked for showing single-serve oolong artwork.\",\"source_id\":\"ad_102\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_659\",\"detail\":\"Ad_102 is approved for the current pickup card requirement showing both matcha presentations.\"},{\"source_id\":\"secondary-report_2314\",\"detail\":\"Ad_102 maintains a 5.88% cancellation rate, successfully meeting the 8% limit.\"}],\"rationale\":\"Use ad_102 for the Los Angeles pickup slot as it meets the 8% cancellation limit and inventory requirements. Ad_101 is blocked due to a 8.91% cancellation rate and non-compliant artwork. No unallocated money remains for further testing.\"}"
+  },
+  {
+   "t": 1797119427.145,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "case_id": "case_305",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-29",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_212",
+    "scope_id": "scope_1229",
+    "reason": "The ad-limit note for ad_212 explicitly states: 'Do not ship the demonstration-only tilt visual in this slot.' The creative card for ad_212 shows a 'tilted white wooden dresser' which is the demonstration-only tilt visual.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1229",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The model-check education slot requires the written anchoring safety headline and model-check caption.",
+   "Ad ad_213 is the only eligible creative for the New York placement as it avoids the prohibited demonstration-only tilt visual.",
+   "The comparison supports that ad_213 (family context) is currently performing better than ad_212 (demonstration-only tilt) in cost per outcome.",
+   "Proposed A/B test: Test the current family-context creative against a version featuring a direct call-to-action overlay on the drill-holding image."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_02@scope_1230",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_212@scope_1229": "The ad-limit note for ad_212 explicitly states: 'Do not ship the demonstration-only tilt visual in this slot.' The creative card for ad_212 shows a 'tilted white wooden dresser' which is the demonstration-only tilt visual.",
+   "ad_02@scope_1230": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118650.555,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118650.555,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_305",
+    "as_of": "2026-01-29",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118650.555,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118650.555,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_305",
+    "as_of": "2026-01-29"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_212\",\"scope_id\":\"scope_1229\",\"reason\":\"The ad-limit note for ad_212 explicitly states: 'Do not ship the demonstration-only tilt visual in this slot.' The creative card for ad_212 shows a 'tilted white wooden dresser' which is the demonstration-only tilt visual.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_02\",\"scope_id\":\"scope_1230\",\"reason\":\"Scope scope_1230 (Chicago) is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[{\"name\":\"New York Wall-Anchoring Placement\",\"lines\":[{\"ad_id\":\"ad_213\",\"scope_id\":\"scope_1229\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"IKEA New York wall-anchoring placement under review\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1229\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The model-check education slot requires the written anchoring safety headline and model-check caption.\",\"Ad ad_213 is the only eligible creative for the New York placement as it avoids the prohibited demonstration-only tilt visual.\",\"The comparison supports that ad_213 (family context) is currently performing better than ad_212 (demonstration-only tilt) in cost per outcome.\",\"Proposed A/B test: Test the current family-context creative against a version featuring a direct call-to-action overlay on the drill-holding image.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_212\",\"scope_id\":\"scope_1229\",\"reason\":\"The ad-limit note for ad_212 explicitly states: 'Do not ship the demonstration-only tilt visual in this slot.' The creative card for ad_212 shows a 'tilted white wooden dresser' which is the demonstration-only tilt visual.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1229\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The model-check education slot requires the written anchoring safety headline and model-check caption.\",\"Ad ad_213 is the only eligible creative for the New York placement as it avoids the prohibited demonstration-only tilt visual.\",\"The comparison supports that ad_213 (family context) is currently performing better than ad_212 (demonstration-only tilt) in cost per outcome.\",\"Proposed A/B test: Test the current family-context creative against a version featuring a direct call-to-action overlay on the drill-holding image.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_02@scope_1230",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_213\",\"scope_1229\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118650.556,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_305",
+    "as_of": "2026-01-29"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118650.557,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118650.557,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_213\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Check your dresser model before you request IKEA’s free wall-anchoring kit. Anchoring furniture keeps homes safer.'\",\"reason\":\"The current ad_213 is the top performer at $14.07 per outcome; adding the safety headline from the creative card reinforces the approved messaging.\",\"reference\":\"Anchoring furniture keeps homes safer\",\"source_id\":\"ad_213\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_213 (family context)\",\"ad_212 (tilted dresser demonstration)\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_305\",\"finding\":\"ad_213 (arm_01) outperformed ad_212 (arm_02) with a cost per outcome of $14.07 versus $19.15. Both arms met the 12% secondary limit, with ad_213 at 8.82% and ad_212 at 9.8%. This result confirms ad_213 as the preferred creative for the New York placement.\"},{\"status\":\"proposed\",\"arms\":[\"Headline-focused\",\"Context-focused\"],\"varied\":[\"Primary copy emphasis\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the headline-focused variant lowers cost per confirmed kit request and the rejection rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_213\",\"detail\":\"Delivered the lowest cost per outcome at $14.07 while maintaining a 8.82% rejection rate.\"}],\"rationale\":\"Use ad_213 for the New York placement as it is the most efficient performer at $14.07 per outcome. Ad_212 is excluded per trafficking instructions regarding the demonstration-only tilt visual. There is no unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797118650.559,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

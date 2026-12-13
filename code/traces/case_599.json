@@ -1,0 +1,242 @@
+{
+ "case_id": "case_599",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-09",
+ "elapsed_s": 25.08,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Fund ad_58 in scope_1358 after updating the copy to strictly follow the calendar"
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 135.0,
+  "excluded": {
+   "ad_58@scope_1358": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.",
+   "ad_61@scope_1358": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').",
+   "ad_59@scope_1359": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_599",
+    "as_of": "2026-04-09",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_59"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_599",
+    "as_of": "2026-04-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797119727.651,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119729.338,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_58\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_61\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119729.338,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119729.338,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_58\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_61\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119729.338,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 135.0
+  },
+  {
+   "t": 1797119729.338,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_599",
+    "as_of": "2026-04-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119729.338,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119752.732,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Schedule a test post. Open on the calendar.'\",\"reason\":\"Placement approval requires calendar-first text proof without a checklist; ad_58 is the only candidate that currently lacks a checklist reference.\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"source_id\":\"ad_58\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Ad 58 currently meets the secondary failure rate limit of 9.68% against the 12% threshold.\"}],\"rationale\":\"Fund ad_58 in scope_1358 after updating the copy to strictly follow the calendar-first requirement without a checklist. Ad_61 is blocked due to its explicit inclusion of a 'Scheduling checklist' in the copy. The $135 unallocated budget is sufficient to support this deployment.\"}"
+  },
+  {
+   "t": 1797119752.734,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Fund ad_58 in scope_1358 after updating the copy to strictly follow the calendar"
+   ]
+  }
+ ]
+}

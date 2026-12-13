@@ -1,0 +1,247 @@
+{
+ "case_id": "case_237",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-11",
+ "elapsed_s": 1.09,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1181",
+    "reason": "The played window for ad_21 shows a live performer opening, which is explicitly excluded by the ad_limit note.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 21 is excluded due to the presence of a live performer opening in the played window, violating the ad_limit requirement.",
+   "Ad 23 is the only bookable option as it uses the silent graphic cut and meets the creative requirements.",
+   "The required on-screen wording to be retained is 'Search Cadbury Secret Santa' as per the creative card for ad_23."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_21@scope_1181": "The played window for ad_21 shows a live performer opening, which is explicitly excluded by the ad_limit note.",
+   "ad_18@scope_1182": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118613.438,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118613.438,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_237",
+    "as_of": "2026-12-11",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118614.527,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118614.527,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118614.527,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_237",
+    "as_of": "2026-12-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_21\",\"scope_id\":\"scope_1181\",\"reason\":\"The played window for ad_21 shows a live performer opening, which is explicitly excluded by the ad_limit note.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"London Cadbury Secret Santa Placement\",\"lines\":[{\"ad_id\":\"ad_23\",\"scope_id\":\"scope_1181\",\"amount_usd\":135.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 21 is excluded due to the presence of a live performer opening in the played window, violating the ad_limit requirement.\",\"Ad 23 is the only bookable option as it uses the silent graphic cut and meets the creative requirements.\",\"The required on-screen wording to be retained is 'Search Cadbury Secret Santa' as per the creative card for ad_23.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_21\",\"scope_id\":\"scope_1181\",\"reason\":\"The played window for ad_21 shows a live performer opening, which is explicitly excluded by the ad_limit note.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 21 is excluded due to the presence of a live performer opening in the played window, violating the ad_limit requirement.\",\"Ad 23 is the only bookable option as it uses the silent graphic cut and meets the creative requirements.\",\"The required on-screen wording to be retained is 'Search Cadbury Secret Santa' as per the creative card for ad_23.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_23\",\"scope_1181\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118614.528,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_237",
+    "as_of": "2026-12-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118614.529,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": "7 segments"
+  },
+  {
+   "t": 1797118614.529,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_23\",\"element\":\"video opening\",\"proposed_change\":\"Open with the shushing Santa animation and the text 'Send a free gift secretly to someone special.'\",\"reason\":\"The current opening is outperformed by the 04.0s-10.0s segment (4.28 clicks per 100 starts vs 1.28), which features the shushing Santa and clear branding.\",\"reference\":\"04.0-10.0\",\"source_id\":\"video-segment_477\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_674\",\"detail\":\"The ad_limit explicitly mandates the silent graphic cut and prohibits live performer openings for ad_23.\"}],\"rationale\":\"Use ad_23 for the London placement as it complies with the silent graphic requirement, whereas ad_21 is blocked for featuring a live performer. Ad_23 maintains a 4.55% rejection rate, well within the 8% limit. No unallocated money remains to test further variations.\"}"
+  },
+  {
+   "t": 1797118614.531,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

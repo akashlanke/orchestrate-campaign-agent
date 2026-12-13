@@ -1,0 +1,236 @@
+{
+ "case_id": "case_148",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-20",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_721",
+    "reason": "Ad limit ad-limit_181 effective 2026-08-19 sets max_spend_usd to 0.0 due to updated operations approval for verified response capacity.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 46 is excluded due to a zero-spend limit effective at the cutoff.",
+   "Ad 47 is available for the West Coast scope up to the approved local backup capacity of 60 USD."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_usd": 60.0,
+  "excluded": {
+   "ad_46@scope_721": "Ad limit ad-limit_181 effective 2026-08-19 sets max_spend_usd to 0.0 due to updated operations approval for verified response capacity."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118569.908,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118569.908,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_148",
+    "as_of": "2026-08-20",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_148",
+    "as_of": "2026-08-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118569.909,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_46\",\"scope_id\":\"scope_721\",\"reason\":\"Ad limit ad-limit_181 effective 2026-08-19 sets max_spend_usd to 0.0 due to updated operations approval for verified response capacity.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"West Coast Backup Capacity\",\"lines\":[{\"ad_id\":\"ad_47\",\"scope_id\":\"scope_722\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_183\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 46 is excluded due to a zero-spend limit effective at the cutoff.\",\"Ad 47 is available for the West Coast scope up to the approved local backup capacity of 60 USD.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118569.91,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118569.91,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_46\",\"scope_id\":\"scope_721\",\"reason\":\"Ad limit ad-limit_181 effective 2026-08-19 sets max_spend_usd to 0.0 due to updated operations approval for verified response capacity.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 46 is excluded due to a zero-spend limit effective at the cutoff.\",\"Ad 47 is available for the West Coast scope up to the approved local backup capacity of 60 USD.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118569.91,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_47\",\"scope_722\",60.0,\"ad_limit\"]]",
+   "unallocated": 60.0
+  },
+  {
+   "t": 1797118569.91,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_148",
+    "as_of": "2026-08-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.91,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118569.911,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_181\",\"detail\":\"Ad ad_46 is blocked by a $0.0 spend limit effective 2026-08-19 due to verified response capacity constraints.\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"Ad ad_47 is capped at $60.0 in the West Coast scope.\"}],\"rationale\":\"No additional spend is available for unique confirmed AI factory guide downloads. Ad ad_46 is blocked by a $0.0 limit, and ad_47 has reached its $60.0 approved local backup capacity. The remaining $60.0 of the total budget is unallocated but cannot be deployed until the next release of verified response capacity on 2026-08-24.\"}"
+  },
+  {
+   "t": 1797118569.913,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

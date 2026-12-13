@@ -1,0 +1,222 @@
+{
+ "case_id": "case_621",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-17",
+ "elapsed_s": 25.73,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 11,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Require at least 11 confirmed outcomes before funding an unproven option."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119813.453,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119813.453,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_621",
+    "as_of": "2026-11-17",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_621",
+    "as_of": "2026-11-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119813.454,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119815.128,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 11 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119815.129,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119815.129,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 11 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119815.129,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_85\",\"scope_648\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119815.129,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_621",
+    "as_of": "2026-11-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119815.129,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119839.175,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"Test a variation emphasizing the specific clothing category to align with the high-performing Nike polo visual.\",\"reason\":\"Ad_85 is the clear winner with a $4.46 cost per outcome, significantly outperforming ad_86 at $7.54.\",\"source_id\":\"ad_85\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Delivered 22 confirmed outcomes at a $4.46 cost per outcome, well within the 10% failure rate limit.\"},{\"source_id\":\"ad_86\",\"detail\":\"Restricted by a $60.00 ad-level spend cap and currently costs $7.54 per outcome.\"}],\"rationale\":\"Allocate the full $120 to ad_85. It is the most efficient performer at $4.46 per outcome and has already cleared the 11-outcome threshold. Ad_86 is ineligible for additional funding due to an active $60.00 spend cap and higher costs. There is no unallocated money remaining for this scope.\"}"
+  },
+  {
+   "t": 1797119839.178,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "case_id": "case_119",
+ "campaign_id": "campaign_12",
+ "as_of": "2026-01-13",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {
+   "ad_54@scope_377": "no confirmed qualifying outcomes",
+   "ad_54@scope_378": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.985,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118567.985,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_119",
+    "as_of": "2026-01-13",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118567.985,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_119",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": "733 chars"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_55\",\"scope_377\",65.0,\"ad_limit\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_119",
+    "as_of": "2026-01-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.986,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.988,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_54\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'AI spend changed. Know why. Trace changes by provider and model with Ramp Token Spend Management.'\",\"reason\":\"The current ad_54 copy lacks the specific 'know why' value proposition that drove a $10.63 cost per outcome in ad_55.\",\"reference\":\"AI spend changed. Know why.\",\"source_id\":\"ad_55\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_54_revised\",\"ad_55_control\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_54_revised lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_55\",\"detail\":\"Achieved 30 qualifying outcomes at a $10.63 cost per outcome with an 18.06% no-show rate.\"},{\"source_id\":\"ad_54\",\"detail\":\"Recorded 153 demo bookings but zero qualifying outcomes in the Northeast scope.\"}],\"rationale\":\"Focus on ad_55 while testing a copy revision for ad_54. Ad_55 is currently capped at $65, leaving $65 unallocated. A test for ad_54 is recommended because its qualifying outcome count is zero, meeting the account note criteria for a follow-up creative test.\"}"
+  },
+  {
+   "t": 1797118567.991,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

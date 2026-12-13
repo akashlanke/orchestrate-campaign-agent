@@ -1,0 +1,238 @@
+{
+ "case_id": "case_374",
+ "campaign_id": "campaign_07",
+ "as_of": "2026-05-13",
+ "elapsed_s": 33.05,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 20.0,
+   "arms": 2,
+   "fixed_fee_usd": 16.0,
+   "slot_scope_id": "scope_305",
+   "result_needed_by": "2026-05-15",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "What A/B test would show whether leading with compatibility helps?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_306"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_usd": 37.0,
+  "excluded": {
+   "ad_34@scope_305": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118755.12,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797118755.12,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_374",
+    "as_of": "2026-05-13",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary_metric": "eligible_case_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118755.12,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118755.12,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_374",
+    "as_of": "2026-05-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118755.121,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118756.662,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":20.0,\"arms\":2,\"fixed_fee_usd\":16.0,\"slot_scope_id\":\"scope_305\",\"result_needed_by\":\"2026-05-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What A/B test would show whether leading with compatibility helps?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118756.662,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118756.662,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":20.0,\"arms\":2,\"fixed_fee_usd\":16.0,\"slot_scope_id\":\"scope_305\",\"result_needed_by\":\"2026-05-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What A/B test would show whether leading with compatibility helps?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118756.662,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_33\",\"scope_305\",88.0,\"ad_limit\"],[\"ad_34\",\"scope_306\",82.0,\"scope_cap\"]]",
+   "unallocated": 37.0
+  },
+  {
+   "t": 1797118756.662,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_374",
+    "as_of": "2026-05-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118756.662,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118788.162,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_33\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Check your phone model compatibility first, then pick your favourite Stack Leatherette colour.'\",\"reason\":\"Directly addressing the user's request to emphasize compatibility helps guide the purchase journey while maintaining the performance of the compliant ad_33.\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Compatibility-focused copy\",\"Standard copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if compatibility-focused copy lowers cost per retained eligible case order and return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_33\",\"detail\":\"Ad_33 is the only variant currently meeting the 10% return rate limit in Mumbai.\"},{\"source_id\":\"ad_34\",\"detail\":\"Ad_34 failed the return rate limit with 12.73% in Mumbai.\"}],\"rationale\":\"Continue with ad_33 in Mumbai and ad_34 in Delhi NCR per the solver plan. Ad_34 is blocked in Mumbai due to a 12.73% return rate, which exceeds the 10% limit. The proposed compatibility test is currently unaffordable as it requires $56 and only $37 is available.\"}"
+  },
+  {
+   "t": 1797118788.166,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

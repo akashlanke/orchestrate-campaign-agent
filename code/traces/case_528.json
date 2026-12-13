@@ -1,0 +1,217 @@
+{
+ "case_id": "case_528",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-17",
+ "elapsed_s": 22.13,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_98@scope_212": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_528"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_528"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119465.726,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_528"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_528"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_174\",\"scope_211\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119465.727,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_528"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119487.857,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_174\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line: 'Check the PUMA app for products you can order during the drop.'\",\"reason\":\"This copy variant outperformed the control (ad_97) by reducing cost per outcome from $5.80 to $3.31 while maintaining a safe 8.85% uninstall rate.\",\"reference\":\"Check the PUMA app for products you can order during the drop.\",\"source_id\":\"ad_174\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of primary copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_528\",\"finding\":\"Arm 02 (ad_174) achieved a $3.31 cost per outcome compared to $5.80 for Arm 01 (ad_97). Both arms passed the 10% uninstall limit (8.85% vs 9.47%). No pending reports remain; this confirms the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"CTA-Test-A\",\"CTA-Test-B\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per fulfilled first app order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_174\",\"detail\":\"The treatment ad (ad_174) delivered 147 outcomes at $3.31 each, significantly outperforming the control.\"}],\"rationale\":\"Use ad_174 in Colorado as it is the most efficient performer at $3.31 per outcome. The A/B test confirms this copy variant is superior to the control while remaining well within the 10% uninstall limit. No unallocated money remains for this scope, so the current plan is locked.\"}"
+  },
+  {
+   "t": 1797119487.86,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

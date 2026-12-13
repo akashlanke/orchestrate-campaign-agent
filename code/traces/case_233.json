@@ -1,0 +1,248 @@
+{
+ "case_id": "case_233",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-11",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 3,
+  "per_line_secondary_limit_pct": 0.1,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": 32.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_301",
+   "result_needed_by": "2026-03-15",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Can we qualify households with fewer than four eligible phones earlier?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The total budget is $215.00. Rollout allocations total $171.00 ($96.00 for ad_28 in scope_301 and $75.00 for ad_29 in scope_302). The remaining $44.00 is allocated to the test slot in scope_301.",
+   "The test requires at least $32.00 per arm. The $44.00 remaining budget is insufficient for a two-arm test at $32.00 per arm ($64.00 required).",
+   "Ad ad_29 is excluded from scope_301 due to failing the secondary metric limit."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_29@scope_301",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_usd": 44.0,
+  "excluded": {
+   "ad_29@scope_301": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118608.616,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118608.616,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_233",
+    "as_of": "2026-03-11",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118608.616,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_233",
+    "as_of": "2026-03-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118608.617,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118608.618,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_301\",\"reason\":\"The ad failed the secondary metric limit (number_transfer_failure_rate <= 10%) in Dallas–Fort Worth (13.11%).\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout_Dallas_Fort_Worth\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_301\",\"amount_usd\":96.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Rollout allocation for Dallas–Fort Worth based on ad-limit_31.\"},{\"name\":\"Rollout_Houston\",\"lines\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_302\",\"amount_usd\":75.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Rollout allocation for Houston based on scope_302 max_spend_usd.\"},{\"name\":\"Test_Dallas_Fort_Worth\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_301\",\"amount_usd\":44.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Remaining budget for test slot in Dallas–Fort Worth.\"}],\"max_options\":3,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":32.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_301\",\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can we qualify households with fewer than four eligible phones earlier?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The total budget is $215.00. Rollout allocations total $171.00 ($96.00 for a"
+  },
+  {
+   "t": 1797118608.618,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118608.618,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":3,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":32.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_301\",\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can we qualify households with fewer than four eligible phones earlier?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The total budget is $215.00. Rollout allocations total $171.00 ($96.00 for ad_28 in scope_301 and $75.00 for ad_29 in scope_302). The remaining $44.00 is allocated to the test slot in scope_301.\",\"The test requires at least $32.00 per arm. The $44.00 remaining budget is insufficient for a two-arm test at $32.00 per arm ($64.00 required).\",\"Ad ad_29 is excluded from scope_301 due to failing the secondary metric limit.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_29@scope_301",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118608.618,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_28\",\"scope_301\",96.0,\"ad_limit\"],[\"ad_29\",\"scope_302\",75.0,\"scope_cap\"]]",
+   "unallocated": 44.0
+  },
+  {
+   "t": 1797118608.618,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_233",
+    "as_of": "2026-03-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118608.618,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118608.619,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_29\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Moving lines to AT&T? Check which of your household's phones work with the offer. Even if you have fewer than four, see if you qualify for our best rates.'\",\"reason\":\"The current copy restricts the audience to four-line households; broadening the messaging may capture interest from smaller households while maintaining the core offer.\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Four-line focus\",\"Flexible household size\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the flexible copy lowers cost per outcome and the number transfer failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_29\",\"detail\":\"The video ad currently misses the 10% secondary limit with a 13.11% failure rate in Dallas–Fort Worth.\"}],\"rationale\":\"Continue the rollout with ad_28 in Dallas–Fort Worth and ad_29 in Houston up to their respective caps. The proposed test for smaller households is currently infeasible as the $44 unallocated balance provides only $22 per arm, falling short of the $32 requirement. Once additional budget is available, this test will help determine if we can qualify smaller households without exceeding the 10% transfer failure limit.\"}"
+  },
+  {
+   "t": 1797118608.621,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

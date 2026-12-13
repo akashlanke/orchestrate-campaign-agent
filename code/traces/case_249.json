@@ -1,0 +1,274 @@
+{
+ "case_id": "case_249",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-05",
+ "elapsed_s": 0.27,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_192",
+    "scope_id": "scope_792",
+    "reason": "The played window (0.0s-3.9s) fails to show the required order-ahead pickup time UI overlay, which appears at 00:04.0 in the full creative.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 65.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_792",
+   "result_needed_by": "2026-06-07",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad 193 is the only variant that meets the creative requirement of showing the order-ahead pickup time UI overlay within its played window.",
+   "Ad 192 is excluded because its played window is truncated to 3.9s, missing the required pickup time UI overlay.",
+   "The comparison established that ad_193 (15.62 cost per outcome) outperformed ad_192 (21.19 cost per outcome) in the Seattle feed placement.",
+   "The proposed follow-up test should focus on optimizing the CTA button placement or color to improve the conversion rate from install to first order."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_192@scope_792": "The played window (0.0s-3.9s) fails to show the required order-ahead pickup time UI overlay, which appears at 00:04.0 in the full creative.",
+   "ad_12@scope_793": "scope is not eligible for this request",
+   "ad_13@scope_793": "scope is not eligible for this request",
+   "ad_12@scope_794": "scope is not eligible for this request",
+   "ad_13@scope_794": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118616.901,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797118616.901,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_249",
+    "as_of": "2026-06-05",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "6 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118617.169,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118617.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118617.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118617.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118617.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118617.169,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_249",
+    "as_of": "2026-06-05"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_192\",\"scope_id\":\"scope_792\",\"reason\":\"The played window (0.0s-3.9s) fails to show the required order-ahead pickup time UI overlay, which appears at 00:04.0 in the full creative.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":65.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_792\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 193 is the only variant that meets the creative requirement of showing the order-ahead pickup time UI overlay within its played window.\",\"Ad 192 is excluded because its played window is truncated to 3.9s, missing the required pickup time UI overlay.\",\"The comparison established that ad_193 (15.62 cost per outcome) outperformed ad_192 (21.19 cost per outcome) in the Seattle feed placement.\",\"The proposed follow-up test should focus on optimizing the CTA button placement or color to improve the conversion rate from install to first order.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_192\",\"scope_id\":\"scope_792\",\"reason\":\"The played window (0.0s-3.9s) fails to show the required order-ahead pickup time UI overlay, which appears at 00:04.0 in the full creative.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":65.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_792\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 193 is the only variant that meets the creative requirement of showing the order-ahead pickup time UI overlay within its played window.\",\"Ad 192 is excluded because its played window is truncated to 3.9s, missing the required pickup time UI overlay.\",\"The comparison established that ad_193 (15.62 cost per outcome) outperformed ad_192 (21.19 cost per outcome) in the Seattle feed placement.\",\"The proposed follow-up test should focus on optimizing the CTA button placement or color to improve the conversion rate from install to first order.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118617.17,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_193\",\"scope_792\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118617.171,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_249",
+    "as_of": "2026-06-05"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118617.171,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118617.171,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118617.171,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118617.171,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_193\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (07.1s-10.0s) to the front of the video.\",\"reason\":\"The current opening (00:00-03:20) yields only 0.44 clicks per 100 starts, whereas the final segment (07.1s-10.0s) achieves 0.95 clicks per 100 starts, showing the macro coffee shot and 'Download the app and join' text is more effective.\",\"reference\":\"07.1s-10.0s\",\"source_id\":\"video-segment_512\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_192\",\"ad_193\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_249\",\"finding\":\"ad_193 outperformed ad_192 with a cost per outcome of $15.62 versus $21.19. Both arms passed the 10% seven-day uninstall limit (5.13% and 6.54% respectively). This result confirms ad_193 as the primary driver for the Seattle rollout.\"},{\"status\":\"proposed\",\"arms\":[\"Original Opening\",\"Strongest Segment Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per first fulfilled app order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_193\",\"detail\":\"ad_193 achieved 38 qualifying outcomes at a cost of $15.62 per outcome.\"},{\"source_id\":\"video-segment_512\",\"detail\":\"The strongest CTA segment (07.1s-10.0s) of ad_193 features the macro coffee shot and the 'Download the app and join' CTA.\"}],\"rationale\":\"Use ad_193 for the Seattle rollout as it delivered a superior cost per outcome of $15.62. Ad_192 is excluded because its played window failed to show the required pickup-time UI. The proposed A/B test should wait as there is currently no unallocated budget to fund it.\"}"
+  },
+  {
+   "t": 1797118617.174,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

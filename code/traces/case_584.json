@@ -1,0 +1,229 @@
+{
+ "case_id": "case_584",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-25",
+ "elapsed_s": 26.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Account note: Use the available room in each approved market where the delivery-level results support it."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 45.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119666.792,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797119666.792,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119666.793,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119666.793,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119666.793,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119666.793,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119666.794,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119666.794,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119666.794,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797119666.794,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119668.554,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Use the available room in each approved market where the delivery-level results support it.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119668.555,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119668.555,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Use the available room in each approved market where the delivery-level results support it.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119668.555,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_42\",\"scope_1033\",80.0,\"scope_cap\"],[\"ad_42\",\"scope_1034\",35.0,\"scope_cap\"]]",
+   "unallocated": 45.0
+  },
+  {
+   "t": 1797119668.555,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119668.555,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119692.804,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_42\",\"detail\":\"Ad_42 achieved a $6.16 cost per outcome in California, significantly outperforming ad_41 at $10.77.\"},{\"source_id\":\"scope_1033\",\"detail\":\"California scope is fully allocated at $80.00 for ad_42.\"},{\"source_id\":\"scope_1034\",\"detail\":\"Texas scope is fully allocated at $35.00 for ad_42.\"}],\"rationale\":\"Continue funding ad_42 in both California and Texas as it is the most efficient creative for retained Fold8 switcher orders. Ad_42 delivered a $6.16 cost per outcome in California, while ad_41 was less efficient at $10.77. Both scopes are currently at their maximum spend capacity, leaving $45.00 unallocated.\"}"
+  },
+  {
+   "t": 1797119692.808,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

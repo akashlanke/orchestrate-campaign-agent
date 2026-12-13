@@ -1,0 +1,231 @@
+{
+ "case_id": "case_499",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-25",
+ "elapsed_s": 26.32,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_971",
+    "reason": "Scope scope_971 in Texas has max_spend_usd set to null and no eligibility or approved positive spend in the request scope parameters for this decision.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad ad-limit_394 is not effective at cutoff (effective_on 2026-03-29 after as_of 2026-03-25), so ad-limit_393 applies with max_spend_usd 160.0 for ad_41 on scope_970."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_970"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_42@scope_971": "Scope scope_971 in Texas has max_spend_usd set to null and no eligibility or approved positive spend in the request scope parameters for this decision."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119362.499,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797119362.499,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_499",
+    "as_of": "2026-03-25",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119362.5,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119362.5,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119362.501,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119362.501,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119362.501,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119362.501,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_499",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119362.501,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797119362.501,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119364.949,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_971\",\"reason\":\"Scope scope_971 in Texas has max_spend_usd set to null and no eligibility or approved positive spend in the request scope parameters for this decision.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad-limit_394 is not effective at cutoff (effective_on 2026-03-29 after as_of 2026-03-25), so ad-limit_393 applies with max_spend_usd 160.0 for ad_41 on scope_970.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119364.949,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119364.949,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_971\",\"reason\":\"Scope scope_971 in Texas has max_spend_usd set to null and no eligibility or approved positive spend in the request scope parameters for this decision.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad-limit_394 is not effective at cutoff (effective_on 2026-03-29 after as_of 2026-03-25), so ad-limit_393 applies with max_spend_usd 160.0 for ad_41 on scope_970.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119364.949,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_41\",\"scope_970\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119364.949,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_499",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119364.949,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119388.819,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_393\",\"detail\":\"Ad ad_41 is capped at $160 in California due to local inventory constraints.\"},{\"source_id\":\"scope_971\",\"detail\":\"Scope scope_971 in Texas is excluded from this decision as it lacks approved positive spend parameters.\"}],\"rationale\":\"Maintain the current $160 allocation for ad_41 in California, as it is fully capped by local inventory limits. No additional spend can be utilized for ad_42 in Texas due to the lack of approved capacity in the current scope parameters. All available budget is exhausted, and no further adjustments are possible until the next inventory release.\"}"
+  },
+  {
+   "t": 1797119388.822,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

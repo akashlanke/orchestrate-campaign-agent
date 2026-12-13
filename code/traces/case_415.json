@@ -1,0 +1,217 @@
+{
+ "case_id": "case_415",
+ "campaign_id": "campaign_15",
+ "as_of": "2026-12-19",
+ "elapsed_s": 26.64,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_68@scope_186": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118924.875,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118924.875,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_415",
+    "as_of": "2026-12-19",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary_metric": "stock_related_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118924.875,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118924.875,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118924.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118924.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118924.876,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118924.876,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118924.876,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_415",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118924.876,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118924.877,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118924.877,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118924.877,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_166\",\"scope_185\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118924.877,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_415",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118924.877,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118951.514,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_166\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line 'Check participating retailers for the featured multipack before the holidays.'\",\"reason\":\"This copy variant outperformed the control by reducing cost per outcome from $6.96 to $4.24 while maintaining a safe cancellation rate of 6.60%.\",\"reference\":\"Check participating retailers for the featured multipack before the holidays.\",\"source_id\":\"ad_166\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"media asset\",\"spend\"],\"comparison_id\":\"ab-test_415\",\"finding\":\"Arm 02 (ad_166) achieved a $4.24 cost per outcome with a 6.60% cancellation rate, outperforming Arm 01 (ad_67) which cost $6.96 with a 7.29% rate. Both passed the 8% cancellation limit. This result confirms the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"Current Copy\",\"New Headline Test\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per fulfilled multipack order and the cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_166\",\"detail\":\"The treatment ad successfully delivered 138 outcomes at a 6.60% cancellation rate.\"}],\"rationale\":\"Continue using ad_166 in Greater London as it is the most efficient performer at $4.24 per outcome. The A/B test confirms this copy variant is superior to the control while remaining well within the 8% cancellation limit. No unallocated money remains to expand this scope further.\"}"
+  },
+  {
+   "t": 1797118951.516,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

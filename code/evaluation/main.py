@@ -429,8 +429,9 @@ def main() -> int:
     p.add_argument("--gold", default=None, help="worked plans CSV (sample_output.csv) to compare against")
     p.add_argument("--report", default=str(HERE / "evaluation.md"))
     p.add_argument("--judge", action="store_true", help="add an LLM review of each plan")
-    p.add_argument("--judge-model", default="gemini-3.1-flash-lite")
+    p.add_argument("--judge-model", default="gemini-3.1-flash-lite,gemini-3.5-flash-lite")
     p.add_argument("--json", default=str(HERE / "evaluation.json"))
+    p.add_argument("--cache", default=str(HERE.parent / "cache"))
     args = p.parse_args()
 
     rec = Records(Path(args.dataset))
@@ -448,7 +449,7 @@ def main() -> int:
     llm = None
     if args.judge:
         from campaign_agent.llm import GeminiClient
-        llm = GeminiClient(args.judge_model, cache_dir=HERE.parent / "cache" / "llm")
+        llm = GeminiClient(args.judge_model.split(","), cache_dir=Path(args.cache) / "llm")
         if not llm.available:
             llm = None
 

@@ -1,0 +1,300 @@
+{
+ "case_id": "case_394",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-05",
+ "elapsed_s": 29.98,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": null,
+    "reason": "ad_12 has media_path set to null, lacking the required video asset with the visible working pickup-time selector.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_192",
+    "scope_id": null,
+    "reason": "ad_192 played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff and publisher clearance requiring the full-length presentation and visible working pickup-time selector (which appears between 00:04 and 00:06).",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_896",
+   "result_needed_by": "2026-06-07",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?"
+  },
+  "reference_delivery_ids": [
+   "delivery_1689",
+   "delivery_1690"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Seattle pickup placement is reopening.",
+   "Budget cap for scope_896 is USD 130.0.",
+   "ad_193 successfully delivered the full-length presentation showing the pickup-time selector."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_12@scope_895": "scope is not eligible for this request",
+   "ad_13@scope_895": "scope is not eligible for this request",
+   "ad_192@scope_896": "ad_192 played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff and publisher clearance requiring the full-length presentation and visible working pickup-time selector (which appears between 00:04 and 00:06).",
+   "ad_12@scope_897": "scope is not eligible for this request",
+   "ad_13@scope_897": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118844.751,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797118844.751,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "6 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797118844.753,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118848.931,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_12\",\"scope_id\":null,\"reason\":\"ad_12 has media_path set to null, lacking the required video asset with the visible working pickup-time selector.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_192\",\"scope_id\":null,\"reason\":\"ad_192 played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff and publisher clearance requiring the full-length presentation and visible working pickup-time selector (which appears between 00:04 and 00:06).\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_896\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?\"},\"reference_delivery_ids\":[\"delivery_1689\",\"delivery_1690\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Seattle pickup placement is reopening.\",\"Budget cap for scope_896 is USD 130.0.\",\"ad_193 successfully delivered the full-length presentation showing the pickup-time selector.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118848.931,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118848.932,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_12\",\"scope_id\":null,\"reason\":\"ad_12 has media_path set to null, lacking the required video asset with the visible working pickup-time selector.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_192\",\"scope_id\":null,\"reason\":\"ad_192 played only 3.9 seconds in delivery_1689, violating the signed trafficking handoff and publisher clearance requiring the full-length presentation and visible working pickup-time selector (which appears between 00:04 and 00:06).\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_896\",\"result_needed_by\":\"2026-06-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?\"},\"reference_delivery_ids\":[\"delivery_1689\",\"delivery_1690\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Seattle pickup placement is reopening.\",\"Budget cap for scope_896 is USD 130.0.\",\"ad_193 successfully delivered the full-length presentation showing the pickup-time selector.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118848.932,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_193\",\"scope_896\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118848.932,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118848.932,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118848.933,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.933,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.933,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1689"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118848.933,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1690"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118874.725,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_193\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:07.1-00:10.0) to the front of the video.\",\"reason\":\"The current opening (00:00-00:03.2) yields 0.44 CTA clicks per 100 starts, while the strongest segment (00:07.1-00:10.0) achieves 0.95, showing the macro coffee shot with the 'Download the app and join' text is more effective.\",\"reference\":\"00:07.1-00:10.0\",\"source_id\":\"video-segment_515\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01 (ad_193)\",\"arm_02 (ad_192)\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_394\",\"finding\":\"ad_193 outperformed ad_192 with a cost per outcome of $15.62 versus $21.19. Both arms met the 10% uninstall limit, with ad_193 at 6.54% and ad_192 at 5.13%. The test cannot isolate the element as both presentation and CTA varied.\"},{\"status\":\"proposed\",\"arms\":[\"Original Opening\",\"Strongest Segment Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per first fulfilled attributed app order and the seven-day uninstall rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"video-segment_515\",\"detail\":\"The strongest CTA segment (00:07.1-00:10.0) features a macro shot of coffee swirling with creamer and the final CTA text 'Download the app and join'.\"}],\"rationale\":\"Run ad_193 in Seattle as it achieved a lower cost per outcome of $15.62 compared to $21.19 for ad_192. ad_192 is ineligible due to failing the required full-length presentation spec. With no unallocated money remaining, we will optimize the winning ad_193 by testing a new opening.\"}"
+  },
+  {
+   "t": 1797118874.729,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

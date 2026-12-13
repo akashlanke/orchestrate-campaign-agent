@@ -1,0 +1,227 @@
+{
+ "case_id": "case_529",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-24",
+ "elapsed_s": 21.12,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 28.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119470.267,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119470.267,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_529",
+    "as_of": "2026-09-24",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119470.267,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_529",
+    "as_of": "2026-09-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119470.268,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119471.528,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119471.528,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119471.528,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119471.528,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_93\",\"scope_994\",62.0,\"scope_cap\"],[\"ad_93\",\"scope_995\",35.0,\"scope_cap\"]]",
+   "unallocated": 28.0
+  },
+  {
+   "t": 1797119471.528,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_529",
+    "as_of": "2026-09-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119471.528,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119491.388,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_93\",\"detail\":\"Ad_93 achieved a cost per outcome of $3.19 in California and $6.15 in New York, both meeting the 10% return rate limit.\"},{\"source_id\":\"scope_994\",\"detail\":\"California scope reached its $62.00 cap, while New York scope reached its $35.00 cap.\"}],\"rationale\":\"Fund ad_93 in both California and New York as it is the only creative meeting the return rate limit while maintaining a lower cost per outcome. Both scopes are currently at their maximum spend capacity, leaving $28.00 unallocated. No further budget can be deployed until scope caps are increased.\"}"
+  },
+  {
+   "t": 1797119491.392,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

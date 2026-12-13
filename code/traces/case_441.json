@@ -1,0 +1,227 @@
+{
+ "case_id": "case_441",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-20",
+ "elapsed_s": 25.53,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_921"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_922"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 25.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119066.988,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119066.988,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_441",
+    "as_of": "2026-08-20",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119066.989,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119066.989,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119066.99,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119066.99,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119066.99,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119066.99,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_441",
+    "as_of": "2026-08-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119066.99,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797119066.99,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119068.516,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119068.516,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119068.516,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119068.516,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_47\",\"scope_921\",60.0,\"scope_cap\"],[\"ad_47\",\"scope_922\",35.0,\"scope_cap\"]]",
+   "unallocated": 25.0
+  },
+  {
+   "t": 1797119068.516,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_441",
+    "as_of": "2026-08-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119068.516,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119092.519,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad_47 achieved a cost per outcome of $3.62 in the Northeast and $7.30 in the West Coast, both meeting the 8% secondary limit.\"}],\"rationale\":\"Fund ad_47 in both the Northeast and West Coast markets as it is the most efficient performer at $3.62 and $7.30 per outcome respectively. Both placements meet the 8% secondary limit for failed guide deliveries. The remaining $25 of the $120 budget is unallocated due to scope caps in both regions.\"}"
+  },
+  {
+   "t": 1797119092.522,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

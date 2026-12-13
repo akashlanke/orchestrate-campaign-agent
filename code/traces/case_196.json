@@ -1,0 +1,217 @@
+{
+ "case_id": "case_196",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-04",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_82@scope_199": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118586.601,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118586.601,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118586.601,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118586.602,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.602,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.602,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.602,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118586.602,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_170\",\"scope_198\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118586.603,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_196\",\"finding\":\"The treatment (ad_170) outperformed the control (ad_81) with a cost per outcome of $5.10 versus $8.63. Both ads met the 10% substitution rate limit, with the treatment at 9.09% and the control at 8.85%. This confirms the copy edit is effective and should be applied.\"},{\"status\":\"proposed\",\"arms\":[\"Video Opening Test\",\"Current Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per fulfilled first grocery order and the substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_170\",\"detail\":\"The treatment ad achieved 132 qualifying outcomes at a cost of $5.10 per outcome.\"}],\"rationale\":\"Use ad_170 for all Atlanta traffic as it significantly lowered the cost per outcome to $5.10 compared to $8.63 for the control. The substitution rate of 9.09% remains well within the 10% limit. There is no unallocated budget remaining for this scope, so the plan is fully committed to the winning treatment.\"}"
+  },
+  {
+   "t": 1797118586.606,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

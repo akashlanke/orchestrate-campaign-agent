@@ -1,0 +1,238 @@
+{
+ "case_id": "case_212",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-18",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The objective is to maximize net contribution: (Qualifying Outcomes * 42.0) - Spend.",
+   "The secondary metric constraint is coastal_collection_return_rate <= 8%.",
+   "Ad limits for scope_772 are enforced via ad-limit_217 and ad-limit_216.",
+   "Scope_773 has no specific ad-limit, but is constrained by the scope's max_spend_usd of 35.0."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_123=42.0",
+  "dropped ungrounded unit value ad_124=42.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 43.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118591.518,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118591.518,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_212",
+    "as_of": "2026-06-18",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118591.518,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_212",
+    "as_of": "2026-06-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118591.519,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118591.52,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":42.0,\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The objective is to maximize net contribution: (Qualifying Outcomes * 42.0) - Spend.\",\"The secondary metric constraint is coastal_collection_return_rate <= 8%.\",\"Ad limits for scope_772 are enforced via ad-limit_217 and ad-limit_216.\",\"Scope_773 has no specific ad-limit, but is constrained by the scope's max_spend_usd of 35.0.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118591.52,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118591.52,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The objective is to maximize net contribution: (Qualifying Outcomes * 42.0) - Spend.\",\"The secondary metric constraint is coastal_collection_return_rate <= 8%.\",\"Ad limits for scope_772 are enforced via ad-limit_217 and ad-limit_216.\",\"Scope_773 has no specific ad-limit, but is constrained by the scope's max_spend_usd of 35.0.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_123=42.0",
+    "dropped ungrounded unit value ad_124=42.0"
+   ]
+  },
+  {
+   "t": 1797118591.52,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_123\",\"scope_772\",77.0,\"scope_cap\"],[\"ad_124\",\"scope_773\",35.0,\"scope_cap\"]]",
+   "unallocated": 43.0
+  },
+  {
+   "t": 1797118591.52,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_212",
+    "as_of": "2026-06-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118591.52,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118591.521,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 achieved a $7.01 cost per outcome in New York, significantly outperforming ad 124's $11.22 cost in the same region.\"},{\"source_id\":\"scope_772\",\"detail\":\"New York scope reached its $77.00 cap, limiting further spend on the high-performing ad 123.\"}],\"rationale\":\"Continue funding ad 123 in New York and ad 124 in Massachusetts as they are the only variants currently active within their respective scope caps. Ad 123 is the clear winner in New York with a $7.01 cost per outcome, compared to $11.22 for ad 124. There is $43.00 in unallocated money, but no remaining capacity in the current scopes to deploy it.\"}"
+  },
+  {
+   "t": 1797118591.523,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

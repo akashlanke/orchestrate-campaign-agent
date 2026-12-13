@@ -1,0 +1,231 @@
+{
+ "case_id": "case_261",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-28",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": 0.12,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks to use available room in approved markets where delivery-level results support it.",
+   "Ad limits for ad_01 and ad_05 in scope_804 are explicitly set to 60.0 USD each.",
+   "No specific ad limits were provided for scope_805, so the scope max_spend_usd of 35.0 applies."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 25.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_261",
+    "as_of": "2026-01-28",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_261",
+    "as_of": "2026-01-28"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797118625.122,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.12,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to use available room in approved markets where delivery-level results support it.\",\"Ad limits for ad_01 and ad_05 in scope_804 are explicitly set to 60.0 USD each.\",\"No specific ad limits were provided for scope_805, so the scope max_spend_usd of 35.0 applies.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.12,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to use available room in approved markets where delivery-level results support it.\",\"Ad limits for ad_01 and ad_05 in scope_804 are explicitly set to 60.0 USD each.\",\"No specific ad limits were provided for scope_805, so the scope max_spend_usd of 35.0 applies.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_05\",\"scope_804\",60.0,\"scope_cap\"],[\"ad_05\",\"scope_805\",35.0,\"scope_cap\"]]",
+   "unallocated": 25.0
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_261",
+    "as_of": "2026-01-28"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118625.123,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Ad_05 achieved a $3.13 cost per outcome in New York City and $5.81 in Chicago, consistently outperforming ad_01.\"}],\"rationale\":\"Fund ad_05 in both New York City and Chicago, as it is the most efficient creative with a $3.13 cost per outcome in NYC and $5.81 in Chicago. Both scopes are fully allocated to their respective caps of $60 and $35. There is $25 in unallocated budget remaining, but no further capacity exists in the current scopes to deploy it.\"}"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

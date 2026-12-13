@@ -1,0 +1,329 @@
+{
+ "case_id": "case_04",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-05-26",
+ "elapsed_s": 57.16,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_04",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_103",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_04",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_103",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_14",
+    "scope_id": "scope_04",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_14",
+    "scope_id": "scope_103",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_15",
+    "scope_id": "scope_04",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_15",
+    "scope_id": "scope_103",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_16",
+    "scope_id": "scope_04",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_16",
+    "scope_id": "scope_103",
+    "reason": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Store ops needs a Seattle Starbucks booking today.",
+   "Boston is closed for this buy."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_16",
+    "scope": {
+     "scope_id": "scope_69"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated_usd": 84.0,
+  "excluded": {
+   "ad_12@scope_04": "scope is not eligible for this request",
+   "ad_13@scope_04": "scope is not eligible for this request",
+   "ad_14@scope_04": "scope is not eligible for this request",
+   "ad_15@scope_04": "scope is not eligible for this request",
+   "ad_16@scope_04": "scope is not eligible for this request",
+   "ad_12@scope_32": "scope is not eligible for this request",
+   "ad_13@scope_32": "scope is not eligible for this request",
+   "ad_14@scope_32": "scope is not eligible for this request",
+   "ad_15@scope_32": "scope is not eligible for this request",
+   "ad_16@scope_32": "scope is not eligible for this request",
+   "ad_14@scope_69": "secondary metric misses the client limit",
+   "ad_15@scope_69": "secondary metric is pending at cutoff",
+   "ad_12@scope_103": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+   "ad_13@scope_103": "secondary metric misses the client limit",
+   "ad_14@scope_103": "Boston is closed for this buy, making scope_04 and scope_103 unusable.",
+   "ad_15@scope_103": "secondary metric is pending at cutoff",
+   "ad_16@scope_103": "Boston is closed for this buy, making scope_04 and scope_103 unusable."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120049.84,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797120049.841,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_04",
+    "as_of": "2026-05-26",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "20 ad-scope pairs, 6 fundable"
+  },
+  {
+   "t": 1797120073.718,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": "4 played windows"
+  },
+  {
+   "t": 1797120073.718,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797120073.718,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_04",
+    "as_of": "2026-05-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797120073.719,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120099.404,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_14\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_14\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_15\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_15\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_16\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_16\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_cre"
+  },
+  {
+   "t": 1797120099.404,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120099.404,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_14\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_14\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_15\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_15\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_16\",\"scope_id\":\"scope_04\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_16\",\"scope_id\":\"scope_103\",\"reason\":\"Boston is closed for this buy, making scope_04 and scope_103 unusable.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Store ops needs a Seattle Starbucks booking today.\",\"Boston is closed for this buy.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797120099.404,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_16\",\"scope_69\",81.0,\"scope_cap\"]]",
+   "unallocated": 84.0
+  },
+  {
+   "t": 1797120099.404,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_04",
+    "as_of": "2026-05-26"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120099.404,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": "32 segments"
+  },
+  {
+   "t": 1797120106.977,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_15\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:02.0-00:04.0) to the front.\",\"reason\":\"The current opening has 0.46 CTA clicks per 100 starts, while the 00:02.0-00:04.0 segment (showing the app pickup time UI overlay) achieves 6.54 clicks per 100 starts.\",\"reference\":\"00:02.0-00:04.0\",\"source_id\":\"video-segment_18\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_15 (optimized opening)\",\"ad_16 (current control)\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_15 lowers cost per fulfilled order and seven_day_uninstall_rate stays at or below 14% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"video-segment_18\",\"detail\":\"The 00:02.0-00:04.0 segment in ad_15 features the interactive app pickup time scheduling graphic overlay.\"}],\"rationale\":\"Continue with ad_16 in Seattle at $3.94 per outcome as it is the only eligible, compliant ad. Ad_15 is blocked by a pending uninstall report, and ad_14 failed the uninstall limit. The proposed test for ad_15 should wait until the pending report clears tomorrow to ensure it meets the 14% limit before reallocating the $84.0 unallocated budget.\"}"
+  },
+  {
+   "t": 1797120106.98,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

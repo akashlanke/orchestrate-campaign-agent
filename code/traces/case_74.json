@@ -1,0 +1,220 @@
+{
+ "case_id": "case_74",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-05",
+ "elapsed_s": 0.04,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 11,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.725,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118567.725,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_74",
+    "as_of": "2026-05-05",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.73,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.736,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.75,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.75,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118567.75,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.75,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_74",
+    "as_of": "2026-05-05"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.75,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118567.75,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.752,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.752,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.752,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.752,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_127\",\"scope_352\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.752,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_74",
+    "as_of": "2026-05-05"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.752,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.76,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Ad 127 achieved 22 qualifying outcomes at a cost of $3.53 per outcome, well below the performance of ad 128.\"}],\"rationale\":\"Allocate the full $160 to ad_127. It is the clear performance leader with 22 confirmed outcomes at $3.53 each, comfortably meeting the 11-outcome threshold. Ad 128 is blocked by a $80.00 spending ceiling and exhibits a higher cost per outcome of $5.97.\"}"
+  },
+  {
+   "t": 1797118567.763,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "case_id": "case_444",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-18",
+ "elapsed_s": 25.39,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The latest performance deck credits ad_86 for first paid delivered eligible app orders in scope_925 and scope_926."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 25.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119080.447,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119080.447,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_444",
+    "as_of": "2026-11-18",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_444",
+    "as_of": "2026-11-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119080.448,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The latest performance deck credits ad_86 for first paid delivered eligible app orders in scope_925 and scope_926.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The latest performance deck credits ad_86 for first paid delivered eligible app orders in scope_925 and scope_926.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_85\",\"scope_925\",60.0,\"scope_cap\"],[\"ad_86\",\"scope_926\",35.0,\"scope_cap\"]]",
+   "unallocated": 25.0
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_444",
+    "as_of": "2026-11-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119081.944,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119081.945,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119081.945,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119105.836,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"image\",\"proposed_change\":\"Test a lifestyle-focused image featuring a model in a relatable home setting rather than a plain studio backdrop.\",\"reason\":\"Peer ads like ad_91 demonstrate that clear product presentation is effective, but ad_85's superior cost per outcome of $3.83 suggests we should iterate on its high-performing apparel creative to further drive engagement.\",\"source_id\":\"ad_85\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_85\",\"detail\":\"Achieved a cost per outcome of $3.83 in Hyderabad, outperforming ad_86.\"},{\"source_id\":\"ad_91\",\"detail\":\"Peer ad using a clear product flat-lay to communicate first-order value.\"}],\"rationale\":\"Fund ad_85 in Hyderabad and ad_86 in Pune up to their respective $60 and $35 caps. Ad_85 is the most efficient performer at $3.83 per outcome. All scope capacity is exhausted, leaving $25 unallocated; no further shifts are possible under current placement limits.\"}"
+  },
+  {
+   "t": 1797119105.839,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

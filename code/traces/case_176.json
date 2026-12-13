@@ -1,0 +1,237 @@
+{
+ "case_id": "case_176",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-28",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2064"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_42@scope_1155": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118574.344,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118574.344,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_176",
+    "as_of": "2026-03-28",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118574.345,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_176"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118574.345,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_176"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_176"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_176",
+    "as_of": "2026-03-28"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_176"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2064\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_41\",\"scope_1154\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_176",
+    "as_of": "2026-03-28"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_176"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118574.346,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2064"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118574.347,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Create a static ad featuring a close-up, high-contrast product shot of the Galaxy Z Fold8 with a glowing notification bubble overlay, similar to the Google Pixel HiLight aesthetic.\",\"reason\":\"The peer ad ad_44 successfully drove 6,210 interactions using a minimalist, glowing product-focused visual, which can be adapted to highlight Fold8 messaging features.\",\"reference\":\"A close-up 3D graphic of a maroon smart wearable sensor housing featuring glowing LED lights, with a green chat message overlay.\",\"source_id\":\"ad_44\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Messaging Focus\",\"Glowing Feature Highlight\"],\"varied\":[\"Visual style (Therapy group vs. Glowing product graphic)\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the glowing feature highlight lowers cost per retained Fold8 switcher order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad ad_41 is the most efficient performer at $6.18 per outcome with a 7.69% return rate.\"}],\"rationale\":\"Continue allocating the full $160 budget to ad_41 in California, as it maintains the lowest cost per outcome at $6.18 and meets the 10% return rate limit. Ad_42 is currently less efficient at $8.43 per outcome. The Google Pixel peer ad suggests that high-contrast, glowing visual elements drive strong engagement, which should be tested against our current messaging-focused creative.\"}"
+  },
+  {
+   "t": 1797118574.349,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

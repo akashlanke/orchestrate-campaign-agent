@@ -1,0 +1,246 @@
+{
+ "case_id": "case_267",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-21",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_1194",
+    "reason": "The creative does not contain the required cost and capacity sizing guide message.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Placement approval requires the shipped creative to use cost and capacity sizing guide message.",
+   "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_46@scope_1194": "The creative does not contain the required cost and capacity sizing guide message.",
+   "ad_49@scope_1195": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118625.139,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118625.139,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_267",
+    "as_of": "2026-08-21",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118625.139,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_267",
+    "as_of": "2026-08-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_46\",\"scope_id\":\"scope_1194\",\"reason\":\"The creative does not contain the required cost and capacity sizing guide message.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Northeast_Feed_Option\",\"lines\":[{\"ad_id\":\"ad_47\",\"scope_id\":\"scope_1194\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use cost and capacity sizing guide message.\",\"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_46\",\"scope_id\":\"scope_1194\",\"reason\":\"The creative does not contain the required cost and capacity sizing guide message.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use cost and capacity sizing guide message.\",\"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_47\",\"scope_1194\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_267",
+    "as_of": "2026-08-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.14,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118625.141,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"primary copy\",\"proposed_change\":\"Ensure the copy explicitly highlights 'cost and capacity sizing' as requested for placement approval.\",\"reason\":\"Ad 47 is the only eligible ad that meets the content requirements for the Northeast scope, as ad 46 lacks the mandatory sizing guide message.\",\"source_id\":\"ad_47\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 achieved a cost per outcome of $3.88 with a 6.12% failed guide delivery rate, successfully meeting the 8% limit.\"}],\"rationale\":\"Fund ad 47 for the Northeast scope as it is the only eligible creative that meets the mandatory cost and capacity sizing guide messaging requirement. Ad 46 is excluded for missing this specific message. There is no unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797118625.143,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

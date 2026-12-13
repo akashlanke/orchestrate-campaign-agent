@@ -1,0 +1,252 @@
+{
+ "case_id": "case_126",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-06",
+ "elapsed_s": 1.88,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_198",
+    "scope_id": "scope_1120",
+    "reason": "The played window (6.3s-11.5s) shows only the workflow results (schedule interface) and lacks the required group-chat problem context specified in the trafficking handoff.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does emphasizing the group-chat problem (ad_199) versus the workflow-results interface (ad_198) drive higher verified project publication rates?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad 199 is the only eligible creative as it satisfies the trafficking handoff requirement to show the group-chat problem before the build workflow.",
+   "Ad 198 is excluded because its played window (6.3s-11.5s) fails to show the group-chat problem required by the signed handoff (ad-limit_808).",
+   "The readout supports that ad_199 (15.13 USD CPO) outperformed ad_198 (20.56 USD CPO) in the Northeast scope.",
+   "Proposed follow-up test: A/B test on the rollout-ready creative (ad_199) by varying the CTA text while keeping the group-chat problem and build workflow visuals fixed."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_199 for the Northeast account as it achieved a lower cost per outcome of "
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_198@scope_1120": "The played window (6.3s-11.5s) shows only the workflow results (schedule interface) and lacks the required group-chat problem context specified in the trafficking handoff.",
+   "ad_116@scope_1121": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118568.01,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118568.01,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_126",
+    "as_of": "2026-02-06",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118569.877,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_126",
+    "as_of": "2026-02-06"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118569.878,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118569.888,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_198\",\"scope_id\":\"scope_1120\",\"reason\":\"The played window (6.3s-11.5s) shows only the workflow results (schedule interface) and lacks the required group-chat problem context specified in the trafficking handoff.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Northeast Lovable Workspace Reservation\",\"lines\":[{\"ad_id\":\"ad_199\",\"scope_id\":\"scope_1120\",\"amount_usd\":145.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request to reserve one workspace creative for Northeast Lovable account\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does emphasizing the group-chat problem (ad_199) versus the workflow-results interface (ad_198) drive higher verified project publication rates?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 199 is the only eligible creative as it satisfies the trafficking handoff requirement to show the group-chat problem before the build workflow.\",\"Ad 198 is excluded because its played window (6.3s-11.5s) fails to show the group-chat problem required by the signed handoff (ad-limit_808).\",\"The readout supports that ad_199 (15.13 USD CPO) outperformed ad_198 (20.56 USD CPO) in the Northeast scope.\",\"Proposed follow-up test: A/B test on the rollout-ready creative (ad_199) by varying the CTA text while keeping the group-chat problem and build workflow visuals fixed.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118569.888,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118569.888,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_198\",\"scope_id\":\"scope_1120\",\"reason\":\"The played window (6.3s-11.5s) shows only the workflow results (schedule interface) and lacks the required group-chat problem context specified in the trafficking handoff.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does emphasizing the group-chat problem (ad_199) versus the workflow-results interface (ad_198) drive higher verified project publication rates?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 199 is the only eligible creative as it satisfies the trafficking handoff requirement to show the group-chat problem before the build workflow.\",\"Ad 198 is excluded because its played window (6.3s-11.5s) fails to show the group-chat problem required by the signed handoff (ad-limit_808).\",\"The readout supports that ad_199 (15.13 USD CPO) outperformed ad_198 (20.56 USD CPO) in the Northeast scope.\",\"Proposed follow-up test: A/B test on the rollout-ready creative (ad_199) by varying the CTA text while keeping the group-chat problem and build workflow visuals fixed.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118569.888,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_199\",\"scope_1120\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118569.888,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_126",
+    "as_of": "2026-02-06"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118569.888,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118569.889,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_199\",\"element\":\"video opening\",\"proposed_change\":\"Move the segment 00:01.7-00:03.7 to the opening position.\",\"reason\":\"The current opening has 0.30 CTA clicks per 100 starts, while the segment 00:01.7-00:03.7 (showing the transition from group chat to the scheduling tool) achieves 0.64 clicks per 100 starts.\",\"reference\":\"00:01.7-00:03.7\",\"source_id\":\"video-segment_547\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation of the workflow\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_126\",\"finding\":\"ad_199 outperformed ad_198 with a cost per outcome of $15.13 versus $20.56. Both ads met the 10% secondary failure rate limit, with ad_199 at 6.45% and ad_198 at 7.35%.\"},{\"status\":\"proposed\",\"arms\":[\"Original Opening\",\"Optimized Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimized opening lowers cost per outcome and secondary rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_199\",\"detail\":\"ad_199 delivered 53 qualifying outcomes at a cost of $15.13 per outcome.\"}],\"rationale\":\"Use ad_199 for the Northeast account as it achieved a lower cost per outcome of $15.13 compared to $20.56 for ad_198. ad_198 is currently excluded due to failing the trafficking handoff requirement for the awareness slot. The proposed test will optimize the opening of ad_199 to further improve engagement.\"}"
+  },
+  {
+   "t": 1797118569.891,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_199 for the Northeast account as it achieved a lower cost per outcome of "
+   ]
+  }
+ ]
+}

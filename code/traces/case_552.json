@@ -1,0 +1,227 @@
+{
+ "case_id": "case_552",
+ "campaign_id": "campaign_14",
+ "as_of": "2026-09-16",
+ "elapsed_s": 51.8,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 35.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119551.085,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797119551.085,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_552",
+    "as_of": "2026-09-16",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119551.085,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_552",
+    "as_of": "2026-09-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797119551.086,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119552.338,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119552.338,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119552.338,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119552.338,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_63\",\"scope_1013\",70.0,\"scope_cap\"],[\"ad_64\",\"scope_1014\",35.0,\"scope_cap\"]]",
+   "unallocated": 35.0
+  },
+  {
+   "t": 1797119552.338,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_552",
+    "as_of": "2026-09-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119552.338,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119602.88,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_63\",\"detail\":\"Ad_63 achieved a cost per outcome of $5.33 in scope_1013, significantly outperforming ad_64's $8.88 in the same region.\"},{\"source_id\":\"scope_1013\",\"detail\":\"Scope_1013 is fully allocated at $70.00, with ad_63 reaching its cap.\"},{\"source_id\":\"scope_1014\",\"detail\":\"Scope_1014 is fully allocated at $35.00, with ad_64 reaching its cap.\"}],\"rationale\":\"Continue funding ad_63 in scope_1013 and ad_64 in scope_1014 as both are at their respective spending caps. Ad_63 is the clear winner in scope_1013 with a $5.33 cost per outcome compared to $8.88 for ad_64. There is $35.00 in unallocated budget, but no remaining capacity in the approved scopes to deploy it.\"}"
+  },
+  {
+   "t": 1797119602.883,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "case_id": "case_522",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-23",
+ "elapsed_s": 25.92,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 8,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Require at least 8 confirmed outcomes before funding an unproven option."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_usd": 63.0,
+  "excluded": {
+   "ad_92@scope_600": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119439.809,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119439.809,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_522",
+    "as_of": "2026-09-23",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119439.809,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_522",
+    "as_of": "2026-09-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119439.81,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119441.076,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 8 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119441.076,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119441.077,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 8 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119441.077,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_93\",\"scope_600\",62.0,\"ad_limit\"]]",
+   "unallocated": 63.0
+  },
+  {
+   "t": 1797119441.077,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_522",
+    "as_of": "2026-09-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119441.077,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119465.723,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_92\",\"ad_93\"],\"varied\":[\"creative_image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_92 lowers cost per retained order and return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_93\",\"detail\":\"Confirmed 10 qualifying outcomes at $8.20 per outcome with a 7.69% return rate.\"},{\"source_id\":\"ad_92\",\"detail\":\"Pending outcome report prevents current funding despite a 7.89% return rate.\"}],\"rationale\":\"Commit the remaining $62 to ad_93, as it is the only ad with confirmed outcomes meeting the 8-order threshold. Ad_92 remains blocked due to pending outcome reports. The remaining $63 is unallocated until ad_92 settles.\"}"
+  },
+  {
+   "t": 1797119465.725,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

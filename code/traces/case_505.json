@@ -1,0 +1,265 @@
+{
+ "case_id": "case_505",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-15",
+ "elapsed_s": 25.85,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Fund the approved creative variants and scopes according to available room and delivery-level results."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 40.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119384.573,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797119384.573,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_505",
+    "as_of": "2026-07-15",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797119384.573,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_505"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119384.576,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119384.579,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119384.579,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_505"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119384.579,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_505"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119384.579,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_505",
+    "as_of": "2026-07-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119384.579,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797119384.58,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_505"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Fund the approved creative variants and scopes according to available room and delivery-level results.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_505"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Fund the approved creative variants and scopes according to available room and delivery-level results.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_117\",\"scope_975\",75.0,\"scope_cap\"],[\"ad_118\",\"scope_976\",35.0,\"scope_cap\"]]",
+   "unallocated": 40.0
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_505",
+    "as_of": "2026-07-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_505"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119385.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119410.421,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_117\",\"detail\":\"Ad 117 achieved a cost per outcome of $3.62 in California, significantly outperforming ad 118's $5.44 in the same scope.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad 118 is currently the only variant delivering in Florida, with a cost per outcome of $7.70.\"}],\"rationale\":\"Fund ad_117 in California and ad_118 in Florida to their respective scope caps. Ad 117 is the clear winner in California with a $3.62 cost per outcome, while ad 118 remains the only option for Florida. There is $40.00 in unallocated budget, but no remaining capacity in the approved scopes to deploy it.\"}"
+  },
+  {
+   "t": 1797119410.424,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "case_id": "case_32",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-12",
+ "elapsed_s": 5.59,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120208.985,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797120208.985,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_32",
+    "as_of": "2026-07-12",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_32"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_32"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_32"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_32",
+    "as_of": "2026-07-12"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797120208.986,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_32"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_102\",\"scope_123\",40.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_32",
+    "as_of": "2026-07-12"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_32"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120208.987,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120214.571,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Create a new image ad featuring a single-cup focus for the Da Hong Pao tea, mirroring the layout of ad_102 but isolating the product to test the designer's framing hypothesis.\",\"reason\":\"The current test varied both cup composition and flavor, preventing isolation of the framing claim; a single-cup test is required to validate the designer's theory.\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"product image (cup composition and flavor)\"],\"held_fixed\":[\"audience\",\"placement\",\"caption\",\"total arm spend\"],\"comparison_id\":\"ab-test_32\",\"finding\":\"Arm A (ad_102) achieved 18 outcomes at $2 per outcome with a 2.00% cancellation rate, while Arm B (ad_101) achieved 12 outcomes at $3 per outcome with a 3.00% cancellation rate. Both passed the 8.00% cancellation limit. The test cannot isolate the framing claim because both flavor and composition were varied simultaneously.\"},{\"status\":\"proposed\",\"arms\":[\"Single-cup framing\",\"Multi-cup framing\"],\"varied\":[\"image framing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if single-cup framing lowers cost per fulfilled order and cancellation rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_32\",\"detail\":\"The control ad_102 outperformed ad_101 by 33.33% in cost efficiency while maintaining a lower cancellation rate.\"}],\"rationale\":\"Use ad_102 for the full $40 budget as it is the most efficient asset at $2 per outcome. The previous test failed to isolate the framing claim because it varied both flavor and composition. The proposed single-cup test should wait until additional budget is available to isolate the framing variable.\"}"
+  },
+  {
+   "t": 1797120214.575,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

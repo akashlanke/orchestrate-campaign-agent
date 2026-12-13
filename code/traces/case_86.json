@@ -1,0 +1,252 @@
+{
+ "case_id": "case_86",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-07",
+ "elapsed_s": 1.8,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_208",
+    "scope_id": "scope_1106",
+    "reason": "The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows the rider holding the bar, but the ad-limit note for ad-limit_867 specifies that an isolated pack shot cannot fill this reservation, and the current footage must be evaluated against the requirement to introduce the bar with the rider holding it.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_209",
+    "scope_id": "scope_1106",
+    "reason": "The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows only a hand holding the product, which fails the requirement to show the train rider holding the bar.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1106",
+   "result_needed_by": "2026-05-11",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The Northeast retail partner requires one Hershey’s Creme Bar creative for the next placement.",
+   "The commuter-story placement must introduce the bar with the train rider visibly holding it.",
+   "The current ad-limit notes (ad-limit_867, ad-limit_868) state that an isolated pack shot cannot fill this reservation.",
+   "The decision deadline is 2026-05-11.",
+   "The budget for this request is USD 160.0."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_208 as it is the most cost-effective option at $7.84 per outcome."
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 160.0,
+  "excluded": {
+   "ad_208@scope_1106": "The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows the rider holding the bar, but the ad-limit note for ad-limit_867 specifies that an isolated pack shot cannot fill this reservation, and the current footage must be evaluated against the requirement to introduce the bar with the rider holding it.",
+   "ad_209@scope_1106": "The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows only a hand holding the product, which fails the requirement to show the train rider holding the bar.",
+   "ad_130@scope_1107": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.784,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118567.784,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_86",
+    "as_of": "2026-05-07",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118569.559,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_86"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118569.562,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.564,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.564,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.564,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_86"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.565,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_86"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118569.565,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_86",
+    "as_of": "2026-05-07"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118569.565,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118569.565,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_86"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118569.569,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_208\",\"scope_id\":\"scope_1106\",\"reason\":\"The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows the rider holding the bar, but the ad-limit note for ad-limit_867 specifies that an isolated pack shot cannot fill this reservation, and the current footage must be evaluated against the requirement to introduce the bar with the rider holding it.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_209\",\"scope_id\":\"scope_1106\",\"reason\":\"The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows only a hand holding the product, which fails the requirement to show the train rider holding the bar.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Northeast_Retailer_Placement\",\"lines\":[{\"ad_id\":\"ad_208\",\"scope_id\":\"scope_1106\",\"amount_usd\":80.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_209\",\"scope_id\":\"scope_1106\",\"amount_usd\":80.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request for one Hershey’s Creme Bar creative for the next placement in the Northeast retail partner scope.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1106\",\"result_needed_by\":\"2026-05-11\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The Northeast retail partner requires one Hershey’s Creme Bar creat"
+  },
+  {
+   "t": 1797118569.569,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_86"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118569.569,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_208\",\"scope_id\":\"scope_1106\",\"reason\":\"The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows the rider holding the bar, but the ad-limit note for ad-limit_867 specifies that an isolated pack shot cannot fill this reservation, and the current footage must be evaluated against the requirement to introduce the bar with the rider holding it.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_209\",\"scope_id\":\"scope_1106\",\"reason\":\"The commuter-story placement requires the train rider to be visibly holding the bar. The played window (0.0s-3.1s) shows only a hand holding the product, which fails the requirement to show the train rider holding the bar.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1106\",\"result_needed_by\":\"2026-05-11\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The Northeast retail partner requires one Hershey’s Creme Bar creative for the next placement.\",\"The commuter-story placement must introduce the bar with the train rider visibly holding it.\",\"The current ad-limit notes (ad-limit_867, ad-limit_868) state that an isolated pack shot cannot fill this reservation.\",\"The decision deadline is 2026-05-11.\",\"The budget for this request is USD 160.0.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118569.569,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 160.0
+  },
+  {
+   "t": 1797118569.569,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_86",
+    "as_of": "2026-05-07"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118569.569,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_86"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118569.57,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_208\",\"element\":\"video opening\",\"proposed_change\":\"Open with the segment from 00:02.2-00:03.1 showing the blonde woman biting into the bar.\",\"reason\":\"The strongest CTA segment (0.67 clicks per 100 starts) outperforms the current opening (0.31 clicks per 100 starts) and aligns with the requirement to show the rider holding the bar.\",\"reference\":\"00:02.2-00:03.1\",\"source_id\":\"video-segment_608\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_209\",\"ad_208\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_86\",\"finding\":\"ad_208 performed better at $7.84 per outcome compared to $10.55 for ad_209. Both passed the 10% substitution limit. The test cannot isolate a single element as the presentation varied significantly.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Strongest CTA Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"decision_rule\":\"Switch if the strongest CTA segment opening lowers cost per outcome and the substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_208\",\"detail\":\"ad_208 achieved 101 qualifying outcomes at a cost of $7.84 per outcome.\"}],\"rationale\":\"Use ad_208 as it is the most cost-effective option at $7.84 per outcome. Both ads currently fail the specific commuter-story placement requirement to show the rider holding the bar in the opening second. We have $160 unallocated to test the new opening segment on ad_208 to meet the creative spec while maintaining performance.\"}"
+  },
+  {
+   "t": 1797118569.579,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_208 as it is the most cost-effective option at $7.84 per outcome."
+   ]
+  }
+ ]
+}

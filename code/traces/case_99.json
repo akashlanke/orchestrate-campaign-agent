@@ -1,0 +1,220 @@
+{
+ "case_id": "case_99",
+ "campaign_id": "campaign_15",
+ "as_of": "2026-12-20",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2004"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_67@scope_1110": "scope is not eligible for this request",
+   "ad_68@scope_1112": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.853,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118567.853,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_99",
+    "as_of": "2026-12-20",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary_metric": "stock_related_cancellation_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.853,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_99"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.855,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_99"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_99"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_99",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_99"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2004\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_67\",\"scope_1111\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_99",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_99"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.861,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2004"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118567.872,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 achieved a cost per outcome of $5.58 in scope_1111, outperforming ad_68 at $7.18.\"},{\"source_id\":\"delivery_2004\",\"detail\":\"Reference delivery 2004 shows 322 engaged sessions from 32,228 video starts, providing a baseline for engagement.\"}],\"rationale\":\"Prioritize ad_67 for all remaining budget in scope_1111 as it delivers a lower cost per outcome of $5.58 compared to $7.18 for ad_68. Both ads meet the 8% cancellation limit. There is no unallocated money remaining for this scope, and no further testing is feasible given the budget constraints.\"}"
+  },
+  {
+   "t": 1797118567.876,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

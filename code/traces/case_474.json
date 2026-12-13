@@ -1,0 +1,260 @@
+{
+ "case_id": "case_474",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-20",
+ "elapsed_s": 26.17,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 8.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_231",
+   "result_needed_by": "2026-06-23",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "reference_delivery_ids": [
+   "delivery_681",
+   "delivery_682"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Completed A/B test comparison between ad_123 (control) and ad_182 (treatment) in scope_231 (New York)."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_123=42.0",
+  "dropped ungrounded unit value ad_182=42.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_124@scope_232": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119281.447,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119281.447,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_474",
+    "as_of": "2026-06-20",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119281.448,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119281.448,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119281.448,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119281.448,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119281.448,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119281.449,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119281.449,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_474",
+    "as_of": "2026-06-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119281.449,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797119281.449,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":42.0,\"ad_182\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_231\",\"result_needed_by\":\"2026-06-23\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"},\"reference_delivery_ids\":[\"delivery_681\",\"delivery_682\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Completed A/B test comparison between ad_123 (control) and ad_182 (treatment) in scope_231 (New York).\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_231\",\"result_needed_by\":\"2026-06-23\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"},\"reference_delivery_ids\":[\"delivery_681\",\"delivery_682\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Completed A/B test comparison between ad_123 (control) and ad_182 (treatment) in scope_231 (New York).\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_123=42.0",
+    "dropped ungrounded unit value ad_182=42.0"
+   ]
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_182\",\"scope_231\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_474",
+    "as_of": "2026-06-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_681"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119283.591,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_682"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119307.616,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_474\",\"finding\":\"Arm B (ad_182) outperformed the control with a cost per outcome of $3.65 versus $6.18 for Arm A (ad_123). Both arms met the 8% return rate limit, with Arm B at 7.53% and Arm A at 6.61%. This result is final and supports the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"Current Copy\",\"Shortened Copy\"],\"varied\":[\"primary copy length\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if shortening the copy lowers cost per outcome and return rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_474\",\"detail\":\"The treatment ad_182 achieved 176 qualifying outcomes compared to 104 for the control ad_123.\"}],\"rationale\":\"Use ad_182 in New York as it significantly lowered the cost per outcome to $3.65 while remaining under the 8% return rate limit. The proposed creative edit is already live as ad_182 and is performing optimally. There is no unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797119307.618,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

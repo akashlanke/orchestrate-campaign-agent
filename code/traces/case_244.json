@@ -1,0 +1,217 @@
+{
+ "case_id": "case_244",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-21",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_25@scope_147": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118616.39,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118616.39,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_244",
+    "as_of": "2026-02-21",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118616.39,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_244"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118616.39,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.39,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_244"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_244"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_244",
+    "as_of": "2026-02-21"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_244"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_150\",\"scope_146\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_244",
+    "as_of": "2026-02-21"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_244"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118616.391,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_150\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Find out who owns each API before your next platform review.'\",\"reason\":\"This addition, paired with the 'Learn More' CTA, improved performance by reducing cost per outcome from $6.73 to $3.10.\",\"reference\":\"Find out who owns each API before your next platform review.\",\"source_id\":\"ad_150\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_244\",\"finding\":\"The treatment (ad_150) outperformed the control (ad_24) with a cost per outcome of $3.10 versus $6.73. Both arms met the 8% secondary limit, with the treatment at 6.84% and the control at 7.45%. This result is final and informs the current allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_244\",\"detail\":\"The treatment arm (ad_150) generated 156 outcomes compared to 72 for the control (ad_24) at identical spend levels.\"}],\"rationale\":\"Use ad_150 for all US platform engineering lead targeting. The combination of the new opening line and 'Learn More' CTA reduced the cost per outcome to $3.10, less than half the cost of the control. No unallocated money remains, and the scope is fully capped at $140.\"}"
+  },
+  {
+   "t": 1797118616.393,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

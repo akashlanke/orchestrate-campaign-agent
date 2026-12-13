@@ -1,0 +1,209 @@
+{
+ "case_id": "case_263",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-07",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_usd": 68.0,
+  "excluded": {
+   "ad_58@scope_459": "qualifying outcome is pending at cutoff",
+   "ad_58@scope_460": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_263",
+    "as_of": "2026-04-07",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_263",
+    "as_of": "2026-04-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_61\",\"scope_459\",67.0,\"ad_limit\"]]",
+   "unallocated": 68.0
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_263",
+    "as_of": "2026-04-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.125,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118625.126,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Schedule a test post. Open on the scheduled post preview. Scheduling checklist.'\",\"reason\":\"Ad_61 uses this specific copy and achieves a $7.16 cost per outcome, significantly outperforming ad_58's historical performance.\",\"source_id\":\"ad_61\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58_revised\",\"ad_61_control\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58_revised lowers cost per first confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_61\",\"detail\":\"Ad_61 achieved a $7.16 cost per outcome with a 10.11% failure rate, meeting the 12% limit.\"},{\"source_id\":\"ad_58\",\"detail\":\"Ad_58 has zero confirmed outcomes in the current US Eastern cohort, meeting the criteria for a follow-up test.\"}],\"rationale\":\"Maintain ad_61 as the primary driver within its $67.00 limit. Ad_58 is currently blocked by pending outcomes, so we will revise its copy to match the successful ad_61 format and initiate a test. There is $68.00 in unallocated budget available to support this testing once the pending reports for ad_58 settle.\"}"
+  },
+  {
+   "t": 1797118625.128,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

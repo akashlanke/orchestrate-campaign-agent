@@ -1,0 +1,262 @@
+{
+ "case_id": "case_627",
+ "campaign_id": "campaign_30",
+ "as_of": "2026-11-13",
+ "elapsed_s": 26.92,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_202",
+    "scope_id": "scope_1377",
+    "reason": "Ad_202 played window 2.7s-6.2s, showing only the setup modal ('New automation' dialog) without the generated draft's Highlights section visible. According to ad-limit_837 and ad-limit_833, the output-verification slot requires the generated draft with its Highlights section visible, and a setup modal does not count as a result.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 130.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1377",
+   "result_needed_by": "2026-11-16",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "reference_delivery_ids": [
+   "delivery_2369",
+   "delivery_2370"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad_203 played window 8.7s-11.6s, correctly displaying the generated release notes draft with the 'Highlights' section visible, satisfying the signed trafficking handoff and ad-limit_838 requirements."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_202@scope_1377": "Ad_202 played window 2.7s-6.2s, showing only the setup modal ('New automation' dialog) without the generated draft's Highlights section visible. According to ad-limit_837 and ad-limit_833, the output-verification slot requires the generated draft with its Highlights section visible, and a setup modal does not count as a result.",
+   "ad_141@scope_1378": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119833.948,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797119833.948,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_627",
+    "as_of": "2026-11-13",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary_metric": "workflow_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119833.949,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_141"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_627",
+    "as_of": "2026-11-13"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797119833.95,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_202\",\"scope_id\":\"scope_1377\",\"reason\":\"Ad_202 played window 2.7s-6.2s, showing only the setup modal ('New automation' dialog) without the generated draft's Highlights section visible. According to ad-limit_837 and ad-limit_833, the output-verification slot requires the generated draft with its Highlights section visible, and a setup modal does not count as a result.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":130.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1377\",\"result_needed_by\":\"2026-11-16\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"},\"reference_delivery_ids\":[\"delivery_2369\",\"delivery_2370\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_203 played window 8.7s-11.6s, correctly displaying the generated release notes draft with the 'Highlights' section visible, satisfying the signed trafficking handoff and ad-limit_838 requirements.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_202\",\"scope_id\":\"scope_1377\",\"reason\":\"Ad_202 played window 2.7s-6.2s, showing only the setup modal ('New automation' dialog) without the generated draft's Highlights section visible. According to ad-limit_837 and ad-limit_833, the output-verification slot requires the generated draft with its Highlights section visible, and a setup modal does not count as a result.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":130.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1377\",\"result_needed_by\":\"2026-11-16\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"},\"reference_delivery_ids\":[\"delivery_2369\",\"delivery_2370\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_203 played window 8.7s-11.6s, correctly displaying the generated release notes draft with the 'Highlights' section visible, satisfying the signed trafficking handoff and ad-limit_838 requirements.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_203\",\"scope_1377\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_627",
+    "as_of": "2026-11-13"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2369"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119837.447,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2370"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119860.863,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_203\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment (00:10.8-00:11.6) to the front of the video.\",\"reason\":\"The strongest segment achieves 0.86 CTA clicks per 100 starts, significantly outperforming the current opening segment's 0.40 clicks per 100 starts.\",\"reference\":\"00:10.8-00:11.6\",\"source_id\":\"video-segment_578\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation of the GitHub Copilot app interface\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_627\",\"finding\":\"Arm_02 (ad_203) outperformed arm_01 (ad_202) with a cost per outcome of $6.55 versus $8.92. Both arms met the 12% secondary limit. This result confirms ad_203 as the primary asset.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Optimized Opening\"],\"varied\":[\"video opening segment\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimized opening lowers cost per outcome and secondary rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_837\",\"detail\":\"Ad_202 is excluded because it only shows the setup modal, failing the requirement to display the generated draft's Highlights section.\"}],\"rationale\":\"Use ad_203 for the Northeast slot as it achieved a superior $6.55 cost per outcome. Ad_202 is blocked due to failing the output-verification requirement. The proposed A/B test should wait as the current testing budget is exhausted.\"}"
+  },
+  {
+   "t": 1797119860.866,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

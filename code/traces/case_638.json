@@ -1,0 +1,217 @@
+{
+ "case_id": "case_638",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-22",
+ "elapsed_s": 38.8,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_72@scope_1454": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_638",
+    "as_of": "2026-05-22",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_638"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_638"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119864.374,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_638"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_638",
+    "as_of": "2026-05-22"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_638"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_188\",\"scope_1453\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_638",
+    "as_of": "2026-05-22"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119864.375,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_638"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119903.169,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_188\",\"element\":\"image\",\"proposed_change\":\"Apply a placement crop to display only the top 76% of the image.\",\"reason\":\"The current image displays an incorrect address for the Panchvati location; cropping the bottom 24% removes the inaccurate address while keeping the branding intact.\",\"source_id\":\"ad_188\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_638\",\"finding\":\"The Marathi copy (ad_188) outperformed the English control (ad_71) with a cost per outcome of $4.28 versus $7.23. Both arms met the 10% secondary limit, with Marathi at 8.41% and English at 9.17%.\"},{\"status\":\"proposed\",\"arms\":[\"Marathi Copy\",\"Marathi Copy + Cropped Image\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the cropped image maintains or lowers cost per outcome and the invalid campaign code rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_188\",\"detail\":\"The Marathi copy ad (ad_188) achieved 27 outcomes at a cost of $4.28 per outcome.\"}],\"rationale\":\"Authorize ad_188 for the Nashik rollout using the approved 76% vertical crop to hide the incorrect address. The Marathi copy is significantly more efficient than the English control, delivering outcomes at $4.28. No unallocated money remains for further testing beyond the current $150 budget.\"}"
+  },
+  {
+   "t": 1797119903.172,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

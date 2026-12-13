@@ -1,0 +1,255 @@
+{
+ "case_id": "case_359",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-18",
+ "elapsed_s": 26.66,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2203"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_118@scope_1256": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118701.728,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118701.728,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_359",
+    "as_of": "2026-07-18",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118701.728,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_359"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118701.733,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_359"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_359"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_359",
+    "as_of": "2026-07-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_359"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118701.738,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2203\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_117\",\"scope_1255\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_359",
+    "as_of": "2026-07-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_359"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118701.739,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2203"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118728.383,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"image\",\"proposed_change\":\"Create a high-contrast, extreme close-up shot of the JBL Soundgear Clips being placed on the ear, similar to the Anker AeroClip 2 aesthetic.\",\"reason\":\"The Anker peer ad (ad_119) uses an extreme close-up to highlight product design, which effectively drives engagement; this visual focus can help differentiate our fit-focused messaging.\",\"reference\":\"Extreme close-up of a hand placing a jewel-embellished purple earbud into a woman's ear\",\"source_id\":\"ad_119\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Lifestyle-focused (ad_117)\",\"Product-detail-focused (new creative)\"],\"varied\":[\"Creative visual approach\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new creative lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_117\",\"detail\":\"Current performance in California shows a cost per outcome of $4.72 with a healthy 8.33% return rate.\"},{\"source_id\":\"delivery_2203\",\"detail\":\"Anker ad_122 achieved 3,036 interactions, providing a benchmark for engagement-led creative testing.\"}],\"rationale\":\"Continue scaling ad_117 in California as it maintains a strong $4.72 cost per outcome and meets the 10% return rate limit. The budget is fully allocated, so no further spend is available without rebalancing. Use the Anker peer creative as a benchmark for a new engagement-focused test to improve future conversion efficiency.\"}"
+  },
+  {
+   "t": 1797118728.386,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

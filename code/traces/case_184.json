@@ -1,0 +1,253 @@
+{
+ "case_id": "case_184",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-25",
+ "elapsed_s": 26.44,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_76@scope_197": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118582.168,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_184",
+    "as_of": "2026-04-25",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_184",
+    "as_of": "2026-04-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_169\",\"scope_196\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_184",
+    "as_of": "2026-04-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118582.169,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118582.17,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.17,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.17,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118582.17,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118608.607,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_169\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'\",\"reason\":\"This specific copy edit contributed to a significant improvement in performance, reducing the cost per outcome to $4.71 compared to $10.20 for the control.\",\"reference\":\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\"source_id\":\"ad_169\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy\",\"CTA\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_184\",\"finding\":\"The treatment (ad_169) outperformed the control (ad_75) with a cost per outcome of $4.71 versus $10.20. Both arms met the secondary dealer no-show rate limit of 18% (17.36% for treatment, 16.67% for control). This result confirms the effectiveness of the copy and CTA change.\"},{\"status\":\"proposed\",\"arms\":[\"Test Drive Incentive\",\"Standard CTA\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per attended test drive and the dealer no-show rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_169\",\"detail\":\"The treatment ad achieved 156 qualifying outcomes at a cost of $4.71 per outcome.\"}],\"rationale\":\"Use ad_169 for all Greater London traffic as it successfully reduced the cost per outcome to $4.71. The control ad_75 is blocked by its inferior performance of $10.20 per outcome. All budget is currently allocated to ad_169, so no further changes are required until additional funds are available.\"}"
+  },
+  {
+   "t": 1797118608.61,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "case_id": "case_139",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-24",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 9,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request requires at least 9 confirmed outcomes before funding an unproven option; ad_42 has 11 confirmed outcomes, while ad_41 has 0 confirmed outcomes.",
+   "ad_42 is subject to a $80.00 spend limit per ad-limit_85.",
+   "Total budget for this request is $160.00."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_usd": 80.0,
+  "excluded": {
+   "ad_41@scope_386": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118569.867,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118569.867,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118569.867,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797118569.868,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 9 confirmed outcomes before funding an unproven option; ad_42 has 11 confirmed outcomes, while ad_41 has 0 confirmed outcomes.\",\"ad_42 is subject to a $80.00 spend limit per ad-limit_85.\",\"Total budget for this request is $160.00.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 9 confirmed outcomes before funding an unproven option; ad_42 has 11 confirmed outcomes, while ad_41 has 0 confirmed outcomes.\",\"ad_42 is subject to a $80.00 spend limit per ad-limit_85.\",\"Total budget for this request is $160.00.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_42\",\"scope_386\",80.0,\"ad_limit\"]]",
+   "unallocated": 80.0
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118569.869,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_42\",\"detail\":\"Confirmed 11 qualifying outcomes at a cost of $6.62 per outcome, meeting the 7.41% return rate limit.\"},{\"source_id\":\"ad_41\",\"detail\":\"Qualifying outcomes are pending, blocking further spend until the report settles.\"}],\"rationale\":\"Continue with ad_42 for the remaining $80 in California, as it is the only proven performer with 11 confirmed outcomes. Ad_41 is blocked due to pending outcome reports. The remaining $80 cannot be allocated to ad_42 due to the existing $80 ad-limit, and no other eligible ads are available for this scope.\"}"
+  },
+  {
+   "t": 1797118569.871,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "case_id": "case_123",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-25",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_101@scope_218": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118568.0,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797118568.0,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_123",
+    "as_of": "2026-07-25",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118568.0,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118568.001,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118568.001,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_123",
+    "as_of": "2026-07-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_176\",\"scope_217\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_123",
+    "as_of": "2026-07-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118568.002,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118568.003,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118568.003,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118568.004,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy\",\"Added 'Learn More' CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_123\",\"finding\":\"The treatment (ad_176) outperformed the control (ad_102) with a cost per outcome of $3.74 versus $7.77. Both ads met the 8% cancellation limit, with the treatment at 7.5% and the control at 6.6%. This change is confirmed and drives the current plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_123\",\"detail\":\"The treatment ad_176 achieved 162 outcomes compared to 78 for the control ad_102 at identical spend levels.\"}],\"rationale\":\"Use ad_176 in Los Angeles as it reduced the cost per outcome to $3.74, a 51.87% improvement over the control. The test successfully isolated the impact of the new opening line and CTA. No unallocated money remains, and the plan is fully optimized for the current scope.\"}"
+  },
+  {
+   "t": 1797118568.006,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

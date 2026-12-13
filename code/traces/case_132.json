@@ -1,0 +1,265 @@
+{
+ "case_id": "case_132",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-18",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1127",
+    "reason": "The creative for ad_11 displays AirPods Max 2, failing the requirement to use an Apple Watch close-up.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request requires the shipped creative to use an Apple Watch close-up. Ad_09 meets this requirement.",
+   "The request asks if holiday pickup availability should lead the ad. Ad_145 contains this copy but is ineligible due to the scope.",
+   "Ad_09 is the only eligible ad that meets the creative requirement for the Twin Cities scope."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_145@scope_1128"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_11@scope_1127": "The creative for ad_11 displays AirPods Max 2, failing the requirement to use an Apple Watch close-up.",
+   "ad_145@scope_1128": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_132",
+    "as_of": "2026-12-18",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_132",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118569.807,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_11\",\"scope_id\":\"scope_1127\",\"reason\":\"The creative for ad_11 displays AirPods Max 2, failing the requirement to use an Apple Watch close-up.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_145\",\"scope_id\":\"scope_1128\",\"reason\":\"Scope 1128 is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires the shipped creative to use an Apple Watch close-up. Ad_09 meets this requirement.\",\"The request asks if holiday pickup availability should lead the ad. Ad_145 contains this copy but is ineligible due to the scope.\",\"Ad_09 is the only eligible ad that meets the creative requirement for the Twin Cities scope.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_11\",\"scope_id\":\"scope_1127\",\"reason\":\"The creative for ad_11 displays AirPods Max 2, failing the requirement to use an Apple Watch close-up.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires the shipped creative to use an Apple Watch close-up. Ad_09 meets this requirement.\",\"The request asks if holiday pickup availability should lead the ad. Ad_145 contains this copy but is ineligible due to the scope.\",\"Ad_09 is the only eligible ad that meets the creative requirement for the Twin Cities scope.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_145@scope_1128"
+   ]
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_09\",\"scope_1127\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_132",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.808,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.809,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"primary copy\",\"proposed_change\":\"Add 'Check holiday pickup availability for this Apple Watch before you order.' to the beginning of the ad copy.\",\"reason\":\"The current ad lacks information on pickup availability, which is a key driver for holiday shoppers as seen in the copy of ad_145.\",\"reference\":\"Check holiday pickup availability for this Apple Watch before you order.\",\"source_id\":\"ad_145\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 is the only eligible creative that features the required Apple Watch close-up.\"},{\"source_id\":\"ad_145\",\"detail\":\"Ad 145 successfully incorporates holiday pickup availability messaging into its copy.\"}],\"rationale\":\"Fund ad_09 for the Twin Cities scope as it is the only eligible creative meeting the Apple Watch close-up requirement. It achieved a $4.65 cost per outcome with a 4.17% secondary rate, well within the 6% limit. No other ads are eligible for this scope, and there is no unallocated budget remaining.\"}"
+  },
+  {
+   "t": 1797118569.822,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

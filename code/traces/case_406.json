@@ -1,0 +1,209 @@
+{
+ "case_id": "case_406",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-04",
+ "elapsed_s": 25.93,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_usd": 73.0,
+  "excluded": {
+   "ad_113@scope_534": "qualifying outcome is pending at cutoff",
+   "ad_113@scope_535": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118890.754,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118890.754,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_406",
+    "as_of": "2026-02-04",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118890.754,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_406"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118890.755,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118890.755,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118890.755,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_406"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_406"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_406",
+    "as_of": "2026-02-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_406"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_114\",\"scope_534\",72.0,\"ad_limit\"]]",
+   "unallocated": 73.0
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_406",
+    "as_of": "2026-02-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118890.756,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_406"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118916.682,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_113_original\",\"ad_113_new_copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per verified first published project and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved a cost per outcome of $8.37 with a 7.48% failure rate, confirming the current creative approach is viable.\"}],\"rationale\":\"Maintain ad_114 in the Northeast scope up to its $72 limit. Ad 113 remains blocked pending outcome verification, so no immediate creative revision is possible until that cohort settles. The proposed test for ad_113 should wait until the current outcome count is confirmed as zero, ensuring we do not disrupt pending data.\"}"
+  },
+  {
+   "t": 1797118916.685,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

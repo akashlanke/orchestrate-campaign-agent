@@ -1,0 +1,233 @@
+{
+ "case_id": "case_579",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-20",
+ "elapsed_s": 26.92,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1342",
+   "result_needed_by": "2026-02-23",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Propose one follow-up A/B test on the rollout-ready creative keeping the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Completed comparison reviewed between ad_210 and ad_211 testing the guide editions."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_26@scope_1343": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119649.762,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797119649.762,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_579",
+    "as_of": "2026-02-20",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119649.762,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_579",
+    "as_of": "2026-02-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797119649.763,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119651.027,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1342\",\"result_needed_by\":\"2026-02-23\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose one follow-up A/B test on the rollout-ready creative keeping the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed comparison reviewed between ad_210 and ad_211 testing the guide editions.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119651.028,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119651.028,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1342\",\"result_needed_by\":\"2026-02-23\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose one follow-up A/B test on the rollout-ready creative keeping the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed comparison reviewed between ad_210 and ad_211 testing the guide editions.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119651.028,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_210\",\"scope_1342\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119651.028,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_579",
+    "as_of": "2026-02-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119651.028,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119676.676,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_210\",\"element\":\"image\",\"proposed_change\":\"Ensure the cover art explicitly displays the 'Platform Engineering for Financial Services' title as per the signed trafficking handoff.\",\"reason\":\"Ad ad_210 is the top performer at $6.07 per outcome, and the handoff requires the financial-services edition to be visible in the delivered artwork.\",\"reference\":\"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\"source_id\":\"ad_210\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_211\",\"ad_210\"],\"varied\":[\"advertised PDF edition and destination\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\"],\"comparison_id\":\"ab-test_579\",\"finding\":\"ad_210 achieved a lower cost per outcome of $6.07 compared to $8.21 for ad_211, with both passing the 8% secondary limit at 5.88% and 5.56% respectively.\"},{\"status\":\"proposed\",\"arms\":[\"Headline A\",\"Headline B\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per unique confirmed guide download and the failed guide delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_210\",\"detail\":\"Delivered 92 qualifying outcomes at a cost of $6.07 per outcome.\"}],\"rationale\":\"Use ad_210 for the US engineering audience as it is the most efficient variant at $6.07 per outcome. Ad_211 is blocked by its higher cost per outcome. There is no unallocated money remaining for this scope.\"}"
+  },
+  {
+   "t": 1797119676.679,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "case_id": "case_376",
+ "campaign_id": "campaign_23",
+ "as_of": "2026-10-23",
+ "elapsed_s": 30.96,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_204",
+    "scope_id": "scope_1263",
+    "reason": "ad_204 played window 20.7s-24.5s showing static white text on a purple background ('Start selling in minutes with payment links'), violating the ad-limit requirement that the slot needs a readable example checkout and a visible payment-method list.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 2.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": 70.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1263",
+   "result_needed_by": "2026-10-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element for the rollout-ready creative."
+  },
+  "reference_delivery_ids": [
+   "delivery_2212",
+   "delivery_2213"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad 204 failed the creative requirement because its played window showed only a purple title card instead of a readable example checkout and visible payment-method list.",
+   "Ad 205 met all signed trafficking handoff and playback window requirements, showing checkout form fields and payment methods."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_205 for the US Eastern placement as it achieved a lower cost per outcome "
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_204@scope_1263": "ad_204 played window 20.7s-24.5s showing static white text on a purple background ('Start selling in minutes with payment links'), violating the ad-limit requirement that the slot needs a readable example checkout and a visible payment-method list.",
+   "ad_178@scope_1264": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118770.471,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797118770.471,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_376",
+    "as_of": "2026-10-23",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "live_mode_misrouting_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118773.746,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118773.748,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118773.748,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118773.749,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118773.749,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118773.749,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118773.75,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_376",
+    "as_of": "2026-10-23"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118773.75,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797118773.75,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118777.334,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_204\",\"scope_id\":\"scope_1263\",\"reason\":\"ad_204 played window 20.7s-24.5s showing static white text on a purple background ('Start selling in minutes with payment links'), violating the ad-limit requirement that the slot needs a readable example checkout and a visible payment-method list.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":2.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":70.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1263\",\"result_needed_by\":\"2026-10-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element for the rollout-ready creative.\"},\"reference_delivery_ids\":[\"delivery_2212\",\"delivery_2213\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 204 failed the creative requirement because its played window showed only a purple title card instead of a readable example checkout and visible payment-method list.\",\"Ad 205 met all signed trafficking handoff and playback window requirements, showing checkout form fields and payment methods.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118777.334,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118777.334,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_204\",\"scope_id\":\"scope_1263\",\"reason\":\"ad_204 played window 20.7s-24.5s showing static white text on a purple background ('Start selling in minutes with payment links'), violating the ad-limit requirement that the slot needs a readable example checkout and a visible payment-method list.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":2.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":70.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1263\",\"result_needed_by\":\"2026-10-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element for the rollout-ready creative.\"},\"reference_delivery_ids\":[\"delivery_2212\",\"delivery_2213\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 204 failed the creative requirement because its played window showed only a purple title card instead of a readable example checkout and visible payment-method list.\",\"Ad 205 met all signed trafficking handoff and playback window requirements, showing checkout form fields and payment methods.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118777.334,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_205\",\"scope_1263\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118777.334,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_376",
+    "as_of": "2026-10-23"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118777.334,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118777.335,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118777.335,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118777.335,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118777.335,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118777.335,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2212"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118777.335,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2213"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118801.424,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_205\",\"element\":\"video opening\",\"proposed_change\":\"Move the checkout interaction segment (00:24.4-00:25.8) to the opening of the video.\",\"reason\":\"The current opening has 0.23 clicks per 100 starts, while the checkout segment achieves 0.52 clicks per 100 starts, indicating higher intent.\",\"reference\":\"00:24.4-00:25.8\",\"source_id\":\"video-segment_584\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_376\",\"finding\":\"ad_205 (arm_02) outperformed ad_204 (arm_01) with a cost per outcome of $7.87 versus $10.65. Both arms met the 2% misrouting limit at 0%.\"},{\"status\":\"proposed\",\"arms\":[\"Sign Up CTA\",\"Learn More CTA\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"creative\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per first completed checkout and the misrouting rate stays at or below 2% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_5242\",\"detail\":\"ad_205 confirmed 46 qualifying outcomes at a cost of $7.87 per outcome.\"}],\"rationale\":\"Use ad_205 for the US Eastern placement as it achieved a lower cost per outcome of $7.87 compared to $10.65 for ad_204. ad_204 is blocked due to failing the creative requirement for a readable checkout example. No unallocated budget remains to fund the proposed test immediately.\"}"
+  },
+  {
+   "t": 1797118801.429,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_205 for the US Eastern placement as it achieved a lower cost per outcome "
+   ]
+  }
+ ]
+}

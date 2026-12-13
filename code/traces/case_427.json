@@ -1,0 +1,217 @@
+{
+ "case_id": "case_427",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-09",
+ "elapsed_s": 26.47,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_136@scope_245": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118976.196,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118976.196,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_427",
+    "as_of": "2026-10-09",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118976.196,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_427"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118976.198,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118976.198,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_427"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_427"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_427",
+    "as_of": "2026-10-09"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_427"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_185\",\"scope_244\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_427",
+    "as_of": "2026-10-09"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118976.199,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_427"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119002.659,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_427\",\"finding\":\"Arm 02 (ad_185) outperformed the control with a cost per outcome of $2.72 versus $5.90, while maintaining a 10.87% failure rate, well within the 12% limit. This change is confirmed and drives the current plan.\"},{\"status\":\"proposed\",\"arms\":[\"Headline Test A\",\"Headline Test B\"],\"varied\":[\"Headline copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"body copy\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first submitted review and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_185\",\"detail\":\"The addition of the opening line 'Run the starter tests before submitting your first agent-change review' resulted in 78 qualifying outcomes.\"}],\"rationale\":\"We will continue to run ad_185 in the Northeast as it significantly reduced the cost per outcome to $2.72. The control ad_135 is no longer recommended due to its higher cost of $5.90. There is no unallocated budget remaining for this scope.\"}"
+  },
+  {
+   "t": 1797119002.662,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

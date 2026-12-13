@@ -1,0 +1,244 @@
+{
+ "case_id": "case_21",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-30",
+ "elapsed_s": 7.82,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "allocation_usd": 99
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_93@scope_08": "secondary metric misses the client limit",
+   "ad_96@scope_08": "secondary metric is pending at cutoff",
+   "ad_93@scope_68": "secondary metric is pending at cutoff",
+   "ad_96@scope_68": "secondary metric misses the client limit",
+   "ad_92@scope_89": "scope is not eligible for this request",
+   "ad_93@scope_89": "scope is not eligible for this request",
+   "ad_94@scope_89": "scope is not eligible for this request",
+   "ad_96@scope_89": "scope is not eligible for this request",
+   "ad_92@scope_97": "scope is not eligible for this request",
+   "ad_93@scope_97": "scope is not eligible for this request",
+   "ad_94@scope_97": "scope is not eligible for this request",
+   "ad_96@scope_97": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120137.651,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797120137.651,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_21",
+    "as_of": "2026-09-30",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "air_monarch_return_rate"
+   },
+   "result": "16 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797120137.652,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797120137.652,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120137.652,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120137.652,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_94"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120137.652,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_96"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_21",
+    "as_of": "2026-09-30"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_92\",\"scope_68\",99.0,\"scope_cap\"],[\"ad_94\",\"scope_08\",55.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_21",
+    "as_of": "2026-09-30"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120137.653,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797120145.466,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_92\",\"detail\":\"In California, ad_92 achieved a 5.88% return rate, providing a 4.12 percentage-point cushion against the 10% limit.\"},{\"source_id\":\"ad_94\",\"detail\":\"In New York, ad_94 achieved a 5.56% return rate, providing a 4.44 percentage-point cushion against the 10% limit.\"}],\"rationale\":\"Fund ad_92 in California and ad_94 in New York to maximize retained orders within the return ceiling. Ad_92 maintains a 4.12 percentage-point cushion, while ad_94 offers a 4.44 percentage-point cushion. Other candidates are blocked by pending return reports or failure to meet the 10% return limit.\"}"
+  },
+  {
+   "t": 1797120145.469,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

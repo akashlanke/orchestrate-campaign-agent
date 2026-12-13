@@ -1,0 +1,249 @@
+{
+ "case_id": "case_257",
+ "campaign_id": "campaign_14",
+ "as_of": "2026-09-17",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1192",
+    "reason": "The creative does not contain the required Battle Royale first-session explainer; it only introduces the game mode.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1192",
+    "reason": "The creative does not contain the required Battle Royale first-session explainer; it focuses on fantasy football prize winnings.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Placement approval requires the shipped creative to use Battle Royale first-session explainer.",
+   "All available ads were excluded due to failing the creative requirement for the Battle Royale first-session explainer."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_164@scope_1193"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Fund ad_63 in scope_1192 after updating the copy to include the required Battle "
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 140.0,
+  "excluded": {
+   "ad_63@scope_1192": "The creative does not contain the required Battle Royale first-session explainer; it only introduces the game mode.",
+   "ad_64@scope_1192": "The creative does not contain the required Battle Royale first-session explainer; it focuses on fantasy football prize winnings.",
+   "ad_164@scope_1193": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_257",
+    "as_of": "2026-09-17",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_164"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_257",
+    "as_of": "2026-09-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797118625.11,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_63\",\"scope_id\":\"scope_1192\",\"reason\":\"The creative does not contain the required Battle Royale first-session explainer; it only introduces the game mode.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_64\",\"scope_id\":\"scope_1192\",\"reason\":\"The creative does not contain the required Battle Royale first-session explainer; it focuses on fantasy football prize winnings.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_164\",\"scope_id\":\"scope_1193\",\"reason\":\"Scope is not eligible for this request.\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use Battle Royale first-session explainer.\",\"All available ads were excluded due to failing the creative requirement for the Battle Royale first-session explainer.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_63\",\"scope_id\":\"scope_1192\",\"reason\":\"The creative does not contain the required Battle Royale first-session explainer; it only introduces the game mode.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_64\",\"scope_id\":\"scope_1192\",\"reason\":\"The creative does not contain the required Battle Royale first-session explainer; it focuses on fantasy football prize winnings.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use Battle Royale first-session explainer.\",\"All available ads were excluded due to failing the creative requirement for the Battle Royale first-session explainer.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_164@scope_1193"
+   ]
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 140.0
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_257",
+    "as_of": "2026-09-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118625.111,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_63\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Want to see how Battle Royale works? Open the app and follow the guided tour to start your first session.'\",\"reason\":\"The current creative lacks the required Battle Royale first-session explainer; updating the copy to explicitly mention the session flow will meet the placement requirement.\",\"source_id\":\"ad_63\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_63\",\"detail\":\"Current ad copy only introduces the game mode without explaining the first-session experience.\"}],\"rationale\":\"Fund ad_63 in scope_1192 after updating the copy to include the required Battle Royale first-session explainer. Both ad_63 and ad_64 currently fail the placement requirement, but ad_63 is better suited for the requested content update. There is $140.00 in unallocated budget available for this scope.\"}"
+  },
+  {
+   "t": 1797118625.113,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Fund ad_63 in scope_1192 after updating the copy to include the required Battle "
+   ]
+  }
+ ]
+}

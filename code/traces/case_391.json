@@ -1,0 +1,267 @@
+{
+ "case_id": "case_391",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-03",
+ "elapsed_s": 32.56,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_221",
+    "scope_id": "scope_1275",
+    "reason": "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. Ad 221 played window 4.9s-10.5s showing children in sports jerseys around a dining table, but ad_limit_939 and the handoff note require the shared meal table visibly on screen matching the clip card constraints.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-07-07",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "What ran, what did the trial measure, and what is a clean next test for the placement?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2229",
+   "delivery_2230"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Atlanta grocery account needs one approved first-basket creative.",
+   "Ad 220 successfully cleared playback window with the kitchen counter sequence and met substitution rate limit."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_220 for the Atlanta grocery account as it achieved a lower cost per outco"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_221@scope_1275": "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. Ad 221 played window 4.9s-10.5s showing children in sports jerseys around a dining table, but ad_limit_939 and the handoff note require the shared meal table visibly on screen matching the clip card constraints.",
+   "ad_83@scope_1276": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118833.332,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118833.332,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118837.563,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118837.564,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118837.564,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118837.565,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118837.565,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118837.565,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118837.565,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118837.565,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118837.565,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_221\",\"scope_id\":\"scope_1275\",\"reason\":\"Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. Ad 221 played window 4.9s-10.5s showing children in sports jerseys around a dining table, but ad_limit_939 and the handoff note require the shared meal table visibly on screen matching the clip card constraints.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-07-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What ran, what did the trial measure, and what is a clean next test for the placement?\"},\"reference_delivery_ids\":[\"delivery_2229\",\"delivery_2230\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Atlanta grocery account needs one approved first-basket creative.\",\"Ad 220 successfully cleared playback window with the kitchen counter sequence and met substitution rate limit.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_221\",\"scope_id\":\"scope_1275\",\"reason\":\"Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. Ad 221 played window 4.9s-10.5s showing children in sports jerseys around a dining table, but ad_limit_939 and the handoff note require the shared meal table visibly on screen matching the clip card constraints.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-07-07\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What ran, what did the trial measure, and what is a clean next test for the placement?\"},\"reference_delivery_ids\":[\"delivery_2229\",\"delivery_2230\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Atlanta grocery account needs one approved first-basket creative.\",\"Ad 220 successfully cleared playback window with the kitchen counter sequence and met substitution rate limit.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_220\",\"scope_1275\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2229"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118844.741,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2230"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118865.885,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_220\",\"element\":\"video opening\",\"proposed_change\":\"Move the segment 00:08.9-00:10.5 to the front of the video.\",\"reason\":\"The current opening (00:04.9-00:06.7) yields 0.46 clicks per 100 starts, while the strongest segment (00:08.9-00:10.5) yields 0.98 clicks per 100 starts.\",\"reference\":\"00:08.9-00:10.5\",\"source_id\":\"video-segment_620\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_221 (feeding a household footage)\",\"ad_220 (kitchen counter footage)\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend\"],\"comparison_id\":\"ab-test_391\",\"finding\":\"ad_220 performed better at $6.04 per outcome compared to $8.10 for ad_221. Both passed the 10% substitution rate limit (7.41% and 6.38% respectively). This result confirms ad_220 as the primary creative.\"},{\"status\":\"proposed\",\"arms\":[\"Original ad_220\",\"Modified ad_220\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per fulfilled first grocery order and substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_220\",\"detail\":\"Achieved 110 qualifying outcomes at a cost of $6.04 per outcome.\"},{\"source_id\":\"video-segment_620\",\"detail\":\"Strongest performing segment with 0.98 clicks per 100 starts.\"}],\"rationale\":\"Use ad_220 for the Atlanta grocery account as it achieved a lower cost per outcome of $6.04 compared to $8.10 for ad_221. Ad_221 is excluded due to trafficking handoff requirements regarding the shared meal table. With no unallocated budget remaining, we will proceed with ad_220 and test the optimized opening to further improve performance.\"}"
+  },
+  {
+   "t": 1797118865.887,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_220 for the Atlanta grocery account as it achieved a lower cost per outco"
+   ]
+  }
+ ]
+}

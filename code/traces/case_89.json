@@ -1,0 +1,222 @@
+{
+ "case_id": "case_89",
+ "campaign_id": "campaign_07",
+ "as_of": "2026-05-16",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Once the secondary report for ad_153 confirms it meets the return rate threshold"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_153@scope_154": "secondary metric is pending at cutoff",
+   "ad_34@scope_155": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.816,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797118567.816,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_89",
+    "as_of": "2026-05-16",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary_metric": "eligible_case_return_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118567.825,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.826,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.842,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.842,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_89",
+    "as_of": "2026-05-16"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_33\",\"scope_154\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_89",
+    "as_of": "2026-05-16"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.846,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_153\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line 'Check your iPhone model before choosing a Stack Leatherette color.'\",\"reason\":\"This copy variant achieved a lower cost per outcome of $4.97 compared to $8.17 for the control, suggesting it effectively filters for qualified buyers.\",\"reference\":\"Check your iPhone model before choosing a Stack Leatherette color.\",\"source_id\":\"ad_153\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"media asset\",\"CTA label\"],\"comparison_id\":\"ab-test_89\",\"finding\":\"Arm 02 (ad_153) achieved a $4.97 cost per outcome versus $8.17 for Arm 01 (ad_33). Arm 01 passed the secondary limit at 8.74%, while Arm 02's secondary rate is pending until 2026-05-19.\"},{\"status\":\"proposed\",\"arms\":[\"Copy Test A\",\"Copy Test B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new copy lowers cost per retained eligible case order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_153\",\"detail\":\"The treatment ad (ad_153) generated 138 outcomes at $4.97 each, significantly outperforming the control.\"}],\"rationale\":\"Continue using ad_33 in Mumbai for now. While ad_153 shows a superior cost per outcome of $4.97, its secondary return rate is pending until May 19, blocking its use under the 10% limit requirement. Once the secondary report for ad_153 confirms it meets the return rate threshold, it should replace ad_33 to optimize spend.\"}"
+  },
+  {
+   "t": 1797118567.849,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Once the secondary report for ad_153 confirms it meets the return rate threshold"
+   ]
+  }
+ ]
+}

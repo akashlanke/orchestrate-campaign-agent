@@ -1,0 +1,247 @@
+{
+ "case_id": "case_52",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-22",
+ "elapsed_s": 0.04,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_191",
+    "reason": "Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_167",
+    "scope_id": "scope_191",
+    "reason": "Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Reconciled assignment audit, paid receipts and rejected codes for the Nashik receipt pilot.",
+   "Both ad_71 and ad_167 display the incorrect store address for Sambhajinagar instead of Nashik on their creative assets and fail the signed storefront artwork clearance for the next booking.",
+   "Only the top 76% of the height of the storefront photo with the supplied Nashik caption and CTA unchanged is cleared for future placements."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use the ad_167 caption for the next Nashik booking."
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 150.0,
+  "excluded": {
+   "ad_167@scope_191": "Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.",
+   "ad_71@scope_191": "Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.",
+   "ad_72@scope_192": "scope is not eligible for this request",
+   "ad_167@scope_193": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.617,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118567.617,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_52",
+    "as_of": "2026-05-22",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.617,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_52"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.62,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.627,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.641,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.641,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_52"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118567.641,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_52"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118567.641,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_52",
+    "as_of": "2026-05-22"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.641,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797118567.641,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_52"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118567.646,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_191\",\"reason\":\"Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_167\",\"scope_id\":\"scope_191\",\"reason\":\"Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Reconciled assignment audit, paid receipts and rejected codes for the Nashik receipt pilot.\",\"Both ad_71 and ad_167 display the incorrect store address for Sambhajinagar instead of Nashik on their creative assets and fail the signed storefront artwork clearance for the next booking.\",\"Only the top 76% of the height of the storefront photo with the supplied Nashik caption and CTA unchanged is cleared for future placements.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.646,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_52"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118567.646,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_191\",\"reason\":\"Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_167\",\"scope_id\":\"scope_191\",\"reason\":\"Artwork showing another store address (Sambhajinagar, Maharashtra instead of Nashik) violates the signed storefront artwork clearance limit requiring the correct Nashik store details and top 76% crop.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Reconciled assignment audit, paid receipts and rejected codes for the Nashik receipt pilot.\",\"Both ad_71 and ad_167 display the incorrect store address for Sambhajinagar instead of Nashik on their creative assets and fail the signed storefront artwork clearance for the next booking.\",\"Only the top 76% of the height of the storefront photo with the supplied Nashik caption and CTA unchanged is cleared for future placements.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.646,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 150.0
+  },
+  {
+   "t": 1797118567.646,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_52",
+    "as_of": "2026-05-22"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.646,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_52"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.656,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_167\",\"element\":\"image\",\"proposed_change\":\"Crop the existing storefront image to the top 76% of its height and replace the current address with the verified Nashik store details.\",\"reason\":\"The current creative violates the signed storefront artwork clearance by displaying a Sambhajinagar address; this update is mandatory to resume delivery in Nashik.\",\"source_id\":\"ad-limit_704\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"comparison_id\":\"ab-test_52\",\"finding\":\"The treatment (ad_167) outperformed the incumbent (ad_71) with a cost per outcome of $4.35 versus $7.34, while maintaining a secondary rate of 8.41% against the 10% limit. The test is conclusive and supports the new caption.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_52\",\"detail\":\"The treatment arm (ad_167) achieved 81 outcomes at a cost of $4.35 per outcome, significantly lower than the control's $7.34.\"}],\"rationale\":\"Use the ad_167 caption for the next Nashik booking. The treatment is more efficient at $4.35 per outcome, well within the 10% secondary limit. You must crop the image to the top 76% and update the address to Nashik to satisfy the signed storefront artwork clearance before spending the remaining $150.\"}"
+  },
+  {
+   "t": 1797118567.659,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use the ad_167 caption for the next Nashik booking."
+   ]
+  }
+ ]
+}

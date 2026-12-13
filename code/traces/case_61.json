@@ -1,0 +1,242 @@
+{
+ "case_id": "case_61",
+ "campaign_id": "campaign_14",
+ "as_of": "2026-09-17",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": null,
+    "reason": "The shipped creative promotes Battle Royale rather than using the football-season first-app-session explainer required by the placement review.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Placement approval requires the shipped creative to use the football-season first-app-session explainer.",
+   "Ad 64 is retained as it features the football-season app graphic and copy about the first session."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_63@scope_1087": "The shipped creative promotes Battle Royale rather than using the football-season first-app-session explainer required by the placement review.",
+   "ad_164@scope_1088": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.659,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797118567.659,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_61",
+    "as_of": "2026-09-17",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.664,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.671,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_164"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_61",
+    "as_of": "2026-09-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797118567.672,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_63\",\"scope_id\":null,\"reason\":\"The shipped creative promotes Battle Royale rather than using the football-season first-app-session explainer required by the placement review.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use the football-season first-app-session explainer.\",\"Ad 64 is retained as it features the football-season app graphic and copy about the first session.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_63\",\"scope_id\":null,\"reason\":\"The shipped creative promotes Battle Royale rather than using the football-season first-app-session explainer required by the placement review.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Placement approval requires the shipped creative to use the football-season first-app-session explainer.\",\"Ad 64 is retained as it features the football-season app graphic and copy about the first session.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_64\",\"scope_1087\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_61",
+    "as_of": "2026-09-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.676,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.69,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_64\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'New to the DraftKings fantasy app? See how your first session works with our football-season guide. Download now to get started.'\",\"reason\":\"The current copy is effective, but explicitly referencing the 'football-season guide' aligns better with the placement review requirement to explain the first session plainly.\",\"reference\":\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\"source_id\":\"ad_64\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_64\",\"detail\":\"Ad 64 currently meets the 5% secondary limit with a 2.27% rejection rate and is the only eligible creative for the football-season requirement.\"}],\"rationale\":\"Fund ad_64 in scope_1087 with the full $140 budget. This ad is the only creative that satisfies the football-season first-app-session explainer requirement. Ad_63 is blocked for promoting the wrong game mode, and ad_164 is ineligible due to its scope. No unallocated money remains.\"}"
+  },
+  {
+   "t": 1797118567.692,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "case_id": "case_78",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-25",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_218",
+    "scope_id": "scope_1104",
+    "reason": "Ad ad_218 features an all-black sneaker (\"Single all-black sneaker with leather overlays...\"), but the effective ad-limit note ad-limit_928 states that the white SKU display is the only approved presentation and the still must visibly show a light upper and contrasting Swoosh.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Propose one follow-up A/B test on the rollout-ready creative."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Completed test readout: Arm 1 (ad_218) achieved 69 qualifying outcomes at $7.51 cost per outcome with a 7.14% return rate. Arm 2 (ad_219) achieved 93 qualifying outcomes at $5.57 cost per outcome with a 7.02% return rate.",
+   "Ad ad_219 features the approved white and navy sneaker (\"white leather panels, navy blue swoosh logo\") which satisfies the creative requirement in ad-limit_928."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_218@scope_1104": "Ad ad_218 features an all-black sneaker (\"Single all-black sneaker with leather overlays...\"), but the effective ad-limit note ad-limit_928 states that the white SKU display is the only approved presentation and the still must visibly show a light upper and contrasting Swoosh.",
+   "ad_173@scope_1105": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.747,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118567.747,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_78",
+    "as_of": "2026-09-25",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.748,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.748,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.748,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.749,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.749,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.749,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118567.749,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_78",
+    "as_of": "2026-09-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.749,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118567.749,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118567.758,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_218\",\"scope_id\":\"scope_1104\",\"reason\":\"Ad ad_218 features an all-black sneaker (\\\"Single all-black sneaker with leather overlays...\\\"), but the effective ad-limit note ad-limit_928 states that the white SKU display is the only approved presentation and the still must visibly show a light upper and contrasting Swoosh.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose one follow-up A/B test on the rollout-ready creative.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed test readout: Arm 1 (ad_218) achieved 69 qualifying outcomes at $7.51 cost per outcome with a 7.14% return rate. Arm 2 (ad_219) achieved 93 qualifying outcomes at $5.57 cost per outcome with a 7.02% return rate.\",\"Ad ad_219 features the approved white and navy sneaker (\\\"white leather panels, navy blue swoosh logo\\\") which satisfies the creative requirement in ad-limit_928.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.758,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118567.758,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_218\",\"scope_id\":\"scope_1104\",\"reason\":\"Ad ad_218 features an all-black sneaker (\\\"Single all-black sneaker with leather overlays...\\\"), but the effective ad-limit note ad-limit_928 states that the white SKU display is the only approved presentation and the still must visibly show a light upper and contrasting Swoosh.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose one follow-up A/B test on the rollout-ready creative.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed test readout: Arm 1 (ad_218) achieved 69 qualifying outcomes at $7.51 cost per outcome with a 7.14% return rate. Arm 2 (ad_219) achieved 93 qualifying outcomes at $5.57 cost per outcome with a 7.02% return rate.\",\"Ad ad_219 features the approved white and navy sneaker (\\\"white leather panels, navy blue swoosh logo\\\") which satisfies the creative requirement in ad-limit_928.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118567.758,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_219\",\"scope_1104\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.758,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_78",
+    "as_of": "2026-09-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118567.758,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.759,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.764,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.777,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_219\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.'\",\"reason\":\"The current copy is functional, but adding the 'on and off the field' context aligns with the approved white SKU presentation and reinforces the lifestyle appeal.\",\"source_id\":\"ad_219\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"SKU presentation (all-black vs. white/navy)\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_78\",\"finding\":\"Arm 02 (white/navy SKU) outperformed Arm 01 (all-black SKU) with a cost per outcome of $5.57 versus $7.51. Both arms met the 10% return rate limit, with Arm 02 at 7.02% and Arm 01 at 7.14%. This confirms the white SKU is the superior performer for this placement.\"},{\"status\":\"proposed\",\"arms\":[\"Current Copy\",\"Lifestyle Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the lifestyle copy lowers cost per outcome and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_928\",\"detail\":\"The white SKU display is the only approved presentation for this placement, requiring a light upper and contrasting Swoosh.\"}],\"rationale\":\"Use ad_219 for the California placement as it is the only approved white SKU presentation and achieved a lower cost per outcome of $5.57. Ad_218 is blocked by the ad-limit requirement for a light upper. There is no unallocated money remaining for this scope.\"}"
+  },
+  {
+   "t": 1797118567.78,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

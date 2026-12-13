@@ -1,0 +1,239 @@
+{
+ "case_id": "case_211",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-19",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Budget of 125 USD allocated to the only eligible scope (scope_770) split between available ads.",
+   "Objective is net contribution from retained eligible playsets.",
+   "Secondary metric limit is late_gift_delivery_rate <= 8%."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_50@scope_771",
+  "dropped solver-known exclusion ad_51@scope_771",
+  "dropped ungrounded unit value ad_50=26.0",
+  "dropped ungrounded unit value ad_51=26.0",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_50@scope_771": "scope is not eligible for this request",
+   "ad_51@scope_771": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118591.512,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118591.512,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_211",
+    "as_of": "2026-12-19",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "6 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797118591.513,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118591.513,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118591.514,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118591.514,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797118591.514,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118591.514,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_211",
+    "as_of": "2026-12-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118591.514,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797118591.514,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118591.515,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":26.0,\"ad_51\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_50\",\"scope_id\":\"scope_771\",\"reason\":\"scope is not eligible for this request\",\"basis\":\"market_closed\"},{\"ad_id\":\"ad_51\",\"scope_id\":\"scope_771\",\"reason\":\"scope is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[{\"name\":\"Desktop Northeast\",\"lines\":[{\"ad_id\":\"ad_50\",\"scope_id\":\"scope_770\",\"amount_usd\":62.5,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_51\",\"scope_id\":\"scope_770\",\"amount_usd\":62.5,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget of 125 USD allocated to the only eligible scope (scope_770) split between available ads.\",\"Objective is net contribution from retained eligible playsets.\",\"Secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118591.515,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118591.515,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Budget of 125 USD allocated to the only eligible scope (scope_770) split between available ads.\",\"Objective is net contribution from retained eligible playsets.\",\"Secondary metric limit is late_gift_delivery_rate <= 8%.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_50@scope_771",
+    "dropped solver-known exclusion ad_51@scope_771",
+    "dropped ungrounded unit value ad_50=26.0",
+    "dropped ungrounded unit value ad_51=26.0",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118591.515,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_51\",\"scope_770\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118591.515,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_211",
+    "as_of": "2026-12-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118591.515,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118591.516,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_51\",\"element\":\"video opening\",\"proposed_change\":\"Open with the girl cuddling the rabbit figure from 00:25.5-00:26.8 to lead with the emotional connection.\",\"reason\":\"The current opening is a blurred transition; moving the high-engagement emotional moment to the front can improve click-through rates based on the strong performance of ad_51.\",\"reference\":\"00:25.5-00:26.8\",\"source_id\":\"ad_51\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_51\",\"detail\":\"Ad_51 in scope_770 achieved a $4.31 cost per outcome, the most efficient performance across all eligible Northeast desktop placements.\"}],\"rationale\":\"Allocate the remaining $125 to ad_51 in scope_770. This ad is the most efficient performer at $4.31 per outcome, significantly outperforming ad_50 in the same scope. No other eligible scope has remaining budget capacity.\"}"
+  },
+  {
+   "t": 1797118591.518,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "case_id": "case_313",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-01",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1403",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The test question regarding ZIP availability check vs basket example is currently awaiting approval.",
+   "The proposed creative comparison should not affect today's spend until the test is approved.",
+   "Ad 81 is limited to $95 and Ad 82 is limited to $90 per current signed spend clearance."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_84@scope_1403",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_84@scope_1403": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118655.693,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118655.693,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118655.693,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118655.694,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118655.694,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118655.695,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_84\",\"scope_id\":\"scope_1403\",\"reason\":\"Secondary metric substitution_rate of 14.95% exceeds the client limit of 10%.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout Allocation\",\"lines\":[{\"ad_id\":\"ad_81\",\"scope_id\":\"scope_1403\",\"amount_usd\":70.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_82\",\"scope_id\":\"scope_1404\",\"amount_usd\":90.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Current rollout allocation based on remaining signed spend clearance.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1403\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test question regarding ZIP availability check vs basket example is currently awaiting approval.\",\"The proposed creative comparison should not affect today's spend until the test is approved.\",\"Ad 81 is limited to $95 and Ad 82 is limited to $90 per current signed spend clearance.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118655.696,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118655.696,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1403\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test question regarding ZIP availability check vs basket example is currently awaiting approval.\",\"The proposed creative comparison should not affect today's spend until the test is approved.\",\"Ad 81 is limited to $95 and Ad 82 is limited to $90 per current signed spend clearance.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_84@scope_1403",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118655.696,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_81\",\"scope_1403\",95.0,\"ad_limit\"],[\"ad_82\",\"scope_1404\",65.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118655.696,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118655.696,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118655.696,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ZIP-check-first\",\"Basket-example-first\"],\"varied\":[\"Creative sequence\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the winning sequence lowers cost per fulfilled first grocery order and substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_84\",\"detail\":\"Ad ad_84 is currently blocked from the plan because its 14.95% substitution rate exceeds the 10% limit.\"}],\"rationale\":\"Allocate $95 to ad_81 in Atlanta and $65 to ad_82 in Chicago to maximize fulfilled orders within current spend clearances. Ad_84 remains blocked due to failing the 10% substitution rate limit. The proposed creative test is currently ineligible for today's spend as it awaits approval and does not yet have a comparison ID.\"}"
+  },
+  {
+   "t": 1797118655.699,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

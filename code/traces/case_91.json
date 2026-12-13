@@ -1,0 +1,249 @@
+{
+ "case_id": "case_91",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-07",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 24.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_313",
+   "result_needed_by": "2026-04-10",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Recommend a text-only A/B test for the workspace prompt to improve first-time workspace cross-post publication."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Rollout budget for US Eastern is capped at $83.00 per ad-limit_49.",
+   "US Pacific rollout budget is capped at $64.00 per scope_314.",
+   "Remaining budget of $27.00 is allocated to the test slot in US Eastern to meet the $24.00 minimum per arm requirement.",
+   "The decision deadline is 2026-04-10."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_61@scope_313",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_usd": 27.0,
+  "excluded": {
+   "ad_61@scope_313": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_91",
+    "as_of": "2026-04-07",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_91",
+    "as_of": "2026-04-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.839,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118567.84,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.84,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_61\",\"scope_id\":\"scope_313\",\"reason\":\"The ad failed the secondary metric limit of 12% in the most recent performance report (14.75% rate).\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout and Test Allocation\",\"lines\":[{\"ad_id\":\"ad_58\",\"scope_id\":\"scope_313\",\"amount_usd\":83.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_61\",\"scope_id\":\"scope_314\",\"amount_usd\":64.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_58\",\"scope_id\":\"scope_313\",\"amount_usd\":27.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Rollout budget for US Eastern (ad_58) and US Pacific (ad_61) plus remaining balance for test slot in US Eastern.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_313\",\"result_needed_by\":\"2026-04-10\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Recommend a text-only A/B test for the workspace prompt to improve first-time workspace cross-post publication.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for US Eastern is capped at $83.00 per ad-limit_49.\",\"US Pacific rollout budget is capped at $64.00 per scope_314.\",\"Remaining budget of $27.00 is allocated to the test slot in US Eastern to meet the $24.00 minimum per arm requirement.\",\"The decision deadline is 2026-04-10.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.843,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.844,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_313\",\"result_needed_by\":\"2026-04-10\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Recommend a text-only A/B test for the workspace prompt to improve first-time workspace cross-post publication.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for US Eastern is capped at $83.00 per ad-limit_49.\",\"US Pacific rollout budget is capped at $64.00 per scope_314.\",\"Remaining budget of $27.00 is allocated to the test slot in US Eastern to meet the $24.00 minimum per arm requirement.\",\"The decision deadline is 2026-04-10.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_61@scope_313",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118567.844,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_58\",\"scope_313\",83.0,\"ad_limit\"],[\"ad_61\",\"scope_314\",64.0,\"scope_cap\"]]",
+   "unallocated": 27.0
+  },
+  {
+   "t": 1797118567.844,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_91",
+    "as_of": "2026-04-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.844,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.85,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Schedule your first cross-post. Launch on both channels at once.'\",\"reason\":\"The current copy is generic; this change emphasizes the two-channel requirement to improve conversion relevance.\",\"reference\":\"Schedule a test post\",\"source_id\":\"ad_58\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Variant (Benefit-Focused Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the variant lowers cost per first confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Ad 58 is the only eligible creative for US Eastern, maintaining a 9.43% failure rate.\"},{\"source_id\":\"ad_61\",\"detail\":\"Ad 61 failed the 12% failure rate limit in US Eastern with a 14.75% rate.\"}],\"rationale\":\"Roll out ad_58 in US Eastern and ad_61 in US Pacific per the solver plan. Ad_61 is blocked in US Eastern due to a 14.75% failure rate exceeding the 12% limit. The proposed test is currently infeasible as the $27 unallocated budget falls short of the $48 required for a valid $24-per-arm test.\"}"
+  },
+  {
+   "t": 1797118567.853,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

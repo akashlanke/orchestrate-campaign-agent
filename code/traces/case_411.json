@@ -1,0 +1,253 @@
+{
+ "case_id": "case_411",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-20",
+ "elapsed_s": 21.2,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_86@scope_203": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118912.841,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118912.841,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_411",
+    "as_of": "2026-11-20",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118912.841,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_411",
+    "as_of": "2026-11-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118912.842,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_171\",\"scope_202\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_411",
+    "as_of": "2026-11-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118912.843,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118934.04,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_171\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the current opening line: 'Check delivery for your PIN code before browsing the first-order offer.'\",\"reason\":\"This specific copy edit successfully lowered the cost per first paid delivered eligible app order to $3.81, compared to $7.63 for the control.\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"source_id\":\"ad_171\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_411\",\"finding\":\"The treatment (ad_171) significantly outperformed the control (ad_85), achieving a cost per outcome of $3.81 versus $7.63. Both arms met the 10% secondary failure rate limit at 9.09%. This result confirms the effectiveness of the copy edit and supports the current allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_411\",\"detail\":\"The treatment ad_171 generated 168 outcomes at $3.81 each, while the control ad_85 generated 84 outcomes at $7.63 each.\"}],\"rationale\":\"Use ad_171 in Hyderabad as it halved the cost per outcome to $3.81 while maintaining a 9.09% failure rate. The control ad_85 is blocked by its inferior performance. No further budget is available for testing as the scope is fully allocated.\"}"
+  },
+  {
+   "t": 1797118934.044,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

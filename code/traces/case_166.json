@@ -1,0 +1,217 @@
+{
+ "case_id": "case_166",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-07",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_114@scope_224": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118570.313,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118570.313,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_166",
+    "as_of": "2026-02-07",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118570.313,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118570.313,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_166",
+    "as_of": "2026-02-07"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_179\",\"scope_223\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_166",
+    "as_of": "2026-02-07"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118570.314,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118570.315,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_166\",\"finding\":\"Arm B (ad_179) outperformed the control (ad_113) with a cost per outcome of $4.67 compared to $10.61. Both arms met the 10% secondary limit, with Arm B at 8.54% and Arm A at 8.8%. This change is confirmed and drives the current plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_166\",\"detail\":\"The addition of the opening line 'Run the required workflow before publishing your first project' significantly improved conversion efficiency.\"}],\"rationale\":\"Use ad_179 for all remaining budget in the Northeast scope. It achieved a superior cost per outcome of $4.67, less than half the cost of the control ad. No further testing is required as the current creative edit is highly effective and the scope is fully allocated.\"}"
+  },
+  {
+   "t": 1797118570.317,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

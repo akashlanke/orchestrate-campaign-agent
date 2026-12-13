@@ -1,0 +1,266 @@
+{
+ "case_id": "case_379",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-08",
+ "elapsed_s": 26.69,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_206",
+    "scope_id": null,
+    "reason": "Ad-limit 861 states: The work-session slot needs the opening shot with the presenter visibly at an open laptop. The played window (0.0s-2.9s) shows the green-sweater discussion shot with the laptop out of frame.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1268",
+   "result_needed_by": "2026-10-11",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "What is the effect of changing the work-session video clip and CTA on starter review completion rates?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2219",
+   "delivery_2220"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Completed arms: arm_01 (ad_206, delivery_2219) used a 0.0s-2.9s green-sweater discussion clip with CTA 'Open the starter exercise', and arm_02 (ad_207, delivery_2220) used a 0.0s-3.0s open-laptop desktop clip with CTA 'Sign Up'."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_207 for the Northeast account as it achieved a lower cost per outcome of "
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_206@scope_1268": "Ad-limit 861 states: The work-session slot needs the opening shot with the presenter visibly at an open laptop. The played window (0.0s-2.9s) shows the green-sweater discussion shot with the laptop out of frame.",
+   "ad_137@scope_1269": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118784.586,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118784.586,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_379",
+    "as_of": "2026-10-08",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118784.589,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797118784.589,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_379",
+    "as_of": "2026-10-08"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118784.59,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_206\",\"scope_id\":null,\"reason\":\"Ad-limit 861 states: The work-session slot needs the opening shot with the presenter visibly at an open laptop. The played window (0.0s-2.9s) shows the green-sweater discussion shot with the laptop out of frame.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1268\",\"result_needed_by\":\"2026-10-11\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What is the effect of changing the work-session video clip and CTA on starter review completion rates?\"},\"reference_delivery_ids\":[\"delivery_2219\",\"delivery_2220\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed arms: arm_01 (ad_206, delivery_2219) used a 0.0s-2.9s green-sweater discussion clip with CTA 'Open the starter exercise', and arm_02 (ad_207, delivery_2220) used a 0.0s-3.0s open-laptop desktop clip with CTA 'Sign Up'.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_206\",\"scope_id\":null,\"reason\":\"Ad-limit 861 states: The work-session slot needs the opening shot with the presenter visibly at an open laptop. The played window (0.0s-2.9s) shows the green-sweater discussion shot with the laptop out of frame.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1268\",\"result_needed_by\":\"2026-10-11\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"What is the effect of changing the work-session video clip and CTA on starter review completion rates?\"},\"reference_delivery_ids\":[\"delivery_2219\",\"delivery_2220\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed arms: arm_01 (ad_206, delivery_2219) used a 0.0s-2.9s green-sweater discussion clip with CTA 'Open the starter exercise', and arm_02 (ad_207, delivery_2220) used a 0.0s-3.0s open-laptop desktop clip with CTA 'Sign Up'.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_207\",\"scope_1268\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_379",
+    "as_of": "2026-10-08"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2219"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118786.39,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2220"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118811.273,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_207\",\"element\":\"video opening\",\"proposed_change\":\"Move the segment from 00:01.0-00:02.1 to the start of the video.\",\"reason\":\"This segment is the strongest performer with 0.73 CTA clicks per 100 starts, significantly outperforming the current opening's 0.33 clicks per 100 starts.\",\"reference\":\"00:01.0-00:02.1\",\"source_id\":\"video-segment_601\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_379\",\"finding\":\"ad_207 (arm_02) outperformed ad_206 (arm_01) with a cost per outcome of $11.27 versus $15.26. Both ads met the 12% failure rate limit, with ad_207 at 8.7% and ad_206 at 8.96%.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Optimized Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the optimized opening lowers cost per outcome and the failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_5249\",\"detail\":\"ad_207 delivered 42 confirmed qualifying outcomes at a cost of $11.27 per outcome.\"}],\"rationale\":\"Use ad_207 for the Northeast account as it achieved a lower cost per outcome of $11.27 compared to $15.26 for ad_206. Ad_206 is currently blocked by creative requirements regarding the opening shot. The proposed opening test for ad_207 leverages the highest-performing segment to further improve efficiency.\"}"
+  },
+  {
+   "t": 1797118811.277,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_207 for the Northeast account as it achieved a lower cost per outcome of "
+   ]
+  }
+ ]
+}

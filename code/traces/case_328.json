@@ -1,0 +1,285 @@
+{
+ "case_id": "case_328",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-14",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1409",
+   "result_needed_by": "2026-07-17",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Can the first shot show the ear fit while holding the use case fixed?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks for a split of $150 across two markets. Ad 121 is excluded due to failing the secondary metric limit.",
+   "Ad 117 is capped at $90 by ad-limit_542.",
+   "Ad 118 is capped at $85 by ad-limit_543, but the remaining budget after allocating $90 to ad 117 is $60, which is within the limit.",
+   "The proposed creative comparison should not affect today's spend as the test is awaiting approval."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_121@scope_1409",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_121@scope_1409": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118672.125,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118672.125,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118672.125,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118672.129,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.135,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.138,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.138,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118672.138,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118672.138,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118672.138,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797118672.138,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_121\",\"scope_id\":\"scope_1409\",\"reason\":\"Secondary metric (return rate 14.94%) exceeds the 10% limit specified in the request.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Current Rollout Allocation\",\"lines\":[{\"ad_id\":\"ad_117\",\"scope_id\":\"scope_1409\",\"amount_usd\":90.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_118\",\"scope_id\":\"scope_1410\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Current signed spend clearance and remaining budget allocation.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1409\",\"result_needed_by\":\"2026-07-17\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the first shot show the ear fit while holding the use case fixed?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for a split of $150 across two markets. Ad 121 is excluded due to failing the secondary metric limit.\",\"Ad 117 is capped at $90 by ad-limit_542.\",\"Ad 118 is capped at $85 by ad-limit_543, but the remaining budget after allocating $90 to ad 117 is $60, which is within the limit.\",\"The proposed creative comparison should not affect today's spend as the test is awaiting approval.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1409\",\"result_needed_by\":\"2026-07-17\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the first shot show the ear fit while holding the use case fixed?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for a split of $150 across two markets. Ad 121 is excluded due to failing the secondary metric limit.\",\"Ad 117 is capped at $90 by ad-limit_542.\",\"Ad 118 is capped at $85 by ad-limit_543, but the remaining budget after allocating $90 to ad 117 is $60, which is within the limit.\",\"The proposed creative comparison should not affect today's spend as the test is awaiting approval.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_121@scope_1409",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_117\",\"scope_1409\",90.0,\"ad_limit\"],[\"ad_118\",\"scope_1410\",60.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.139,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.14,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.14,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.14,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_118\",\"element\":\"video opening\",\"proposed_change\":\"Open with a close-up shot of the earbud being placed on the ear, similar to the Anker ad_119 approach.\",\"reason\":\"The current opening focuses on running, but a direct product-fit visual may improve conversion efficiency given the peer success of close-up product shots.\",\"reference\":\"00:00-00:03\",\"source_id\":\"ad_118\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Running Opening\",\"New Ear-Fit Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new opening lowers cost per retained order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_119\",\"detail\":\"Peer ad_119 uses an extreme close-up of the earbud fit as the opening.\"},{\"source_id\":\"ad_117\",\"detail\":\"Ad_117 is currently the most efficient performer in California at $3.80 per outcome.\"}],\"rationale\":\"Allocate $90 to ad_117 in California and $60 to ad_118 in Florida. Ad_121 remains blocked due to a 14.94% return rate exceeding the 10% limit. The proposed creative test should wait until the current budget cycle concludes to avoid disrupting the active, compliant delivery.\"}"
+  },
+  {
+   "t": 1797118672.143,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

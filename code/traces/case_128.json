@@ -1,0 +1,236 @@
+{
+ "case_id": "case_128",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-19",
+ "elapsed_s": 10.7,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_145@scope_133": "secondary metric is pending at cutoff",
+   "ad_11@scope_134": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118569.579,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118569.58,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_128",
+    "as_of": "2026-12-19",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_128",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797118569.581,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118569.583,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118569.583,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_09\",\"scope_133\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118569.583,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_128",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797118569.583,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118569.585,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118569.585,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118580.28,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"media asset\",\"spend\"],\"comparison_id\":\"ab-test_128\",\"finding\":\"Arm 02 (ad_145) achieved a lower cost per outcome of $5.29 compared to $8.95 for Arm 01 (ad_09). However, the secondary fulfillment rate for Arm 02 is pending until 2026-12-23, so the test cannot yet confirm if it meets the 6% limit.\"},{\"status\":\"proposed\",\"arms\":[\"Control (ad_09)\",\"Treatment (ad_145)\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend\"],\"comparison_id\":null,\"decision_rule\":\"Switch to ad_145 if it lowers cost per outcome and the secondary fulfillment rate stays at or below 6% after the report settles.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_128\",\"detail\":\"The treatment ad_145 significantly outperformed the control ad_09 in cost efficiency before the secondary metric cutoff.\"}],\"rationale\":\"Continue with ad_09 in Twin Cities. While ad_145 shows a superior cost per outcome of $5.29, its secondary fulfillment rate is pending until Dec 23, blocking its use under the 6% limit requirement. The plan is currently capped at $125 for the scope, leaving no unallocated budget to shift until the pending report confirms compliance.\"}"
+  },
+  {
+   "t": 1797118580.283,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

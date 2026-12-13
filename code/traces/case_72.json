@@ -1,0 +1,259 @@
+{
+ "case_id": "case_72",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-21",
+ "elapsed_s": 0.05,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_1984"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Meesho's engagement target strategy is viable; use the product code detail from "
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_86@scope_1098": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.712,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118567.712,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_72",
+    "as_of": "2026-11-21",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.718,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.719,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_72",
+    "as_of": "2026-11-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1984\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_85\",\"scope_1097\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_72",
+    "as_of": "2026-11-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.722,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.735,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.736,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.741,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.741,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.741,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1984"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118567.754,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate a clear product code or SKU reference in the corner of the image, similar to the Meesho peer ad.\",\"reason\":\"The peer ad ad_91 uses a specific product code (s-10022669) which helps shoppers identify items quickly, potentially driving the 154 outcomes observed in delivery_1984.\",\"reference\":\"s-10022669\",\"source_id\":\"ad_91\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Test (Product Code Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the product code variant lowers cost per first paid delivered eligible app order and the delivery failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_1984\",\"detail\":\"The Meesho peer ad achieved 154 first paid delivered eligible app orders with 7,868 total interactions.\"}],\"rationale\":\"Continue using ad_85 in Hyderabad as it maintains a lower cost per outcome of $5.23 compared to ad_86 at $6.46. Meesho's engagement target strategy is viable; use the product code detail from ad_91 to improve clarity. All unallocated budget is exhausted, so no further spend increases are possible until the next cycle.\"}"
+  },
+  {
+   "t": 1797118567.757,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Meesho's engagement target strategy is viable; use the product code detail from "
+   ]
+  }
+ ]
+}

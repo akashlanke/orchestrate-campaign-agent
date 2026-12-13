@@ -1,0 +1,248 @@
+{
+ "case_id": "case_352",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-11",
+ "elapsed_s": 26.45,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 32.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_299",
+   "result_needed_by": "2026-03-15",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The rollout allocation uses the effective ad-limit of $69 for ad_28 in scope_299 and the full $75 cap for ad_29 in scope_300.",
+   "The test slot in Dallas–Fort Worth is funded by the remaining budget after rollout allocations.",
+   "A minimum of $32 per arm is required for the test comparison."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_29@scope_299",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_usd": 71.0,
+  "excluded": {
+   "ad_29@scope_299": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118680.265,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118680.265,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_352",
+    "as_of": "2026-03-11",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118680.266,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_352",
+    "as_of": "2026-03-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118680.267,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118680.268,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_299\",\"reason\":\"Secondary metric (number_transfer_failure_rate) exceeds the 10% limit.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout_Allocation\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_299\",\"amount_usd\":69.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_300\",\"amount_usd\":75.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Rollout placements in Dallas–Fort Worth and Houston up to their applicable caps.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":32.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_299\",\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The rollout allocation uses the effective ad-limit of $69 for ad_28 in scope_299 and the full $75 cap for ad_29 in scope_300.\",\"The test slot in Dallas–Fort Worth is funded by the remaining budget after rollout allocations.\",\"A minimum of $32 per arm is required for the test comparison.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118680.268,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118680.268,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":32.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_299\",\"result_needed_by\":\"2026-03-15\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The rollout allocation uses the effective ad-limit of $69 for ad_28 in scope_299 and the full $75 cap for ad_29 in scope_300.\",\"The test slot in Dallas–Fort Worth is funded by the remaining budget after rollout allocations.\",\"A minimum of $32 per arm is required for the test comparison.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_29@scope_299",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118680.268,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_28\",\"scope_299\",69.0,\"ad_limit\"],[\"ad_29\",\"scope_300\",75.0,\"scope_cap\"]]",
+   "unallocated": 71.0
+  },
+  {
+   "t": 1797118680.268,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_352",
+    "as_of": "2026-03-11"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118680.268,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118706.713,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Moving to AT&T? Check if your household's phones qualify for our unlimited plan. Even if you have fewer than four lines, see if you are eligible for our latest household savings.'\",\"reason\":\"This addresses the interest from households with fewer than four phones by explicitly inviting them to check eligibility, potentially lowering the barrier to entry.\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Four-line focus\",\"Flexible household eligibility\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the flexible copy lowers cost per outcome and the number transfer failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_28\",\"detail\":\"Current static ad maintains a 7.55% transfer failure rate, well within the 10% limit.\"},{\"source_id\":\"ad_29\",\"detail\":\"Video ad in Dallas–Fort Worth failed the secondary metric with a 13.11% transfer failure rate.\"}],\"rationale\":\"Continue funding ad_28 in Dallas–Fort Worth up to the $69 cap and ad_29 in Houston up to the $75 cap. The video ad_29 is blocked in Dallas–Fort Worth due to a 13.11% failure rate. The remaining $71 budget supports the proposed copy test in Dallas–Fort Worth to capture smaller households.\"}"
+  },
+  {
+   "t": 1797118706.717,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

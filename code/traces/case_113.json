@@ -1,0 +1,249 @@
+{
+ "case_id": "case_113",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-07",
+ "elapsed_s": 0.02,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 24.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_311",
+   "result_needed_by": "2026-04-10",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Recommend a text-only A/B test for the workspace prompt."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Rollout budget for scope_311 is capped at 45.0 USD per ad-limit_46.",
+   "Rollout budget for scope_312 is capped at 64.0 USD per scope_312.",
+   "Remaining budget of 65.0 USD allocated to test arms in scope_311.",
+   "Test arms require at least 24.0 USD per arm."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_61@scope_311",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "allocation_usd": 45
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_312"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {
+   "ad_61@scope_311": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_113",
+    "as_of": "2026-04-07",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_113",
+    "as_of": "2026-04-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118567.945,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.948,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_61\",\"scope_id\":\"scope_311\",\"reason\":\"secondary metric misses the client limit\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout and Test\",\"lines\":[{\"ad_id\":\"ad_58\",\"scope_id\":\"scope_311\",\"amount_usd\":45.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_61\",\"scope_id\":\"scope_312\",\"amount_usd\":64.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_58\",\"scope_id\":\"scope_311\",\"amount_usd\":32.5,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_61\",\"scope_id\":\"scope_311\",\"amount_usd\":32.5,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fanout rollout and test request\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":32.5,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_311\",\"result_needed_by\":\"2026-04-10\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Recommend a text-only A/B test for the workspace prompt.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for scope_311 is capped at 45.0 USD per ad-limit_46.\",\"Rollout budget for scope_312 is capped at 64.0 USD per scope_312.\",\"Remaining budget of 65.0 USD allocated to test arms in scope_311.\",\"Test arms require at least 24.0 USD per arm.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.948,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797118567.948,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":24.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_311\",\"result_needed_by\":\"2026-04-10\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Recommend a text-only A/B test for the workspace prompt.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for scope_311 is capped at 45.0 USD per ad-limit_46.\",\"Rollout budget for scope_312 is capped at 64.0 USD per scope_312.\",\"Remaining budget of 65.0 USD allocated to test arms in scope_311.\",\"Test arms require at least 24.0 USD per arm.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_61@scope_311",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118567.948,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_58\",\"scope_311\",45.0,\"ad_limit\"],[\"ad_61\",\"scope_312\",64.0,\"scope_cap\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797118567.948,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_113",
+    "as_of": "2026-04-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.948,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.954,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'Schedule a test post. Open on the calendar to confirm your two-channel launch.'\",\"reason\":\"The current copy is brief but lacks explicit instruction on the two-channel requirement, which may improve the failure rate.\",\"source_id\":\"ad_58\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Control (Current Copy)\",\"Test (Benefit-Focused Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the test copy lowers cost per confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"ad_58 achieved a 9.43% failure rate, successfully meeting the 12% limit.\"}],\"rationale\":\"Roll out ad_58 in US Eastern at $45 and ad_61 in US Pacific at $64 as per the solver plan. ad_61 is blocked in US Eastern due to a 14.75% failure rate. The remaining $65 budget supports a $48 text-only A/B test in US Eastern, which is feasible given the $24 per arm requirement.\"}"
+  },
+  {
+   "t": 1797118567.958,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "case_id": "case_458",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-19",
+ "elapsed_s": 26.11,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 8.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_169",
+   "result_needed_by": "2026-12-22",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Can the team apply the proposed creative edit in Northeast before the next flight?"
+  },
+  "reference_delivery_ids": [
+   "delivery_587",
+   "delivery_588"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Review the A/B report for net contribution from retained eligible playsets in Northeast."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_51@scope_170": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119174.306,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797119174.306,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_458",
+    "as_of": "2026-12-19",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119174.307,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119174.307,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119174.308,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119174.309,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119174.309,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119174.309,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119174.309,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_458",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119174.309,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797119174.309,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_169\",\"result_needed_by\":\"2026-12-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the team apply the proposed creative edit in Northeast before the next flight?\"},\"reference_delivery_ids\":[\"delivery_587\",\"delivery_588\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Review the A/B report for net contribution from retained eligible playsets in Northeast.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_169\",\"result_needed_by\":\"2026-12-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Can the team apply the proposed creative edit in Northeast before the next flight?\"},\"reference_delivery_ids\":[\"delivery_587\",\"delivery_588\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[\"Review the A/B report for net contribution from retained eligible playsets in Northeast.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_159\",\"scope_169\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_458",
+    "as_of": "2026-12-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_587"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119175.672,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_588"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119200.413,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_458\",\"finding\":\"Arm 02 (ad_159) outperformed the control with a cost per outcome of $4.52 versus $7.43, while maintaining a 7.08% late delivery rate, well within the 8% limit.\"},{\"status\":\"proposed\",\"arms\":[\"Test Copy A\",\"Test Copy B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new copy lowers cost per retained eligible playset order and the late gift delivery rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_458\",\"detail\":\"The treatment ad_159 achieved 161 qualifying outcomes compared to 98 for the control ad_50.\"}],\"rationale\":\"Continue using ad_159 in the Northeast as it significantly improved performance with a $4.52 cost per outcome. The control ad_50 is blocked by its higher cost and lower efficiency. No unallocated money remains to expand the test, but the proposed copy test should be prioritized if additional budget becomes available.\"}"
+  },
+  {
+   "t": 1797119200.415,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

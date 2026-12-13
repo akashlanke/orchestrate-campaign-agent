@@ -1,0 +1,228 @@
+{
+ "case_id": "case_114",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-01",
+ "elapsed_s": 0.03,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 10,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks to commit the remaining $160 budget for the Atlanta scope.",
+   "Ad ad_82 is subject to a $80.00 spend limit per ad-limit_80.",
+   "The solver must ensure at least 10 confirmed outcomes are achieved before funding unproven options, though no unproven options are provided in this greedy request."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "min_confirmed_outcomes llm=None rules=10"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118567.952,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118567.952,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_114",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118567.961,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118567.965,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.97,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118567.97,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797118567.97,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.97,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_114",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.97,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797118567.97,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.975,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to commit the remaining $160 budget for the Atlanta scope.\",\"Ad ad_82 is subject to a $80.00 spend limit per ad-limit_80.\",\"The solver must ensure at least 10 confirmed outcomes are achieved before funding unproven options, though no unproven options are provided in this greedy request.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118567.975,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797118567.975,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to commit the remaining $160 budget for the Atlanta scope.\",\"Ad ad_82 is subject to a $80.00 spend limit per ad-limit_80.\",\"The solver must ensure at least 10 confirmed outcomes are achieved before funding unproven options, though no unproven options are provided in this greedy request.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "min_confirmed_outcomes llm=None rules=10"
+   ]
+  },
+  {
+   "t": 1797118567.975,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_81\",\"scope_372\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118567.975,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_114",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118567.975,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118567.977,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_81\",\"detail\":\"Ad 81 achieved 21 confirmed outcomes at a cost of $5.43 per outcome, well below the performance of ad 82.\"},{\"source_id\":\"ad_82\",\"detail\":\"Ad 82 is restricted by a $80.00 spending ceiling and delivered 12 outcomes at $9.51 each.\"}],\"rationale\":\"Allocate the remaining $160 to ad_81. Ad 81 is the clear performer with a $5.43 cost per outcome, significantly outperforming ad 82's $9.51. Ad 82 is further constrained by an $80.00 spending limit, making it ineligible for additional funding.\"}"
+  },
+  {
+   "t": 1797118567.98,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

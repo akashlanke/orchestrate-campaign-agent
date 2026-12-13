@@ -1,0 +1,234 @@
+{
+ "case_id": "case_330",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-10",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": null,
+    "reason": "The creative for ad_23 contains legal fine print stating the offer ends 20/12/2020, which is expired and misleading for the current 2026 campaign.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The campaign brief specifies the promotion closes on 20 December 2026. Ad_23 is excluded due to outdated legal terms (2020) in the creative.",
+   "Ad_21 is the only eligible creative for the 2026 campaign based on the provided creative cards.",
+   "Budget allocation should prioritize scope_848 (Greater London) and scope_849 (West Midlands) based on available capacity and performance."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_usd": 68.0,
+  "excluded": {
+   "ad_23@scope_848": "The creative for ad_23 contains legal fine print stating the offer ends 20/12/2020, which is expired and misleading for the current 2026 campaign.",
+   "ad_23@scope_849": "The creative for ad_23 contains legal fine print stating the offer ends 20/12/2020, which is expired and misleading for the current 2026 campaign."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118672.148,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118672.148,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_330",
+    "as_of": "2026-12-10",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797118672.148,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_330"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_330"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_330"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_330",
+    "as_of": "2026-12-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797118672.149,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_330"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_23\",\"scope_id\":null,\"reason\":\"The creative for ad_23 contains legal fine print stating the offer ends 20/12/2020, which is expired and misleading for the current 2026 campaign.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The campaign brief specifies the promotion closes on 20 December 2026. Ad_23 is excluded due to outdated legal terms (2020) in the creative.\",\"Ad_21 is the only eligible creative for the 2026 campaign based on the provided creative cards.\",\"Budget allocation should prioritize scope_848 (Greater London) and scope_849 (West Midlands) based on available capacity and performance.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_330"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_23\",\"scope_id\":null,\"reason\":\"The creative for ad_23 contains legal fine print stating the offer ends 20/12/2020, which is expired and misleading for the current 2026 campaign.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The campaign brief specifies the promotion closes on 20 December 2026. Ad_23 is excluded due to outdated legal terms (2020) in the creative.\",\"Ad_21 is the only eligible creative for the 2026 campaign based on the provided creative cards.\",\"Budget allocation should prioritize scope_848 (Greater London) and scope_849 (West Midlands) based on available capacity and performance.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_21\",\"scope_848\",67.0,\"scope_cap\"]]",
+   "unallocated": 68.0
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_330",
+    "as_of": "2026-12-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_330"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118672.15,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"primary copy\",\"proposed_change\":\"Update the copy to explicitly mention the 2026 campaign end date to ensure consistency with the current promotion.\",\"reason\":\"Ad_21 is currently the most efficient performer at $6.47 per outcome, but the creative must remain compliant with current campaign terms.\",\"reference\":\"UK, 18+. Ends 20/12/2024.\",\"source_id\":\"ad_21\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"Achieved a cost per confirmed gift claim of $6.47 in Greater London.\"},{\"source_id\":\"ad_23\",\"detail\":\"Contains expired legal fine print referencing 2020, rendering it ineligible for further spend.\"}],\"rationale\":\"Fund ad_21 in Greater London with the remaining $67.00, as it is the only eligible creative delivering at a cost per outcome of $6.47. Ad_23 is blocked due to expired legal fine print in its creative. There is $68.00 in unallocated budget, but no further eligible placements are currently approved for this creative.\"}"
+  },
+  {
+   "t": 1797118672.153,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

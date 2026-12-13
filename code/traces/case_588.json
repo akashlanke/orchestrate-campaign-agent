@@ -1,0 +1,260 @@
+{
+ "case_id": "case_588",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-25",
+ "elapsed_s": 26.46,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_218",
+    "scope_id": "scope_1353",
+    "reason": "Ad-limit effective on 2026-09-24 states that the black SKU placement is reserved for the all-black shoe and the white SKU cannot be used. However, the request states that the California placement is reserved for the white and navy SKU (light upper and contrasting Swoosh), and ad_218 features an all-black shoe (media/nike/air-monarch-work-3422506447952881.jpg showing an all-black sneaker). Thus ad_218 fails the creative requirement.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Completed A/B test ab-test_588 compared ad_218 (all-black sneaker) and ad_219 (white and navy sneaker).",
+   "Ad_219 achieved 93 qualifying outcomes at a lower cost per outcome ($5.57 vs $7.51) and meets the secondary return rate limit (7.02% <= 10%)."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_218@scope_1353": "Ad-limit effective on 2026-09-24 states that the black SKU placement is reserved for the all-black shoe and the white SKU cannot be used. However, the request states that the California placement is reserved for the white and navy SKU (light upper and contrasting Swoosh), and ad_218 features an all-black shoe (media/nike/air-monarch-work-3422506447952881.jpg showing an all-black sneaker). Thus ad_218 fails the creative requirement.",
+   "ad_173@scope_1354": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119684.325,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119684.325,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_588",
+    "as_of": "2026-09-25",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_588"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_588"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_588"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_588",
+    "as_of": "2026-09-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797119684.326,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_588"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119686.069,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_218\",\"scope_id\":\"scope_1353\",\"reason\":\"Ad-limit effective on 2026-09-24 states that the black SKU placement is reserved for the all-black shoe and the white SKU cannot be used. However, the request states that the California placement is reserved for the white and navy SKU (light upper and contrasting Swoosh), and ad_218 features an all-black shoe (media/nike/air-monarch-work-3422506447952881.jpg showing an all-black sneaker). Thus ad_218 fails the creative requirement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed A/B test ab-test_588 compared ad_218 (all-black sneaker) and ad_219 (white and navy sneaker).\",\"Ad_219 achieved 93 qualifying outcomes at a lower cost per outcome ($5.57 vs $7.51) and meets the secondary return rate limit (7.02% <= 10%).\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_588"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_218\",\"scope_id\":\"scope_1353\",\"reason\":\"Ad-limit effective on 2026-09-24 states that the black SKU placement is reserved for the all-black shoe and the white SKU cannot be used. However, the request states that the California placement is reserved for the white and navy SKU (light upper and contrasting Swoosh), and ad_218 features an all-black shoe (media/nike/air-monarch-work-3422506447952881.jpg showing an all-black sneaker). Thus ad_218 fails the creative requirement.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Completed A/B test ab-test_588 compared ad_218 (all-black sneaker) and ad_219 (white and navy sneaker).\",\"Ad_219 achieved 93 qualifying outcomes at a lower cost per outcome ($5.57 vs $7.51) and meets the secondary return rate limit (7.02% <= 10%).\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_219\",\"scope_1353\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_588",
+    "as_of": "2026-09-25"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_588"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119686.07,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119710.778,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_219\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to: 'See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.'\",\"reason\":\"The current copy is functional, but adding the 'on and off the field' context aligns with the high-performing creative asset and reinforces the product's versatility.\",\"reference\":\"A trainer for days on and off the field.\",\"source_id\":\"ad_173\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_218 (all-black SKU)\",\"ad_219 (white/navy SKU)\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"comparison_id\":\"ab-test_588\",\"finding\":\"Arm 02 (ad_219) outperformed Arm 01 (ad_218) with a cost per outcome of $5.57 versus $7.51. Both arms met the 10% return rate limit, with Arm 02 at 7.02% and Arm 01 at 7.14%. This result confirms ad_219 as the superior choice for the California placement.\"},{\"status\":\"proposed\",\"arms\":[\"Headline Test A\",\"Headline Test B\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new headline lowers cost per retained order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_219\",\"detail\":\"Confirmed as the winning creative for the California placement with a $5.57 cost per outcome.\"}],\"rationale\":\"Use ad_219 for the California placement as it achieved a superior $5.57 cost per outcome while maintaining a 7.02% return rate. Ad_218 is excluded due to the SKU requirement for a light upper. All $125 budget is allocated to ad_219, leaving no unallocated funds.\"}"
+  },
+  {
+   "t": 1797119710.781,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

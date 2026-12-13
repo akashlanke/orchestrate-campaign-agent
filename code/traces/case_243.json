@@ -1,0 +1,234 @@
+{
+ "case_id": "case_243",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-21",
+ "elapsed_s": 0.0,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request specifies a budget of $155 for the decision, which aligns with the scope_447 max_spend_usd.",
+   "The objective is to maximize net contribution from retained Coastal Collection orders.",
+   "The secondary metric coastal_collection_return_rate is capped at 8%."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_123@scope_448",
+  "dropped ungrounded unit value ad_123=42.0",
+  "dropped ungrounded unit value ad_124=42.0"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_123@scope_448": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118616.385,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118616.385,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_243",
+    "as_of": "2026-06-21",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118616.385,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118616.385,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.386,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118616.386,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118616.386,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.386,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_243",
+    "as_of": "2026-06-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118616.386,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797118616.386,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":42.0,\"ad_124\":42.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_448\",\"reason\":\"scope_448 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies a budget of $155 for the decision, which aligns with the scope_447 max_spend_usd.\",\"The objective is to maximize net contribution from retained Coastal Collection orders.\",\"The secondary metric coastal_collection_return_rate is capped at 8%.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies a budget of $155 for the decision, which aligns with the scope_447 max_spend_usd.\",\"The objective is to maximize net contribution from retained Coastal Collection orders.\",\"The secondary metric coastal_collection_return_rate is capped at 8%.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_123@scope_448",
+    "dropped ungrounded unit value ad_123=42.0",
+    "dropped ungrounded unit value ad_124=42.0"
+   ]
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_123\",\"scope_447\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_243",
+    "as_of": "2026-06-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118616.387,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_123\",\"ad_124\"],\"varied\":[\"creative format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_124 lowers cost per outcome below $5.05 and coastal_collection_return_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"Achieved a $5.05 cost per outcome with an 8.0% return rate in New York.\"},{\"source_id\":\"ad_124\",\"detail\":\"Currently at a $7.35 cost per outcome with a 6.0% return rate in New York.\"}],\"rationale\":\"Continue with ad_123 for the remaining $155 in New York as it currently delivers the lowest cost per outcome at $5.05 while meeting the 8% return rate limit. Ad_124 is currently 45.5% more expensive per outcome. A test is proposed to determine if ad_124's lower return rate can be optimized to improve net value.\"}"
+  },
+  {
+   "t": 1797118616.389,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

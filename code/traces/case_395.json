@@ -1,0 +1,245 @@
+{
+ "case_id": "case_395",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-21",
+ "elapsed_s": 21.23,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_85@scope_530": "secondary metric misses the client limit",
+   "ad_85@scope_531": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_395",
+    "as_of": "2026-11-21",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_395",
+    "as_of": "2026-11-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797118848.291,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_86\",\"scope_530\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_395",
+    "as_of": "2026-11-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118848.292,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118869.515,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_86\",\"element\":\"primary copy\",\"proposed_change\":\"Test a copy variation that highlights the specific first-order offer value, similar to peer ad_91 which emphasizes 'up to 35% off'.\",\"reason\":\"While ad_86 meets the 10% delivery failure limit, its cost per outcome of $5.30 is higher than ad_85's $3.74, suggesting a need to improve conversion efficiency.\",\"reference\":\"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\"source_id\":\"ad_86\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_86\",\"detail\":\"Ad_86 is the only eligible creative for Hyderabad that meets the 10% delivery failure rate limit.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad_85 failed the secondary metric with an 11.0% delivery failure rate, exceeding the 10% cap.\"}],\"rationale\":\"Allocate the next $120 to ad_86 in Hyderabad. Ad_86 is the only eligible creative that meets the 10% delivery failure rate limit, as ad_85 failed at 11.0%. No other options are available as scope_530 is at its budget cap and scope_531 is ineligible.\"}"
+  },
+  {
+   "t": 1797118869.518,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "case_id": "case_541",
+ "campaign_id": "campaign_30",
+ "as_of": "2026-11-14",
+ "elapsed_s": 26.83,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Use ad_187 for all Northeast GitHub exercise spend."
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_140@scope_251": "scope is not eligible for this request",
+   "ad_187@scope_252": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119508.474,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797119508.474,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_541",
+    "as_of": "2026-11-14",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary_metric": "workflow_verification_failure_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119508.474,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119508.475,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119508.475,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_187"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_541",
+    "as_of": "2026-11-14"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_139\",\"scope_250\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_541",
+    "as_of": "2026-11-14"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797119508.476,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119535.304,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_187\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added sentence 'Verify the assigned workflow result before finishing the exercise.' as the permanent opening line.\",\"reason\":\"The addition of this instruction in ad_187 improved the cost per outcome to $3.55 compared to $6.55 for the incumbent ad_139.\",\"reference\":\"Verify the assigned workflow result before finishing the exercise.\",\"source_id\":\"ad_187\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"comparison_id\":\"ab-test_541\",\"finding\":\"The treatment arm (ad_187) achieved a $3.55 cost per outcome with a 10.48% failure rate, outperforming the control (ad_139) at $6.55 and 10.87%. Both passed the 12% secondary limit. This result is conclusive and confirms the new copy should be used.\"},{\"status\":\"proposed\",\"arms\":[\"CTA-Button-Test\",\"CTA-Link-Test\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the new CTA lowers cost per outcome and secondary failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_541\",\"detail\":\"The treatment arm (ad_187) delivered 120 outcomes at a significantly lower cost per outcome than the control.\"}],\"rationale\":\"Use ad_187 for all Northeast GitHub exercise spend. The added instruction improved cost per outcome to $3.55, nearly half the cost of the incumbent. As there is no unallocated budget remaining for scope_250, we will maintain this configuration until the next budget cycle.\"}"
+  },
+  {
+   "t": 1797119535.308,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Use ad_187 for all Northeast GitHub exercise spend."
+   ]
+  }
+ ]
+}

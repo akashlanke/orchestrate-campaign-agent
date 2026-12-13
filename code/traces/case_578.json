@@ -1,0 +1,245 @@
+{
+ "case_id": "case_578",
+ "campaign_id": "campaign_23",
+ "as_of": "2026-10-21",
+ "elapsed_s": 26.62,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_632"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_usd": 70.0,
+  "excluded": {
+   "ad_107@scope_632": "no confirmed qualifying outcomes",
+   "ad_107@scope_633": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119646.229,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797119646.229,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_578",
+    "as_of": "2026-10-21",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "live_mode_misrouting_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119646.229,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_578"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119646.231,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119646.231,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119646.231,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_578"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119646.231,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_578"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119646.231,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_578",
+    "as_of": "2026-10-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119646.231,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_578"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_108\",\"scope_632\",70.0,\"ad_limit\"]]",
+   "unallocated": 70.0
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_578",
+    "as_of": "2026-10-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_578"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119646.232,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119672.846,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_107\",\"element\":\"primary copy\",\"proposed_change\":\"Shift focus to the '30 seconds' setup speed mentioned in the video, mirroring the direct UI-led approach of ad_108.\",\"reason\":\"ad_107 currently has zero qualifying outcomes despite 564 checkout starts, suggesting the current copy does not effectively bridge the gap to completion.\",\"reference\":\"IT LITERALLY TAKES LIKE 30 SECONDS\",\"source_id\":\"ad_107\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_107_revised\",\"ad_108_control\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_107_revised lowers cost per first completed assigned test-mode checkout and secondary live_mode_misrouting_rate stays at or below 2% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_108\",\"detail\":\"ad_108 achieved 52 qualifying outcomes at a cost of $5.11 per outcome.\"},{\"source_id\":\"ad_107\",\"detail\":\"ad_107 generated 564 checkout starts but zero qualifying outcomes, indicating a failure to convert interest into completed test checkouts.\"}],\"rationale\":\"Continue running ad_108 up to its $70 limit in US Eastern, as it is the only ad currently driving confirmed outcomes. ad_107 is blocked from further spend due to zero qualifying outcomes; revise its copy to emphasize speed before re-testing. There is $70 in unallocated budget available for this scope once the current ad_108 limit is reached.\"}"
+  },
+  {
+   "t": 1797119672.85,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

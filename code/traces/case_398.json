@@ -1,0 +1,247 @@
+{
+ "case_id": "case_398",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-07",
+ "elapsed_s": 24.87,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 12.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_1696",
+   "delivery_1697"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Using effective ad limits as of cutoff 2026-10-07. ad-limit_322 is not effective at cutoff."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118865.888,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118865.888,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_398",
+    "as_of": "2026-10-07",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118865.888,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118865.889,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118865.89,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118865.89,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118865.89,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118865.89,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_398",
+    "as_of": "2026-10-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118865.89,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797118865.89,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1\",\"lines\":[{\"ad_id\":\"ad_135\",\"scope_id\":\"scope_900\",\"amount_usd\":125.0,\"projected_outcomes\":30.788,\"projected_secondary_numerator\":13.712,\"projected_secondary_denominator\":141.077}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fixed allocation based on ad limit\"},{\"name\":\"Option 2\",\"lines\":[{\"ad_id\":\"ad_136\",\"scope_id\":\"scope_901\",\"amount_usd\":62.0,\"projected_outcomes\":11.091,\"projected_secondary_numerator\":5.408,\"projected_secondary_denominator\":52.3}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Fixed allocation based on ad limit\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1696\",\"delivery_1697\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Using effective ad limits as of cutoff 2026-10-07. ad-limit_322 is not effective at cutoff.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1696\",\"delivery_1697\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Using effective ad limits as of cutoff 2026-10-07. ad-limit_322 is not effective at cutoff.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_135\",\"scope_900\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_398",
+    "as_of": "2026-10-07"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1696"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118867.769,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1697"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797118890.751,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"West Coast ad_136 has $75.00 in remaining scope capacity and a cost per outcome of $5.59.\"}],\"rationale\":\"You can utilize the remaining $75.00 in scope_901 for ad_136 to drive additional reviews on the West Coast. The Northeast scope_900 is fully capped at $125.00 per ad-limit_321. No unallocated money remains for this campaign.\"}"
+  },
+  {
+   "t": 1797118890.753,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

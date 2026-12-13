@@ -1,0 +1,247 @@
+{
+ "case_id": "case_195",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-05",
+ "elapsed_s": 0.01,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1390",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The test question 'could an isolated first-flavor shot improve qualified orders?' is awaiting approval.",
+   "The budget of $160 is to be split across the two approved markets (Northeast and Midwest).",
+   "Ad 127 is limited to $60.00 spend in scope 1390.",
+   "Ad 128 is limited to $90.00 spend in scope 1391."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_129@scope_1390"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_usd": 10.0,
+  "excluded": {
+   "ad_129@scope_1390": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118586.595,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118586.595,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118586.595,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118586.596,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.596,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.597,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118586.597,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118586.597,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118586.597,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118586.597,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797118586.597,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_129\",\"scope_id\":\"scope_1390\",\"reason\":\"secondary metric misses the client limit\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1390\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test question 'could an isolated first-flavor shot improve qualified orders?' is awaiting approval.\",\"The budget of $160 is to be split across the two approved markets (Northeast and Midwest).\",\"Ad 127 is limited to $60.00 spend in scope 1390.\",\"Ad 128 is limited to $90.00 spend in scope 1391.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1390\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The test question 'could an isolated first-flavor shot improve qualified orders?' is awaiting approval.\",\"The budget of $160 is to be split across the two approved markets (Northeast and Midwest).\",\"Ad 127 is limited to $60.00 spend in scope 1390.\",\"Ad 128 is limited to $90.00 spend in scope 1391.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_129@scope_1390"
+   ]
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_127\",\"scope_1390\",60.0,\"ad_limit\"],[\"ad_128\",\"scope_1391\",90.0,\"ad_limit\"]]",
+   "unallocated": 10.0
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118586.598,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_129\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize the specific flavor profiles of the Salted Caramel and Affogato bars to align with the high-performing product-first visual.\",\"reason\":\"Ad_129 currently has a 15.38% substitution rate, exceeding the 10% limit, and requires copy refinement to better qualify the audience before they click.\",\"source_id\":\"ad_129\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Product-first opening\",\"Lifestyle-first opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the product-first opening lowers cost per retained order and the substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_129\",\"detail\":\"Ad_129 is currently blocked due to a 15.38% substitution rate, which exceeds the 10% limit.\"}],\"rationale\":\"Maintain the current allocation of $60 to ad_127 in the Northeast and $90 to ad_128 in the Midwest, as both meet the substitution limit. Ad_129 remains blocked due to its 15.38% substitution rate. The proposed creative test should wait until the substitution rate for the product-first creative is brought within the 10% limit.\"}"
+  },
+  {
+   "t": 1797118586.601,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

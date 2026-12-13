@@ -1,0 +1,209 @@
+{
+ "case_id": "case_551",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-10",
+ "elapsed_s": 26.92,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_135@scope_613": "secondary metric misses the client limit",
+   "ad_135@scope_614": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119546.973,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797119546.973,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_551",
+    "as_of": "2026-10-10",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797119546.973,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119546.974,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_551",
+    "as_of": "2026-10-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_136\",\"scope_613\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_551",
+    "as_of": "2026-10-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119546.975,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119573.891,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to emphasize the exercise test requirements: 'Run one prompt across multiple models. Check that your agent’s change passes the exercise tests before submitting your review.'\",\"reason\":\"Ad ad_135 currently fails the 12% secondary metric limit (13% failure rate); aligning the copy with the successful ad_136 messaging may improve compliance.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 (Control)\",\"ad_135 (Modified Copy)\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per outcome and the first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad ad_136 is the only eligible creative currently meeting the 12% secondary metric limit with a 10% failure rate.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad ad_135 is currently blocked from the Northeast scope due to a 13% failure rate on the secondary metric.\"}],\"rationale\":\"Allocate the next $125 to ad_136 as it is the only creative meeting the 12% secondary metric limit. Ad_135 is currently blocked due to a 13% failure rate. A test is proposed to align ad_135's copy with ad_136 to see if compliance improves, as there is no unallocated budget remaining for further experimentation.\"}"
+  },
+  {
+   "t": 1797119573.894,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "case_id": "case_628",
+ "campaign_id": "campaign_18",
+ "as_of": "2026-07-01",
+ "elapsed_s": 25.19,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should the ZIP availability check appear before the basket example?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2462",
+   "delivery_2463"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The test is awaiting approval and should not affect today's spend.",
+   "Current allocation allows splitting $160 across Atlanta (ad_81) and Chicago (ad_82) based on active spend limits."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_84@scope_1449"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1449"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1450"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_usd": 10.0,
+  "excluded": {
+   "ad_84@scope_1449": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119839.179,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119839.179,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_628",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119839.179,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_628",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119839.18,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": "637 chars"
+  },
+  {
+   "t": 1797119839.181,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119841.263,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_84\",\"scope_id\":\"scope_1449\",\"reason\":\"Secondary metric misses the client limit (substitution rate 14.95% exceeds 10% limit).\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ZIP availability check appear before the basket example?\"},\"reference_delivery_ids\":[\"delivery_2462\",\"delivery_2463\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Current allocation allows splitting $160 across Atlanta (ad_81) and Chicago (ad_82) based on active spend limits.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ZIP availability check appear before the basket example?\"},\"reference_delivery_ids\":[\"delivery_2462\",\"delivery_2463\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Current allocation allows splitting $160 across Atlanta (ad_81) and Chicago (ad_82) based on active spend limits.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_84@scope_1449"
+   ]
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_81\",\"scope_1449\",60.0,\"ad_limit\"],[\"ad_82\",\"scope_1450\",90.0,\"ad_limit\"]]",
+   "unallocated": 10.0
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_628",
+    "as_of": "2026-07-01"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2462"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119841.264,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2463"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119864.371,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ZIP-check-first\",\"Basket-first\"],\"varied\":[\"Creative sequence\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the winning sequence lowers cost per fulfilled first grocery order and substitution rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_81\",\"detail\":\"Ad 81 achieved a 6.67% substitution rate, successfully meeting the 10% limit.\"},{\"source_id\":\"ad_84\",\"detail\":\"Ad 84 was blocked due to a 14.95% substitution rate, exceeding the 10% limit.\"}],\"rationale\":\"Maintain the current rollout of $60 for ad_81 in Atlanta and $90 for ad_82 in Chicago, as both meet the substitution limit. Ad 84 remains blocked due to its 14.95% substitution rate. The proposed creative test is currently pending approval and should wait until the next budget cycle to avoid disrupting the current performance.\"}"
+  },
+  {
+   "t": 1797119864.373,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

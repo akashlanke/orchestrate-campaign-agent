@@ -1,0 +1,233 @@
+{
+ "case_id": "case_33",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-18",
+ "elapsed_s": 11.5,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797120214.575,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797120214.575,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_33",
+    "as_of": "2026-11-18",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "1 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797120214.575,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_33",
+    "as_of": "2026-11-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_85\",\"scope_124\",50.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_33",
+    "as_of": "2026-11-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120214.576,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120214.577,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797120226.072,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary copy\",\"proposed_change\":\"New to Flipkart? Get up to 35% off your first order, plus enjoy Free Delivery, Cash-on-delivery, and Easy returns.\",\"reason\":\"The current copy lacks the specific bundled incentives that drive conversion for first-time shoppers, as seen in peer ad_91.\",\"reference\":\"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\",\"source_id\":\"ad_91\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Current Copy\",\"Incentive-Focused Copy\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if the incentive-focused copy lowers cost per first-order delivery and the failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_91\",\"detail\":\"Peer ad_91 bundles free delivery with cash-on-delivery and easy returns to incentivize first-time orders.\"},{\"source_id\":\"ad_85\",\"detail\":\"Current performance shows a $4.00 cost per outcome with a 4.0% delivery failure rate, well within the 10% limit.\"}],\"rationale\":\"Maintain ad_85 as it currently meets the 10% delivery failure limit at a $4.00 cost per outcome. Peer performance cannot set a fair benchmark because Meesho operates on a different platform ecosystem and audience intent profile. We have no unallocated budget to scale further, so we propose testing the incentive-focused copy to improve conversion efficiency.\"}"
+  },
+  {
+   "t": 1797120226.075,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "case_id": "case_385",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-15",
+ "elapsed_s": 27.82,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_890",
+    "reason": "Updated operations approval for ad_97 on scope_890 sets max_spend_usd to 0.0 with remaining capacity 0 as of 2026-10-14.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "ad_97 has an effective max spend limit of 0.0 at the current cutoff date of 2026-10-15.",
+   "ad_98 has an effective max spend limit of 65.0 per ad-limit_317."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {
+   "ad_97@scope_890": "Updated operations approval for ad_97 on scope_890 sets max_spend_usd to 0.0 with remaining capacity 0 as of 2026-10-14."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797118805.509,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797118805.509,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_385",
+    "as_of": "2026-10-15",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797118805.51,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797118805.51,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118805.511,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797118805.511,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797118805.511,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118805.511,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_385",
+    "as_of": "2026-10-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118805.511,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797118805.511,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118807.114,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_890\",\"reason\":\"Updated operations approval for ad_97 on scope_890 sets max_spend_usd to 0.0 with remaining capacity 0 as of 2026-10-14.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"ad_97 has an effective max spend limit of 0.0 at the current cutoff date of 2026-10-15.\",\"ad_98 has an effective max spend limit of 65.0 per ad-limit_317.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797118807.114,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797118807.114,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_890\",\"reason\":\"Updated operations approval for ad_97 on scope_890 sets max_spend_usd to 0.0 with remaining capacity 0 as of 2026-10-14.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"ad_97 has an effective max spend limit of 0.0 at the current cutoff date of 2026-10-15.\",\"ad_98 has an effective max spend limit of 65.0 per ad-limit_317.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797118807.114,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_98\",\"scope_891\",65.0,\"ad_limit\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797118807.114,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_385",
+    "as_of": "2026-10-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797118807.114,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797118833.329,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_315\",\"detail\":\"Operations approval for ad_97 in Colorado set max_spend_usd to $0.0 as of 2026-10-14.\"},{\"source_id\":\"ad-limit_317\",\"detail\":\"Approved local backup capacity for ad_98 in Texas is $65.0.\"}],\"rationale\":\"You can use $65.0 in additional spend for ad_98 in Texas, as this is the remaining approved backup capacity. Ad_97 in Colorado is blocked with a $0.0 limit due to updated operations approval. There is $65.0 in unallocated money, but no further spend is currently eligible for deployment.\"}"
+  },
+  {
+   "t": 1797118833.332,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

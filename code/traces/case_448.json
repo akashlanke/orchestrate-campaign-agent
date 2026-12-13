@@ -1,0 +1,220 @@
+{
+ "case_id": "case_448",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-18",
+ "elapsed_s": 25.8,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2255"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_97@scope_1291": "scope is not eligible for this request",
+   "ad_98@scope_1293": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797119092.522,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797119092.522,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_448",
+    "as_of": "2026-10-18",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797119092.522,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_448"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_448"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_448"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_448",
+    "as_of": "2026-10-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797119092.523,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_448"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797119092.524,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2255\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797119092.524,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_97\",\"scope_1292\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797119092.524,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_448",
+    "as_of": "2026-10-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797119092.524,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_448"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797119092.524,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2255"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797119118.315,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 achieved a cost per fulfilled first app order of $5.88 in Colorado, meeting the 10% uninstall limit at 8.51%.\"}],\"rationale\":\"Allocate the full $130 to ad_97 in scope_1292, as it is the most efficient eligible option at $5.88 per outcome. Ad 98 is less efficient at $8.23 per outcome. No unallocated money remains for this scope, and other regions are ineligible for this request.\"}"
+  },
+  {
+   "t": 1797119118.319,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}
