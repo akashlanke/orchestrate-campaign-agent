@@ -2,7 +2,7 @@
  "case_id": "case_422",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-27",
- "elapsed_s": 33.17,
+ "elapsed_s": 0.21,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 9,
@@ -38,7 +38,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 1 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -56,7 +56,7 @@
  },
  "steps": [
   {
-   "t": 1797155445.126,
+   "t": 1797157972.37,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -65,7 +65,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.37,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -77,7 +77,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.37,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -86,7 +86,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.38,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -95,7 +95,7 @@
    "result": "card"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.409,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.409,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -113,7 +113,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.409,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -122,7 +122,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.409,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155445.126,
+   "t": 1797157972.409,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -141,7 +141,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.409,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -150,7 +150,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.439,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -159,7 +159,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":12.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Commit remaining budget of $120.\",\"Require at least 9 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.439,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -168,7 +168,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.439,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -176,7 +176,7 @@
    "notes": []
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.439,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -186,7 +186,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.439,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -196,7 +196,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155445.127,
+   "t": 1797157972.439,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -205,7 +205,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155445.128,
+   "t": 1797157972.469,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -214,27 +214,40 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad ad_01 achieved 20 confirmed qualifying outcomes at $4.18 per outcome with a 9.52% secondary rejection rate.\"},{\"source_id\":\"ad_05\",\"detail\":\"Ad ad_05 is limited by ad-limit_111 to $60.00 max spend and costs $7.59 per outcome.\"}],\"rationale\":\"Commit the last $120.00 to ad_01 today. Ad ad_01 delivers confirmed eligible kit requests at $4.18 per outcome with a 9.52% secondary rejection rate, easily satisfying the 9-outcome minimum and the 12% rejection limit. The main alternative, ad_05, is blocked by ad-limit_111 with a $60.00 spend ceiling and a higher cost of $7.59 per outcome. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155446.596,
+   "t": 1797157972.505,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly confirm that the $120 commitment can be executed today as requested.\",\"The draft does not explicitly state the current count of confirmed eligible kit requests to verify the 9-outcome minimum requirement is met before funding the option.\"]}"
   },
   {
-   "t": 1797155478.288,
+   "t": 1797157972.558,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_01\",\"detail\":\"Ad ad_01 achieved 20 confirmed qualifying outcomes under outcome-report_2393 at $4.18 per outcome with a 9.52% secondary rejection rate.\"},{\"source_id\":\"ad_05\",\"detail\":\"Ad ad_05 is limited by ad-limit_111 to $60.00 max spend and costs $7.59 per outcome.\"}],\"rationale\":\"Commit the last $120.00 to ad_01 today to execute the plan before the booking deadline. Ad ad_01 delivers 20 confirmed qualifying outcomes under outcome-report_2393, easily satisfying the minimum requirement of 9 confirmed outcomes and meeting the 12% rejection limit with a 9.52% secondary rejection rate at $4.18 per outcome. The main alternative, ad_05, is blocked by ad-limit_111 with a $60.00 spend ceiling and a higher cost of $7.59 per outcome. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155478.291,
+   "t": 1797157972.576,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157972.576,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 1 (2 gaps)"
    ]
   }
  ]

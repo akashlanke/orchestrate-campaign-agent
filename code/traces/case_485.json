@@ -2,7 +2,7 @@
  "case_id": "case_485",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-23",
- "elapsed_s": 9.32,
+ "elapsed_s": 0.14,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797155576.2,
+   "t": 1797157972.904,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155576.2,
+   "t": 1797157972.904,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155576.2,
+   "t": 1797157972.904,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.943,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.949,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -202,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797155576.201,
+   "t": 1797157972.954,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,27 +211,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Incorporate a person interacting with server hardware similar to ad_46\",\"reason\":\"ad_46 achieved a lower cost per outcome of $4.80 compared to ad_47 at $6.00 by featuring a human element.\",\"reference\":\"A woman stands in a server room, facing right and pulling open a textured beige server unit\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2286\",\"detail\":\"Delivery_2286 is not a valid benchmark because it belongs to scope_1314 which is ineligible and lacks outcome data.\"}],\"rationale\":\"Delivery_2286 is not a valid benchmark for this client because it belongs to scope_1314, which is ineligible and lacks outcome data. Spend $120.00 on ad_46 in scope_1315 for unique confirmed AI factory guide downloads. Ad_46 delivers a cost per outcome of $4.80 with a secondary failed guide delivery rate of 4.08%, comfortably meeting the 8% limit. Ad_47 is blocked by higher costs at $6.00 per outcome, and other scopes are ineligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155576.974,
+   "t": 1797157972.966,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the specific request to credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\",\"The creative recommendation attributes the performance difference solely to the human element, but the comparison between ad_46 and ad_47 involves multiple variables beyond just the image content.\"]}"
   },
   {
-   "t": 1797155585.518,
+   "t": 1797157972.994,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Incorporate a person interacting with server hardware\",\"reason\":\"Ad_46 achieved a lower cost per outcome of $4.80 compared to ad_47 at $6.00.\",\"reference\":\"A woman stands in a server room, facing right and pulling open a textured beige server unit\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2286\",\"detail\":\"Delivery_2286 is not a valid benchmark as it measures outbound clicks for ineligible scope_1314 without outcome data.\"}],\"rationale\":\"Delivery_2286 is not a valid benchmark for this client because it belongs to ineligible scope_1314 and only reports outbound clicks without qualifying guide download outcomes. Spend the full $120.00 budget on ad_46 in scope_1315 for unique confirmed AI factory guide downloads, crediting the first confirmed delivery of the assigned AI factory guide after an eligible ad click. Ad_46 delivered 80 qualifying outcomes under outcome-report_4795 at $4.80 per outcome with a 4.08% secondary failed guide delivery rate, meeting the 8% limit. Ad_47 is blocked by a higher cost of $6.00 per outcome, and other scopes are ineligible. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155585.521,
+   "t": 1797157973.02,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The creative recommendation attributes the performance success of ad_46 to the image element, but the rationale acknowledges that ad_46 and ad_47 differ in cost per outcome, which implies multiple variables are at play.\",\"The draft fails to address the specific request to identify what can go live today with the timestamp/image detail/copy line for the AI factory guide.\"]}"
+  },
+  {
+   "t": 1797157973.045,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_47\",\"element\":\"image\",\"proposed_change\":\"Update the image to include a person interacting with server hardware similar to ad_46\",\"reason\":\"Ad_46 achieved a lower cost per outcome of $4.80 compared to ad_47 at $6.00.\",\"reference\":\"A woman stands in a server room, facing right and pulling open a textured beige server unit\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2286\",\"detail\":\"Delivery_2286 is not a valid benchmark as it measures outbound clicks for ineligible scope_1314 without outcome data.\"}],\"rationale\":\"Delivery_2286 is not a valid benchmark for this review because it comes from ineligible scope_1314 and only tracks outbound clicks without outcome data. Spend the full $120.00 budget on ad_46 in scope_1315 for unique confirmed AI factory guide downloads. Ad_46 delivered 80 qualifying outcomes under outcome-report_4795 at $4.80 per outcome with a 4.08% secondary rate, meeting the 8% limit. Ad_47 is blocked by a higher cost per outcome of $6.00 under outcome-report_4797, and other scopes remain ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.048,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

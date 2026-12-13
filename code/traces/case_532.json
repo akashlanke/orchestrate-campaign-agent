@@ -2,7 +2,7 @@
  "case_id": "case_532",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-16",
- "elapsed_s": 55.23,
+ "elapsed_s": 0.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -40,7 +40,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797155651.195,
+   "t": 1797157973.291,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797155651.195,
+   "t": 1797157973.291,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155651.195,
+   "t": 1797157973.291,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797155651.196,
+   "t": 1797157973.304,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.39,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -161,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_09\":18,\"ad_11\":25},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Maximize contribution from retained eligible units while preserving service limit.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.39,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -170,7 +170,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.39,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -178,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.39,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -188,7 +188,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.39,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -198,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.39,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -207,7 +207,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155651.197,
+   "t": 1797157973.428,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -216,27 +216,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2449\",\"detail\":\"ad_09 achieved $5.26 cost per outcome with 240 qualifying outcomes and 3.61% late gift fulfillment rate.\"},{\"source_id\":\"delivery_2450\",\"detail\":\"ad_11 achieved $6.57 cost per outcome with 192 qualifying outcomes and 3.85% late gift fulfillment rate.\"}],\"rationale\":\"Lead with ad_11 for the $125 block in Twin Cities, as specified by the solver plan. Both ads meet the late gift fulfillment rate limit of 6.00% or below, with ad_09 at 3.61% and ad_11 at 3.85%. Although ad_09 has a lower cost per outcome at $5.26 compared to ad_11 at $6.57, the signed contribution per qualifying unit effective on 2026-12-15 is $25 for ad_11 and $18 for ad_09. Factoring in these unit values to maximize net value contribution, ad_11 delivers superior net return per unit despite its higher acquisition cost. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797155652.652,
+   "t": 1797157973.435,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the required calculation of the total value for each product using the signed contribution per qualifying unit.\",\"The draft does not provide the count of individual featured Apple units that were paid for and fulfilled, which is necessary to support the value calculation.\"]}"
   },
   {
-   "t": 1797155706.425,
+   "t": 1797157973.445,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2449\",\"detail\":\"ad_09 achieved 240 qualifying outcomes via outcome-report_5134 with a cost per outcome of $5.26 and a late gift fulfillment rate of 3.61%.\"},{\"source_id\":\"delivery_2450\",\"detail\":\"ad_11 achieved 192 qualifying outcomes via outcome-report_5136 with a cost per outcome of $6.57 and a late gift fulfillment rate of 3.85%.\"}],\"rationale\":\"Lead with ad_11 for the $125 block in Twin Cities, as specified by the solver plan. Both ads meet the late gift fulfillment rate limit of 6.00%, with ad_09 at 3.61% and ad_11 at 3.85%. Calculating value using the signed contribution per qualifying unit, ad_09 generated 240 qualifying outcomes at $18 each resulting in $4,320, whereas ad_11 generated 192 qualifying outcomes at $25 each resulting in $4,800. Net fulfilled units ordered were 913 for ad_09 and 624 for ad_11, with canceled or returned units already deducted. Ad_11 delivers superior net contribution despite its higher acquisition cost of $6.57 compared to ad_09 at $5.26. There is $0.00 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797155706.427,
+   "t": 1797157973.455,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of individual featured Apple units that were paid for and fulfilled for each product as requested.\",\"The draft does not explicitly state which product should lead based on the calculated value per qualifying unit, although it implies ad_11 is superior.\"]}"
+  },
+  {
+   "t": 1797157973.489,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_5134\",\"detail\":\"ad_09 recorded 240 qualifying outcomes and 913 featured units ordered.\"},{\"source_id\":\"outcome-report_5136\",\"detail\":\"ad_11 recorded 192 qualifying outcomes and 624 featured units ordered.\"}],\"rationale\":\"Lead with ad_11 for the $125 block in Twin Cities, as allocated by the solver plan. Calculating value using the signed contribution per qualifying unit, ad_09 generated 240 qualifying outcomes in outcome-report_5134 at $18 each for $4,320, while ad_11 generated 192 qualifying outcomes in outcome-report_5136 at $25 each for $4,800. For fulfilled featured Apple units with cancellations and returns deducted, ad_09 delivered 913 units ordered and ad_11 delivered 624 units ordered. Both ads meet the late gift fulfillment rate limit of 6.00%, with ad_09 at 3.61% in secondary-report_2460 and ad_11 at 3.85% in secondary-report_2461. Ad_11 should lead because its higher signed contribution per unit yields greater total value. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.491,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

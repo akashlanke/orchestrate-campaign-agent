@@ -2,7 +2,7 @@
  "case_id": "case_514",
  "campaign_id": "campaign_20",
  "as_of": "2026-09-24",
- "elapsed_s": 81.08,
+ "elapsed_s": 0.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -45,7 +45,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -65,7 +65,7 @@
  },
  "steps": [
   {
-   "t": 1797155625.281,
+   "t": 1797157973.134,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -74,7 +74,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797155625.281,
+   "t": 1797157973.134,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -86,7 +86,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155625.281,
+   "t": 1797157973.134,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -95,7 +95,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155625.281,
+   "t": 1797157973.139,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.174,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.174,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.174,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +131,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.174,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +141,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.174,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +150,7 @@
    "result": "653 chars"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.174,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.234,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -168,7 +168,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_92\",\"scope_id\":null,\"reason\":\"Ad ad_92 has an effective max spend limit of 0.0 USD due to updated operations approval (ad-limit_401), making local availability zero and non-transferable.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad ad_92 is excluded because ad-limit_401 sets max_spend_usd to 0.0 as of 2026-09-23.\",\"Ad-limit_402 for ad_92 is not effective at cutoff (effective_on 2026-09-28).\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.234,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -177,7 +177,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.234,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -185,7 +185,7 @@
    "notes": []
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.234,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -195,7 +195,7 @@
    "unallocated": 63.0
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.234,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -205,7 +205,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155625.282,
+   "t": 1797157973.234,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -214,7 +214,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155625.283,
+   "t": 1797157973.25,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -223,27 +223,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_401\",\"detail\":\"Ad ad_92 has an effective max spend limit of 0.0 USD due to updated operations approval.\"},{\"source_id\":\"ad-limit_403\",\"detail\":\"Ad ad_93 has an approved local backup capacity max spend of 62.0 USD.\"}],\"rationale\":\"We can use $62 of additional spend on ad_93 in New York before the next operating cutoff, achieving a cost per outcome of $6.15 with a 7.64% return rate that meets the 10% limit. We cannot allocate funds to ad_92 in California because it has an effective max spend limit of $0.00 due to updated local availability restrictions under ad-limit_401. There remains $63 in unallocated budget that cannot be deployed due to these regional inventory caps and limits. Deploying the $62 in New York fully satisfies the available capacity before the deadline.\"}"
   },
   {
-   "t": 1797155626.339,
+   "t": 1797157973.253,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer the specific question of how many additional orders can be generated with the $62 spend, given the provided cost per outcome of $6.15.\",\"The draft states $63 is unallocated but does not explicitly confirm if this amount is blocked by the secondary limit or solely by regional inventory caps.\"]}"
   },
   {
-   "t": 1797155706.361,
+   "t": 1797157973.293,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_401\",\"detail\":\"Ad ad_92 has an effective max spend limit of 0.0 USD due to updated operations approval.\"},{\"source_id\":\"ad-limit_403\",\"detail\":\"Ad ad_93 has an approved local backup capacity max spend of 62.0 USD.\"}],\"rationale\":\"We can spend $62 on ad_93 in New York before the cutoff, generating about 10 qualifying outcomes at a cost per outcome of $6.15 with a 7.64% return rate meeting the 10% limit. We cannot allocate funds to ad_92 in California because it has an effective max spend limit of $0.00 under ad-limit_401 due to local availability. There remains $63 in unallocated budget that cannot be deployed solely because of these regional inventory caps and limits rather than secondary limits. Deploying the $62 in New York fully satisfies the available capacity before the deadline.\"}"
   },
   {
-   "t": 1797155706.364,
+   "t": 1797157973.303,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state the total number of retained eligible Air Monarch IV orders that can be supported by the remaining $63 unallocated budget, which is a direct answer to the client's question regarding how much additional spend can be used.\",\"The draft does not clarify if the $63 unallocated budget is entirely unusable due to inventory caps or if a portion could be deployed if the regional constraints were lifted.\"]}"
+  },
+  {
+   "t": 1797157973.33,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_401\",\"detail\":\"Ad ad_92 has an effective max spend limit of 0.0 USD due to updated operations approval.\"},{\"source_id\":\"ad-limit_403\",\"detail\":\"Ad ad_93 has an approved local backup capacity max spend of 62.0 USD.\"}],\"rationale\":\"We can spend $62 on ad_93 in New York before the cutoff, generating 132 qualifying outcomes under outcome-report_3809 at a cost per outcome of $6.15 with a 7.64% return rate meeting the 10% limit. We cannot allocate funds to ad_92 in California because it has an effective max spend limit of $0.00 under ad-limit_401 due to local availability. There remains $63 in unallocated budget that is entirely unusable for additional retained orders because of regional inventory caps and limits rather than secondary limits. Deploying the $62 in New York fully satisfies the available capacity before the deadline.\"}"
+  },
+  {
+   "t": 1797157973.333,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

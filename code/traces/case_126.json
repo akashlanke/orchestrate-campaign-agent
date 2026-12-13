@@ -2,7 +2,7 @@
  "case_id": "case_126",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-06",
- "elapsed_s": 47.85,
+ "elapsed_s": 0.28,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -49,7 +49,7 @@
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -70,7 +70,7 @@
  },
  "steps": [
   {
-   "t": 1797154817.61,
+   "t": 1797157969.672,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -79,7 +79,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797154817.61,
+   "t": 1797157969.672,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -91,7 +91,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154817.611,
+   "t": 1797157969.693,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -100,7 +100,7 @@
    "result": "2 played windows"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.74,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -109,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.785,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -118,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.807,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -127,7 +127,7 @@
    "result": "card"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.807,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -136,7 +136,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.807,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.807,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -155,7 +155,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.807,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -164,7 +164,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797154817.612,
+   "t": 1797157969.807,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +173,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797154817.613,
+   "t": 1797157969.826,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -182,7 +182,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_198\",\"scope_id\":\"scope_1120\",\"reason\":\"The played window (6.3s-11.5s) shows only the workflow results (schedule interface) and lacks the required group-chat problem context specified in the trafficking handoff.\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Northeast Lovable Workspace Reservation\",\"lines\":[{\"ad_id\":\"ad_199\",\"scope_id\":\"scope_1120\",\"amount_usd\":145.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request to reserve one workspace creative for Northeast Lovable account\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does emphasizing the group-chat problem (ad_199) versus the workflow-results interface (ad_198) drive higher verified project publication rates?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 199 is the only eligible creative as it satisfies the trafficking handoff requirement to show the group-chat problem before the build workflow.\",\"Ad 198 is excluded because its played window (6.3s-11.5s) fails to show the group-chat problem required by the signed handoff (ad-limit_808).\",\"The readout supports that ad_199 (15.13 USD CPO) outperformed ad_198 (20.56 USD CPO) in the Northeast scope.\",\"Proposed follow-up test: A/B test on the rollout-ready creative (ad_199) by varying the CTA text while keeping the group-chat problem and build workflow visuals fixed.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797154817.613,
+   "t": 1797157969.826,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -191,7 +191,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797154817.613,
+   "t": 1797157969.826,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -201,7 +201,7 @@
    ]
   },
   {
-   "t": 1797154817.613,
+   "t": 1797157969.826,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -211,7 +211,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154817.613,
+   "t": 1797157969.826,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -221,7 +221,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154817.613,
+   "t": 1797157969.826,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -230,7 +230,7 @@
    "result": "6 segments"
   },
   {
-   "t": 1797154817.614,
+   "t": 1797157969.864,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -239,27 +239,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_199\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment into the opening window of 00:1.7-00:3.7, showing the text input field where the phrase 'Create a shared shift schedule with attendance and leave' is typed out above a mock-up of a messaging app interface.\",\"reason\":\"The strongest CTA segment generated 0.64 clicks per 100 starts compared with 0.30 for the current opening.\",\"reference\":\"00:1.7-00:3.7\",\"source_id\":\"video-segment_547\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The played window presentation: arm_01 played 6.3s-11.5s and arm_02 played 0.0s-5.2s.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_126\",\"decision_rule\":null,\"finding\":\"Arm_01 (ad_198) spent $801.90 with 39 outcomes, cost per outcome of $20.56, and secondary rate of 7.35% (45/612), passing the 10% limit. Arm_02 (ad_199) spent $801.90 with 53 outcomes, cost per outcome of $15.13, and secondary rate of 6.45% (36/558), passing the 10% limit. There are no pending reports. Arm_02 wins on cost per outcome and is selected for today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A: Current Opening\",\"Arm B: Optimized Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimized opening lowers cost per verified_first_published_working_project and post_publish_verification_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2015\",\"detail\":\"Played the 0.0s-5.2s window of the original video showing the group-chat problem context.\"},{\"source_id\":\"delivery_2016\",\"detail\":\"Played the 6.3s-11.5s window showing only the schedule interface.\"}],\"rationale\":\"Go live with ad_199 in the Northeast scope with a budget of $145.00. Ad_199 achieved $15.13 per outcome with a secondary failure rate of 6.45%, meeting the 10% limit. Ad_198 is blocked because its played window (6.3s-11.5s) shows only workflow results and lacks the required group-chat problem context specified in the trafficking handoff. There is $0.00 unallocated money. The A/B readout supports ad_199 over ad_198. A follow-up test should evaluate moving the prompt-typing segment to the front.\"}"
   },
   {
-   "t": 1797154820.392,
+   "t": 1797157969.878,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today by citing the specific timestamp, image detail, or line of copy for the rollout-ready creative.\",\"The draft does not confirm the credit for the first qualifying project publication after the assigned starter workflow works and the published URL is verified.\",\"The draft attributes the performance gain to the 'strongest CTA segment' in the creative recommendation, but the comparison section indicates that the arms varied by the played window presentation (6.3s-11.5s vs 0.0s-5.2s), which involves multiple changes beyond just the CTA segment.\"]}"
   },
   {
-   "t": 1797154865.461,
+   "t": 1797157969.892,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_199\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment into the opening window of 00:01.7-00:03.7, showing a text input field where the phrase 'Create a shared shift schedule with attendance and leave' is typed out.\",\"reason\":\"The strongest CTA segment generated 0.64 clicks per 100 starts compared with 0.30 for the opening segment.\",\"reference\":\"00:01.7-00:03.7\",\"source_id\":\"video-segment_547\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The played window presentation: arm_01 played 6.3s-11.5s and arm_02 played 0.0s-5.2s.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_126\",\"finding\":\"Arm 01 (ad_198) spent $801.90, delivered 39 qualifying outcomes (outcome-report_5231), cost per outcome of $20.56, and secondary rate of 7.35% (45/612), passing the 10% limit. Arm 02 (ad_199) spent $801.90, delivered 53 qualifying outcomes (outcome-report_5230), cost per outcome of $15.13, and secondary rate of 6.45% (36/558), passing the 10% limit. There are no pending reports. Because multiple elements changed across the played windows, this test cannot isolate a single element. Arm 02 changes today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Optimized Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimized opening lowers cost per verified_first_published_working_project and post_publish_verification_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2015\",\"detail\":\"Played the 0.0s-5.2s window showing the group-chat problem context.\"},{\"source_id\":\"delivery_2016\",\"detail\":\"Played the 6.3s-11.5s window showing only the schedule interface.\"}],\"rationale\":\"Go live today with ad_199 in the Northeast scope with a budget of $145.00, utilizing the opening window of 0.0s-5.2s featuring the on-screen text 'Still sorting shifts in the group chat?'. Ad_199 achieved 53 qualifying outcomes reported in outcome-report_5230 at $15.13 per outcome with a 6.45% secondary failure rate, meeting the 10% limit and crediting the first project publication after verification. Ad_198 is blocked because its played window (6.3s-11.5s) lacks the required group-chat problem context specified in the trafficking handoff. There is $0.00 unallocated money. The A/B readout supports ad_199 over ad_198.\"}"
   },
   {
-   "t": 1797154865.464,
+   "t": 1797157969.917,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified as requested.\",\"The draft attributes the performance difference to the played window, but the comparison section correctly identifies that multiple elements changed, creating a contradiction in the rationale's attribution.\",\"The draft does not explicitly state what can go live today with the required timestamp, image detail, or copy line in a single consolidated statement; it separates these details across the rationale and recommendations.\"]}"
+  },
+  {
+   "t": 1797157969.948,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_199\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment into the opening window of 00:01.7-00:03.7, showing a text input field where the phrase 'Create a shared shift schedule with attendance and leave' is typed out.\",\"reason\":\"The strongest CTA segment generated 0.64 clicks per 100 starts compared with 0.30 for the opening segment.\",\"reference\":\"00:01.7-00:03.7\",\"source_id\":\"video-segment_547\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The test cannot isolate a single element because multiple parts of the presentation changed across the played windows.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_126\",\"finding\":\"Arm 01 (ad_198) spent $801.90, delivered 39 qualifying outcomes (outcome-report_5231), cost per outcome of $20.56, and secondary rate of 7.35% (45/612), passing the 10% limit. Arm 02 (ad_199) spent $801.90, delivered 53 qualifying outcomes (outcome-report_5230), cost per outcome of $15.13, and secondary rate of 6.45% (36/558), passing the 10% limit. There are no pending reports. Arm 02 changes today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"Current Opening\",\"Optimized Opening\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if optimized opening lowers cost per verified_first_published_working_project and post_publish_verification_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2015\",\"detail\":\"Played the 0.0s-5.2s window showing the group-chat problem context.\"},{\"source_id\":\"delivery_2016\",\"detail\":\"Played the 6.3s-11.5s window showing only the schedule interface.\"}],\"rationale\":\"Go live today with ad_199 in the Northeast scope with a budget of $145.00, utilizing the 0.0s-5.2s playback window featuring the opening timestamp 00:00.0, the group chat image detail, and the line of copy 'Still sorting shifts in the group chat?'. Ad_199 credited 53 qualifying outcomes reported in outcome-report_5230 at $15.13 per outcome with a 6.45% secondary failure rate, meeting the 10% limit and crediting the first project publication after the assigned starter workflow works and the published URL is verified. Ad_198 is blocked because its played window (6.3s-11.5s) lacks the required group-chat problem context specified in the trafficking handoff. There is $0.00 unallocated money. The A/B readout supports ad_199 over ad_198, though multiple presentation changes mean the test cannot isolate a single element.\"}"
+  },
+  {
+   "t": 1797157969.95,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

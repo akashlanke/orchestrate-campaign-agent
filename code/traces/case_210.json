@@ -2,7 +2,7 @@
  "case_id": "case_210",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-06",
- "elapsed_s": 8.99,
+ "elapsed_s": 0.19,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797154993.45,
+   "t": 1797157970.395,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797154993.45,
+   "t": 1797157970.396,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797154993.45,
+   "t": 1797157970.396,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154993.452,
+   "t": 1797157970.421,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.44,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.441,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 63.0
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.441,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154993.453,
+   "t": 1797157970.441,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154993.454,
+   "t": 1797157970.477,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the logo and the CTA 'Open the starter exercise' moved from the end screen to the first frame.\",\"reason\":\"Ad 135 has a pending outcome status at cutoff and cannot be committed today, so revising its opening will help prepare it for future tests.\",\"reference\":\"00:24.8-00:27.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"primary copy\",\"cta\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad 136 spent $698.05, delivered 55 qualifying outcomes at $12.69 per outcome, and achieved a secondary failure rate of 10.47%.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad 135 in scope_427 spent $587.85 with outcome status pending at cutoff.\"}],\"rationale\":\"Commit $62 to ad_136 in the Northeast scope, which costs $12.69 per qualifying outcome and meets the 10.47% secondary failure rate limit. Ad_135 is blocked because its qualifying outcome is pending at cutoff. There is $63 in unallocated money that cannot be deployed today due to ad limits. A follow-up creative test for ad_135 should wait because its current cohort has a settled count of zero outcomes due to the pending status.\"}"
   },
   {
-   "t": 1797154995.344,
+   "t": 1797157970.508,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today regarding the timestamp/image detail/copy line for the proposed ad_135 revision.\",\"The comparison section credits the decision to switch between ad_135 and ad_136 to both primary copy and CTA changes, but the rationale does not explain how these multiple variables will be isolated to determine which element drives performance.\",\"The draft does not explicitly confirm if the proposed ad_135 revision fits within the remaining unallocated budget or if it requires additional funding.\"]}"
   },
   {
-   "t": 1797155002.44,
+   "t": 1797157970.538,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Revise copy to 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'\",\"reason\":\"Ad 135 is blocked by a pending outcome status at cutoff, so updating its copy to match the higher-performing variant will prepare it for future tests.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135_arm\",\"ad_136_arm\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad 136 spent $698.05, delivered 55 qualifying outcomes at $12.69 per outcome via outcome-report_1974, and achieved a secondary failure rate of 10.47%.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad 135 spent $587.85 in scope_427 with outcome status pending at cutoff under outcome-report_1975.\"}],\"rationale\":\"Commit $62 to ad_136 in the Northeast scope, which delivers qualifying outcomes at $12.69 each and a secondary failure rate of 10.47% meeting the limit. Ad_135 is blocked because its qualifying outcome is pending at cutoff. The test cannot isolate a single element if multiple variables change, so primary copy must be tested while holding CTA and audience fixed. There is $63 in unallocated money remaining, but ad limits block additional deployment today. A follow-up creative test for ad_135 should wait because its current cohort has a settled count of zero qualifying outcomes.\"}"
   },
   {
-   "t": 1797155002.443,
+   "t": 1797157970.548,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today with the specific timestamp or copy line for the ad_136 deployment.\",\"The draft does not address the client's specific question regarding whether to revise the next creative after the disappointing launch, only stating that ad_135 is blocked.\",\"The draft attributes the performance of ad_136 to the primary copy change in the comparison section, but the comparison logic implies multiple variables were considered, violating the instruction to not credit one element when multiple things changed.\"]}"
+  },
+  {
+   "t": 1797157970.586,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Revise copy to 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'\",\"reason\":\"Ad 135 launched with a disappointing pending outcome status at cutoff and should be revised to match the proven messaging of ad_136 once its zero settled cohort clears.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135_arm\",\"ad_136_arm\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_136\",\"detail\":\"Ad 136 spent $698.05, delivered 55 qualifying outcomes at $12.69 per outcome via outcome-report_1974, and achieved a secondary failure rate of 10.47%.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad 135 spent $587.85 in scope_427 with outcome status pending at cutoff under outcome-report_1975.\"}],\"rationale\":\"Commit $62 to ad_136 in the Northeast scope using copy 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.', delivering 55 qualifying outcomes at $12.69 each under outcome-report_1974 with a 10.47% secondary failure rate meeting the 12% limit. Do not revise the next creative today because ad_135's current cohort has a settled count of zero qualifying outcomes, meaning a follow-up creative test for ad_135 must wait as instructed by the account note. Ad_135 is blocked because its qualifying outcome is pending at cutoff under outcome-report_1975. There is $63 in unallocated money remaining, but ad limits cap ad_136 at $62, blocking further deployment today.\"}"
+  },
+  {
+   "t": 1797157970.589,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

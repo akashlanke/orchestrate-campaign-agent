@@ -2,7 +2,7 @@
  "case_id": "case_55",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-19",
- "elapsed_s": 21.87,
+ "elapsed_s": 0.42,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (4 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797154670.916,
+   "t": 1797157969.308,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797154670.916,
+   "t": 1797157969.308,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797154670.916,
+   "t": 1797157969.308,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154670.932,
+   "t": 1797157969.326,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 60.0
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154670.955,
+   "t": 1797157969.346,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154670.995,
+   "t": 1797157969.386,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Update the image to display an aisle perspective of a server room similar to ad_47 and add a clear Download CTA.\",\"reason\":\"ad_46 produced zero qualifying outcomes and a cost per outcome of null, whereas ad_47 achieved 60 outcomes at $5.28 per outcome.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 variant A\",\"ad_46 variant B\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_46 variant B lowers cost per unique_confirmed_ai_factory_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"ad_46 in scope_338 recorded 266.90 USD spend with zero qualifying outcomes.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 in scope_338 recorded 316.95 USD spend with 60 qualifying outcomes at 5.28 USD per outcome.\"}],\"rationale\":\"Commit 60.00 USD to ad_47 in scope_338 under ad-limit_72. ad_46 is blocked because it has zero confirmed qualifying outcomes. There is 60.00 USD unallocated, which would change the plan if additional budget caps were raised. Since ad_46 has a settled qualifying outcome count of zero, recommend a follow-up creative test for ad_46 only.\"}"
   },
   {
-   "t": 1797154689.793,
+   "t": 1797157969.409,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify what can go live today regarding the timestamp or copy line for the proposed ad_46 test.\",\"The creative recommendation credits the performance improvement to the image change alone, but the proposed change also includes adding a Download CTA, which violates the requirement to not credit one element when multiple things changed.\",\"The draft does not explicitly state whether the proposed test design fits within the remaining 60.00 USD unallocated budget.\"]}"
   },
   {
-   "t": 1797154692.763,
+   "t": 1797157969.463,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Update the image to display an aisle perspective of a server room similar to ad_47 while holding the CTA fixed.\",\"reason\":\"ad_46 produced zero qualifying outcomes at 266.90 USD spend, whereas ad_47 achieved 60 qualifying outcomes at $5.28 per outcome.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 variant A\",\"ad_46 variant B\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_46 variant B lowers cost per unique_confirmed_ai_factory_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"ad_46 in scope_338 recorded 266.90 USD spend with zero qualifying outcomes under outcome-report_1661.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 in scope_338 recorded 316.95 USD spend with 60 qualifying outcomes at 5.28 USD per outcome under outcome-report_1659.\"}],\"rationale\":\"Commit $60.00 to ad_47 in scope_338 under ad-limit_72. ad_46 is blocked with zero qualifying outcomes under outcome-report_1661. There is $60.00 unallocated money, which is affordable and would change the plan if the budget cap were raised. Since the settled count for ad_46 is zero, a follow-up creative test for ad_46 is recommended. The proposed test fits within the remaining $60.00 unallocated budget.\"}"
   },
   {
-   "t": 1797154692.766,
+   "t": 1797157969.483,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify what can go live today, specifically missing the timestamp or copy line details for the proposed ad_46 test.\",\"The rationale incorrectly states that the proposed test fits within the remaining 60.00 USD unallocated budget, while the allocations section shows 60.00 USD is already allocated to ad_47, leaving no room for a new test without changing the plan.\",\"The rationale claims the proposed test would change the plan if the budget cap were raised, which contradicts the instruction to not ask to change amounts or fund blocked options.\",\"The creative recommendation attributes the performance gap solely to the image, but the comparison logic implies multiple variables could be tested, failing to isolate the impact of the image change.\"]}"
+  },
+  {
+   "t": 1797157969.497,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Update the image to display a symmetrical perspective shot looking down the aisle of a clean server room similar to ad_47 while holding copy, CTA, audience, and placement fixed.\",\"reason\":\"ad_46 recorded zero qualifying outcomes under outcome-report_1661 with $266.90 spend, whereas ad_47 achieved 60 qualifying outcomes at $5.28 per outcome under outcome-report_1659.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 original image\",\"ad_46 server corridor image\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_46 server corridor image lowers cost per unique_confirmed_ai_factory_guide_download and failed_guide_delivery_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_46\",\"detail\":\"ad_46 in scope_338 recorded 266.90 USD spend with zero qualifying outcomes under outcome-report_1661.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 in scope_338 recorded 316.95 USD spend with 60 qualifying outcomes at $5.28 per outcome under outcome-report_1659.\"}],\"rationale\":\"Commit $60.00 to ad_47 in scope_338 under ad-limit_72. ad_46 is blocked with zero qualifying outcomes and zero confirmed qualifying outcomes under outcome-report_1661. There is $60.00 unallocated money, but it cannot fund a new test because ad_47 is capped at $60.00 and ad_46 is blocked. Since the settled qualifying outcome count for ad_46 is zero, a follow-up creative test for ad_46 is recommended. The test cannot be funded today without changing existing caps.\"}"
+  },
+  {
+   "t": 1797157969.499,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (4 gaps)"
    ]
   }
  ]

@@ -2,7 +2,7 @@
  "case_id": "case_73",
  "campaign_id": "campaign_29",
  "as_of": "2026-10-10",
- "elapsed_s": 318.13,
+ "elapsed_s": 0.19,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797154688.101,
+   "t": 1797157969.211,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797154688.101,
+   "t": 1797157969.211,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154688.101,
+   "t": 1797157969.22,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154688.102,
+   "t": 1797157969.242,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "699 chars"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154688.103,
+   "t": 1797157969.269,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -202,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797154688.105,
+   "t": 1797157969.317,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,27 +211,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man in the dark navy sweater speaking directly about AI agents at 00:02.8-00:06.5.\",\"reason\":\"The earlier dialogue immediately establishes the developer context, driving stronger initial engagement for ad_135 which achieved a $4.91 cost per outcome.\",\"reference\":\"00:02.8-00:06.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad copy and creative format\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1988\",\"detail\":\"Delivery 1988 is not a valid benchmark because its scope is not eligible for this request.\"}],\"rationale\":\"Spend $125 on ad_135 in the Northeast on scope_1100, which achieves a $4.91 cost per outcome and a 10.0% secondary failure rate meeting the 12% limit. Delivery_1988 is not a valid benchmark because its scope is ineligible for this request. Alternative options on scope_1101 and scope_1099 are blocked because those scopes are not eligible. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154715.012,
+   "t": 1797157969.326,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer where to spend for the first submitted reviews of passing agent changes, as it only mentions ad_135 without addressing the specific allocation strategy for the requested review credits.\",\"The creative recommendation credits the $4.91 cost per outcome solely to the video opening, while the comparison section acknowledges that both ad copy and creative format were varied, creating a contradiction in attribution.\",\"The draft does not explicitly state how many review credits will be issued per developer.\"]}"
   },
   {
-   "t": 1797155006.233,
+   "t": 1797157969.358,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man in the dark navy sweater speaking directly about AI agents at 00:02.8-00:06.5.\",\"reason\":\"The earlier dialogue immediately establishes the developer context, driving stronger initial engagement for ad_135.\",\"reference\":\"00:02.8-00:06.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad copy and creative format\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_1988\",\"detail\":\"Delivery 1988 is not a valid benchmark because its scope is ineligible for this request.\"},{\"source_id\":\"scope_1100\",\"detail\":\"Scope 1100 is eligible and allocated $125.0 in the solver plan.\"}],\"rationale\":\"Spend $125.0 on ad_135 in the Northeast on scope_1100, which achieves 76 qualifying outcomes via outcome-report_4172 at a $4.91 cost per outcome and a 10.0% secondary failure rate meeting the 12% limit. Delivery_1988 is not a valid benchmark because its scope is ineligible for this request. Credit one review per eligible developer once the assigned change passes the tests and they submit the review. Alternative options on scope_1101 and scope_1099 are blocked because those scopes are not eligible. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797155006.236,
+   "t": 1797157969.375,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify where to spend for the first submitted reviews of passing agent changes, as the allocation is only for ad_135 and does not address the review-specific spend.\",\"The comparison attributes the decision rule to both ad copy and creative format, but the rationale does not explain how to isolate the impact of the agent changes versus the other variables.\",\"The draft does not explicitly state how many reviews are expected to be generated by the $125.0 budget.\"]}"
+  },
+  {
+   "t": 1797157969.4,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"proposed_change\":\"Open with the second man in the dark navy sweater speaking directly about AI agents at 00:02.8-00:06.5.\",\"reason\":\"The earlier dialogue immediately establishes the developer context, driving stronger initial engagement for ad_135.\",\"reference\":\"00:02.8-00:06.5\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"ad copy and creative format\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_136 lowers cost per first submitted review and first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_1988\",\"detail\":\"Delivery 1988 is not a valid benchmark because its scope is ineligible for this request.\"},{\"source_id\":\"scope_1100\",\"detail\":\"Scope 1100 is eligible and allocated $125.0 in the solver plan.\"},{\"source_id\":\"outcome-report_4172\",\"detail\":\"Outcome report 4172 confirms 76 qualifying outcomes for ad_135 on scope_1100.\"}],\"rationale\":\"Spend $125.0 on ad_135 in the Northeast on scope_1100, which generates 76 qualifying outcomes via outcome-report_4172 at a $4.91 cost per outcome and a 10.0% secondary failure rate meeting the 12% limit. Delivery_1988 is not a valid benchmark because its scope is ineligible for this request. Credit one review per eligible developer once the assigned change passes the tests and they submit the review. Alternative options on scope_1101 and scope_1099 are blocked because those scopes are not eligible. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.402,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

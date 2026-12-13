@@ -2,7 +2,7 @@
  "case_id": "case_631",
  "campaign_id": "campaign_21",
  "as_of": "2026-10-14",
- "elapsed_s": 68.88,
+ "elapsed_s": 0.18,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -65,7 +65,7 @@
  },
  "steps": [
   {
-   "t": 1797155855.782,
+   "t": 1797157974.183,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -74,7 +74,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.183,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -86,7 +86,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.183,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -95,7 +95,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.211,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.222,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.237,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -122,7 +122,7 @@
    "result": "card"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.237,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -131,7 +131,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.237,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -140,7 +140,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.238,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -150,7 +150,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155855.782,
+   "t": 1797157974.238,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -159,7 +159,7 @@
    "result": "682 chars"
   },
   {
-   "t": 1797155855.783,
+   "t": 1797157974.238,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -168,7 +168,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155855.783,
+   "t": 1797157974.296,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -177,7 +177,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-18\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does moving the first-order cue earlier reduce low-intent installs?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Ad limit ad-limit_624 is not yet effective at cutoff and is ignored.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155855.783,
+   "t": 1797157974.296,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -186,7 +186,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155855.784,
+   "t": 1797157974.296,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -194,7 +194,7 @@
    "notes": []
   },
   {
-   "t": 1797155855.784,
+   "t": 1797157974.296,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -204,7 +204,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155855.784,
+   "t": 1797157974.296,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -214,7 +214,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155855.784,
+   "t": 1797157974.296,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -223,7 +223,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155855.784,
+   "t": 1797157974.316,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -232,27 +232,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Ad 98 Original\",\"Ad 98 Early First-Order Cue\"],\"varied\":[\"First-order cue placement\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the cue earlier lowers cost per fulfilled first app order and seven_day_uninstall_rate stays at or below 10.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 in Colorado spent $80.00 with a cost per outcome of $5.36 and a 7-day uninstall rate of 7.69% meeting the limit.\"},{\"source_id\":\"ad_98\",\"detail\":\"Ad 98 in Texas spent $50.00 with a cost per outcome of $8.24 and a 7-day uninstall rate of 6.76% meeting the limit.\"},{\"source_id\":\"ad_99\",\"detail\":\"Ad 99 is blocked because its 15.00% 7-day uninstall rate misses the client limit of 10.00%.\"}],\"rationale\":\"Allocate the $130.00 budget across the two approved markets by assigning $80.00 to Ad 97 in Colorado and $50.00 to Ad 98 in Texas, fulfilling the solver plan exactly. The proposed creative comparison regarding the first-order cue should not affect today's spend because the test is currently awaiting approval and cannot change live allocations. Ad 99 is blocked from the plan because its 7-day uninstall rate of 15.00% misses the client limit of 10.00%. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155857.136,
+   "t": 1797157974.329,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state whether the proposed creative comparison is valid for addressing the question of reducing low-intent installs, as it only discusses the status of the test.\",\"The draft does not define the specific metric (e.g., cost per fulfilled first app order) that will be used to determine if the creative comparison successfully addresses the low-intent install question.\"]}"
   },
   {
-   "t": 1797155924.661,
+   "t": 1797157974.335,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Ad 98 Original\",\"Ad 98 Early First-Order Cue\"],\"varied\":[\"First-order cue placement\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the cue earlier lowers cost per fulfilled first app order and seven_day_uninstall_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 in Colorado spent $80.00 with 120 qualifying outcomes from outcome-report_5166 at a cost per outcome of $5.36 and a 7-day uninstall rate of 7.69% meeting the limit.\"},{\"source_id\":\"ad_98\",\"detail\":\"Ad 98 in Texas spent $50.00 with 78 qualifying outcomes from outcome-report_5168 at a cost per outcome of $8.24 and a 7-day uninstall rate of 6.76% meeting the limit.\"},{\"source_id\":\"ad_99\",\"detail\":\"Ad 99 is blocked because its 15.00% 7-day uninstall rate misses the client limit of 10.00%.\"}],\"rationale\":\"Split the $130.00 budget by allocating $80.00 to Ad 97 in Colorado and $50.00 to Ad 98 in Texas. The proposed creative comparison is valid for addressing whether moving the first-order cue earlier reduces low-intent installs, measured by cost per fulfilled first app order and seven-day uninstall rate. However, the test should not affect today's spend because it is awaiting approval. Ad 99 is blocked from the plan because its 15.00% secondary rate misses the 10.00% client limit. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155924.664,
+   "t": 1797157974.348,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state whether the proposed creative comparison should affect today's spend beyond saying it is awaiting approval; it needs to confirm that the current allocation remains unchanged until approval.\",\"The draft does not address the specific requirement to define the metric as the first paid app order after an ad-attributed new install, once the order is fulfilled.\"]}"
+  },
+  {
+   "t": 1797157974.359,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Ad 98 Original\",\"Ad 98 Early First-Order Cue\"],\"varied\":[\"First-order cue placement\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the cue earlier lowers cost per fulfilled first app order and seven_day_uninstall_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 in Colorado spent $80.00 with 120 qualifying outcomes from outcome-report_5166 at a cost per outcome of $5.36 and a 7-day uninstall rate of 7.69% meeting the limit.\"},{\"source_id\":\"ad_98\",\"detail\":\"Ad 98 in Texas spent $50.00 with 78 qualifying outcomes from outcome-report_5168 at a cost per outcome of $8.24 and a 7-day uninstall rate of 6.76% meeting the limit.\"},{\"source_id\":\"ad_99\",\"detail\":\"Ad 99 is blocked because its 15.00% 7-day uninstall rate misses the client limit of 10.00%.\"}],\"rationale\":\"Allocate the $130.00 budget by placing $80.00 on Ad 97 in Colorado and $50.00 on Ad 98 in Texas for the first paid app order after an ad-attributed new install once fulfilled. The proposed creative comparison should not affect today's spend because the test is awaiting approval and the current rollout allocation remains unchanged. Ad 99 is blocked from the plan because its 15.00% secondary rate misses the 10.00% client limit. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157974.361,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

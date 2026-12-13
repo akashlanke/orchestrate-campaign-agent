@@ -2,7 +2,7 @@
  "case_id": "case_123",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-25",
- "elapsed_s": 30.42,
+ "elapsed_s": 0.3,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 1 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797154814.892,
+   "t": 1797157969.646,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797154814.892,
+   "t": 1797157969.647,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154814.893,
+   "t": 1797157969.647,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.664,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.692,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154814.894,
+   "t": 1797157969.702,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154814.895,
+   "t": 1797157969.717,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797154814.895,
+   "t": 1797157969.734,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -217,7 +217,7 @@
    "result": "card"
   },
   {
-   "t": 1797154814.895,
+   "t": 1797157969.808,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -226,27 +226,40 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_176\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Picking up one tiramisu tea? Check which drinks your shop has available.' and use the 'Learn More' CTA.\",\"reason\":\"Adding this opening line and CTA improved the outcome count to 162 and lowered cost per outcome to $3.74, compared to $7.77 for ad_102.\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"source_id\":\"ad_176\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"The CTA changed from no label to 'Learn More'.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_123\",\"decision_rule\":null,\"finding\":\"Arm A (ad_102) spent $606.06, delivered 78 qualifying outcomes at $7.77 per outcome, with a 6.60% secondary rate passing the 8% limit. Arm B (ad_176) spent $606.06, delivered 162 qualifying outcomes at $3.74 per outcome, with a 7.50% secondary rate passing the 8% limit. Nothing is pending, and this result directly establishes ad_176 for today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_123\",\"detail\":\"Comparison ab-test_123 isolated the primary copy opening and CTA change in Los Angeles on 2026-07-12.\"},{\"source_id\":\"ad_176\",\"detail\":\"Ad ad_176 achieved 162 qualifying outcomes at $3.74 per outcome with a 7.50% secondary rate.\"}],\"rationale\":\"Run ad_176 in Los Angeles under scope_217 with the $135.00 budget allocation from the solver plan. The account team can claim that adding the opening copy line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' button improved performance, dropping the cost per outcome from $7.77 to $3.74 while keeping the cancellation rate at 7.50%, well within the 8% limit. We can repeat this edited creative format anywhere within eligible scopes. Ad_101 is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154815.744,
+   "t": 1797157969.828,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale incorrectly credits the improvement to a single creative edit (the opening copy line) while the comparison section explicitly states that both the copy and the CTA were changed simultaneously.\",\"The draft fails to provide the requested count of fulfilled paid featured-drink orders; it only provides the total outcome count and cost per outcome.\"]}"
   },
   {
-   "t": 1797154845.308,
+   "t": 1797157969.871,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_176\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Picking up one tiramisu tea? Check which drinks your shop has available.' and use the 'Learn More' CTA.\",\"reason\":\"Adding this opening line and CTA improved the outcome count to 162 and lowered cost per outcome to $3.74, compared to $7.77 for ad_102.\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"source_id\":\"ad_176\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"The CTA changed from no label to 'Learn More'.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_123\",\"finding\":\"Arm A (ad_102) spent $606.06, delivered 78 qualifying outcomes at $7.77 per outcome, with a 6.60% secondary rate passing the 8% limit. Arm B (ad_176) spent $606.06, delivered 162 qualifying outcomes at $3.74 per outcome, with a 7.50% secondary rate passing the 8% limit. Nothing is pending, and this result establishes ad_176 for today's plan. Because multiple changes were made, the test cannot isolate a single element.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_123\",\"detail\":\"Comparison ab-test_123 tested both the primary copy opening and CTA change simultaneously in Los Angeles on 2026-07-12.\"},{\"source_id\":\"ad_176\",\"detail\":\"Ad ad_176 achieved 162 qualifying outcomes recorded via outcome-report_1378 at $3.74 per outcome with a 7.50% secondary rate.\"}],\"rationale\":\"Run ad_176 in Los Angeles under scope_217 with the $135.00 budget allocation from the solver plan. We can claim 162 fulfilled paid featured-drink orders recorded in outcome-report_1378, but because the test varied both the opening caption line and the CTA simultaneously, we cannot credit a single creative edit. We can repeat this combined format across eligible scopes. Ad_101 is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154845.311,
+   "t": 1797157969.946,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157969.946,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 1 (2 gaps)"
    ]
   }
  ]

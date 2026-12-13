@@ -2,7 +2,7 @@
  "case_id": "case_303",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-15",
- "elapsed_s": 38.45,
+ "elapsed_s": 0.16,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155183.077,
+   "t": 1797157971.248,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797155183.077,
+   "t": 1797157971.248,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155183.077,
+   "t": 1797157971.248,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155183.077,
+   "t": 1797157971.248,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155183.077,
+   "t": 1797157971.266,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155183.077,
+   "t": 1797157971.266,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155183.077,
+   "t": 1797157971.266,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155183.078,
+   "t": 1797157971.267,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155183.079,
+   "t": 1797157971.307,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_33\",\"element\":\"image\",\"proposed_change\":\"Start on the card showing several case colors and keep a later dark-red in-hand frame.\",\"reason\":\"Swipe inventory is signed for the full Stack Leatherette gallery per ad-limit_668.\",\"source_id\":\"ad_33\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_668\",\"detail\":\"Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame.\"}],\"rationale\":\"Use ad_33 in Mumbai with $150.0 allocation. Product can use the existing gallery because swipe inventory is signed for the full Stack Leatherette gallery, starting on the card showing several case colors and keeping a later dark-red in-hand frame. Ad_34 is restricted to a single in-hand tile by ad-limit_671. Delhi NCR ad_153 is excluded because its scope is not eligible for this request. Unallocated budget is $0.0.\"}"
   },
   {
-   "t": 1797155184.091,
+   "t": 1797157971.326,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify which cards should survive a refresh as requested in the prompt.\",\"The draft does not confirm if the proposed gallery change meets the success criteria of a kept eligible paid and fulfilled Stack Leatherette order.\",\"The draft does not explicitly state if the Mumbai slot allows the use of the existing gallery or if it is restricted to the in-hand shot.\"]}"
   },
   {
-   "t": 1797155221.519,
+   "t": 1797157971.351,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_33\",\"element\":\"image\",\"proposed_change\":\"Start on the card showing several case colors and keep a later dark-red in-hand frame.\",\"reason\":\"Swipe inventory is signed for the full Stack Leatherette gallery per ad-limit_668.\",\"reference\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg\",\"source_id\":\"ad_33\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_668\",\"detail\":\"Swipe inventory is signed for the full Stack Leatherette gallery, starting on the card showing several case colors and keeping a later dark-red in-hand frame.\"}],\"rationale\":\"Run ad_33 in Mumbai with $150.0 allocation. Product can use the existing gallery because swipe inventory is signed for the full Stack Leatherette gallery, starting on the card showing several case colors and keeping a later dark-red in-hand frame. Ad_34 is restricted to a single in-hand tile by ad-limit_671. Ad_33 achieved 112 qualifying outcomes with outcome-report_4538 meeting the success criteria of a kept eligible paid and fulfilled order. Delhi NCR ad_153 is excluded because its scope is not eligible. Unallocated budget is $0.0.\"}"
   },
   {
-   "t": 1797155221.521,
+   "t": 1797157971.372,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify which cards should survive a refresh as requested in the question.\",\"The draft does not explicitly confirm if the Mumbai slot allows the use of the existing gallery or if it is restricted to the in-hand shot.\"]}"
+  },
+  {
+   "t": 1797157971.408,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_33\",\"element\":\"image\",\"proposed_change\":\"Start on the card showing several case colors and keep a later dark-red in-hand frame.\",\"reason\":\"Swipe inventory is signed for the full Stack Leatherette gallery per ad-limit_668.\",\"reference\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg\",\"source_id\":\"ad_33\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_668\",\"detail\":\"Swipe inventory is signed for the full Stack Leatherette gallery, starting on the card showing several case colors and keeping a later dark-red in-hand frame.\"}],\"rationale\":\"Run ad_33 in Mumbai with $150.0 allocation. The Mumbai slot allows using the full existing gallery because swipe inventory is signed for all 8 cards starting on the card showing several case colors and keeping a later dark-red in-hand frame, whereas ad_34 is restricted to a single in-hand tile by ad-limit_671. Ad_33 achieved 112 qualifying outcomes with outcome-report_4538 at a cost per outcome of $4.42 and an eligible case return rate of 8.0% meeting the limit. Delhi NCR ad_153 is excluded because its scope is not eligible. Unallocated budget is $0.0.\"}"
+  },
+  {
+   "t": 1797157971.411,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

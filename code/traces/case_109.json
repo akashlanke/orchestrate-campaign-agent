@@ -2,7 +2,7 @@
  "case_id": "case_109",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-07",
- "elapsed_s": 46.36,
+ "elapsed_s": 0.14,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797154775.258,
+   "t": 1797157969.532,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154775.258,
+   "t": 1797157969.533,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154775.259,
+   "t": 1797157969.564,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to match ad_61 by adding 'Open on the scheduled post preview' and 'Scheduling checklist'.\",\"reason\":\"ad_58 has zero confirmed qualifying outcomes and $271.52 spend, whereas ad_61 achieved 44 outcomes at $7.33 per outcome.\",\"reference\":\"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\"source_id\":\"ad_61\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58 revised copy\",\"ad_61 baseline\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 revised copy lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"ad_58 recorded 30,946 impressions and 634 clicks with zero confirmed qualifying outcomes in scope_366.\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 recorded 38,868 impressions, 1274 clicks, and 44 confirmed qualifying outcomes at $7.33 per outcome in scope_366.\"}],\"rationale\":\"Commit $67.00 to ad_61 in scope_366 per the solver plan, constrained by ad limit ad-limit_79, while $68.00 remains unallocated. ad_58 has a settled count of zero confirmed qualifying outcomes with $271.52 spend, triggering the account note to recommend a follow-up creative test. We can commit ad_61 today with a cost per outcome of $7.33 and a publication failure rate of 10.11%, meeting the 12% limit. ad_58 is blocked due to no confirmed qualifying outcomes.\"}"
   },
   {
-   "t": 1797154776.467,
+   "t": 1797157969.603,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today regarding the timestamp or image detail for ad_61.\",\"The creative recommendation attributes the performance difference solely to the primary copy, but the comparison design implies ad_58 is being revised while ad_61 is the baseline, failing to account for the fact that ad_61 has different creative elements beyond just the copy.\",\"The draft does not explicitly state what should happen to the current test for ad_58 beyond recommending a follow-up.\"]}"
   },
   {
-   "t": 1797154821.612,
+   "t": 1797157969.626,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to match ad_61 by adding 'Open on the scheduled post preview' and 'Scheduling checklist'.\",\"reason\":\"ad_58 has a settled count of zero confirmed qualifying outcomes and $271.52 spend, whereas ad_61 achieved 44 outcomes at $7.33 per outcome.\",\"reference\":\"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\"source_id\":\"ad_61\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58 revised copy\",\"ad_61 baseline\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 revised copy lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"ad_58 recorded 30,946 impressions and 634 clicks with zero confirmed qualifying outcomes in scope_366.\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 recorded 38,868 impressions, 1274 clicks, and 44 confirmed qualifying outcomes at $7.33 per outcome in scope_366.\"}],\"rationale\":\"Commit $67.00 to ad_61 in scope_366 today per the solver plan, constrained by ad limit ad-limit_79, while $68.00 remains unallocated. ad_58 is blocked with zero confirmed qualifying outcomes and $271.52 spend in outcome-report_1762. Because ad_58 has a settled count of zero, the account note triggers a follow-up creative test where ad_58 should be paused and revised with ad_61's copy elements. ad_61 can go live today with 44 qualifying outcomes at $7.33 per outcome and a publication failure rate of 10.11% in secondary-report_941, meeting the 12% limit.\"}"
   },
   {
-   "t": 1797154821.615,
+   "t": 1797157969.642,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can be committed today regarding the test design itself, specifically whether the proposed test fits within the remaining unallocated budget of $68.00.\",\"The creative recommendation attributes the success of ad_61 solely to the primary copy, but the comparison logic implies that other factors like the offer or CTA are held fixed, which contradicts the need to isolate the copy variable for a valid test.\"]}"
+  },
+  {
+   "t": 1797157969.67,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to include 'Open on the scheduled post preview' and 'Scheduling checklist'.\",\"reason\":\"ad_58 recorded zero confirmed qualifying outcomes across 378 scheduled announcements, whereas ad_61 achieved 44 outcomes at $7.33 per outcome.\",\"reference\":\"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\"source_id\":\"ad_61\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58 revised copy\",\"ad_61 baseline\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 revised copy lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"ad_58 recorded 30,946 impressions and 634 clicks with zero confirmed qualifying outcomes in scope_366.\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 recorded 38,868 impressions, 1274 clicks, and 44 confirmed qualifying outcomes at $7.33 per outcome in scope_366.\"}],\"rationale\":\"Commit $67.00 to ad_61 in scope_366 today per the solver plan, constrained by ad limit ad-limit_79, while $68.00 remains unallocated. The proposed creative test is affordable using the $68.00 unallocated money. ad_58 is blocked with zero confirmed qualifying outcomes and $271.52 spend in outcome-report_1762. Because ad_58 has a settled count of zero, the account note triggers a follow-up creative test where ad_58 should be revised with ad_61's copy elements. ad_61 can go live today with 44 qualifying outcomes at $7.33 per outcome and a publication failure rate of 10.11% in secondary-report_941, meeting the 12% limit.\"}"
+  },
+  {
+   "t": 1797157969.672,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

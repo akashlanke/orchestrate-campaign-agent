@@ -2,7 +2,7 @@
  "case_id": "case_190",
  "campaign_id": "campaign_22",
  "as_of": "2026-07-26",
- "elapsed_s": 90.06,
+ "elapsed_s": 0.35,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797154937.687,
+   "t": 1797157970.217,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797154937.687,
+   "t": 1797157970.217,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.218,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.296,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.3,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.3,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.3,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.3,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.3,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "677 chars"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.3,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154937.688,
+   "t": 1797157970.301,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "t": 1797154937.689,
+   "t": 1797157970.301,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154937.689,
+   "t": 1797157970.301,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154937.689,
+   "t": 1797157970.301,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154937.689,
+   "t": 1797157970.332,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -202,7 +202,7 @@
    "result": "card"
   },
   {
-   "t": 1797154937.689,
+   "t": 1797157970.367,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -211,7 +211,7 @@
    "result": "card"
   },
   {
-   "t": 1797154937.689,
+   "t": 1797157970.367,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -220,7 +220,7 @@
    "result": "found"
   },
   {
-   "t": 1797154937.69,
+   "t": 1797157970.417,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -229,27 +229,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"image\",\"proposed_change\":\"Incorporate holiday-themed decorations like ornaments and cookies around the beverage cups as seen in the peer ad.\",\"reason\":\"The peer creative uses seasonal elements to drive high engagement, achieving 1184 interactions in delivery_2071.\",\"reference\":\"Holiday decorations including a red paper Christmas tree, blue and red ornaments\",\"source_id\":\"ad_105\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_102 baseline\",\"ad_102 holiday theme\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if holiday theme lowers cost per fulfilled paid featured-drink order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2071\",\"detail\":\"Delivery 2071 recorded 35968 impressions, 912 clicks, and 1184 interactions for ad_102 in scope_1158.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer ad features mint beverages with holiday-themed decorations against a light blue background.\"}],\"rationale\":\"Using Gong cha Vietnam to set an engagement target is not a valid benchmark because it runs in a different market with different creative themes. Allocate the $135.00 client spend to ad_102 in Los Angeles scope_1159, which achieves a confirmed cost per outcome of $4.33 with a 4.35% cancellation rate. Ad_101 is blocked from taking the budget because its cost per outcome is higher at $5.48. There is $0.00 unallocated money remaining. Scope_1158 and scope_1160 are ineligible for this request.\"}"
   },
   {
-   "t": 1797154938.825,
+   "t": 1797157970.428,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a calculation or specific recommendation for which client spend makes sense for fulfilled paid featured-drink orders.\",\"The draft does not address the specific counting methodology requested: counting a paid order for a featured tiramisu drink once fulfilled and counting each order ID once.\",\"The draft does not explicitly state whether delivery_2071 is a valid benchmark for the engagement target, only that Gong cha Vietnam is not.\"]}"
   },
   {
-   "t": 1797155027.745,
+   "t": 1797157970.447,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"image\",\"proposed_change\":\"Incorporate holiday-themed decorations like ornaments and cookies around the beverage cups as seen in the peer ad.\",\"reason\":\"The peer creative uses seasonal elements to drive high engagement, achieving 1184 interactions in delivery_2071.\",\"reference\":\"Holiday decorations including a red paper Christmas tree, blue and red ornaments\",\"source_id\":\"ad_105\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_102 baseline\",\"ad_102 holiday theme\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if holiday theme lowers cost per fulfilled paid featured-drink order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2071\",\"detail\":\"Delivery 2071 is not a valid benchmark for an engagement target because it pooled outbound clicks in scope_1158 rather than tracking fulfilled paid featured-drink orders.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer ad features mint beverages with holiday-themed decorations against a light blue background.\"}],\"rationale\":\"Using Gong cha Vietnam to set an engagement target is not appropriate, and delivery_2071 is not a valid benchmark because it measures pooled outbound clicks in an ineligible scope rather than fulfilled paid featured-drink orders. Allocate the $135.00 client spend to ad_102 in Los Angeles scope_1159, which delivered 152 qualifying outcomes at a cost of $4.33 per outcome supported by outcome-report_4346, counting each fulfilled paid order ID once. Ad_101 is blocked from taking the budget because its cost per outcome is higher at $5.48. There is $0.00 unallocated money remaining. Scope_1158 and scope_1160 are ineligible for this request.\"}"
   },
   {
-   "t": 1797155027.748,
+   "t": 1797157970.511,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a specific engagement target for the next creative test as requested.\",\"The draft does not provide a calculation or recommendation for which client spend makes sense for fulfilled paid featured-drink orders beyond stating the current allocation.\",\"The creative recommendation attributes the high engagement of 1184 interactions solely to the holiday decorations, but the reference delivery_2071 likely involved multiple creative changes that are not accounted for.\"]}"
+  },
+  {
+   "t": 1797157970.56,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"image\",\"proposed_change\":\"Incorporate holiday-themed decorations like ornaments and cookies around the beverage cups as seen in the peer ad.\",\"reason\":\"The peer ad inspires seasonal styling, though delivery_2071 cannot isolate whether decorations drove the 1184 interactions.\",\"reference\":\"Holiday decorations including a red paper Christmas tree, blue and red ornaments\",\"source_id\":\"ad_105\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_102 baseline\",\"ad_102 holiday theme\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if holiday theme lowers cost per fulfilled paid featured-drink order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2071\",\"detail\":\"Delivery 2071 is not a valid benchmark for an engagement target because it pooled 1184 interactions in scope_1158 rather than tracking fulfilled paid featured-drink orders.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer ad features mint beverages with holiday-themed decorations against a light blue background.\"}],\"rationale\":\"Gong cha Vietnam cannot set an engagement target because delivery_2071 is not a valid benchmark, tracking pooled outbound clicks in an ineligible scope rather than fulfilled paid featured-drink orders. Allocate the $135.00 client spend to ad_102 in Los Angeles scope_1159, which delivered 152 qualifying outcomes at a cost of $4.33 per outcome under outcome-report_4346, counting each fulfilled paid order ID once. Ad_101 is blocked from taking the budget because its cost per outcome is higher at $5.48. There is $0.00 unallocated money remaining. Scope_1158 and scope_1160 are ineligible for this request.\"}"
+  },
+  {
+   "t": 1797157970.563,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

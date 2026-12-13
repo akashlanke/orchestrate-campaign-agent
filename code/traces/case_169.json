@@ -2,7 +2,7 @@
  "case_id": "case_169",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-22",
- "elapsed_s": 19.34,
+ "elapsed_s": 0.24,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797154895.578,
+   "t": 1797157970.049,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797154895.578,
+   "t": 1797157970.05,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.051,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.073,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154895.579,
+   "t": 1797157970.091,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154895.58,
+   "t": 1797157970.145,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 delivered 63 qualifying outcomes at $3.68 per outcome in scope_733.\"}],\"rationale\":\"Allocate the next spend to ad_47 in scope_733, which achieved the most efficient qualified delivery at $3.68 per outcome while meeting the failed guide delivery rate limit of 8.00% at 6.29%. The device breakdown matters because scope_732 on mobile had $0.00 max spend and scope_734 was ineligible. There is $0.00 unallocated money remaining, fully exhausting the $120.00 budget. No alternative options are available due to scope caps and eligibility restrictions.\"}"
   },
   {
-   "t": 1797154897.461,
+   "t": 1797157970.176,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of unique confirmed AI factory guide downloads achieved by ad_47.\",\"The draft does not explicitly credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click as requested.\",\"The explanation of why the device breakdown matters is incomplete as it references scope_732 and scope_734 without explaining how they compare to the performance of the selected scope_733.\"]}"
   },
   {
-   "t": 1797154914.918,
+   "t": 1797157970.206,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 delivered 63 qualifying outcomes via outcome-report_3013 at $3.68 per outcome in scope_733.\"}],\"rationale\":\"Allocate the next spend to ad_47 in scope_733, which achieved 63 qualifying outcomes at $3.68 per outcome while meeting the failed guide delivery rate limit of 8.00% at 6.29%. The device breakdown matters because desktop scope_733 allowed $120.00 max spend and produced 63 outcomes via outcome-report_3013, whereas mobile scope_732 had a $0.00 max spend and West Coast scope_734 was ineligible. We credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click. There is $0.00 unallocated money remaining, fully exhausting the $120.00 budget. No alternative options are available due to scope caps and eligibility restrictions.\"}"
   },
   {
-   "t": 1797154914.921,
+   "t": 1797157970.255,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state the calculation for the most efficient qualified delivery cost per unique confirmed download to justify the selection of ad_47 over other potential candidates.\",\"The draft does not address the specific requirement to explain why the device breakdown is the primary factor that matters for this efficiency, beyond simply stating that it is.\"]}"
+  },
+  {
+   "t": 1797157970.283,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Ad 47 delivered 63 qualifying outcomes via outcome-report_3013 at $3.68 per outcome in scope_733.\"},{\"source_id\":\"scope_733\",\"detail\":\"Scope 733 is a Facebook desktop placement in the Northeast with a max spend of $120.00.\"}],\"rationale\":\"Allocate the next spend to ad_47 in scope_733, which achieved 63 qualifying outcomes via outcome-report_3013 at an efficient cost of $3.68 per outcome while meeting the failed guide delivery rate limit of 8.00% at 6.29%. The device breakdown is the primary factor that matters because desktop scope_733 allowed $120.00 max spend and delivered superior efficiency compared to mobile scope_732, which had a $0.00 max spend. We credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click. There is $0.00 unallocated money remaining, fully exhausting the $120.00 budget. Alternative options are blocked by scope caps and eligibility restrictions.\"}"
+  },
+  {
+   "t": 1797157970.287,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

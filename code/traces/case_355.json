@@ -2,7 +2,7 @@
  "case_id": "case_355",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-14",
- "elapsed_s": 44.76,
+ "elapsed_s": 0.22,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155291.425,
+   "t": 1797157971.754,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797155291.425,
+   "t": 1797157971.754,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155291.425,
+   "t": 1797157971.754,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155291.425,
+   "t": 1797157971.789,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.81,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155291.426,
+   "t": 1797157971.835,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155291.427,
+   "t": 1797157971.839,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_355\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_139) spent $425.85, achieved 65 outcomes at $6.55 per outcome, and a secondary rate of 10.87% which passes the limit. Arm 02 (ad_187) spent $425.85, achieved 120 outcomes at $3.55 per outcome, and a secondary rate of 10.48% which passes the limit. There are no pending reports, and this conclusively changes today's plan to favor ad_187.\"},{\"status\":\"proposed\",\"arms\":[\"arm_primary_cta\",\"arm_secondary_cta\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if modifying the CTA text lowers cost per qualifying outcome and workflow_verification_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_707\",\"detail\":\"Main control delivery for ad_139 resulting in $425.85 spend and 65 qualifying outcomes.\"},{\"source_id\":\"delivery_708\",\"detail\":\"First treatment delivery batch for ad_187 under comparison ab-test_355.\"}],\"rationale\":\"Assign the next $130.00 spend to ad_187 in the Northeast scope as determined by the solver plan. The opening-line experiment successfully improves verified completion for this cohort, lowering the cost per outcome from $6.55 for incumbent ad_139 to $3.55 for ad_187. The secondary failure rate for ad_187 is 10.48%, which successfully meets the 12% limit. Alternative ad_140 is blocked because the scope is not eligible for this request. There is no unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797155294.24,
+   "t": 1797157971.868,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer what part of the design would be changed if the evidence were inconclusive.\",\"The draft does not explicitly confirm that the developer's first verified result is credited for the assigned workflow after installation as requested.\"]}"
   },
   {
-   "t": 1797155336.177,
+   "t": 1797157971.901,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_355\",\"finding\":\"Arm 01 spent $425.85, achieved 65 qualifying outcomes at $6.55 per outcome, and a secondary rate of 10.87% which passes the limit. Arm 02 spent $425.85, achieved 120 qualifying outcomes at $3.55 per outcome, and a secondary rate of 10.48% which passes the limit. Nothing is pending, and this conclusively changes today's plan to favor ad_187.\"},{\"status\":\"proposed\",\"arms\":[\"arm_primary_cta\",\"arm_secondary_cta\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if modifying the CTA text lowers cost per first_verified_assigned_workflow_after_install and workflow_verification_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_707\",\"detail\":\"Main control delivery for ad_139 resulting in $425.85 spend and 65 qualifying outcomes.\"},{\"source_id\":\"delivery_708\",\"detail\":\"First treatment delivery batch for ad_187 under comparison ab-test_355.\"}],\"rationale\":\"Assign the next $130.00 spend to ad_187 in the Northeast scope as determined by the solver plan, crediting a developer's first verified result for the assigned workflow after installation. The new opening line improves verified completion for this cohort, lowering the cost per outcome from $6.55 for ad_139 (outcome-report_1470) to $3.55 for ad_187 (outcome-report_1474) with 120 qualifying outcomes. The secondary failure rate for ad_187 is 10.48%, meeting the 12% limit. If the evidence had been inconclusive, we would change the video opening design element. Alternative ad_140 is blocked because the scope is not eligible. There is no unallocated money.\"}"
   },
   {
-   "t": 1797155336.179,
+   "t": 1797157971.934,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale attributes the improvement to the 'new opening line' but the comparison analysis lists the varied element as a caption addition, creating a contradiction in the creative attribution.\",\"The plan fails to provide a concrete test design for the proposed CTA experiment, specifically missing the required budget allocation or confirmation that it fits within the current $130.00 spend.\"]}"
+  },
+  {
+   "t": 1797157971.975,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_355\",\"decision_rule\":null,\"finding\":\"Arm 01 spent $425.85, achieved 65 qualifying outcomes at $6.55 per outcome, and a secondary rate of 10.87% which passes the limit. Arm 02 spent $425.85, achieved 120 qualifying outcomes at $3.55 per outcome, and a secondary rate of 10.48% which passes the limit. Nothing is pending, and this conclusively changes today's plan to favor ad_187.\"},{\"status\":\"proposed\",\"arms\":[\"arm_primary_cta\",\"arm_secondary_cta\"],\"varied\":[\"CTA text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if modifying the CTA text lowers cost per first_verified_assigned_workflow_after_install and workflow_verification_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_707\",\"detail\":\"Main control delivery for ad_139 resulting in $425.85 spend and 65 qualifying outcomes.\"},{\"source_id\":\"delivery_708\",\"detail\":\"First treatment delivery batch for ad_187 under comparison ab-test_355.\"}],\"rationale\":\"Assign the next $130.00 spend to ad_187 in the Northeast scope as determined by the solver plan, crediting a developer's first verified result for the assigned workflow after installation. The added caption line improves verified completion for this cohort, lowering the cost per outcome from $6.55 for ad_139 (outcome-report_1470) to $3.55 for ad_187 (outcome-report_1474) with 120 qualifying outcomes. The secondary failure rate for ad_187 is 10.48%, meeting the 12% limit. If the evidence had been inconclusive, we would change the ad caption design element. Alternative ad_140 is blocked because the scope is not eligible. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797157971.977,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

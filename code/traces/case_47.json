@@ -2,7 +2,7 @@
  "case_id": "case_47",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-10",
- "elapsed_s": 130.17,
+ "elapsed_s": 0.23,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154670.919,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.123,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.124,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.124,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.124,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154670.92,
+   "t": 1797157969.124,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154670.928,
+   "t": 1797157969.148,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_162\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the preview and check both publishing destinations.'\",\"reason\":\"Adding this opening line successfully reduced cost per confirmed outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"delivery_600\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_47\",\"decision_rule\":null,\"finding\":\"Arm A (ad_58) spent $453.12, generated 48 qualifying outcomes at $9.44 per outcome, and recorded a secondary failure rate of 11.24% which passes the 12% limit with nothing pending. Arm B (ad_162) spent $453.12, generated 104 qualifying outcomes at $4.36 per outcome, and recorded a secondary failure rate of 10.75% which passes the 12% limit with nothing pending. This test isolates the added opening line and changes today's plan by favoring ad_162.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_47\",\"detail\":\"Tested the addition of an opening line in copy for US Eastern workspaces.\"}],\"rationale\":\"Allocate the USD 135.00 budget entirely to ad_162 in US Eastern to generate first confirmed cross-posts at $4.36 per outcome with a 10.75% publication failure rate, which meets the 12% limit. The account team can claim that adding the specific opening line 'Open the preview and check both publishing destinations.' improved performance, as verified by ab-test_47 where the treatment ad_162 outperformed control ad_58. We can repeat this creative approach wherever similar small marketing team audiences need cross-post guidance. Alternative ad_58 costs $9.44 per outcome, and ad_61 is blocked because its scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154678.707,
+   "t": 1797157969.193,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific question regarding what can be claimed, as it attributes the performance improvement solely to the opening line while the comparison data shows that the test arms were identical in spend and outcomes but does not explicitly confirm that no other variables (such as targeting or creative assets) were changed beyond the copy line.\",\"The draft does not provide a specific count or calculation of how many workspaces can be expected to reach the first confirmed cross-post status given the $135.00 budget and the $4.36 cost per outcome.\"]}"
   },
   {
-   "t": 1797154801.058,
+   "t": 1797157969.229,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_162\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the preview and check both publishing destinations.'\",\"reason\":\"Adding this opening line successfully reduced cost per confirmed outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"delivery_600\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_47\",\"finding\":\"Arm A (ad_58) spent $453.12, generated 48 qualifying outcomes at $9.44 per outcome, and recorded a secondary failure rate of 11.24% which passes the 12% limit with nothing pending. Arm B (ad_162) spent $453.12, generated 104 qualifying outcomes at $4.36 per outcome, and recorded a secondary failure rate of 10.75% which passes the 12% limit with nothing pending. This test isolates the added opening line and changes today's plan by favoring ad_162.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_47\",\"detail\":\"Tested the addition of an opening line in copy for US Eastern workspaces.\"},{\"source_id\":\"outcome-report_1256\",\"detail\":\"Confirmed 104 qualifying outcomes for ad_162 in scope_177.\"}],\"rationale\":\"Allocate the $135.00 budget entirely to ad_162 in US Eastern, which yields approximately 30 first confirmed cross-posts at $4.36 per outcome backed by outcome-report_1256, maintaining a 10.75% publication failure rate that meets the 12% limit. The account team can claim that adding the specific opening line improved performance, as verified by ab-test_47 where held-fixed notes confirm that audience, platform, placement, dates, media asset, offer, original body copy, CTA label, and total spend were identical. We can repeat this creative approach wherever similar small marketing team audiences need cross-post guidance. Alternative ad_58 costs $9.44 per outcome, and ad_61 is blocked because its scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154801.061,
+   "t": 1797157969.245,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The comparison section lists 'varied' as 'Added an opening line to the existing ad copy', but the finding section notes that Arm A (ad_58) and Arm B (ad_162) are different ad IDs, implying other potential differences in the creative or setup that are not explicitly accounted for in the 'held_fixed' list.\",\"The draft fails to explicitly state the total number of workspaces that can be expected to reach the first confirmed cross-post status with the $135.00 budget, despite the question asking what can be claimed and where it can be repeated based on the workspace definition.\"]}"
+  },
+  {
+   "t": 1797157969.3,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_162\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the preview and check both publishing destinations.'\",\"reason\":\"Adding this opening line successfully reduced cost per confirmed outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"delivery_600\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_47\",\"decision_rule\":null,\"finding\":\"Arm A (ad_58) spent $453.12, generated 48 qualifying outcomes at $9.44 per outcome, and recorded a secondary failure rate of 11.24% which passes the 12% limit with nothing pending. Arm B (ad_162) spent $453.12, generated 104 qualifying outcomes at $4.36 per outcome, and recorded a secondary failure rate of 10.75% which passes the 12% limit with nothing pending. This test isolates the added opening line and changes today's plan by favoring ad_162.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_47\",\"detail\":\"Tested the addition of an opening line in copy for US Eastern workspaces.\"},{\"source_id\":\"outcome-report_1256\",\"detail\":\"Confirmed 104 qualifying outcomes for ad_162 in scope_177.\"}],\"rationale\":\"Allocate the $135.00 budget entirely to ad_162 in US Eastern, which yields approximately 30 qualifying outcomes at $4.36 per outcome backed by outcome-report_1256, maintaining a 10.75% publication failure rate that meets the 12% limit. The account team can claim that adding the specific opening line improved performance, as verified by ab-test_47 where held-fixed notes confirm that audience, platform, placement, dates, media asset, offer, original body copy, CTA label, and total spend were identical. We can repeat this creative approach in US Eastern or similar small marketing team audiences. Alternative ad_58 costs $9.44 per outcome, and ad_61 is blocked because its scope is not eligible for this request. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.302,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

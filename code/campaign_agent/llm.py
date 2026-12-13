@@ -269,7 +269,7 @@ class GeminiClient:
                     m = re.search(r"retry in ([\d.]+)s", detail)
                     LIMITER.backoff(f"{model}|{key[-6:]}", float(m.group(1)) if m else 30.0)
                     continue
-            except (urllib.error.URLError, TimeoutError) as exc:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
                 last = exc
             time.sleep(delay)
             delay = min(delay * 2, 60)

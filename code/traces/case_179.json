@@ -2,7 +2,7 @@
  "case_id": "case_179",
  "campaign_id": "campaign_02",
  "as_of": "2026-12-20",
- "elapsed_s": 206.69,
+ "elapsed_s": 0.24,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797154914.922,
+   "t": 1797157970.152,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797154914.922,
+   "t": 1797157970.152,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154914.922,
+   "t": 1797157970.152,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.184,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "904 chars"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.205,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.239,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -199,7 +199,7 @@
    "result": "card"
   },
   {
-   "t": 1797154914.923,
+   "t": 1797157970.247,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797154914.924,
+   "t": 1797157970.292,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -217,27 +217,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"headline\",\"proposed_change\":\"Lead with the heart rate sensing feature and the Red badge 'New' on ad_09.\",\"reason\":\"ad_09 achieves a lower cost per outcome at $4.40 compared to ad_11 at $5.69 while staying at the 6% secondary limit.\",\"reference\":\"The most accurate heart rate sensing in a wearable.\",\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_937\",\"detail\":\"ad_09 spent $870.39 in Twin Cities and delivered 198 qualifying outcomes at $4.40 per outcome.\"},{\"source_id\":\"delivery_938\",\"detail\":\"ad_11 spent $870.39 in Twin Cities and delivered 153 qualifying outcomes at $5.69 per outcome.\"}],\"rationale\":\"Allocate the next $125 to ad_09 in the Twin Cities scope. ad_09 delivers a lower cost per qualifying outcome at $4.40 while maintaining a 6.0% late gift fulfillment rate, which meets the required 6% cap. Alternatively, ad_11 is blocked by a higher cost per outcome of $5.69. There is no unallocated money remaining, as the solver plan fully distributes the budget to ad_09.\"}"
   },
   {
-   "t": 1797154916.342,
+   "t": 1797157970.331,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The response fails to provide the requested count of individual featured Apple units that were paid for and fulfilled for ad_09.\",\"The rationale attributes the performance solely to the headline change, but the creative recommendation mentions adding a 'New' badge, which constitutes a change to both the headline and the visual element.\"]}"
   },
   {
-   "t": 1797155121.609,
+   "t": 1797157970.36,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_09\",\"element\":\"image\",\"proposed_change\":\"Highlight the red badge with white text 'New' prominently at the top of the creative.\",\"reason\":\"ad_09 achieves a lower cost per outcome at $4.40 compared to ad_11 at $5.69 while keeping the secondary rate at the 6.0% limit.\",\"reference\":\"Red badge with white text 'New' at the top\",\"source_id\":\"ad_09\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_937\",\"detail\":\"ad_09 spent $870.39 in Twin Cities, delivering 198 qualifying outcomes via outcome-report_1913 at $4.40 per outcome.\"},{\"source_id\":\"delivery_938\",\"detail\":\"ad_11 spent $870.39 in Twin Cities, delivering 153 qualifying outcomes via outcome-report_1915 at $5.69 per outcome.\"}],\"rationale\":\"Allocate the next $125 to ad_09 in the Twin Cities scope to maximize net fulfilled featured Apple units. ad_09 generated 198 qualifying outcomes supported by outcome-report_1913 at a cost of $4.40 each while maintaining a 6.0% late gift fulfillment rate that meets the 6% cap. Alternatively, ad_11 is less efficient with a higher cost per outcome of $5.69 and only 153 qualifying outcomes. There is $0.0 unallocated money remaining, as the solver plan fully distributes the budget to ad_09 in scope_409.\"}"
   },
   {
-   "t": 1797155121.612,
+   "t": 1797157970.374,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of net fulfilled featured Apple units for ad_09 as requested in the prompt.\",\"The creative recommendation attributes the performance success solely to the 'New' badge, but the comparison to ad_11 involves multiple variables (different creative assets and performance history) which is not addressed.\"]}"
+  },
+  {
+   "t": 1797157970.393,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_937\",\"detail\":\"ad_09 spent $870.39 in Twin Cities, generating 198 qualifying outcomes via outcome-report_1913 at $4.40 per outcome.\"},{\"source_id\":\"delivery_938\",\"detail\":\"ad_11 spent $870.39 in Twin Cities, generating 153 qualifying outcomes via outcome-report_1915 at $5.69 per outcome.\"}],\"rationale\":\"Allocate the next $125 to ad_09 in the Twin Cities scope to maximize net fulfilled featured Apple units. ad_09 delivered 198 qualifying outcomes supported by outcome-report_1913 at $4.40 per outcome while keeping the late gift fulfillment rate at the 6.0% limit. Alternatively, ad_11 generated 153 qualifying outcomes via outcome-report_1915 at a higher cost of $5.69 per outcome. There is $0.0 unallocated money remaining, as the solver plan fully distributes the budget to ad_09 in scope_409.\"}"
+  },
+  {
+   "t": 1797157970.395,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

@@ -2,7 +2,7 @@
  "case_id": "case_330",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-10",
- "elapsed_s": 75.92,
+ "elapsed_s": 0.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -46,7 +46,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -67,7 +67,7 @@
  },
  "steps": [
   {
-   "t": 1797155229.981,
+   "t": 1797157971.5,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -76,7 +76,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797155229.981,
+   "t": 1797157971.5,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -88,7 +88,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797155229.981,
+   "t": 1797157971.508,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -97,7 +97,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155229.981,
+   "t": 1797157971.532,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.558,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -115,7 +115,7 @@
    "result": "card"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.558,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -124,7 +124,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.558,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -133,7 +133,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.558,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -143,7 +143,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.558,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -152,7 +152,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.558,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -161,7 +161,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.577,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -170,7 +170,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_23\",\"scope_id\":null,\"reason\":\"The creative for ad_23 contains legal fine print stating the offer ends 20/12/2020, which is expired and misleading for the current 2026 campaign.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The campaign brief specifies the promotion closes on 20 December 2026. Ad_23 is excluded due to outdated legal terms (2020) in the creative.\",\"Ad_21 is the only eligible creative for the 2026 campaign based on the provided creative cards.\",\"Budget allocation should prioritize scope_848 (Greater London) and scope_849 (West Midlands) based on available capacity and performance.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.577,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -179,7 +179,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.577,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -187,7 +187,7 @@
    "notes": []
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.578,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -197,7 +197,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.578,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -207,7 +207,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155229.982,
+   "t": 1797157971.578,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -216,7 +216,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155229.983,
+   "t": 1797157971.603,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -225,27 +225,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"ad_21 achieved a cost per outcome of $6.47 with a 4.08% secondary rate in Greater London under scope_848.\"},{\"source_id\":\"ad_23\",\"detail\":\"ad_23 is blocked due to expired legal fine print stating the offer ends 20/12/2020.\"}],\"rationale\":\"Fund ad_21 in Greater London for $67.00, utilizing the full cap for scope_848. Ad_21 achieved a cost per outcome of $6.47 and a 4.08% secondary rate, meeting the limit. Ad_23 is blocked across all scopes because its creative contains expired legal fine print stating the offer ends 20/12/2020. Scope_849 has $35.00 in unallocated room, but West Midlands delivery only features ad_23, leaving no eligible variant to fund there. Total allocated spend is $67.00 with $68.00 remaining unallocated due to ad eligibility constraints.\"}"
   },
   {
-   "t": 1797155233.38,
+   "t": 1797157971.653,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the unallocated $35.00 in scope_849 by not proposing an alternative creative or explaining why no other variant can be used in West Midlands.\",\"The draft does not account for the remaining $33.00 of the $68.00 unallocated budget, failing to identify where else it could be deployed within the approved markets.\"]}"
   },
   {
-   "t": 1797155305.894,
+   "t": 1797157971.672,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"primary copy\",\"proposed_change\":\"Deploy ad_21 in West Midlands (scope_849) once updated, or retain ad_21 for Greater London.\",\"reason\":\"ad_21 achieved a cost per outcome of $6.47 with a 4.08% secondary rate, whereas ad_23 is blocked due to expired legal fine print.\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"source_id\":\"ad_21\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"ad_21 delivered 140 qualifying outcomes at $6.47 per outcome with a 4.08% secondary rate in Greater London.\"},{\"source_id\":\"ad_23\",\"detail\":\"ad_23 is blocked across all scopes because its creative contains expired legal fine print stating the offer ends 20/12/2020.\"}],\"rationale\":\"Fund ad_21 in Greater London under scope_848 for $67.00, yielding 140 qualifying outcomes via outcome-report_3392 at $6.47 per outcome with a 4.08% secondary rate. Ad_23 is blocked in both Greater London and West Midlands because its creative contains expired legal fine print stating the offer ends 20/12/2020. Scope_849 has $35.00 in unallocated room, but West Midlands delivery only features ad_23, leaving no eligible variant to fund there today. An additional $33.00 of the total $68.00 unallocated budget remains unassigned because scope_848 reached its $67.00 cap and scope_849 lacks an eligible creative.\"}"
   },
   {
-   "t": 1797155305.897,
+   "t": 1797157971.683,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's request to use the available room in each approved market where delivery-level results support it, as it leaves $33.00 unallocated without explaining why other eligible variants or markets were not considered for the remaining budget.\",\"The draft contradicts the account note by stating that scope_849 lacks an eligible creative, while simultaneously suggesting ad_21 could be deployed in West Midlands (scope_849) if updated, without confirming if the update can be completed today to utilize the available $35.00.\",\"The draft does not provide a clear recommendation on where to allocate the remaining $33.00 beyond the cap, failing to address the 'how much' part of the question for the total available budget.\"]}"
+  },
+  {
+   "t": 1797157971.701,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_21\",\"detail\":\"ad_21 delivered 140 qualifying outcomes at $6.47 per outcome with a 4.08% secondary rate under scope_848.\"},{\"source_id\":\"ad_23\",\"detail\":\"ad_23 is blocked across all scopes because its creative contains expired legal fine print stating the offer ends 20/12/2020.\"}],\"rationale\":\"Fund ad_21 in Greater London under scope_848 for $67.00, yielding 140 qualifying outcomes via outcome-report_3392 at $6.47 per outcome with a 4.08% secondary rate. Ad_23 is blocked in both Greater London and West Midlands because its creative contains expired legal fine print stating the offer ends 20/12/2020. Scope_849 has $35.00 in available room, but it only features the blocked ad_23 and lacks an eligible creative to deploy today. An additional $33.00 of the total $68.00 unallocated budget remains unassigned because scope_848 reached its $67.00 cap and scope_849 lacks an eligible variant.\"}"
+  },
+  {
+   "t": 1797157971.703,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

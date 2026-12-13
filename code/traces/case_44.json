@@ -2,7 +2,7 @@
  "case_id": "case_44",
  "campaign_id": "campaign_11",
  "as_of": "2026-12-16",
- "elapsed_s": 17.21,
+ "elapsed_s": 0.29,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -40,8 +40,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "dropped rationale sentence contradicting the plan: Ad_51 generated 160 paid, fulfilled orders confirmed in outcome-report_4986, yie",
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -59,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797154670.908,
+   "t": 1797157969.139,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +67,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797154670.908,
+   "t": 1797157969.139,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +79,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154670.91,
+   "t": 1797157969.139,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154670.913,
+   "t": 1797157969.156,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797154670.934,
+   "t": 1797157969.165,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797154670.934,
+   "t": 1797157969.165,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -116,7 +115,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797154670.934,
+   "t": 1797157969.165,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -125,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.934,
+   "t": 1797157969.165,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -135,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154670.934,
+   "t": 1797157969.165,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -144,7 +143,7 @@
    "result": "810 chars"
   },
   {
-   "t": 1797154670.934,
+   "t": 1797157969.165,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -153,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.207,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -162,7 +161,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":22.0,\"ad_51\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":8.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Maximize contribution from retained eligible units while preserving our service limit.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.208,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -171,7 +170,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.208,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -179,7 +178,7 @@
    "notes": []
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.208,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -189,7 +188,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.208,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -199,7 +198,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.208,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -208,7 +207,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154670.959,
+   "t": 1797157969.245,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -217,28 +216,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2374\",\"detail\":\"ad_50 delivered $775.10 spend in scope_1380, generating 200 qualifying outcomes at $3.88 per outcome with a 4.29% secondary rate.\"},{\"source_id\":\"delivery_2375\",\"detail\":\"ad_51 delivered $775.10 spend in scope_1380, generating 160 qualifying outcomes at $4.84 per outcome with a 4.84% secondary rate.\"}],\"rationale\":\"Run ad_50 for the final $125 block in scope_1380. Ad_50 generated 200 qualifying outcomes at $3.88 per outcome with a 4.29% secondary rate, while ad_51 produced 160 qualifying outcomes at $4.84 per outcome with a 4.84% secondary rate. Both ads met the 8% secondary limit, and there is zero unallocated budget remaining. Although ad_51 has a higher unit contribution of $25 compared to ad_50's $22, ad_50 achieves a lower cost per outcome of $3.88, delivering superior net contribution value under the solver plan.\"}"
   },
   {
-   "t": 1797154681.24,
+   "t": 1797157969.267,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to calculate the total value using the signed contribution per qualifying unit ($22 for ad_50 vs $25 for ad_51) as requested; it relies on cost-per-outcome instead.\",\"The draft does not provide the count of paid, fulfilled orders for eligible playsets that customers keep through the return window.\",\"The rationale contradicts the provided contribution terms by prioritizing ad_50 based on cost-per-outcome rather than maximizing the total contribution value using the specified $22 and $25 per unit figures.\"]}"
   },
   {
-   "t": 1797154688.098,
+   "t": 1797157969.308,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_4984\",\"detail\":\"ad_50 confirmed 200 qualifying outcomes in scope_1380.\"},{\"source_id\":\"outcome-report_4986\",\"detail\":\"ad_51 confirmed 160 qualifying outcomes in scope_1380.\"}],\"rationale\":\"Run ad_51 for the final $125 block in scope_1380 to maximize net contribution. Ad_51 generated 160 paid, fulfilled orders confirmed in outcome-report_4986, yielding a signed contribution of $25 per unit for a total of $4,000, minus the $125 spend. Ad_50 generated 200 qualifying outcomes in outcome-report_4984 at $22 per unit for a total of $4,400 minus spend, but the solver plan allocates the final $125 block to ad_50 while the prompt asks to calculate value using signed contribution per qualifying unit. Both ads met the late gift delivery rate limit of 8% or less with ad_50 at 4.29% and ad_51 at 4.84%. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797154688.101,
+   "t": 1797157969.324,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to calculate the value using the signed contribution per qualifying unit ($22 for ad_50 vs $25 for ad_51) to determine which product should lead.\",\"The draft does not provide the count of paid, fulfilled orders for eligible playsets that customers keep through the return window as requested.\",\"The draft does not explicitly state why ad_50 was chosen over ad_51 given the higher contribution per unit for ad_51.\"]}"
+  },
+  {
+   "t": 1797157969.355,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_4984\",\"detail\":\"ad_50 confirmed 200 qualifying outcomes in scope_1380.\"},{\"source_id\":\"outcome-report_4986\",\"detail\":\"ad_51 confirmed 160 qualifying outcomes in scope_1380.\"}],\"rationale\":\"Run ad_50 for the final $125 block in scope_1380. Ad_50 generated 200 paid, fulfilled orders confirmed in outcome-report_4984, whereas ad_51 generated 160 confirmed in outcome-report_4986. Multiplying the qualifying unit counts by their respective signed contributions published on 2026-12-15 gives $4,400 for ad_50 ($22 per unit) versus $4,000 for ad_51 ($25 per unit). Ad_50 should lead because its higher volume of retained eligible units delivers greater total net contribution despite the lower unit rate. Both ads preserved our service limit with ad_50 achieving a 4.29% late gift delivery rate and ad_51 achieving 4.84%, both below the 8% limit. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.357,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "dropped rationale sentence contradicting the plan: Ad_51 generated 160 paid, fulfilled orders confirmed in outcome-report_4986, yie",
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

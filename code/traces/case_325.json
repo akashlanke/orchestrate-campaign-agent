@@ -2,7 +2,7 @@
  "case_id": "case_325",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-23",
- "elapsed_s": 38.43,
+ "elapsed_s": 0.28,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797155213.396,
+   "t": 1797157971.464,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155213.396,
+   "t": 1797157971.465,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155213.396,
+   "t": 1797157971.473,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.535,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155213.397,
+   "t": 1797157971.574,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -202,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797155213.398,
+   "t": 1797157971.632,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,27 +211,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Maintain the server room image featuring a woman opening a textured server rack with a visible NVIDIA logo.\",\"reason\":\"Ad 46 successfully drives unique confirmed AI factory guide downloads at $4.86 per outcome with a 4.08% secondary rate.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2180\",\"detail\":\"Delivery 2180 is not a valid benchmark for this request because its scope is not eligible and it measures landing sessions rather than unique confirmed guide downloads.\"}],\"rationale\":\"Spend $120 on ad_46 in scope_1238 to drive unique confirmed AI factory guide downloads. Delivery 2180 is not a valid benchmark for this client because it comes from an ineligible scope and measures engaged sessions rather than confirmed guide downloads. Ad 46 achieves a cost per outcome of $4.86 and meets the secondary limit with a 4.08% failed delivery rate. Ad 47 is blocked in scope_1238 because solver allocations favor ad_46, and other placements like scope_1239 are ineligible. There is $0 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797155214.671,
+   "t": 1797157971.652,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify where to spend for unique confirmed AI factory guide downloads beyond the single ad_46 allocation, despite the question asking for a strategy for these downloads.\",\"The draft does not explicitly state the total number of unique confirmed AI factory guide downloads expected from the $120 budget.\",\"The draft fails to address the requirement to credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"]}"
   },
   {
-   "t": 1797155251.819,
+   "t": 1797157971.719,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Maintain the server room image featuring a woman opening a textured server rack with a visible NVIDIA logo.\",\"reason\":\"Ad 46 successfully drives unique confirmed AI factory guide downloads at $4.86 per outcome with a 4.08% secondary rate.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2180\",\"detail\":\"Delivery 2180 is not a valid benchmark for this request because its scope is not eligible and it measures landing sessions rather than unique confirmed guide downloads.\"},{\"source_id\":\"outcome-report_4573\",\"detail\":\"Ad 46 achieved 60 qualifying outcomes in scope_1238 at a cost of $4.86 per outcome.\"}],\"rationale\":\"Spend the full $120 budget on ad_46 in scope_1238 to drive unique confirmed AI factory guide downloads, crediting the first confirmed delivery of the assigned guide after an eligible ad click. Delivery 2180 is not a valid benchmark for this client because it comes from an ineligible scope and measures landing sessions rather than confirmed guide downloads. Ad 46 achieved 60 qualifying outcomes reported in outcome-report_4573 at a cost of $4.86 per outcome and met the secondary limit with a 4.08% failed delivery rate. Ad 47 is excluded from the solver plan for this scope, and other placements like scope_1239 remain ineligible. There is $0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155251.822,
+   "t": 1797157971.731,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state where to spend for unique confirmed AI factory guide downloads beyond the current allocation, specifically failing to address if the $120 budget is sufficient to meet the client's volume expectations.\",\"The draft attributes the success of ad_46 solely to the image element, while the rationale mentions the ad's performance metrics which are influenced by the entire creative package, violating the requirement to avoid crediting one element when multiple factors are involved.\"]}"
+  },
+  {
+   "t": 1797157971.741,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2180\",\"detail\":\"Delivery 2180 is not a valid benchmark for this client because its scope is not eligible and it measures landing sessions rather than unique confirmed guide downloads.\"},{\"source_id\":\"outcome-report_4573\",\"detail\":\"Ad 46 achieved 60 qualifying outcomes in scope_1238 at a cost of $4.86 per outcome.\"}],\"rationale\":\"Spend the full $120 budget on ad_46 in scope_1238 to drive unique confirmed AI factory guide downloads. Delivery 2180 is not a valid benchmark for this client because it comes from an ineligible scope and measures landing sessions rather than confirmed guide downloads. Ad 46 achieved 60 qualifying outcomes reported in outcome-report_4573 at a cost of $4.86 per outcome and met the secondary limit with a 4.08% failed delivery rate. The $120 budget is fully allocated to this winning ad and scope combination, with $0 unallocated money remaining. Other options such as scope_1239 and delivery_2180 remain ineligible for this request.\"}"
+  },
+  {
+   "t": 1797157971.743,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

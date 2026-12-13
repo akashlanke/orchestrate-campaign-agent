@@ -2,7 +2,7 @@
  "case_id": "case_613",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-07",
- "elapsed_s": 5.7,
+ "elapsed_s": 0.15,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155822.583,
+   "t": 1797157974.055,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797155822.583,
+   "t": 1797157974.055,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155822.583,
+   "t": 1797157974.056,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155822.583,
+   "t": 1797157974.068,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797155822.583,
+   "t": 1797157974.08,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.116,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155822.584,
+   "t": 1797157974.117,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155822.585,
+   "t": 1797157974.142,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_180\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Run the required workflow before publishing your first project.' and set the CTA button to 'Learn More'.\",\"reason\":\"ad_180 achieved a lower cost per outcome of $4.48 compared to ad_113 at $10.17 while maintaining a secondary failure rate of 9.38% below the 10% limit.\",\"reference\":\"Run the required workflow before publishing your first project.\",\"source_id\":\"delivery_673\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to caption\",\"CTA changed from no label to Learn More\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement\",\"Delivery dates\",\"Media asset\",\"Offer\",\"Original body copy\",\"Total arm spend\"],\"comparison_id\":\"ab-test_613\",\"decision_rule\":null,\"finding\":\"Arm A (ad_113) spent $783.37 with 77 outcomes, costing $10.17 per outcome, with an 8.8% secondary rate passing the limit. Arm B (ad_180) spent $783.37 with 175 outcomes, costing $4.48 per outcome, with a 9.38% secondary rate passing the limit. Nothing is pending, and this test confirms ad_180 should run today.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 delivered in the Northeast scope with 175 qualifying outcomes at $4.48 per outcome and a 9.38% secondary failure rate.\"}],\"rationale\":\"Run ad_180 in the Northeast scope for $145.00. We can claim 175 verified first published working projects at $4.48 per outcome with a 9.38% secondary failure rate, which meets the 10% limit. The account team credits the added opening line and the Learn More CTA for the improvement over ad_113, which cost $10.17 per outcome. We can repeat this creative setup in eligible scopes. Alternative ad_114 is blocked because its scope is not eligible for this request.\"}"
   },
   {
-   "t": 1797155824.35,
+   "t": 1797157974.157,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft credits a single creative edit for the performance improvement, but the comparison analysis shows two variables were changed (opening line and CTA), which contradicts the account team's claim.\",\"The draft fails to provide the specific count of verified first published working projects per builder as requested in the prompt.\"]}"
   },
   {
-   "t": 1797155828.284,
+   "t": 1797157974.178,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_180\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Run the required workflow before publishing your first project.' and set the CTA button to 'Learn More'.\",\"reason\":\"ad_180 achieved a lower cost per outcome of $4.48 compared to ad_113 at $10.17 while maintaining a secondary failure rate of 9.38% below the 10% limit.\",\"reference\":\"Run the required workflow before publishing your first project.\",\"source_id\":\"delivery_673\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to caption\",\"CTA changed from no label to Learn More\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement\",\"Delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_613\",\"decision_rule\":null,\"finding\":\"Arm A (ad_113) spent $783.37 with 77 outcomes, costing $10.17 per outcome, with an 8.8% secondary rate passing the limit. Arm B (ad_180) spent $783.37 with 175 outcomes, costing $4.48 per outcome, with a 9.38% secondary rate passing the limit. Nothing is pending. As multiple variables changed simultaneously, the test cannot isolate a single element. This outcome changes today's plan by directing spend to ad_180.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 delivered in the Northeast scope with 175 qualifying outcomes at $4.48 per outcome and a 9.38% secondary failure rate confirmed in outcome-report_1402.\"}],\"rationale\":\"Run ad_180 in the Northeast scope for $145.00. We can claim 175 verified first published working projects from outcome-report_1402 at $4.48 per outcome with a 9.38% secondary failure rate meeting the 10% limit. While the account team credits a single creative edit, the comparison changed two elements (opening line and CTA), so the test cannot isolate a single element. We can repeat this combined edit in eligible scopes. Alternative ad_114 is blocked because its scope is not eligible for this request.\"}"
   },
   {
-   "t": 1797155828.286,
+   "t": 1797157974.197,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of first published projects per builder as requested in the prompt.\",\"The draft does not explicitly state what can go live today with the required timestamp, image detail, or copy line.\"]}"
+  },
+  {
+   "t": 1797157974.205,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_180\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Run the required workflow before publishing your first project.'\",\"reason\":\"ad_180 achieved 175 qualifying outcomes at $4.48 per outcome with a 9.38% secondary rate, outperforming ad_113.\",\"reference\":\"Run the required workflow before publishing your first project.\",\"source_id\":\"delivery_673\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to caption\",\"CTA changed from no label to Learn More\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement\",\"Delivery dates\",\"Media asset\",\"Offer\",\"Original body copy\",\"Total arm spend\"],\"comparison_id\":\"ab-test_613\",\"decision_rule\":null,\"finding\":\"Arm A (ad_113) spent $783.37, produced 77 qualifying outcomes at $10.17 per outcome, and recorded an 8.8% secondary rate passing the limit. Arm B (ad_180) spent $783.37, produced 175 qualifying outcomes at $4.48 per outcome, and recorded a 9.38% secondary rate passing the limit. Nothing is pending. Because multiple variables changed simultaneously, the test cannot isolate a single element. This outcome directs spend to ad_180 today.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 delivered in the Northeast scope with 175 qualifying outcomes at $4.48 per outcome and a 9.38% secondary failure rate confirmed in outcome-report_1402.\"}],\"rationale\":\"Run ad_180 in the Northeast scope for $145.00. We can claim 175 verified first published working projects from outcome-report_1402 at $4.48 per outcome with a 9.38% secondary failure rate meeting the 10% limit. While the account team credits a single creative edit, the comparison changed two elements, so the test cannot isolate a single element. We can repeat this combined edit in eligible scopes using the copy line 'Run the required workflow before publishing your first project.' and the 'Learn More' button. Alternative ad_114 is blocked because its scope is not eligible for this request.\"}"
+  },
+  {
+   "t": 1797157974.207,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

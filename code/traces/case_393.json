@@ -2,7 +2,7 @@
  "case_id": "case_393",
  "campaign_id": "campaign_01",
  "as_of": "2026-01-30",
- "elapsed_s": 44.52,
+ "elapsed_s": 0.23,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155372.019,
+   "t": 1797157972.111,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797155372.019,
+   "t": 1797157972.111,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155372.019,
+   "t": 1797157972.111,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155372.019,
+   "t": 1797157972.135,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.159,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "644 chars"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155372.02,
+   "t": 1797157972.188,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155372.021,
+   "t": 1797157972.249,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_144\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check your dresser model before requesting the free anchoring kit.'\",\"reason\":\"Adding this opening line lowered cost per confirmed eligible kit request to $3.57 compared to $7.74 in control ad_01.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"source_id\":\"ad_144\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_393\",\"decision_rule\":null,\"finding\":\"Arm A (ad_01) spent $464.45 with 60 qualifying outcomes at $7.74 per outcome and a secondary rate of 10.71% passing the 12% limit. Arm B (ad_144) spent $464.45 with 130 qualifying outcomes at $3.57 per outcome and a secondary rate of 10.89% passing the 12% limit. There are no pending reports, and this result changes today's plan by selecting ad_144 for deployment. The test cannot exclusively isolate a single element because both the opening line and CTA button text changed simultaneously.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_393\",\"detail\":\"Comparison ab-test_393 tested ad_01 against ad_144 in New York City on scope_129.\"},{\"source_id\":\"ad_144\",\"detail\":\"Ad ad_144 achieved 130 confirmed outcomes at $3.57 per outcome with a 10.89% secondary rate.\"}],\"rationale\":\"Deploy ad_144 in New York City with the $120.00 budget allocation from solver_plan, as it achieved a lower cost per outcome of $3.57 compared to ad_01's $7.74, while meeting the secondary rejection rate limit at 10.89%. The account team can claim the creative edit featuring the opening line 'Check your dresser model before requesting the free anchoring kit.' and the 'See Details' CTA, which drove the improvement. We can repeat this format across eligible placements. Alternative ad_05 is blocked because its scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797155373.016,
+   "t": 1797157972.27,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft credits the primary copy opening line for the performance improvement, but the comparison analysis explicitly states that both the opening line and CTA button text were changed simultaneously, contradicting the attribution.\",\"The draft fails to answer the client's question regarding where the creative can be repeated.\",\"The draft does not provide the requested count of eligible wall-anchoring kit requests confirmed after fulfillment.\"]}"
   },
   {
-   "t": 1797155416.539,
+   "t": 1797157972.3,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_144\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check your dresser model before requesting the free anchoring kit.'\",\"reason\":\"This edit combined with the CTA change achieved 130 qualifying outcomes at $3.57 per outcome, though the test cannot isolate which element drove the improvement.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"source_id\":\"ad_144\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_393\",\"decision_rule\":null,\"finding\":\"Arm A (ad_01) spent $464.45, produced 60 qualifying outcomes at $7.74 per outcome, and had a secondary rate of 10.71% passing the 12% limit. Arm B (ad_144) spent $464.45, produced 130 qualifying outcomes at $3.57 per outcome, and had a secondary rate of 10.89% passing the 12% limit. There is nothing pending, and this result changes today's plan by favoring ad_144. The test cannot isolate a single element because both the opening line and CTA button text changed simultaneously.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_393\",\"detail\":\"Comparison ab-test_393 tested ad_01 against ad_144 in New York City on scope_129.\"},{\"source_id\":\"ad_144\",\"detail\":\"Ad ad_144 recorded 130 confirmed qualifying outcomes under outcome-report_1110.\"}],\"rationale\":\"Deploy ad_144 in New York City with the $120.00 budget allocation from solver_plan, achieving 130 confirmed eligible kit requests under outcome-report_1110 at $3.57 per outcome while meeting the secondary limit at 10.89%. We can claim the combined creative edits featuring the opening line and 'See Details' CTA, but because both changed simultaneously, we cannot credit a single creative edit. We can repeat this creative format in eligible scopes like New York City on scope_129, but not in Chicago on scope_130 because that scope is not eligible for this request. Alternative ad_01 is blocked by its higher cost per outcome of $7.74. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155416.542,
+   "t": 1797157972.32,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific request to count each eligible wall-anchoring kit request once after fulfillment confirms it, as the current rationale relies on outcome-report_1110 without confirming the fulfillment status.\",\"The draft contradicts the client's question by attempting to credit a single creative edit, despite the rationale correctly identifying that both the opening line and CTA were changed simultaneously.\"]}"
+  },
+  {
+   "t": 1797157972.336,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_144\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check your dresser model before requesting the free anchoring kit.'\",\"reason\":\"This edit combined with the CTA change achieved 130 confirmed qualifying outcomes at $3.57 per outcome, though the test cannot isolate whether the copy or CTA drove the improvement.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"source_id\":\"ad_144\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_393\",\"decision_rule\":null,\"finding\":\"Arm A (ad_01) spent $464.45, produced 60 confirmed qualifying outcomes at $7.74 per outcome, and had a secondary rate of 10.71% passing the 12% limit. Arm B (ad_144) spent $464.45, produced 130 confirmed qualifying outcomes at $3.57 per outcome, and had a secondary rate of 10.89% passing the 12% limit. Nothing is pending. This changes today's plan by favoring ad_144, but the test cannot isolate a single element because both the opening line and CTA button text changed simultaneously.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_393\",\"detail\":\"Comparison ab-test_393 tested ad_01 against ad_144 in New York City on scope_129.\"},{\"source_id\":\"ad_144\",\"detail\":\"Ad ad_144 recorded 130 confirmed qualifying outcomes under outcome-report_1110 after fulfillment confirmed them.\"}],\"rationale\":\"Deploy ad_144 in New York City using the $120.00 budget allocation from solver_plan, generating 130 confirmed qualifying outcomes once fulfillment confirms each request under outcome-report_1110 at $3.57 per outcome while meeting the secondary limit at 10.89%. We cannot claim a single creative edit because both the opening line and CTA changed simultaneously in ab-test_393. We can repeat this format in New York City on scope_129, but not in Chicago on scope_130 because that scope is not eligible for this request. Alternative ad_01 is blocked by its higher cost per outcome of $7.74. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157972.338,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

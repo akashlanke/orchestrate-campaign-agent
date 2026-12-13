@@ -2,7 +2,7 @@
  "case_id": "case_263",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-07",
- "elapsed_s": 42.23,
+ "elapsed_s": 0.14,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797155110.804,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.887,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.888,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.888,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155110.805,
+   "t": 1797157970.888,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155110.806,
+   "t": 1797157970.922,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Update copy to match ad_61 by adding 'Open on the scheduled post preview' and 'Scheduling checklist'.\",\"reason\":\"ad_58 has a pending qualifying outcome and zero dashboard display count, whereas ad_61 achieved 44 qualifying outcomes at $7.16 per outcome.\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"source_id\":\"ad_58\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58\",\"ad_61\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_61\",\"detail\":\"ad_61 achieved 44 qualifying outcomes at a cost of $7.16 per outcome under scope_459.\"},{\"source_id\":\"ad_58\",\"detail\":\"ad_58 under scope_459 has a pending qualifying outcome report and zero dashboard display count.\"}],\"rationale\":\"Commit $67 to ad_61 in scope_459 as prescribed by the solver plan, leaving $68 unallocated. We cannot commit ad_58 because its qualifying outcome is pending at cutoff. The proposed test should wait because ad_58's current cohort has a settled count of zero and is blocked. Updating ad_58's copy to mirror ad_61 can help resolve its performance lag.\"}"
   },
   {
-   "t": 1797155113.537,
+   "t": 1797157970.95,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale states ad_58 is blocked and has a settled count of zero, but the creative recommendation suggests updating its copy to mirror ad_61, which contradicts the instruction to only recommend a test if the count is zero.\",\"The comparison attributes the performance difference solely to the primary copy, but the proposed change also includes adding specific instructional lines ('Open on the scheduled post preview' and 'Scheduling checklist') that were not part of the original ad_58 creative, making it an invalid comparison of just the copy.\",\"The draft fails to explicitly answer what can go live today regarding the timestamp or image detail requirements for the two-channel cross-post.\"]}"
   },
   {
-   "t": 1797155153.032,
+   "t": 1797157970.966,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58\",\"ad_61\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_61\",\"detail\":\"ad_61 achieved 44 qualifying outcomes at a cost of $7.16 per outcome under scope_459 with outcome-report_2089.\"},{\"source_id\":\"ad_58\",\"detail\":\"ad_58 under scope_459 has a pending qualifying outcome report under outcome-report_2090 and zero dashboard display count.\"}],\"rationale\":\"Commit $67 to ad_61 in scope_459 under ad-limit_99, leaving $68 unallocated. We cannot commit ad_58 because its qualifying outcome is pending at cutoff under outcome-report_2090. A follow-up creative test for ad_58 should wait because its current cohort has a settled count of zero and is blocked. The proposed test should also wait for the same reason. There are no video timestamps or image details in the case file to revise.\"}"
   },
   {
-   "t": 1797155153.034,
+   "t": 1797157970.992,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer what can be committed now regarding the creative revision request, as it only addresses the budget allocation for ad_61.\",\"The comparison attributes the performance difference to primary copy alone, but the arms ad_58 and ad_61 are distinct creative assets that likely differ in more than just copy, violating the requirement to not credit one element when several things changed.\",\"The draft states the test should wait because the cohort is blocked, but the account note explicitly instructs to recommend a follow-up creative test for ad_58 if the current cohort has a settled count of zero, which the draft confirms is the case.\"]}"
+  },
+  {
+   "t": 1797157971.022,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_58\",\"ad_61\"],\"varied\":[\"creative elements\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_58 lowers cost per first_confirmed_two_channel_cross_post and two_channel_publication_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_61\",\"detail\":\"ad_61 achieved 44 qualifying outcomes at $7.16 per outcome under scope_459 with outcome-report_2089.\"},{\"source_id\":\"ad_58\",\"detail\":\"ad_58 under scope_459 has a pending outcome report under outcome-report_2090 and a settled count of zero.\"}],\"rationale\":\"Commit $67 to ad_61 in scope_459 under ad-limit_99, leaving $68 unallocated. We cannot commit ad_58 because its qualifying outcome is pending at cutoff under outcome-report_2090. A follow-up creative test for ad_58 is recommended because its current cohort has a settled count of zero. The proposed test cannot isolate a single element because the arms differ in multiple creative aspects. There are no video timestamps or image details in the case file to revise.\"}"
+  },
+  {
+   "t": 1797157971.024,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

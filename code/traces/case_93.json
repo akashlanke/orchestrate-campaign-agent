@@ -2,7 +2,7 @@
  "case_id": "case_93",
  "campaign_id": "campaign_08",
  "as_of": "2026-11-06",
- "elapsed_s": 96.7,
+ "elapsed_s": 0.23,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -49,7 +49,7 @@
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
  "writer_notes": [
-  "revised after self-review (4 gaps)"
+  "revised after self-review round 2 (4 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -70,7 +70,7 @@
  },
  "steps": [
   {
-   "t": 1797154744.748,
+   "t": 1797157969.403,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -79,7 +79,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797154744.748,
+   "t": 1797157969.403,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -91,7 +91,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.406,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -100,7 +100,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.408,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -109,7 +109,7 @@
    "result": "card"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.432,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -118,7 +118,7 @@
    "result": "card"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.437,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -127,7 +127,7 @@
    "result": "card"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.437,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -136,7 +136,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.437,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -145,7 +145,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797154744.749,
+   "t": 1797157969.437,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -155,7 +155,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.437,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -164,7 +164,7 @@
    "result": "701 chars"
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.437,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -173,7 +173,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.442,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -182,7 +182,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_214\",\"ad_215\"],\"cap_usd\":155.0,\"scope_ids\":[],\"source\":\"ad-limit_903 and ad-limit_904\"}],\"exclusions\":[{\"ad_id\":\"ad_215\",\"scope_id\":\"scope_1108\",\"reason\":\"The ad_limit for ad_215 specifies that the dark device hero is the version cleared under this display inventory, and a silver-device front-and-back render is not approved for this reservation. Ad_215 uses the silver device render (media/apple/iphone-trade-in-1446205074020714.jpg).\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"California Trade-in Placement\",\"lines\":[{\"ad_id\":\"ad_214\",\"scope_id\":\"scope_1108\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Request for California trade-in placement\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1108\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_214 is the only eligible ad for scope_1108 as it matches the dark device hero requirement specified in the trafficking handoff (ad-limit_903).\",\"Ad_215 is excluded because it uses the silver device render, which is explicitly not approved for this reservation.\",\"The test readout confirms ad_214 (dark device) and ad_215 (silver device) were compared; ad_214 is the only one currently compliant with the trafficking handoff for the active inventory.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.442,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -191,7 +191,7 @@
    "result": "6 limits"
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.442,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.442,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -212,7 +212,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.442,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -222,7 +222,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154744.75,
+   "t": 1797157969.442,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -231,7 +231,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154744.751,
+   "t": 1797157969.475,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -240,27 +240,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_214\",\"element\":\"image\",\"proposed_change\":\"Maintain the dark device hero showing the black smartphone back and front side-by-side on a white studio background.\",\"reason\":\"The dark device hero is the version specifically cleared under this display inventory and satisfies ad-limit_903.\",\"reference\":\"Two black smartphones standing upright side-by-side, showing the rear glass back with camera sensors and the front display screen.\",\"source_id\":\"ad_214\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_93\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_214) spent $703.52, achieved 74 qualifying outcomes at $9.51 per outcome, with a 4.76% secondary rate that passed the 8.00% limit. Arm 02 (ad_215) spent $703.52, achieved 100 qualifying outcomes at $7.04 per outcome, with a 5.97% secondary rate that passed the 8.00% limit. Neither outcome is pending. Arm 02 is blocked from going live today by ad limit rules.\"},{\"status\":\"proposed\",\"arms\":[\"Dark Hero Variant A\",\"Dark Hero Variant B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if primary copy update lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_214\",\"detail\":\"Studio product image featuring the front and back views of a black smartphone on a white background.\"},{\"source_id\":\"ad_215\",\"detail\":\"Studio product rendering of a silver smartphone displaying both its back casing and front screen side-by-side on a plain white background.\"},{\"source_id\":\"ad-limit_903\",\"detail\":\"The dark device hero is the version cleared under this display inventory, and a silver-device render is not approved for this reservation.\"}],\"rationale\":\"Run ad_214 in California for $155.00 today because the solver plan allocates the budget there and ad_limit_903 clears only its dark device hero. Alternative ad_215 is blocked for this reservation because a silver-device front-and-back render is not approved under the signed trafficking handoff. In the completed test ab-test_93, arm 01 (ad_214) spent $703.52 with 74 outcomes at $9.51 per outcome and a passing 4.76% secondary rate, while arm 02 (ad_215) spent $703.52 with 100 outcomes at $7.04 per outcome and a passing 5.97% secondary rate. There is $0.00 unallocated money remaining. Updating the primary copy while keeping the cleared dark device hero fixed would change the plan if it improves efficiency.\"}"
   },
   {
-   "t": 1797154745.828,
+   "t": 1797157969.521,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific trade-in estimate count for an eligible model and condition as requested.\",\"The draft does not explicitly state what can go live today by citing the specific timestamp, image detail, or line of copy.\",\"The comparison section attributes the performance difference to the presentation but fails to acknowledge that the comparison changed multiple variables (creative and potentially other factors) while claiming it was a controlled test.\",\"The draft does not summarize the past readout in terms of why the two numbers (cost per outcome) disagree or what specific factor caused the variance.\"]}"
   },
   {
-   "t": 1797154841.45,
+   "t": 1797157969.575,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_214\",\"element\":\"image\",\"proposed_change\":\"Maintain the dark device hero showing the black smartphone back and front side-by-side on a white studio background.\",\"reason\":\"The dark device hero is the version specifically cleared under this display inventory and satisfies ad-limit_903.\",\"reference\":\"Two black smartphones standing upright side-by-side, showing the rear glass back with camera sensors and the front display screen.\",\"source_id\":\"ad_214\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_93\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_214) spent $703.52, achieved 74 qualifying outcomes at $9.51 per outcome, with a 4.76% secondary rate that passed the 8.00% limit. Arm 02 (ad_215) spent $703.52, achieved 100 qualifying outcomes at $7.04 per outcome, with a 5.97% secondary rate that passed the 8.00% limit. Neither outcome is pending. The test changed multiple variables and cannot isolate a single element. Arm 02 is blocked from going live today by ad limit rules.\"},{\"status\":\"proposed\",\"arms\":[\"Dark Hero Variant A\",\"Dark Hero Variant B\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if primary copy update lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_214\",\"detail\":\"Studio product image featuring the front and back views of a black smartphone on a white background.\"},{\"source_id\":\"ad_215\",\"detail\":\"Studio product rendering of a silver smartphone displaying both its back casing and front screen side-by-side on a plain white background.\"},{\"source_id\":\"ad-limit_903\",\"detail\":\"The dark device hero is the version cleared under this display inventory, and a silver-device render is not approved for this reservation.\"},{\"source_id\":\"outcome-report_5262\",\"detail\":\"Report confirming 74 qualifying outcomes for ad_214 in California.\"}],\"rationale\":\"Run ad_214 in California for $155.00 today because the solver plan allocates the budget there and ad_limit_903 clears only its dark device hero showing two black smartphones standing upright side-by-side. Alternative ad_215 is blocked because a silver-device front-and-back render is not approved under the signed trafficking handoff. In completed test ab-test_93, arm 01 (ad_214) recorded 74 verified trade-in estimates for eligible models and conditions under outcome-report_5262 at $9.51 per outcome with a 4.76% secondary rate, while arm 02 recorded 100 outcomes at $7.04 per outcome with a 5.97% secondary rate. The cost-per-outcome variance d"
   },
   {
-   "t": 1797154841.452,
+   "t": 1797157969.601,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to count one verified trade-in estimate for an eligible model and condition as requested; it only provides aggregate test totals.\",\"The draft does not explicitly state what can go live today with a specific timestamp, image detail, or line of copy.\",\"The draft fails to summarize the past readout in the context of the specific California trade-in placement requirement.\",\"The proposed follow-up A/B test lacks a specific, actionable primary copy change to test against the rollout-ready creative.\"]}"
+  },
+  {
+   "t": 1797157969.629,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_214\",\"element\":\"image\",\"proposed_change\":\"Maintain the dark device hero showing the black smartphone back and front side-by-side on a white studio background.\",\"reason\":\"The dark device hero is the version specifically cleared under this display inventory and satisfies ad-limit_903.\",\"reference\":\"Two black smartphones standing upright side-by-side, showing the rear glass back with camera sensors and the front display screen.\",\"source_id\":\"ad_214\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_93\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_214) spent $703.52, achieved 74 qualifying outcomes at $9.51 per outcome, with a 4.76% secondary rate that passed the 8.00% limit. Arm 02 (ad_215) spent $703.52, achieved 100 qualifying outcomes at $7.04 per outcome, with a 5.97% secondary rate that passed the 8.00% limit. Neither outcome is pending. The test changed multiple variables and cannot isolate a single element. Arm 02 is blocked from going live today by ad limit rules.\"},{\"status\":\"proposed\",\"arms\":[\"Dark Hero Variant A\",\"Dark Hero Variant B\"],\"varied\":[\"primary copy: change from 'Check your current phone model and condition for an eligible trade-in estimate.' to 'Check your phone model now for an instant trade-in estimate.'\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"destination\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if primary copy update lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_214\",\"detail\":\"Studio product image featuring the front and back views of a black smartphone on a white background.\"},{\"source_id\":\"ad_215\",\"detail\":\"Studio product rendering of a silver smartphone displaying both its back casing and front screen side-by-side on a plain white background.\"},{\"source_id\":\"ad-limit_903\",\"detail\":\"The dark device hero is the version cleared under this display inventory, and a silver-device render is not approved for this reservation.\"},{\"source_id\":\"outcome-report_5262\",\"detail\":\"Report confirming 74 qualifying outcomes for ad_214 in California.\"}],\"rationale\":\"Run ad_214 in California for $155.00 today because the solver plan allocates the budget there and ad_limit_903 clears only its dark device hero showing two black smartphones standing upright side-by-side. Alternative ad_215 is blocked because a silver-device front-and-back render is not approved under the signed trafficking handoff. In completed test ab-test_93, arm 01 (ad_214) recorded 74 verified trade-in estimates for eligible models and conditions under outcome-report_5262 at $9"
+  },
+  {
+   "t": 1797157969.631,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (4 gaps)"
+    "revised after self-review round 2 (4 gaps)"
    ]
   }
  ]

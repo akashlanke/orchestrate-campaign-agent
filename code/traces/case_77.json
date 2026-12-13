@@ -2,7 +2,7 @@
  "case_id": "case_77",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-22",
- "elapsed_s": 30.17,
+ "elapsed_s": 0.26,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797154701.575,
+   "t": 1797157969.272,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797154701.575,
+   "t": 1797157969.272,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.273,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.303,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.325,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.377,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.377,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.377,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.377,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154701.576,
+   "t": 1797157969.377,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797154701.577,
+   "t": 1797157969.378,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154701.577,
+   "t": 1797157969.378,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797154701.577,
+   "t": 1797157969.378,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154701.577,
+   "t": 1797157969.378,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154701.577,
+   "t": 1797157969.378,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154701.577,
+   "t": 1797157969.393,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_158\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' and update CTA to 'See Details'.\",\"reason\":\"Adding the introductory copy line and updating the CTA improved unique confirmed AI factory guide downloads, lowering the cost per outcome from $9.23 to $4.45 while keeping the secondary rate at 7.14%.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_158\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_77\",\"decision_rule\":null,\"finding\":\"Arm A (ad_46) spent $720.12 with 78 qualifying outcomes, costing $9.23 per outcome and achieving a secondary rate of 7.14% which passed the 8.00% limit. Arm B (ad_158) spent $720.12 with 162 qualifying outcomes, costing $4.45 per outcome and achieving a secondary rate of 7.14% which passed the 8.00% limit. There are no pending outcomes or reports. This analysis changes today's plan by validating ad_158 for allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_77\",\"detail\":\"Completed test comparing control ad_46 and treatment ad_158 in the Northeast scope.\"}],\"rationale\":\"Allocate the full $120.0 budget to ad_158 in scope_167 as determined by the solver plan. The account team can claim that adding the opening copy line 'Start here if you are planning AI factory infrastructure.' and changing the CTA to 'See Details' successfully improved performance, dropping cost per outcome from $9.23 to $4.45 while maintaining a 7.14% failed guide delivery rate that meets the 8.00% limit. This edit can be repeated anywhere the same audience and placement are targeted. Alternative ad_46 is blocked by its higher cost per outcome of $9.23, and ad_47 is excluded because its scope is not eligible for this request. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797154719.357,
+   "t": 1797157969.452,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale incorrectly credits a single creative edit for the performance improvement, while the comparison section explicitly states that both the primary copy opening line and the CTA button text were varied simultaneously.\",\"The draft fails to define the specific criteria for what constitutes a 'confirmed delivery' of the AI factory guide, which was an explicit requirement in the user's question.\"]}"
   },
   {
-   "t": 1797154731.74,
+   "t": 1797157969.456,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_158\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' and update CTA to 'See Details'.\",\"reason\":\"Adding the introductory copy line and updating the CTA improved unique confirmed AI factory guide downloads, lowering the cost per outcome from $9.23 to $4.45 while keeping the secondary rate at 7.14%.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_158\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_77\",\"decision_rule\":null,\"finding\":\"Arm A (ad_46) spent $720.12 with 78 qualifying outcomes from outcome-report_1224, costing $9.23 per outcome and achieving a secondary rate of 7.14% from secondary-report_675 which passed the 8.00% limit. Arm B (ad_158) spent $720.12 with 162 qualifying outcomes from outcome-report_1226, costing $4.45 per outcome and achieving a secondary rate of 7.14% from secondary-report_676 which passed the 8.00% limit. There are no pending outcomes or reports. This test cannot isolate a single element because both the primary copy and the CTA button text varied simultaneously. This changes today's plan by validating ad_158 for allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_77\",\"detail\":\"Completed test comparing control ad_46 and treatment ad_158 in the Northeast scope.\"}],\"rationale\":\"Allocate the full $120.0 budget to ad_158 in scope_167 as determined by the solver plan. We can claim that updating both the primary copy opening line and the CTA button text successfully improved performance, dropping cost per outcome from $9.23 to $4.45 while maintaining a 7.14% failed guide delivery rate that meets the 8.00% limit. A confirmed delivery is defined as the first confirmed delivery of the assigned AI factory guide after an eligible ad click, backed by outcome-report_1226 with 162 qualifying outcomes. This combination can be repeated where the same audience and placement are targeted. Alternative ad_46 is blocked by its higher cost per outcome of $9.23, and ad_47 is excluded because its scope is not eligible. There is $0.0 unallocated money remaining.\"}"
   },
   {
-   "t": 1797154731.742,
+   "t": 1797157969.49,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale incorrectly credits a single creative edit for the performance improvement, which contradicts the comparison finding that both the primary copy and CTA button text were varied simultaneously.\",\"The draft fails to address the client's specific question regarding what can be claimed, given that the test design does not allow for isolating the impact of the individual creative elements.\"]}"
+  },
+  {
+   "t": 1797157969.534,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_158\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' and update CTA to 'See Details'.\",\"reason\":\"Adding the introductory copy line and updating the CTA improved unique confirmed AI factory guide downloads, lowering the cost per outcome from $9.23 to $4.45 while keeping the secondary rate at 7.14%.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_158\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_77\",\"finding\":\"Arm A (ad_46) spent $720.12 with 78 qualifying outcomes from outcome-report_1224, costing $9.23 per outcome and achieving a secondary rate of 7.14% from secondary-report_675 which passed the 8.00% limit. Arm B (ad_158) spent $720.12 with 162 qualifying outcomes from outcome-report_1226, costing $4.45 per outcome and achieving a secondary rate of 7.14% from secondary-report_676 which passed the 8.00% limit. There are no pending outcomes or reports. This test cannot isolate a single element because both the primary copy and the CTA button text varied simultaneously. This changes today's plan by validating ad_158 for allocation.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_77\",\"detail\":\"Completed test comparing control ad_46 and treatment ad_158 in the Northeast scope.\"}],\"rationale\":\"Allocate the full $120.0 budget to ad_158 in scope_167 as determined by the solver plan. We can only claim that the combined update of both the primary copy opening line and the CTA button text improved unique confirmed AI factory guide downloads, because the test cannot isolate a single element. We achieved 162 qualifying outcomes backed by outcome-report_1226 at $4.45 per outcome and a 7.14% secondary rate meeting the 8.00% limit. We can repeat this combined creative package where the same audience and placement are targeted. Alternative ad_46 is blocked by its higher cost per outcome of $9.23, and ad_47 is excluded because its scope is not eligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.536,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

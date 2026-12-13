@@ -2,7 +2,7 @@
  "case_id": "case_87",
  "campaign_id": "campaign_03",
  "as_of": "2026-06-02",
- "elapsed_s": 98.94,
+ "elapsed_s": 0.17,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": 11,
@@ -37,7 +37,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 1 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797154727.053,
+   "t": 1797157969.345,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797154727.053,
+   "t": 1797157969.345,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "2 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797154727.053,
+   "t": 1797157969.345,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154727.053,
+   "t": 1797157969.345,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154727.055,
+   "t": 1797157969.379,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797154727.055,
+   "t": 1797157969.379,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "1 scopes"
   },
   {
-   "t": 1797154727.055,
+   "t": 1797157969.379,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154727.055,
+   "t": 1797157969.379,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154727.055,
+   "t": 1797157969.379,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1080 chars"
   },
   {
-   "t": 1797154727.055,
+   "t": 1797157969.379,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.407,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -160,7 +160,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 11 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.407,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +169,7 @@
    "result": "1 limits"
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.407,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -177,7 +177,7 @@
    "notes": []
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.407,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -187,7 +187,7 @@
    "unallocated": 65.0
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.407,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -197,7 +197,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.407,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -206,7 +206,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154727.056,
+   "t": 1797157969.466,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -215,27 +215,40 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_862\",\"detail\":\"ad_12 spent $77.87 and achieved 13 confirmed outcomes at $5.99 per outcome with a 7.84% uninstall rate.\"},{\"source_id\":\"delivery_861\",\"detail\":\"ad_13 spent $77.87 and has 9 confirmed secondary uninstalls at a 7.38% rate, but its qualifying outcome report is pending.\"}],\"rationale\":\"No, we cannot commit the full $130 today because ad_13 has a pending qualifying outcome report at cutoff and cannot be funded. We can commit $65.00 to ad_12 under scope_360, which reached 13 confirmed outcomes at $5.99 per outcome and met the secondary uninstall rate limit of 7.84% against the 10% threshold. Ad_12 is capped at $65.00 by ad-limit_77, leaving $65.00 unallocated in the plan. Funding ad_13 is blocked because its qualifying outcomes are pending.\"}"
   },
   {
-   "t": 1797154728.125,
+   "t": 1797157969.486,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific request to commit the last $130 today, as it leaves $65 unallocated without proposing a valid alternative or explaining why the remaining budget cannot be utilized elsewhere.\",\"The draft does not explicitly confirm if the plan meets the booking deadline requirement mentioned by the client.\",\"The draft does not clarify if the 13 confirmed outcomes for ad_12 meet the 'first paid app order' definition required by the client, or if they are just general installs.\"]}"
   },
   {
-   "t": 1797154825.99,
+   "t": 1797157969.5,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_862\",\"detail\":\"ad_12 achieved 13 confirmed first fulfilled attributed app orders via outcome-report_1737 at $5.99 per outcome and a 7.84% uninstall rate.\"},{\"source_id\":\"delivery_861\",\"detail\":\"ad_13 spent $77.87 and has its qualifying outcome report pending at cutoff.\"}],\"rationale\":\"No, we cannot commit the full $130 today because ad_13 has a pending qualifying outcome report at cutoff and cannot be funded. We can commit $65.00 to ad_12 under scope_360, which reached 13 confirmed first fulfilled attributed app orders via outcome-report_1737 at $5.99 per outcome, meeting the requirement of at least 11 confirmed outcomes and passing the 7.84% secondary uninstall rate against the 10% limit. Ad_12 is capped at $65.00 by ad-limit_77, leaving $65.00 unallocated because no other eligible options are available before the June 4 booking deadline. Funding ad_13 is blocked because its qualifying outcomes are pending.\"}"
   },
   {
-   "t": 1797154825.992,
+   "t": 1797157969.515,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157969.515,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 1 (3 gaps)"
    ]
   }
  ]

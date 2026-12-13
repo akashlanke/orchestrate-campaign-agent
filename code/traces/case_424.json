@@ -2,7 +2,7 @@
  "case_id": "case_424",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-22",
- "elapsed_s": 32.03,
+ "elapsed_s": 0.31,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155451.942,
+   "t": 1797157972.387,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155451.942,
+   "t": 1797157972.387,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155451.942,
+   "t": 1797157972.387,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.435,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.49,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155451.943,
+   "t": 1797157972.502,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797155451.944,
+   "t": 1797157972.502,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155451.944,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797155451.944,
+   "t": 1797157972.502,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155451.945,
+   "t": 1797157972.513,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -208,27 +208,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_157\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' to the existing ad copy.\",\"reason\":\"Adding this opening line successfully lowered the cost per outcome from $10.47 in ad_46 to $5.04 in ad_157 while keeping the failed guide delivery rate at 7.07%, which meets the 8% limit.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_157\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_424\",\"decision_rule\":null,\"finding\":\"Arm A (ad_46) spent $544.24 with 52 qualifying outcomes, costing $10.47 per outcome, and achieved a secondary rate of 7.14% passing the 8% limit. Arm B (ad_157) spent $544.24 with 108 qualifying outcomes, costing $5.04 per outcome, and achieved a secondary rate of 7.07% passing the 8% limit. There is nothing pending, and this result directly supports running ad_157 in today's plan.\"}],\"extra_evidence\":[{\"source_id\":\"ad_157\",\"detail\":\"Ad ad_157 ran in scope_165 with a spend of $544.24 and achieved 108 qualifying outcomes at $5.04 each.\"},{\"source_id\":\"ad_46\",\"detail\":\"Control ad ad_46 ran in scope_165 with a spend of $544.24 and achieved 52 qualifying outcomes at $10.47 each.\"}],\"rationale\":\"Run ad_157 in scope_165 with the $120.00 budget allocation. Adding the opening primary copy line 'Start here if you are planning AI factory infrastructure.' improved performance, yielding 108 outcomes at $5.04 each compared to ad_46 at $10.47 each, while maintaining a 7.07% secondary rate that meets the 8% limit. We can claim and repeat this specific creative edit across similar campaigns. Ad_47 is blocked because its scope is not eligible for this request. There is no unallocated money left in the solver plan.\"}"
   },
   {
-   "t": 1797155453.109,
+   "t": 1797157972.562,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to define the specific criteria for 'where' the creative edit can be repeated, such as identifying which audience segments or campaign types share the same eligibility as the test.\",\"The draft does not explicitly address the client's request to credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click, focusing instead on the cost per outcome.\",\"The comparison analysis claims the improvement is due to the opening line, but the 'varied' list in the comparison object is insufficient to confirm that no other variables (such as potential changes in the underlying landing page or tracking parameters) were altered between ad_46 and ad_157.\"]}"
   },
   {
-   "t": 1797155483.972,
+   "t": 1797157972.61,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_157\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' to the existing ad copy.\",\"reason\":\"Adding this opening line successfully lowered the cost per outcome from $10.47 in ad_46 to $5.04 in ad_157 while keeping the failed guide delivery rate at 7.07%, which meets the 8% limit.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_157\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_424\",\"decision_rule\":null,\"finding\":\"Arm A (ad_46) spent $544.24 with 52 qualifying outcomes, costing $10.47 per outcome, and achieved a secondary rate of 7.14% passing the 8% limit. Arm B (ad_157) spent $544.24 with 108 qualifying outcomes, costing $5.04 per outcome, and achieved a secondary rate of 7.07% passing the 8% limit. There is nothing pending, and this result directly supports running ad_157 in today's plan, though unmeasured landing page factors cannot be fully isolated by arm notes alone.\"}],\"extra_evidence\":[{\"source_id\":\"ad_157\",\"detail\":\"Ad ad_157 ran in scope_165 with a spend of $544.24 and achieved 108 qualifying outcomes supported by outcome-report_1220.\"},{\"source_id\":\"ad_46\",\"detail\":\"Control ad ad_46 ran in scope_165 with a spend of $544.24 and achieved 52 qualifying outcomes supported by outcome-report_1218.\"}],\"rationale\":\"Run ad_157 in scope_165 with the $120.00 budget allocation, crediting the first confirmed delivery of the assigned AI factory guide after an eligible ad click. Adding the opening primary copy line 'Start here if you are planning AI factory infrastructure.' improved performance to 108 outcomes under outcome-report_1220 at $5.04 each compared to ad_46 at $10.47 each, while maintaining a 7.07% secondary rate that meets the 8% limit. We can claim and repeat this creative edit within audience segments sharing identical eligibility in the Northeast US. Ad_47 is blocked because its scope is not eligible for this request. There is no unallocated money left in the solver plan.\"}"
   },
   {
-   "t": 1797155483.975,
+   "t": 1797157972.644,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale credits the improvement solely to the primary copy line, but the comparison notes that unmeasured landing page factors cannot be fully isolated, contradicting the claim that the creative edit is the single cause.\",\"The plan fails to provide a calculation or specific count of how many downloads were confirmed as the 'first delivery' as requested by the client.\",\"The plan does not explicitly state what can go live today with the required timestamp or image detail, only referencing the copy line.\"]}"
+  },
+  {
+   "t": 1797157972.699,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_157\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Start here if you are planning AI factory infrastructure.' to the existing ad copy.\",\"reason\":\"Adding this opening line successfully lowered the cost per outcome from $10.47 in ad_46 to $5.04 in ad_157 while keeping the failed guide delivery rate at 7.07%, which meets the 8% limit.\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"source_id\":\"ad_157\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_424\",\"decision_rule\":null,\"finding\":\"Arm A (ad_46) spent $544.24 with 52 qualifying outcomes under outcome-report_1218, costing $10.47 per outcome, and achieved a secondary rate of 7.14% passing the 8% limit. Arm B (ad_157) spent $544.24 with 108 qualifying outcomes under outcome-report_1220, costing $5.04 per outcome, and achieved a secondary rate of 7.07% passing the 8% limit. Nothing is pending, but the test cannot completely isolate unmeasured landing page factors alongside the creative edit. This confirms running ad_157 today.\"}],\"extra_evidence\":[{\"source_id\":\"ad_157\",\"detail\":\"Ad ad_157 achieved 108 qualifying outcomes supported by outcome-report_1220.\"},{\"source_id\":\"ad_46\",\"detail\":\"Ad ad_46 achieved 52 qualifying outcomes supported by outcome-report_1218.\"}],\"rationale\":\"Run ad_157 in scope_165 with the $120.00 budget allocation, crediting 108 confirmed first deliveries of the assigned AI factory guide under outcome-report_1220. We can claim that prepending the primary copy line 'Start here if you are planning AI factory infrastructure.' improved performance from $10.47 per outcome in ad_46 to $5.04 in ad_157, while maintaining a 7.07% secondary rate that meets the 8% limit, though unmeasured landing page factors cannot be fully isolated by the arm notes alone. We can repeat this copy edit across eligible placements in the Northeast. Ad_47 is blocked because its scope is not eligible for this request. There is no unallocated money left in the solver plan.\"}"
+  },
+  {
+   "t": 1797157972.701,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

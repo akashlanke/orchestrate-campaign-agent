@@ -2,7 +2,7 @@
  "case_id": "case_229",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-13",
- "elapsed_s": 7.87,
+ "elapsed_s": 0.27,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (3 gaps)"
+  "revised after self-review round 2 (3 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -59,7 +59,7 @@
  },
  "steps": [
   {
-   "t": 1797155045.498,
+   "t": 1797157970.582,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -68,7 +68,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797155045.498,
+   "t": 1797157970.583,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -80,7 +80,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155045.498,
+   "t": 1797157970.583,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -89,7 +89,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155045.499,
+   "t": 1797157970.63,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -98,7 +98,7 @@
    "result": "card"
   },
   {
-   "t": 1797155045.499,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -107,7 +107,7 @@
    "result": "card"
   },
   {
-   "t": 1797155045.499,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -116,7 +116,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155045.499,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -125,7 +125,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155045.499,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -135,7 +135,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155045.499,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -144,7 +144,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -153,7 +153,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.632,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.632,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -173,7 +173,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -183,7 +183,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.632,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -192,7 +192,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.652,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -201,7 +201,7 @@
    "result": "card"
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.672,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -210,7 +210,7 @@
    "result": "card"
   },
   {
-   "t": 1797155045.5,
+   "t": 1797157970.672,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -219,7 +219,7 @@
    "result": "found"
   },
   {
-   "t": 1797155045.501,
+   "t": 1797157970.715,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -228,27 +228,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"image\",\"proposed_change\":\"Incorporate wrapped holiday gift boxes with branded ribbons inspired by the Lindt peer ad.\",\"reason\":\"Lindt ad_20 generated 1,710 interactions and 80 fulfilled orders in Greater London under delivery_2096, showing strong visual engagement for gift delivery.\",\"reference\":\"A festive indoor setting with a red wall, red curtains on the left, a decorated Christmas tree in the center, and wrapped holiday gifts stacked on the floor.\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative visual format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_23 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2096\",\"detail\":\"Lindt ad_20 in Greater London achieved 1,710 interactions and 80 fulfilled paid chocolate gift orders on $895.70 spend.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 achieved 126 confirmed outcomes at $8.03 per outcome with a 4.0% secondary rate.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.00 based on the solver plan. Ad_21 achieved a cost per outcome of $8.03 and a secondary rate of 4.0%, meeting the 8% limit. Lindt ad_20 cannot set a direct gift claim target because its reference delivery_2096 measures paid chocolate gift orders rather than free-gift claims. Client spend of $135.00 still makes sense for confirmed free-gift claims as it exhausts scope_1177 cleanly with zero unallocated funds. Ad_23 is blocked from live deployment here due to scope eligibility constraints in the primary plan. Lindt ad_20 serves as a valid peer benchmark for engagement within Greater London on iOS mobile.\"}"
   },
   {
-   "t": 1797155047.096,
+   "t": 1797157970.753,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a specific engagement target for the next creative test, only stating that Lindt ad_20 serves as a benchmark without defining the numerical target.\",\"The comparison section claims to hold the 'offer' fixed between ad_21 and ad_23, but the rationale states ad_23 is blocked from deployment due to scope eligibility constraints, which implies a fundamental difference in the offer or eligibility criteria that contradicts the 'held_fixed' claim.\",\"The draft attributes the visual engagement success to the 'wrapped holiday gift boxes' in the creative recommendation, but the reference extract (ad_20) contains multiple elements (red wall, curtains, tree, gifts), making it unclear if the gift boxes alone are the driver of the cited 1,710 interactions.\"]}"
   },
   {
-   "t": 1797155053.365,
+   "t": 1797157970.785,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"image\",\"proposed_change\":\"Incorporate wrapped holiday gift boxes with red ribbons bearing brand logos inspired by the Lindt peer ad.\",\"reason\":\"Lindt ad_20 generated 1,710 interactions and 80 fulfilled orders under delivery_2096, demonstrating strong visual engagement for gift delivery.\",\"reference\":\"Wrapped holiday gift boxes in red, green, and gold with red ribbons bearing the Lindt brand logo.\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative visual format\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_23 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2096\",\"detail\":\"Lindt ad_20 in Greater London achieved 1,710 interactions and 80 fulfilled paid chocolate gift orders on $895.70 spend.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 achieved 126 confirmed outcomes at $8.03 per outcome with a 4.0% secondary rate.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.00 based on the solver plan. Ad_21 achieved 126 qualifying outcomes under outcome-report_4397 at $8.03 per outcome with a 4.0% secondary rate, meeting the 8% limit. Lindt cannot set a direct engagement target for free-gift claims because delivery_2096 measures paid gift orders and general interactions rather than free claims. Client spend of $135.00 still makes sense for confirmed free-gift claims as it exhausts scope_1177 cleanly with zero unallocated funds. Ad_23 cannot be tested live in scope_1177 under today's plan due to scope eligibility constraints.\"}"
   },
   {
-   "t": 1797155053.368,
+   "t": 1797157970.803,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a calculation or specific logic for which client spend makes sense for confirmed free-gift claims beyond stating the budget is exhausted.\",\"The comparison section claims to hold spend per arm fixed, but the allocation shows only one ad (ad_21) receiving the full $135.00, contradicting the plan to test ad_23.\",\"The creative recommendation credits the visual success to the 'wrapped holiday gift boxes' while the reference ad (ad_20) also includes specific color palettes (red, green, and gold) and brand logo placement, failing to isolate the specific element that drove the engagement.\"]}"
+  },
+  {
+   "t": 1797157970.85,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_21\",\"element\":\"image\",\"proposed_change\":\"Incorporate wrapped holiday gift boxes with red ribbons bearing brand logos against a festive red background inspired by the Lindt peer ad.\",\"reason\":\"Lindt ad_20 generated 1,710 interactions under delivery_2096, demonstrating strong visual engagement for gift delivery.\",\"reference\":\"Wrapped holiday gift boxes in red, green, and gold with red ribbons bearing the Lindt brand logo.\",\"source_id\":\"ad_20\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_21\",\"ad_23\"],\"varied\":[\"creative visual format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_23 lowers cost per confirmed_eligible_gift_claim and rejected_eligible_area_claim_rate stays at or below 8% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2096\",\"detail\":\"Lindt ad_20 in Greater London achieved 1,710 interactions and 80 fulfilled paid chocolate gift orders on $895.70 spend.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 achieved 126 confirmed outcomes under outcome-report_4397 at $8.03 per outcome with a 4.0% secondary rate.\"}],\"rationale\":\"Use ad_21 in Greater London for $135.00 based on the solver plan. Ad_21 achieved 126 qualifying outcomes under outcome-report_4397 at $8.03 per outcome with a 4.0% secondary rate, meeting the 8% limit. Lindt cannot set a direct engagement target for free-gift claims because delivery_2096 measures paid gift orders and general interactions rather than free claims. Client spend of $135.00 still makes sense for confirmed free-gift claims because it exhausts scope_1177 cleanly with zero unallocated funds, matching the exact remaining budget cap. Reference delivery_2096 is not a valid benchmark for free claims since it tracks paid chocolate gift orders instead of free gift claims. Ad_23 cannot be used because scope_1178 is ineligible.\"}"
+  },
+  {
+   "t": 1797157970.852,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (3 gaps)"
+    "revised after self-review round 2 (3 gaps)"
    ]
   }
  ]

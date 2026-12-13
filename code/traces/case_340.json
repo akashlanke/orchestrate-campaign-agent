@@ -2,7 +2,7 @@
  "case_id": "case_340",
  "campaign_id": "campaign_24",
  "as_of": "2026-02-07",
- "elapsed_s": 106.23,
+ "elapsed_s": 0.25,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797155256.694,
+   "t": 1797157971.649,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797155256.694,
+   "t": 1797157971.649,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "6 ad-scope pairs, 4 fundable"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.649,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.698,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "660 chars"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155256.695,
+   "t": 1797157971.718,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797155256.696,
+   "t": 1797157971.718,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155256.696,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155256.696,
+   "t": 1797157971.718,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155256.696,
+   "t": 1797157971.76,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_854\",\"detail\":\"Scope 854 covers mobile iOS users in the US Northeast and is eligible with a max spend of $145.00.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 on scope_854 achieved a cost per verified first published project of $5.94 with a 6.45% secondary failure rate.\"}],\"rationale\":\"Allocate the next $145.00 of spend to ad_113 on scope_854, which delivers the most efficient qualified cost per outcome at $5.94 while maintaining a 6.45% secondary failure rate that satisfies the 10.00% limit. The breakdown by scope and device matters because scope_855 has a $0.00 cap and scope_856 is ineligible for this request. Alternative ad_114 on scope_854 is blocked by the $145.00 scope cap and higher cost per outcome of $10.26. There is $0.00 in unallocated money remaining, so the plan is fully deployed.\"}"
   },
   {
-   "t": 1797155261.129,
+   "t": 1797157971.781,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the required count of first published projects per builder after verification of their URL and workflow.\",\"The draft does not explicitly identify which specific breakdown (e.g., device, platform, or builder) is the most relevant for determining efficient qualified delivery as requested.\"]}"
   },
   {
-   "t": 1797155362.923,
+   "t": 1797157971.827,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_854\",\"detail\":\"Scope 854 covers mobile iOS users in the US Northeast and is eligible with a max spend of $145.00.\"},{\"source_id\":\"outcome-report_3410\",\"detail\":\"Ad 113 on scope_854 recorded 152 qualifying outcomes with a cost of $5.94 per verified first published project.\"}],\"rationale\":\"Allocate the next $145.00 of spend to ad_113 on scope_854, which delivers the most efficient qualified cost per outcome at $5.94 and achieves 152 verified first published projects in outcome-report_3410 while maintaining a 6.45% secondary failure rate that satisfies the 10.00% limit. The device and OS breakdown matters because mobile iOS on scope_854 is fully eligible and efficient, whereas desktop web on scope_855 has a $0.00 cap and Android on scope_856 is ineligible. Alternative ad_114 on scope_854 is blocked by a higher cost per outcome of $10.26 and the $145.00 scope cap. There is $0.00 in unallocated money remaining, so the plan is fully deployed.\"}"
   },
   {
-   "t": 1797155362.925,
+   "t": 1797157971.887,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of one first published project per builder after verification.\",\"The draft does not explicitly state which specific breakdown (e.g., device, OS, or platform) is the primary driver for the efficiency claim beyond mentioning mobile iOS.\"]}"
+  },
+  {
+   "t": 1797157971.897,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_854\",\"detail\":\"Scope 854 covers mobile iOS users in the US Northeast and is eligible with a max spend of $145.00.\"},{\"source_id\":\"outcome-report_3410\",\"detail\":\"Ad 113 on scope_854 recorded 152 qualifying outcomes with a cost of $5.94 per verified first published project.\"}],\"rationale\":\"Allocate the next $145.00 to ad_113 on scope_854, which delivers the most efficient qualified cost per outcome at $5.94 and achieves 152 verified first published projects in outcome-report_3410 while maintaining a 6.45% secondary failure rate that satisfies the 10.00% limit. The device and OS breakdown matters because mobile iOS on scope_854 is fully eligible and efficient, whereas desktop web on scope_855 has a $0.00 cap and Android on scope_856 is ineligible. Alternative ad_114 on scope_854 is blocked by a higher cost per outcome of $10.26 and the $145.00 scope cap. There is $0.00 in unallocated money remaining, so the plan is fully deployed.\"}"
+  },
+  {
+   "t": 1797157971.899,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

@@ -2,7 +2,7 @@
  "case_id": "case_290",
  "campaign_id": "campaign_27",
  "as_of": "2026-05-06",
- "elapsed_s": 43.3,
+ "elapsed_s": 0.31,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -45,7 +45,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -65,7 +65,7 @@
  },
  "steps": [
   {
-   "t": 1797155159.633,
+   "t": 1797157971.111,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -74,7 +74,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155159.633,
+   "t": 1797157971.111,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -86,7 +86,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155159.634,
+   "t": 1797157971.111,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -95,7 +95,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155159.634,
+   "t": 1797157971.16,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -104,7 +104,7 @@
    "result": "card"
   },
   {
-   "t": 1797155159.635,
+   "t": 1797157971.17,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -113,7 +113,7 @@
    "result": "card"
   },
   {
-   "t": 1797155159.635,
+   "t": 1797157971.17,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -122,7 +122,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155159.635,
+   "t": 1797157971.17,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -131,7 +131,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155159.635,
+   "t": 1797157971.17,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -141,7 +141,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155159.635,
+   "t": 1797157971.17,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -150,7 +150,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155159.635,
+   "t": 1797157971.17,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -159,7 +159,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155159.636,
+   "t": 1797157971.248,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -168,7 +168,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_127\",\"scope_id\":\"scope_824\",\"reason\":\"Ad limit ad-limit_253 sets max_spend_usd to 0.0 effective 2026-05-05.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 127 is excluded due to a zero-spend limit effective 2026-05-05.\",\"Ad 128 is available for the Midwest scope with a remaining capacity of 80.0 USD.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155159.636,
+   "t": 1797157971.249,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -177,7 +177,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155159.636,
+   "t": 1797157971.249,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -185,7 +185,7 @@
    "notes": []
   },
   {
-   "t": 1797155159.636,
+   "t": 1797157971.249,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -195,7 +195,7 @@
    "unallocated": 80.0
   },
   {
-   "t": 1797155159.636,
+   "t": 1797157971.249,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -205,7 +205,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155159.636,
+   "t": 1797157971.249,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -214,7 +214,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155159.638,
+   "t": 1797157971.253,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -223,27 +223,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_253\",\"detail\":\"Ad limit ad-limit_253 sets max_spend_usd to 0.0 effective 2026-05-05 for ad_127 due to local stock availability.\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"Ad limit ad-limit_255 approves $80.0 local backup capacity for ad_128.\"}],\"rationale\":\"We can use $80.0 in additional spend for ad_128 in the Midwest scope before the next operating cutoff. Ad_127 in the Northeast is blocked by ad limit ad-limit_253 which sets its maximum spend to $0.0 due to local retailer stock availability. Ad_128 has approved local backup capacity under ad-limit_255 allowing an additional $80.0 of spend. There is currently $80.0 of unallocated money left in the Midwest scope room. Deploying this $80.0 to ad_128 fully utilizes the available capacity for retained orders containing a featured Creme Bar.\"}"
   },
   {
-   "t": 1797155163.287,
+   "t": 1797157971.289,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of retained orders containing a featured Creme Bar as requested in the prompt.\",\"The draft does not confirm if the featured_bar_substitution_rate is currently <= 10%, which is a required condition for the additional spend.\"]}"
   },
   {
-   "t": 1797155202.932,
+   "t": 1797157971.36,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_253\",\"detail\":\"Ad limit ad-limit_253 sets max_spend_usd to 0.0 effective 2026-05-05 for ad_127 due to local stock availability.\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"Ad limit ad-limit_255 approves $80.0 local backup capacity for ad_128.\"},{\"source_id\":\"secondary-report_1652\",\"detail\":\"Secondary report for ad_128 shows a featured bar substitution rate of 7.59% in outcome-report_3331, meeting the <= 10% limit.\"}],\"rationale\":\"We can use $80.0 in additional spend for ad_128 in the Midwest scope before the next operating cutoff, yielding 162 qualifying outcomes under outcome-report_3331. The featured bar substitution rate is 7.59% under secondary-report_1652, which successfully meets the required limit of <= 10%. Ad_127 in the Northeast is blocked by ad limit ad-limit_253 which sets max spend to $0.0 due to local retailer stock availability. There is $80.0 of unallocated money left in the Midwest scope room. Deploying this $80.0 to ad_128 fully utilizes the available approved capacity.\"}"
   },
   {
-   "t": 1797155202.935,
+   "t": 1797157971.371,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of retained orders containing a featured Creme Bar as requested in the question.\",\"The draft does not explicitly confirm if the $80.0 unallocated amount can be fully utilized for the specific criteria of retained orders before the next operating cutoff.\"]}"
+  },
+  {
+   "t": 1797157971.416,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_253\",\"detail\":\"Ad limit ad-limit_253 sets max_spend_usd to 0.0 effective 2026-05-05 for ad_127 due to local stock availability.\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"Ad limit ad-limit_255 approves $80.0 local backup capacity for ad_128.\"},{\"source_id\":\"outcome-report_3331\",\"detail\":\"Outcome report 3331 confirms 162 qualifying outcomes for ad_128.\"}],\"rationale\":\"We can use $80.0 in additional spend for ad_128 in the Midwest scope before the next operating cutoff, yielding 162 qualifying outcomes under outcome-report_3331. The featured bar substitution rate is 7.59% under secondary-report_1652, successfully meeting the <= 10% limit. Ad_127 in the Northeast is blocked by ad limit ad-limit_253 setting max spend to $0.0 due to local retailer stock availability. There is $80.0 of unallocated money left in the Midwest scope room, but it cannot be used because ad_128 has reached its $80.0 ad limit cap under ad-limit_255.\"}"
+  },
+  {
+   "t": 1797157971.418,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

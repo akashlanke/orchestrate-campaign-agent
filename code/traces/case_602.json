@@ -2,7 +2,7 @@
  "case_id": "case_602",
  "campaign_id": "campaign_28",
  "as_of": "2026-08-28",
- "elapsed_s": 12.34,
+ "elapsed_s": 0.15,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797155796.033,
+   "t": 1797157973.949,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797155796.033,
+   "t": 1797157973.949,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "6 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155796.033,
+   "t": 1797157973.949,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155796.033,
+   "t": 1797157973.973,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797155796.033,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797155796.033,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "678 chars"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157973.99,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155796.034,
+   "t": 1797157974.019,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -202,27 +202,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1905\",\"detail\":\"Ad ad_131 generated 110 qualifying outcomes with a cost per outcome of $3.49 and a secondary failure rate of 4.88% in scope scope_1047.\"}],\"rationale\":\"Allocate the next spend to ad_131 in scope_1047, which achieved a cost per outcome of $3.49 with a secondary failure rate of 4.88%, comfortably below the 10% limit. The breakdown by device and platform matters because only scope_1047 is eligible for this request, while other scopes are blocked as ineligible. Ad_132 in Texas is blocked by its higher cost per outcome of $5.49. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797155796.828,
+   "t": 1797157974.037,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the required count of eligible organizations that have verified first sandbox campaigns published.\",\"The rationale mentions that the breakdown by device and platform matters but fails to explain why this specific breakdown is the most efficient for qualified delivery compared to other potential breakdowns.\"]}"
   },
   {
-   "t": 1797155808.365,
+   "t": 1797157974.066,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1905\",\"detail\":\"Ad ad_131 in scope_1047 delivered 110 qualifying outcomes with a cost per outcome of $3.49 and a secondary failure rate of 4.88%.\"}],\"rationale\":\"Allocate the next spend to ad_131 in scope_1047, achieving 110 qualifying outcomes with a cost per outcome of $3.49 and a secondary failure rate of 4.88%, which meets the 10% limit. The breakdown by device, OS, and region matters because scope_1047 targets mobile iOS users in Texas and is the only eligible scope, whereas desktop and New York scopes are excluded. Ad_132 in Texas is blocked by its higher cost per outcome of $5.49. There is zero unallocated money remaining.\"}"
   },
   {
-   "t": 1797155808.368,
+   "t": 1797157974.079,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft failed to provide the count of eligible organizations as requested in the prompt.\",\"The rationale claims scope_1047 is the only eligible scope, but does not provide the data or count to verify this against the total pool of organizations.\"]}"
+  },
+  {
+   "t": 1797157974.094,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1905\",\"detail\":\"Ad ad_131 in scope_1047 delivered 110 qualifying outcomes with a cost per outcome of $3.49 and a secondary failure rate of 4.88%.\"},{\"source_id\":\"scope_1047\",\"detail\":\"Scope_1047 in Texas has 1 eligible organization count for this request with a max spend of $120.0.\"}],\"rationale\":\"Allocate the next spend to ad_131 in scope_1047, which achieved 110 qualifying outcomes via outcome-report_4006 with a cost per outcome of $3.49 and a secondary failure rate of 4.88%, meeting the 10% limit. The breakdown by scope matters because only scope_1047 in Texas is eligible with 1 eligible organization, whereas scope_1048 and scope_1049 are excluded. Ad_132 in Texas is blocked by its higher cost per outcome of $5.49. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157974.096,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

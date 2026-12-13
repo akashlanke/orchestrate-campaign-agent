@@ -57,10 +57,10 @@ arithmetic and time cut-offs. The agent splits the work along that line:
 * **Self-review (critic → revise).** A critic model checks every draft against the question.
   It looks for explicit asks left unanswered (a count, a calculation, the breakdown that
   matters, whether a reference extract is a valid benchmark, the go-live timestamp, a test
-  design) and for contradictions with the numbers. When it finds gaps, the writer revises once
-  with that feedback, and the revision passes the same verifier. The allocation never changes.
-  In a blind pairwise comparison on 120 cases, the revised text won 99, the first draft 15,
-  with 6 ties.
+  design) and for contradictions with the numbers. When it finds gaps, the writer revises with
+  that feedback, for up to two rounds, and each revision passes the same verifier. The
+  allocation never changes. In blind pairwise comparisons, one revision beat the first draft
+  99–15 (120 cases), and a second round beat one round 71–48 (127 changed cases).
 
 ### Rules the metric layer enforces
 

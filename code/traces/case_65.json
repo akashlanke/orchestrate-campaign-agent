@@ -2,7 +2,7 @@
  "case_id": "case_65",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-09",
- "elapsed_s": 8.91,
+ "elapsed_s": 0.1,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -38,7 +38,7 @@
  ],
  "writer_notes": [
   "dropped rationale sentence contradicting the plan: Allocate the next $135 to ad_58 in scope_347 because it achieved a lower cost pe",
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797154670.942,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797154670.943,
+   "t": 1797157969.1,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.101,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.101,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.101,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797154670.944,
+   "t": 1797157969.101,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154670.965,
+   "t": 1797157969.117,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,28 +200,50 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Ad ad_58 generated 288 scheduled announcements leading to 69 outcomes at $4.36 each with a 9.38% failure rate.\"},{\"source_id\":\"ad_61\",\"detail\":\"Ad ad_61 generated 258 scheduled announcements leading to 51 outcomes at $5.90 each with a 9.30% failure rate.\"}],\"rationale\":\"Announcements scheduled and the final result disagree because scheduling only starts the funnel, whereas the final result requires confirmed publication on both channels. Allocate the next $135 to ad_58 in scope_347 because it delivered qualifying outcomes at a lower cost of $4.36 compared to ad_61 at $5.90, while keeping its failure rate well within the 12% limit at 9.38%. Ad_61 is blocked by a higher cost per outcome. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154676.686,
+   "t": 1797157969.138,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific question regarding why the number of scheduled announcements disagrees with the final result.\",\"The draft does not provide a calculation or explanation for the discrepancy between the planned announcement count and the actual confirmed workspace count.\"]}"
   },
   {
-   "t": 1797154679.851,
+   "t": 1797157969.144,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Ad ad_58 generated 288 scheduled announcements leading to 69 outcomes at $4.36 each under outcome-report_1686.\"},{\"source_id\":\"ad_61\",\"detail\":\"Ad ad_61 generated 258 scheduled announcements leading to 51 outcomes at $5.90 each under outcome-report_1688.\"}],\"rationale\":\"Announcements scheduled and the final result disagree because scheduling is only the intermediate funnel step of 288 announcements for ad_58, whereas the final result requires confirmed publication on both channels yielding 69 qualifying outcomes under outcome-report_1686. Allocate the next $135 to ad_58 in scope_347 because it achieved a lower cost per outcome of $4.36 than ad_61 at $5.90, while meeting the secondary failure rate limit of 9.38% against the 12% cap. Ad_61 is blocked by its higher cost per outcome. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797154679.854,
+   "t": 1797157969.168,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific question regarding why the number of scheduled announcements disagrees with the final result.\",\"The draft does not provide a calculation or explanation for the discrepancy between the planned announcement count and the actual confirmed workspace count.\"]}"
+  },
+  {
+   "t": 1797157969.201,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_58\",\"detail\":\"Ad ad_58 generated 288 scheduled announcements leading to 69 qualifying outcomes at $4.36 each under outcome-report_1686.\"},{\"source_id\":\"ad_61\",\"detail\":\"Ad ad_61 generated 258 scheduled announcements leading to 51 qualifying outcomes at $5.90 each under outcome-report_1688.\"}],\"rationale\":\"Announcements scheduled and the final result disagree because scheduling is an intermediate funnel step of 288 announcements for ad_58, whereas the final confirmed result requires successful two-channel publication yielding 69 qualifying outcomes under outcome-report_1686. Allocate the next $135 to ad_58 in scope_347 because it achieved a lower cost per outcome of $4.36 than ad_61 at $5.90, while meeting the secondary failure rate limit of 9.38% against the 12% cap. Ad_61 is blocked by its higher cost per outcome. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.203,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
     "dropped rationale sentence contradicting the plan: Allocate the next $135 to ad_58 in scope_347 because it achieved a lower cost pe",
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

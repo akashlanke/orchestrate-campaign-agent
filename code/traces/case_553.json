@@ -2,7 +2,7 @@
  "case_id": "case_553",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-15",
- "elapsed_s": 66.37,
+ "elapsed_s": 0.11,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155703.66,
+   "t": 1797157973.509,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797155703.66,
+   "t": 1797157973.509,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155703.66,
+   "t": 1797157973.511,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155703.66,
+   "t": 1797157973.546,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155703.661,
+   "t": 1797157973.563,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155703.662,
+   "t": 1797157973.571,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -199,27 +199,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved a cost per outcome of $4.60 with a 12.0% verification failure rate in the Northeast.\"}],\"rationale\":\"Allocate the next $130 to ad_139 in scope_615 in the Northeast. Ad 139 delivered qualifying outcomes at $4.60 each, whereas ad_140 was more expensive at $6.03 per outcome. Both ads met the workflow verification failure rate limit of 12.0% or below, with ad_139 at 12.0% and ad_140 at 10.0%. Ad_139 on the West Coast is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797155705.843,
+   "t": 1797157973.575,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of first verified assigned workflows that ad_139 is expected to generate with the $130 allocation.\",\"The draft does not explicitly confirm that the $130 allocation to ad_139 is the correct choice based on the specific optimization goal of first verified assigned workflows after install.\"]}"
   },
   {
-   "t": 1797155770.028,
+   "t": 1797157973.597,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved 84 qualifying outcomes with a cost per outcome of $4.60 and a 12.0% verification failure rate in the Northeast under outcome report outcome-report_2624.\"}],\"rationale\":\"Allocate the next $130 to ad_139 in scope_615 in the Northeast, which is the correct choice for optimizing first verified assigned workflows after install. Ad 139 generated 84 qualifying outcomes at $4.60 each under outcome-report_2624. In comparison, ad_140 delivered 64 qualifying outcomes at a higher cost of $6.03 per outcome under outcome-report_2626. Both ads met the workflow verification failure rate limit of 12%, with ad_139 at 12.0% and ad_140 at 10.0%. Ad_139 on the West Coast is blocked because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
   },
   {
-   "t": 1797155770.031,
+   "t": 1797157973.601,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of first verified assigned workflows for ad_139 as requested.\",\"The draft attributes the performance success solely to the ad creative, but the rationale notes that the comparison involves different outcome reports (outcome-report_2624 vs outcome-report_2626), which implies multiple variables changed beyond just the creative element.\"]}"
+  },
+  {
+   "t": 1797157973.618,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved 84 qualifying outcomes with a cost per outcome of $4.60 and a 12.0% verification failure rate in the Northeast under outcome report outcome-report_2624.\"},{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 achieved 64 qualifying outcomes with a cost per outcome of $6.03 and a 10.0% verification failure rate in the Northeast under outcome report outcome-report_2626.\"}],\"rationale\":\"Allocate the next $130 to ad_139 in scope_615 in the Northeast to optimize first verified assigned workflows after install. Ad 139 delivered 84 qualifying outcomes at $4.60 each under outcome report outcome-report_2624. By contrast, ad_140 delivered 64 qualifying outcomes at $6.03 per outcome under outcome report outcome-report_2626. Both ads met the 12% workflow verification failure rate limit, with ad_139 at 12.0% and ad_140 at 10.0%. Ad 139 on the West Coast is blocked because that scope is not eligible for this request. There is no unallocated money remaining, and the comparison cannot isolate a single creative element because multiple variables changed across the delivery reports.\"}"
+  },
+  {
+   "t": 1797157973.62,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

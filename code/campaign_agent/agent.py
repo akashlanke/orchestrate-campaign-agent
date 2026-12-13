@@ -36,8 +36,9 @@ class Result:
 
 class CampaignAgent:
     def __init__(self, ds: DataStore, llm: GeminiClient | None, inspector: CreativeInspector,
-                 self_review: bool = True):
+                 self_review: bool = True, max_revisions: int = 2):
         self.ds, self.llm, self.inspector, self.self_review = ds, llm, inspector, self_review
+        self.max_revisions = max_revisions
 
     def run(self, req: Request) -> Result:
         t0 = time.time()
@@ -69,15 +70,18 @@ class CampaignAgent:
                 draft = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers, peers, references)
                 trace.log("llm", "write_plan", {"model": self.llm.model}, compact(draft)[:3000])
                 sections, write_notes = verify_llm_sections(draft, tb, readouts, test_numbers, plan)
-                if self.self_review:
+                current = draft
+                for round_no in range(1, self.max_revisions + 1 if self.self_review else 1):
                     review = critique(req, self.llm, plan, sections)
-                    trace.log("llm", "self_review", {}, compact(review)[:1500])
-                    if review.get("needs_revision") and review.get("gaps"):
-                        revised = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers,
-                                               peers, references, feedback=review["gaps"][:6], previous=draft)
-                        trace.log("llm", "revise_plan", {}, compact(revised)[:3000])
-                        sections, write_notes = verify_llm_sections(revised, tb, readouts, test_numbers, plan)
-                        write_notes.append(f"revised after self-review ({len(review['gaps'])} gaps)")
+                    trace.log("llm", "self_review", {"round": round_no}, compact(review)[:1500])
+                    if not (review.get("needs_revision") and review.get("gaps")):
+                        break
+                    revised = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers,
+                                           peers, references, feedback=review["gaps"][:6], previous=current)
+                    trace.log("llm", "revise_plan", {"round": round_no}, compact(revised)[:3000])
+                    sections, write_notes = verify_llm_sections(revised, tb, readouts, test_numbers, plan)
+                    write_notes.append(f"revised after self-review round {round_no} ({len(review['gaps'])} gaps)")
+                    current = revised
             except LLMError as exc:
                 write_notes.append(f"writer failed: {exc}")
         if sections is None:

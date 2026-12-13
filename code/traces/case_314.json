@@ -2,7 +2,7 @@
  "case_id": "case_314",
  "campaign_id": "campaign_30",
  "as_of": "2026-11-15",
- "elapsed_s": 37.56,
+ "elapsed_s": 0.14,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -60,7 +60,7 @@
  },
  "steps": [
   {
-   "t": 1797155201.016,
+   "t": 1797157971.35,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -69,7 +69,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797155201.017,
+   "t": 1797157971.35,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -81,7 +81,7 @@
    "result": "4 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155201.017,
+   "t": 1797157971.35,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -90,7 +90,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155201.017,
+   "t": 1797157971.364,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -99,7 +99,7 @@
    "result": "card"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -108,7 +108,7 @@
    "result": "card"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -117,7 +117,7 @@
    "result": "3 scopes"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -126,7 +126,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -136,7 +136,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -145,7 +145,7 @@
    "result": "752 chars"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -154,7 +154,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -174,7 +174,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -184,7 +184,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155201.018,
+   "t": 1797157971.369,
    "kind": "tool",
    "name": "get_delivery",
    "args": {
@@ -202,7 +202,7 @@
    "result": "found"
   },
   {
-   "t": 1797155201.019,
+   "t": 1797157971.373,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,27 +211,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2176\",\"detail\":\"Reference delivery on scope_1234 showed incomplete outcome tracking and an ineligible scope status.\"}],\"rationale\":\"Spend $130 on ad_139 in scope_1235 for first verified assigned workflows after install. Reference delivery_2176 is not a valid benchmark because it ran on scope_1234 where the scope is ineligible for this request and outcome data is unavailable. Ad_139 achieved $4.53 per outcome with a 10.53% secondary rate meeting the 12% limit. Alternative ad_140 is blocked in this scope because its allocation reached the scope cap of $130.00 and scope_1236 is ineligible. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155203.603,
+   "t": 1797157971.381,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of the first assigned workflow after an attributed new install.\",\"The draft does not explicitly state whether delivery_2176 is a valid benchmark beyond noting the scope difference, failing to address the client's specific request for a benchmark assessment.\"]}"
   },
   {
-   "t": 1797155238.573,
+   "t": 1797157971.436,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2176\",\"detail\":\"Reference delivery on scope_1234 delivered 22,828 impressions with unavailable outcome tracking and an ineligible scope status.\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 achieved 64 qualifying outcomes with outcome-report_4564 in scope_1235.\"}],\"rationale\":\"Spend $130 on ad_139 in scope_1235 for first verified assigned workflows after install. Reference delivery_2176 is not a valid benchmark because it ran on an ineligible scope with unavailable outcome data and different measurement windows. Ad_139 achieved 64 qualifying outcomes reported via outcome-report_4564 at $4.53 per outcome with a 10.53% secondary rate meeting the 12% limit. Alternative ad_140 is blocked in this scope because its allocation reached the scope cap of $130.00 and scope_1236 is ineligible. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797155238.576,
+   "t": 1797157971.45,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of the first assigned workflow after an attributed new install as requested in the question.\",\"The draft does not explicitly confirm whether the reference extract delivery_2176 is a valid benchmark, instead only stating why it is not, without addressing the client's specific request for a benchmark assessment.\"]}"
+  },
+  {
+   "t": 1797157971.484,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2176\",\"detail\":\"Reference delivery on scope_1234 recorded 22,828 impressions and 124 landing engaged sessions with unavailable outcome status.\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 in scope_1235 achieved 64 qualifying outcomes supported by outcome-report_4564 at $4.53 per outcome.\"}],\"rationale\":\"Spend $130 on ad_139 in scope_1235 for first verified assigned workflows after install, achieving 64 qualifying outcomes supported by outcome-report_4564. Delivery_2176 is not a valid benchmark for this client because it ran on an ineligible scope with unavailable outcome tracking and incomplete session data. Ad_139 reached a cost of $4.53 per outcome with a 10.53% secondary rate meeting the 12% limit via secondary-report_2212. Alternative ad_140 is blocked in this scope because its allocation reached the scope cap of $130.00 and scope_1236 is ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.486,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

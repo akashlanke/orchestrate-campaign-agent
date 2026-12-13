@@ -2,7 +2,7 @@
  "case_id": "case_218",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-05",
- "elapsed_s": 57.1,
+ "elapsed_s": 0.22,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797155006.236,
+   "t": 1797157970.495,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797155006.236,
+   "t": 1797157970.495,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155006.236,
+   "t": 1797157970.495,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155006.237,
+   "t": 1797157970.541,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.595,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.595,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +114,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.595,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +123,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.595,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +133,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.595,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +142,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.596,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +151,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.596,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.596,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -171,7 +171,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.596,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -181,7 +181,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.596,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -190,7 +190,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155006.238,
+   "t": 1797157970.614,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -199,27 +199,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app screen showing 'Low prices, every day.'\",\"reason\":\"The app interface provides an immediate call to action; test it up front as it outperformed ad_82 at $5.08 per outcome.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 delivered in Atlanta with a cost per outcome of $5.08 and a substitution rate of 10.0%.\"}],\"rationale\":\"Allocate the next $160 to ad_81 in Atlanta. Ad_81 achieved 136 qualifying outcomes at a cost per outcome of $5.08 and met the substitution rate limit at 10.0%. Ad_82 is blocked from receiving the budget here because its cost per outcome was higher at $7.20. There is no unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797155011.983,
+   "t": 1797157970.621,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale attributes the performance success of ad_81 solely to the video opening, but the comparison to ad_82 involves multiple creative differences beyond just the opening, which is not addressed.\",\"The draft fails to explicitly confirm that the 136 qualifying outcomes meet the 'one paid and fulfilled first grocery order per eligible customer' criteria specified in the question.\"]}"
   },
   {
-   "t": 1797155063.334,
+   "t": 1797157970.661,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app screen showing 'Low prices, every day.'\",\"reason\":\"The app interface provides an immediate call to action; test it up front as it outperformed ad_82 at $5.08 per outcome.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 delivered in Atlanta with a cost per outcome of $5.08 and a substitution rate of 10.0% reported in secondary-report_1036.\"}],\"rationale\":\"Allocate the next $160 to ad_81 in Atlanta. Ad_81 achieved 136 qualifying outcomes via outcome-report_1981, confirming one paid and fulfilled first grocery order per eligible customer, and met the substitution rate limit at 10.0% under secondary-report_1036. Ad_82 is blocked from receiving the budget here because its cost per outcome was higher at $7.20 in outcome-report_1983. Because multiple creative differences exist between ad_81 and ad_82, a single element cannot be solely credited for the performance difference without further isolation tests. There is $0.0 unallocated money remaining in the solver plan.\"}"
   },
   {
-   "t": 1797155063.336,
+   "t": 1797157970.685,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state that ad_81 is the specific creative that earns the next $160 based on the provided budget and constraints.\",\"The draft attributes the performance difference to the video opening in the creative recommendations, but the rationale correctly notes that multiple creative differences exist between ad_81 and ad_82, creating a contradiction regarding whether the video opening can be credited for the performance.\"]}"
+  },
+  {
+   "t": 1797157970.708,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 delivered in Atlanta with a cost per outcome of $5.08 and a substitution rate of 10.0% reported in secondary-report_1036.\"}],\"rationale\":\"Allocate the next $160 to ad_81 in Atlanta. Ad_81 is the specific creative that earns this budget, achieving 136 qualifying outcomes via outcome-report_1981 while meeting the substitution rate limit at 10.0% under secondary-report_1036. Ad_82 is blocked from receiving the budget because its cost per outcome was higher at $7.20 in outcome-report_1983. Because multiple creative differences exist between ad_81 and ad_82, a single element cannot be solely credited for the performance difference without further isolation tests. There is $0.0 unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157970.71,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

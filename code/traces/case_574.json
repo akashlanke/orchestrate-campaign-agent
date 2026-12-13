@@ -2,7 +2,7 @@
  "case_id": "case_574",
  "campaign_id": "campaign_07",
  "as_of": "2026-05-14",
- "elapsed_s": 12.22,
+ "elapsed_s": 0.22,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -35,7 +35,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -53,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797155736.244,
+   "t": 1797157973.646,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +62,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797155736.244,
+   "t": 1797157973.646,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155736.244,
+   "t": 1797157973.646,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155736.244,
+   "t": 1797157973.646,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +92,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155736.244,
+   "t": 1797157973.662,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797155736.244,
+   "t": 1797157973.662,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +110,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.662,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +119,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.662,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.662,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +138,7 @@
    "result": "681 chars"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.662,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +147,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.692,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.692,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.692,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.692,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +183,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.692,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155736.245,
+   "t": 1797157973.692,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155736.246,
+   "t": 1797157973.7,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,27 +211,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_447\",\"detail\":\"Ad ad_33 in Mumbai scope_1027 has an effective limit of $150.00.\"},{\"source_id\":\"ad-limit_449\",\"detail\":\"Ad ad_34 in Delhi NCR scope_1028 has a cap of $75.00 but is blocked from the current plan.\"}],\"rationale\":\"We can allocate $150.00 in additional spend to ad_33 in Mumbai for retained eligible case orders. Ad_33 achieved a cost per outcome of $4.55 with a 5.71% return rate meeting the 10% limit. Delhi NCR ad_34 is excluded because its local backup capacity is capped at $75.00 and the solver allocated zero funds there. There is $0.00 unallocated money remaining across the scopes. All available budget for this operating cycle is fully assigned to Mumbai.\"}"
   },
   {
-   "t": 1797155737.167,
+   "t": 1797157973.716,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\",\"The draft does not explicitly state the calculation or the specific number of orders used to determine the additional spend capacity.\"]}"
   },
   {
-   "t": 1797155748.463,
+   "t": 1797157973.807,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_447\",\"detail\":\"Ad ad_33 in Mumbai scope_1027 has an effective limit of $150.00.\"},{\"source_id\":\"outcome-report_3942\",\"detail\":\"Ad ad_33 delivered 136 qualifying outcomes supported by outcome-report_3942.\"}],\"rationale\":\"We can allocate $150.00 in additional spend to ad_33 in Mumbai for retained eligible case orders. Ad_33 achieved 136 qualifying outcomes under outcome-report_3942 with a cost per outcome of $4.55 and a 5.71% return rate meeting the 10% limit. Delhi NCR ad_34 is excluded because its local backup capacity is capped and the solver allocated zero funds there. There is $0.00 unallocated money remaining across the scopes. All available budget for this operating cycle is fully assigned to Mumbai.\"}"
   },
   {
-   "t": 1797155748.465,
+   "t": 1797157973.831,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of eligible Stack Leatherette orders as requested in the question.\",\"The draft does not explicitly confirm if the $150.00 allocation is based on the calculated volume of these specific eligible orders or if it is simply the remaining budget.\"]}"
+  },
+  {
+   "t": 1797157973.859,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_447\",\"detail\":\"Ad ad_33 in Mumbai scope_1027 has an effective limit of $150.00.\"},{\"source_id\":\"outcome-report_3942\",\"detail\":\"Ad ad_33 delivered 136 qualifying outcomes supported by outcome-report_3942.\"}],\"rationale\":\"We can allocate $150.00 in additional spend to ad_33 in Mumbai for retained eligible case orders. This $150.00 allocation is based on the remaining budget limit rather than a specific calculated volume of orders. Ad_33 achieved 136 qualifying outcomes under outcome-report_3942 with a cost per outcome of $4.55 and a 5.71% return rate meeting the 10% limit. Delhi NCR ad_34 is excluded because its local backup capacity is capped and the solver allocated zero funds there. There is $0.00 unallocated money remaining across the scopes. All available budget for this operating cycle is fully assigned to Mumbai.\"}"
+  },
+  {
+   "t": 1797157973.862,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

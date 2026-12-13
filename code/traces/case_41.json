@@ -2,7 +2,7 @@
  "case_id": "case_41",
  "campaign_id": "campaign_04",
  "as_of": "2026-12-12",
- "elapsed_s": 39.57,
+ "elapsed_s": 0.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 1 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +57,7 @@
  },
  "steps": [
   {
-   "t": 1797154670.954,
+   "t": 1797157969.092,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +66,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797154670.954,
+   "t": 1797157969.092,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +78,7 @@
    "result": "3 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797154670.958,
+   "t": 1797157969.092,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +87,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797154670.964,
+   "t": 1797157969.099,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +96,7 @@
    "result": "card"
   },
   {
-   "t": 1797154671.003,
+   "t": 1797157969.103,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +105,7 @@
    "result": "card"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -114,7 +114,7 @@
    "result": "card"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -123,7 +123,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -132,7 +132,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -142,7 +142,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -151,7 +151,7 @@
    "result": "1057 chars"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -160,7 +160,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.112,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.113,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -180,7 +180,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.113,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -190,7 +190,7 @@
    "result": "1 completed comparisons"
   },
   {
-   "t": 1797154671.012,
+   "t": 1797157969.113,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -199,7 +199,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797154671.027,
+   "t": 1797157969.122,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -208,7 +208,7 @@
    "result": "card"
   },
   {
-   "t": 1797154671.027,
+   "t": 1797157969.143,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -217,7 +217,7 @@
    "result": "card"
   },
   {
-   "t": 1797154671.028,
+   "t": 1797157969.159,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -226,27 +226,40 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_147\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Find a participating Secret Santa poster to start your gift claim.'\",\"reason\":\"Adding this opening line successfully lowered the cost per confirmed gift claim to $3.80 compared to $8.64 for ad_21.\",\"reference\":\"Find a participating Secret Santa poster to start your gift claim.\",\"source_id\":\"delivery_544\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (\\\"Find a participating Secret Santa poster to start your gift claim.\\\").\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_41\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_21) spent $665.35, achieved 77 qualifying outcomes at $8.64 per outcome, and a secondary rate of 7.27% (passing the 8% limit). Arm 02 (ad_147) spent $665.35, achieved 175 qualifying outcomes at $3.80 per outcome, and a secondary rate of 6.86% (passing the 8% limit). Nothing is pending, and this test confirms that the copy change improves performance and should be used today.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_544\",\"detail\":\"Ad 147 in Greater London achieved 175 outcomes at $3.80 per outcome with a 6.86% secondary rate.\"},{\"source_id\":\"delivery_543\",\"detail\":\"Ad 21 in Greater London achieved 77 outcomes at $8.64 per outcome with a 7.27% secondary rate.\"}],\"rationale\":\"Run ad_147 in Greater London with a budget of $135.00 based on the solver plan. The account team correctly credits the single creative edit where the caption opens with 'Find a participating Secret Santa poster to start your gift claim.' This change drove 175 confirmed claims at a cost of $3.80 per outcome and a 6.86% secondary rate, outperforming control ad_21 which cost $8.64 per outcome with a 7.27% secondary rate. Both variants met the secondary limit of 8% or below. Alternative ad_23 in the West Midlands is blocked because its scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797154700.494,
+   "t": 1797157969.197,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer where the creative edit can be repeated, as it only specifies the Greater London scope for the current budget and does not provide a broader rollout strategy.\",\"The draft does not explicitly state what can go live today with the required timestamp, image detail, or copy line as requested.\"]}"
   },
   {
-   "t": 1797154710.458,
+   "t": 1797157969.239,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_147\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Find a participating Secret Santa poster to start your gift claim.'\",\"reason\":\"Adding this opening line successfully lowered the cost per confirmed gift claim to $3.80 compared to $8.64 for ad_21.\",\"reference\":\"Find a participating Secret Santa poster to start your gift claim.\",\"source_id\":\"delivery_544\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (\\\"Find a participating Secret Santa poster to start your gift claim.\\\").\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_41\",\"finding\":\"Arm 01 (ad_21) spent $665.35, achieved 77 qualifying outcomes at $8.64 per outcome, and a secondary rate of 7.27% passing the 8% limit. Arm 02 (ad_147) spent $665.35, achieved 175 qualifying outcomes at $3.80 per outcome, and a secondary rate of 6.86% passing the 8% limit. Nothing is pending, and this test confirms that the copy change improves performance and should be used today.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_544\",\"detail\":\"Ad 147 in Greater London achieved 175 outcomes at $3.80 per outcome with a 6.86% secondary rate.\"},{\"source_id\":\"delivery_543\",\"detail\":\"Ad 21 in Greater London achieved 77 outcomes at $8.64 per outcome with a 7.27% secondary rate.\"}],\"rationale\":\"Run ad_147 in Greater London with $135.00 today. The account team correctly credits the single creative edit opening the caption with 'Find a participating Secret Santa poster to start your gift claim.' This change drove 175 confirmed claims under outcome-report_1144 at $3.80 per outcome and a 6.86% secondary rate, outperforming ad_21 which cost $8.64 per outcome with 77 outcomes under outcome-report_1142. Both met the 8% secondary limit. We can claim 175 confirmed claims for ad_147 in Greater London and repeat this creative edit wherever the audience scope becomes eligible. Alternative ad_23 in the West Midlands is blocked because its scope is not eligible. There is $0.00 unallocated money remaining.\"}"
   },
   {
-   "t": 1797154710.46,
+   "t": 1797157969.272,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157969.272,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 1 (2 gaps)"
    ]
   }
  ]

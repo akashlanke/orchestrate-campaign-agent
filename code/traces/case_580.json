@@ -2,7 +2,7 @@
  "case_id": "case_580",
  "campaign_id": "campaign_18",
  "as_of": "2026-07-05",
- "elapsed_s": 20.97,
+ "elapsed_s": 0.2,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
   "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -58,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797155753.447,
+   "t": 1797157973.759,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -67,7 +67,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797155753.447,
+   "t": 1797157973.759,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -79,7 +79,7 @@
    "result": "3 ad-scope pairs, 1 fundable"
   },
   {
-   "t": 1797155753.447,
+   "t": 1797157973.763,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -88,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.781,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -97,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -106,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -115,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -124,7 +124,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -134,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -143,7 +143,7 @@
    "result": "637 chars"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -152,7 +152,7 @@
    "result": "0 limits"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -172,7 +172,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -182,7 +182,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155753.448,
+   "t": 1797157973.831,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -191,7 +191,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155753.449,
+   "t": 1797157973.881,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -200,27 +200,49 @@
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app screen showing low prices as seen in ad_82 or test moving its app screen moment to the front.\",\"reason\":\"ad_81 achieved a strong $5.88 cost per outcome but failed the substitution rate limit at 11.0% versus the 10.0% cap.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_82\",\"detail\":\"ad_82 in scope_634 delivered 144 qualifying outcomes at $8.32 per outcome with a conforming substitution rate of 8.0%.\"},{\"source_id\":\"ad_81\",\"detail\":\"ad_81 in scope_634 delivered 204 qualifying outcomes at $5.88 per outcome but missed the substitution rate limit with an 11.0% rate.\"}],\"rationale\":\"Allocate the next $160 to ad_82 in scope_634 to optimize fulfilled first grocery orders while maintaining the substitution rate at 8.0%, which successfully meets the 10.0% client limit. Alternative ad_81 is blocked because its 11.0% substitution rate misses the client limit. There is $0 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797155754.579,
+   "t": 1797157973.895,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale attributes the success of ad_82 to the substitution rate, but the creative recommendation suggests changing ad_81 to match ad_82's opening, which implies the creative difference is the primary driver for performance rather than just the substitution rate constraint.\",\"The draft fails to explicitly state the count of fulfilled first grocery orders that the $160 budget is expected to generate based on the cost per outcome.\"]}"
   },
   {
-   "t": 1797155774.41,
+   "t": 1797157973.897,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app interface showing 'Low prices, every day.'\",\"reason\":\"ad_81 achieved a cheaper $5.88 cost per outcome but missed the 10.0% substitution limit at 11.0%.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_82\",\"detail\":\"ad_82 in scope_634 delivered 144 qualifying outcomes at $8.32 per outcome with a conforming substitution rate of 8.0%.\"},{\"source_id\":\"ad_81\",\"detail\":\"ad_81 in scope_634 delivered 204 qualifying outcomes at $5.88 per outcome and outcome-report_2693, but missed the substitution rate limit with an 11.0% rate.\"}],\"rationale\":\"Allocate the next $160 to ad_82 in scope_634 to optimize fulfilled first grocery orders, which is expected to generate about 19 qualifying outcomes at its $8.32 cost per outcome while respecting the 10.0% substitution cap at 8.0%. Alternative ad_81 delivered 204 qualifying outcomes via outcome-report_2693 at $5.88 but is blocked because its 11.0% substitution rate misses the client limit. There is $0 unallocated money remaining in the budget.\"}"
   },
   {
-   "t": 1797155774.413,
+   "t": 1797157973.911,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale attributes the performance of ad_81 to the video opening element, but the comparison fails to acknowledge that ad_81 and ad_82 are distinct ad variants with potentially different creative assets beyond just the opening.\",\"The draft does not explicitly state the count of qualifying outcomes expected for ad_82 as requested by the prompt's requirement to count one paid and fulfilled first grocery order per eligible customer.\"]}"
+  },
+  {
+   "t": 1797157973.956,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_81\",\"element\":\"video opening\",\"proposed_change\":\"Open with the Amazon app interface showing 'Low prices, every day.'\",\"reason\":\"ad_81 achieved a cheaper $5.88 cost per outcome but missed the 10.0% substitution limit at 11.0%.\",\"reference\":\"00:03 - 00:04\",\"source_id\":\"ad_81\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_82\",\"detail\":\"ad_82 in scope_634 delivered 144 qualifying outcomes at $8.32 per outcome with a conforming substitution rate of 8.0%.\"},{\"source_id\":\"ad_81\",\"detail\":\"ad_81 in scope_634 delivered 204 qualifying outcomes at $5.88 per outcome via outcome-report_2693, but missed the substitution rate limit with an 11.0% rate.\"}],\"rationale\":\"Allocate the next $160 to ad_82 in scope_634 to optimize fulfilled first grocery orders, which delivered 144 qualifying outcomes at an $8.32 cost per outcome under outcome-report_2695 while respecting the 10.0% substitution cap at an 8.0% rate. Alternative ad_81 delivered 204 qualifying outcomes via outcome-report_2693 at $5.88 per outcome, but is blocked because its 11.0% substitution rate misses the client limit. There is $0 unallocated money remaining in the budget.\"}"
+  },
+  {
+   "t": 1797157973.958,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

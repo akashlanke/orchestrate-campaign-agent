@@ -2,7 +2,7 @@
  "case_id": "case_400",
  "campaign_id": "campaign_10",
  "as_of": "2026-08-20",
- "elapsed_s": 59.56,
+ "elapsed_s": 0.31,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -39,7 +39,8 @@
   "dropped fixed options: request offers no fixed blocks or amounts are not stated"
  ],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "dropped rationale sentence contradicting the plan: Ad_46 is fully funded up to its $120.0 cap under ad-limit_325, and ad_47 is capp",
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -57,7 +58,7 @@
  },
  "steps": [
   {
-   "t": 1797155397.718,
+   "t": 1797157972.169,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -66,7 +67,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.169,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -78,7 +79,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.169,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -87,7 +88,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.174,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -96,7 +97,7 @@
    "result": "card"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.195,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -105,7 +106,7 @@
    "result": "card"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.195,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -114,7 +115,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.195,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -123,7 +124,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.195,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -133,7 +134,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.195,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -142,7 +143,7 @@
    "result": "688 chars"
   },
   {
-   "t": 1797155397.718,
+   "t": 1797157972.195,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -151,7 +152,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155397.719,
+   "t": 1797157972.24,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -160,7 +161,7 @@
    "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1\",\"lines\":[{\"ad_id\":\"ad_46\",\"scope_id\":\"scope_902\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_47\",\"scope_id\":\"scope_903\",\"amount_usd\":60.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Ad limits: ad-limit_325 for ad_46 caps at 120.0 USD; ad-limit_327 for ad_47 caps at 60.0 USD.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Used effective ad limits as of cutoff 2026-08-20. Ad limit ad-limit_326 on ad_46 is effective 2026-08-24 and thus ignored.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155397.719,
+   "t": 1797157972.24,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -169,7 +170,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155397.719,
+   "t": 1797157972.24,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -179,7 +180,7 @@
    ]
   },
   {
-   "t": 1797155397.719,
+   "t": 1797157972.24,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -189,7 +190,7 @@
    "unallocated": 0.0
   },
   {
-   "t": 1797155397.719,
+   "t": 1797157972.24,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -199,7 +200,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155397.719,
+   "t": 1797157972.24,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -208,7 +209,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155397.72,
+   "t": 1797157972.305,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -217,27 +218,50 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_325\",\"detail\":\"Ad ad_46 has an approved max spend of $120.0 under ad-limit_325.\"}],\"rationale\":\"We can use an additional $120.0 spend on ad_46 in the Northeast scope before the next operating cutoff. Ad ad_46 achieved a cost per outcome of $5.85 with a secondary rate of 5.56%, which meets the 8% limit. Ad ad_47 on the West Coast is blocked by its approved local backup capacity limit of $60.0 under ad-limit_327, leaving $95.0 of scope room that cannot be allocated. There is $0.0 unallocated money remaining in the solver plan. No additional spend can be placed on ad_47 until the next release date.\"}"
   },
   {
-   "t": 1797155398.686,
+   "t": 1797157972.4,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer the specific question regarding which additional spend can be used, as it states there is $0.0 unallocated money remaining, contradicting the premise of identifying additional spend.\",\"The draft does not provide a calculation or count of how many unique confirmed AI factory guide downloads can be expected from the $120.0 allocation based on the cited $5.85 cost per outcome.\"]}"
   },
   {
-   "t": 1797155457.277,
+   "t": 1797157972.432,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_325\",\"detail\":\"Ad ad_46 has an approved max spend of $120.0 under ad-limit_325.\"},{\"source_id\":\"ad-limit_327\",\"detail\":\"Ad ad_47 has an approved max spend of $60.0 under ad-limit_327.\"}],\"rationale\":\"We can allocate an additional $120.0 spend to ad_46 in the Northeast scope, which yields approximately 20 unique confirmed AI factory guide downloads based on its $5.85 cost per outcome from outcome-report_3569 and a secondary failed delivery rate of 5.56% meeting the 8% limit. Ad_47 on the West Coast cannot take additional spend because its approved local backup capacity is capped at $60.0 under ad-limit_327 despite $95.0 of scope room remaining. There is $0.0 unallocated money remaining in the broader solver plan. No additional spend can be placed on ad_47 until the next release date.\"}"
   },
   {
-   "t": 1797155457.28,
+   "t": 1797157972.449,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft states there is $0.0 unallocated money remaining, which contradicts the user's question asking for 'additional spend' and the fact that the current plan has $0.0 unallocated, meaning the answer to 'which additional spend can we actually use' is 'none', yet the draft suggests allocating $120.0 to ad_46 which is already fully funded.\",\"The draft fails to explicitly state that no additional spend is available for use before the next operating cutoff given the $0.0 unallocated budget.\"]}"
+  },
+  {
+   "t": 1797157972.472,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_325\",\"detail\":\"Ad ad_46 has a max spend limit of $120.0 effective on 2026-08-19.\"},{\"source_id\":\"ad-limit_327\",\"detail\":\"Ad ad_47 has a max spend limit of $60.0 effective on 2026-08-19.\"}],\"rationale\":\"We cannot use any additional spend for unique confirmed AI factory guide downloads before the next operating cutoff because the solver plan leaves $0.0 unallocated money. Ad_46 is fully funded up to its $120.0 cap under ad-limit_325, and ad_47 is capped at its approved backup capacity of $60.0 under ad-limit_327 despite having remaining scope room. There is zero unallocated budget available to shift or add. No further spend can be placed until the next release date on 2026-08-24 under ad-limit_326.\"}"
+  },
+  {
+   "t": 1797157972.474,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "dropped rationale sentence contradicting the plan: Ad_46 is fully funded up to its $120.0 cap under ad-limit_325, and ad_47 is capp",
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

@@ -2,7 +2,7 @@
  "case_id": "case_591",
  "campaign_id": "campaign_26",
  "as_of": "2026-06-18",
- "elapsed_s": 42.71,
+ "elapsed_s": 0.24,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -37,7 +37,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -62,7 +62,7 @@
  },
  "steps": [
   {
-   "t": 1797155774.764,
+   "t": 1797157973.848,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -71,7 +71,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797155774.764,
+   "t": 1797157973.848,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -83,7 +83,7 @@
    "result": "3 ad-scope pairs, 3 fundable"
   },
   {
-   "t": 1797155774.764,
+   "t": 1797157973.849,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -92,7 +92,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.871,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "card"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.91,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -110,7 +110,7 @@
    "result": "card"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.91,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -119,7 +119,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.91,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -128,7 +128,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.91,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -138,7 +138,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.91,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -147,7 +147,7 @@
    "result": "707 chars"
   },
   {
-   "t": 1797155774.765,
+   "t": 1797157973.91,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -156,7 +156,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797155774.766,
+   "t": 1797157973.976,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -165,7 +165,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Use available room in each approved market where delivery-level results support it.\"],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155774.766,
+   "t": 1797157973.976,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -174,7 +174,7 @@
    "result": "2 limits"
   },
   {
-   "t": 1797155774.766,
+   "t": 1797157973.976,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -182,7 +182,7 @@
    "notes": []
   },
   {
-   "t": 1797155774.766,
+   "t": 1797157973.976,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -192,7 +192,7 @@
    "unallocated": 43.0
   },
   {
-   "t": 1797155774.766,
+   "t": 1797157973.976,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -202,7 +202,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155774.766,
+   "t": 1797157973.976,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -211,7 +211,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155774.767,
+   "t": 1797157973.999,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -220,27 +220,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1890\",\"detail\":\"ad_124 achieved $7.28 cost per outcome in New York with a return rate of 5.56%.\"},{\"source_id\":\"delivery_1892\",\"detail\":\"ad_124 achieved $17.68 cost per outcome in Massachusetts with a return rate of 4.55%.\"}],\"rationale\":\"Fund ad_124 in New York for $77.00 and Massachusetts for $35.00 based on the solver plan. Ad_124 is credited for net contribution from retained Coastal Collection orders with a lower cost per outcome of $7.28 in New York compared to ad_123 at $11.65. Both markets met the return rate limit of 8.00% or below, with New York at 5.56% and Massachusetts at 4.55%. There is $43.00 in unallocated money remaining, but scope caps of $77.00 in New York and $35.00 in Massachusetts prevent further spending in these approved markets today.\"}"
   },
   {
-   "t": 1797155776.759,
+   "t": 1797157974.009,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled orders for the Coastal Collection in each market as requested.\",\"The draft does not explicitly state which version of the creative should be funded, only referencing the ad_id without identifying the specific creative version or content.\"]}"
   },
   {
-   "t": 1797155817.473,
+   "t": 1797157974.026,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_124\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain the video ad featuring the light blue QuietComfort Headphones (2nd Gen) and denim outfit.\",\"reason\":\"Ad_124 achieved 176 qualifying outcomes in New York at a cost of $7.28 per outcome, outperforming ad_123.\",\"reference\":\"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.\",\"source_id\":\"delivery_1890\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1890\",\"detail\":\"ad_124 in New York generated 176 qualifying outcomes at a cost of $7.28 per outcome with a return rate of 5.56%.\"},{\"source_id\":\"delivery_1892\",\"detail\":\"ad_124 in Massachusetts generated 77 qualifying outcomes at a cost of $17.68 per outcome with a return rate of 4.55%.\"}],\"rationale\":\"Fund video ad_124 in New York for $77.00 and in Massachusetts for $35.00. Ad_124 is the credited video version featuring the light blue QuietComfort Headphones (2nd Gen). In New York, ad_124 delivered 176 qualifying outcomes via outcome-report_3975 at $7.28 per outcome. In Massachusetts, ad_124 delivered 77 qualifying outcomes via outcome-report_3979 at $17.68 per outcome. Both markets met the coastal collection return rate limit of 8% or below, with New York at 5.56% and Massachusetts at 4.55%. There is $43.00 in unallocated money remaining, but strict scope caps of $77.00 in New York and $35.00 in Massachusetts prevent any further spending in these approved markets today.\"}"
   },
   {
-   "t": 1797155817.476,
+   "t": 1797157974.038,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale credits ad_124 for outperforming ad_123, but the creative recommendations section fails to provide a comparison of the specific creative elements that differ between these two versions, attributing the success solely to ad_124 without isolating the variables.\",\"The draft does not explicitly state what can go live today with the required timestamp or image detail for the featured Coastal Collection product.\"]}"
+  },
+  {
+   "t": 1797157974.091,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_124\",\"element\":\"image\",\"proposed_change\":\"Highlight the light blue QuietComfort Headphones (2nd Gen) with matching charging cases against a solid blue background.\",\"reason\":\"Ad_124 generated 176 qualifying outcomes in New York at $7.28 per outcome compared to 110 outcomes for ad_123 at $11.65.\",\"reference\":\"Product layout showing light blue Bose over-ear headphones and earbud charging cases against a blue background with collection text.\",\"source_id\":\"delivery_1890\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1890\",\"detail\":\"ad_124 in New York achieved 176 qualifying outcomes at $7.28 per outcome with a 5.56% return rate.\"},{\"source_id\":\"delivery_1892\",\"detail\":\"ad_124 in Massachusetts achieved 77 qualifying outcomes at $17.68 per outcome with a 4.55% return rate.\"}],\"rationale\":\"Fund video ad_124 in New York for $77.00 and in Massachusetts for $35.00. In New York, ad_124 delivered 176 qualifying outcomes via outcome-report_3975 at $7.28 per outcome. In Massachusetts, ad_124 delivered 77 qualifying outcomes via outcome-report_3979 at $17.68 per outcome. Both markets stayed below the 8% return rate limit, with New York at 5.56% and Massachusetts at 4.55%. Ad_124 outperforms ad_123, which only yielded 110 outcomes at $11.65 in New York. There is $43.00 in unallocated money remaining, but strict scope caps prevent any further spending in these approved markets today.\"}"
+  },
+  {
+   "t": 1797157974.093,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]

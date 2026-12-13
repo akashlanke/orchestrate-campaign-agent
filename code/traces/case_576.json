@@ -2,7 +2,7 @@
  "case_id": "case_576",
  "campaign_id": "campaign_13",
  "as_of": "2026-04-08",
- "elapsed_s": 128.2,
+ "elapsed_s": 0.12,
  "spec": {
   "mode": "greedy",
   "min_confirmed_outcomes": null,
@@ -35,7 +35,7 @@
  },
  "interpreter_notes": [],
  "writer_notes": [
-  "revised after self-review (2 gaps)"
+  "revised after self-review round 2 (2 gaps)"
  ],
  "plan": {
   "allocations": [
@@ -53,7 +53,7 @@
  },
  "steps": [
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -62,7 +62,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "query_performance",
    "args": {
@@ -74,7 +74,7 @@
    "result": "2 ad-scope pairs, 2 fundable"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "played_windows",
    "args": {
@@ -83,7 +83,7 @@
    "result": "0 played windows"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -92,7 +92,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "inspect_creative",
    "args": {
@@ -101,7 +101,7 @@
    "result": "copy only"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "list_scopes",
    "args": {
@@ -110,7 +110,7 @@
    "result": "2 scopes"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -119,7 +119,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -129,7 +129,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "get_brief",
    "args": {
@@ -138,7 +138,7 @@
    "result": "703 chars"
   },
   {
-   "t": 1797155740.132,
+   "t": 1797157973.699,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -147,7 +147,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155740.133,
+   "t": 1797157973.717,
    "kind": "llm",
    "name": "interpret_request",
    "args": {
@@ -156,7 +156,7 @@
    "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
   },
   {
-   "t": 1797155740.133,
+   "t": 1797157973.717,
    "kind": "tool",
    "name": "get_ad_limits",
    "args": {
@@ -165,7 +165,7 @@
    "result": "4 limits"
   },
   {
-   "t": 1797155740.133,
+   "t": 1797157973.717,
    "kind": "decision",
    "name": "plan_spec",
    "args": {},
@@ -173,7 +173,7 @@
    "notes": []
   },
   {
-   "t": 1797155740.133,
+   "t": 1797157973.717,
    "kind": "decision",
    "name": "solver",
    "args": {
@@ -183,7 +183,7 @@
    "unallocated": 68.0
   },
   {
-   "t": 1797155740.133,
+   "t": 1797157973.717,
    "kind": "tool",
    "name": "get_ab_tests",
    "args": {
@@ -193,7 +193,7 @@
    "result": "0 completed comparisons"
   },
   {
-   "t": 1797155740.133,
+   "t": 1797157973.717,
    "kind": "tool",
    "name": "get_video_segments",
    "args": {
@@ -202,7 +202,7 @@
    "result": "0 segments"
   },
   {
-   "t": 1797155740.134,
+   "t": 1797157973.744,
    "kind": "llm",
    "name": "write_plan",
    "args": {
@@ -211,27 +211,49 @@
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_453\",\"detail\":\"Ad ad_58 has $0.0 max spend remaining due to updated operations approval.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"Ad ad_61 has approved local backup capacity of $67.0.\"}],\"rationale\":\"Allocate $67.0 to ad_61 in the US Pacific scope as determined by the solver plan. Ad ad_58 is blocked from receiving new spend because its zero-cap ad limit ad-limit_453 is effective at the cutoff, leaving $68.0 unallocated due to local capacity constraints. We cannot use additional budget for ad_58 until its next release becomes effective on 2026-04-12.\"}"
   },
   {
-   "t": 1797155742.405,
+   "t": 1797157973.766,
    "kind": "llm",
    "name": "self_review",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer the specific question regarding how much of the $68.0 unallocated budget can be used for first verified two-channel cross-posts before the cutoff.\",\"The draft mentions local capacity constraints but does not explicitly state if any of the $68.0 can be deployed for the requested two-channel cross-posts or if the entire amount is unusable.\"]}"
   },
   {
-   "t": 1797155868.331,
+   "t": 1797157973.795,
    "kind": "llm",
    "name": "revise_plan",
-   "args": {},
+   "args": {
+    "round": 1
+   },
    "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_453\",\"detail\":\"Ad ad_58 has $0.0 max spend remaining due to updated operations approval.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"Ad ad_61 has approved local backup capacity of $67.0.\"}],\"rationale\":\"Allocate $67.0 to ad_61 in the US Pacific scope as determined by the solver plan, generating 65 qualifying outcomes via outcome-report_3955. None of the remaining $68.0 unallocated budget can be used for first verified two-channel cross-posts before the cutoff because local capacity constraints restrict ad_61 to its $67.0 limit and ad_58 has a zero-cap ad limit ad-limit_453 effective at the cutoff. We cannot use additional budget for ad_58 until its next release becomes effective on 2026-04-12.\"}"
   },
   {
-   "t": 1797155868.335,
+   "t": 1797157973.812,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a specific count of how many additional workspaces can be activated with the remaining $68.0 budget before the cutoff.\",\"The draft does not explicitly confirm if the $68.0 is entirely unusable or if a portion could be allocated to a different ad unit not mentioned in the constraints.\"]}"
+  },
+  {
+   "t": 1797157973.813,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_453\",\"detail\":\"Ad ad_58 has $0.0 max spend remaining due to updated operations approval.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"Ad ad_61 has approved local backup capacity of $67.0.\"}],\"rationale\":\"Allocate $67.0 to ad_61 in the US Pacific scope as determined by the solver plan, generating 65 qualifying outcomes via outcome-report_3955. The remaining $68.0 unallocated budget is entirely unusable for first verified two-channel cross-posts before the cutoff because ad_58 has a zero-cap ad limit ad-limit_453 effective at the cutoff and ad_61 is capped at $67.0 by local backup capacity ad-limit_455. No additional workspaces can be activated with that remaining $68.0 until ad_58's next release becomes effective on 2026-04-12.\"}"
+  },
+  {
+   "t": 1797157973.815,
    "kind": "decision",
    "name": "verify_writer",
    "args": {},
    "result": "ok",
    "notes": [
-    "revised after self-review (2 gaps)"
+    "revised after self-review round 2 (2 gaps)"
    ]
   }
  ]
