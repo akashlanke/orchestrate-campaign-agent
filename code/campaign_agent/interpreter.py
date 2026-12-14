@@ -71,12 +71,16 @@ def _read_booking_blocks(req: Request, tb: Toolbox, spec: PlanSpec) -> None:
         if not re.search(r"indivisible|full \$?\d+ booking|full-budget|full block", reason, re.I):
             continue
         # keep only the latest effective note per (scope, ad)
-        spec.options = [o for o in spec.options
-                        if not (o.lines[0].ad_id == lim["ad_id"] and o.lines[0].scope_id == lim["scope_id"])]
-        spec.options.append(BookingOption(
-            name=f"{lim['ad_id']} block in {lim['scope_id']}",
-            lines=[OptionLine(lim["ad_id"], lim["scope_id"], float(lim["max_spend_usd"]))],
-            source=lim["limit_id"]))
+        spec.options = [
+            o for o in spec.options if not (o.lines[0].ad_id == lim["ad_id"] and o.lines[0].scope_id == lim["scope_id"])
+        ]
+        spec.options.append(
+            BookingOption(
+                name=f"{lim['ad_id']} block in {lim['scope_id']}",
+                lines=[OptionLine(lim["ad_id"], lim["scope_id"], float(lim["max_spend_usd"]))],
+                source=lim["limit_id"],
+            )
+        )
         cm = re.search(r"[Cc]ontribution is " + MONEY, reason)
         if cm:
             spec.unit_values[lim["ad_id"]] = _f(cm.group(1))
@@ -99,15 +103,41 @@ def _read_test_terms(req: Request, tb: Toolbox, spec: PlanSpec) -> None:
     if slot:
         region = slot.group(1).strip()
         spec.test.slot_scope_id = next(
-            (s["scope_id"] for s in tb.list_scopes() if s["eligible"] and s["region"] == region), None)
+            (s["scope_id"] for s in tb.list_scopes() if s["eligible"] and s["region"] == region), None
+        )
 
 
 TEST_PROPOSAL_TERMS = ("propose", "test", "comparison", "a/b", "follow-up", "experiment", "rerun")
-TEST_READOUT_TERMS = ("completed", "finished test", "a/b report", "readout", "both completed arms",
-                      "credits a single creative edit", "trial", "experiment delivery", "assigned-arm",
-                      "reported caption lift", "comparison actually")
-CREATIVE_TERMS = ("creative", "opening", "timestamp", "copy", "edit", "still", "image", "headline", "peer", "cut",
-                  "shot", "sentence", "message", "framing", "idea")
+TEST_READOUT_TERMS = (
+    "completed",
+    "finished test",
+    "a/b report",
+    "readout",
+    "both completed arms",
+    "credits a single creative edit",
+    "trial",
+    "experiment delivery",
+    "assigned-arm",
+    "reported caption lift",
+    "comparison actually",
+)
+CREATIVE_TERMS = (
+    "creative",
+    "opening",
+    "timestamp",
+    "copy",
+    "edit",
+    "still",
+    "image",
+    "headline",
+    "peer",
+    "cut",
+    "shot",
+    "sentence",
+    "message",
+    "framing",
+    "idea",
+)
 
 
 def _read_intents(req: Request, spec: PlanSpec) -> None:
@@ -176,52 +206,124 @@ SPEC_SCHEMA: dict[str, Any] = {
     "properties": {
         "mode": {"type": "STRING", "enum": ["greedy", "fixed_options"]},
         "min_confirmed_outcomes": {"type": "INTEGER", "nullable": True},
-        "unit_values": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "ad_id": _STR, "value_usd": {"type": "NUMBER"}}, "required": ["ad_id", "value_usd"]}},
+        "unit_values": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {"ad_id": _STR, "value_usd": {"type": "NUMBER"}},
+                "required": ["ad_id", "value_usd"],
+            },
+        },
         "incentive_already_included": {"type": "BOOLEAN"},
-        "shared_caps": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "ad_ids": {"type": "ARRAY", "items": _STR}, "cap_usd": {"type": "NUMBER"},
-            "scope_ids": {"type": "ARRAY", "items": _STR}, "source": _STR},
-            "required": ["ad_ids", "cap_usd"]}},
-        "exclusions": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "ad_id": _STR, "scope_id": {"type": "STRING", "nullable": True},
-            "basis": {"type": "STRING", "enum": ["creative_requirement", "market_closed", "request_instruction"]},
-            "reason": _STR},
-            "required": ["ad_id", "basis", "reason"]}},
-        "options": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "name": _STR,
-            "lines": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-                "ad_id": _STR, "scope_id": _STR, "amount_usd": {"type": "NUMBER"},
-                "projected_outcomes": _NUM, "projected_secondary_numerator": _NUM,
-                "projected_secondary_denominator": _NUM},
-                "required": ["ad_id", "scope_id", "amount_usd"]}},
-            "projected_secondary_numerator": _NUM, "projected_secondary_denominator": _NUM, "source": _STR},
-            "required": ["name", "lines"]}},
+        "shared_caps": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "ad_ids": {"type": "ARRAY", "items": _STR},
+                    "cap_usd": {"type": "NUMBER"},
+                    "scope_ids": {"type": "ARRAY", "items": _STR},
+                    "source": _STR,
+                },
+                "required": ["ad_ids", "cap_usd"],
+            },
+        },
+        "exclusions": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "ad_id": _STR,
+                    "scope_id": {"type": "STRING", "nullable": True},
+                    "basis": {
+                        "type": "STRING",
+                        "enum": ["creative_requirement", "market_closed", "request_instruction"],
+                    },
+                    "reason": _STR,
+                },
+                "required": ["ad_id", "basis", "reason"],
+            },
+        },
+        "options": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "name": _STR,
+                    "lines": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "ad_id": _STR,
+                                "scope_id": _STR,
+                                "amount_usd": {"type": "NUMBER"},
+                                "projected_outcomes": _NUM,
+                                "projected_secondary_numerator": _NUM,
+                                "projected_secondary_denominator": _NUM,
+                            },
+                            "required": ["ad_id", "scope_id", "amount_usd"],
+                        },
+                    },
+                    "projected_secondary_numerator": _NUM,
+                    "projected_secondary_denominator": _NUM,
+                    "source": _STR,
+                },
+                "required": ["name", "lines"],
+            },
+        },
         "max_options": {"type": "INTEGER"},
         "per_line_secondary_limit_pct": _NUM,
         "projection_rule": {"type": "STRING", "enum": ["given", "historical_rate_floor"]},
         "options_objective": {"type": "STRING", "enum": ["max_outcomes", "max_net_value"], "nullable": True},
-        "test": {"type": "OBJECT", "properties": {
-            "requested": {"type": "BOOLEAN"}, "per_arm_usd": _NUM, "arms": {"type": "INTEGER"},
-            "fixed_fee_usd": _NUM, "slot_scope_id": {"type": "STRING", "nullable": True},
-            "result_needed_by": {"type": "STRING", "nullable": True},
-            "question": {"type": "STRING", "nullable": True}}},
+        "test": {
+            "type": "OBJECT",
+            "properties": {
+                "requested": {"type": "BOOLEAN"},
+                "per_arm_usd": _NUM,
+                "arms": {"type": "INTEGER"},
+                "fixed_fee_usd": _NUM,
+                "slot_scope_id": {"type": "STRING", "nullable": True},
+                "result_needed_by": {"type": "STRING", "nullable": True},
+                "question": {"type": "STRING", "nullable": True},
+            },
+        },
         "reference_delivery_ids": {"type": "ARRAY", "items": _STR},
         "wants_creative_recommendation": {"type": "BOOLEAN"},
         "wants_proposed_test": {"type": "BOOLEAN"},
         "wants_completed_test_readout": {"type": "BOOLEAN"},
         "notes": {"type": "ARRAY", "items": _STR},
     },
-    "required": ["mode", "exclusions", "unit_values", "shared_caps", "options", "test",
-                 "wants_creative_recommendation", "wants_proposed_test", "wants_completed_test_readout", "notes"],
+    "required": [
+        "mode",
+        "exclusions",
+        "unit_values",
+        "shared_caps",
+        "options",
+        "test",
+        "wants_creative_recommendation",
+        "wants_proposed_test",
+        "wants_completed_test_readout",
+        "notes",
+    ],
 }
 
 
 def creative_digest(card: dict[str, Any] | None) -> dict[str, Any] | None:
     if not card:
         return None
-    keep = ("summary", "opening", "product_first_visible", "people", "setting", "product_details",
-            "on_screen_text", "notable_details", "cta_moments", "scenes")
+    keep = (
+        "summary",
+        "opening",
+        "product_first_visible",
+        "people",
+        "setting",
+        "product_details",
+        "on_screen_text",
+        "notable_details",
+        "cta_moments",
+        "scenes",
+    )
     return {k: card[k] for k in keep if card.get(k)}
 
 
@@ -230,32 +332,50 @@ def evidence_pack(req: Request, tb: Toolbox, include_media: bool = True) -> dict
     windows = tb.played_windows()
     for ad_id in tb.ads_in_play():
         d = tb.inspect_creative(ad_id)
-        entry = {"ad_id": ad_id, "ad_copy": d["ad_copy"], "cta": d["cta"], "media_path": d["media_path"],
-                 "creative": creative_digest(d.get("creative_card")) if include_media else None}
+        entry = {
+            "ad_id": ad_id,
+            "ad_copy": d["ad_copy"],
+            "cta": d["cta"],
+            "media_path": d["media_path"],
+            "creative": creative_digest(d.get("creative_card")) if include_media else None,
+        }
         if windows.get(ad_id):
             entry["played_windows"] = windows[ad_id]
         ads.append(entry)
     return {
-        "request": {"case_id": req.case_id, "as_of": req.as_of, "decision_deadline": req.decision_deadline,
-                    "budget_usd": req.budget_usd, "objective": req.objective,
-                    "success_event": req.success_event, "outcome_value_usd": req.outcome_value_usd,
-                    "incentive_cost_usd": req.incentive_cost_usd,
-                    "secondary": f"{req.secondary_metric} {req.secondary_operator} {req.secondary_limit_pct:g}%",
-                    "question": req.question},
+        "request": {
+            "case_id": req.case_id,
+            "as_of": req.as_of,
+            "decision_deadline": req.decision_deadline,
+            "budget_usd": req.budget_usd,
+            "objective": req.objective,
+            "success_event": req.success_event,
+            "outcome_value_usd": req.outcome_value_usd,
+            "incentive_cost_usd": req.incentive_cost_usd,
+            "secondary": f"{req.secondary_metric} {req.secondary_operator} {req.secondary_limit_pct:g}%",
+            "question": req.question,
+        },
         "scopes": tb.list_scopes(),
         "performance": tb.performance_table(),
         "ad_limits": [{k: v for k, v in r.items()} for r in tb.get_ad_limits()],
         "ads": ads,
-        "completed_comparisons": [{"comparison_id": c["comparison_id"],
-                                   "arms": [{k: a[k] for k in ("arm_id", "delivery_id", "ad_id", "scope_id",
-                                                               "changed_element", "held_fixed")}
-                                            for a in c["arms"]]} for c in tb.get_ab_tests()],
+        "completed_comparisons": [
+            {
+                "comparison_id": c["comparison_id"],
+                "arms": [
+                    {k: a[k] for k in ("arm_id", "delivery_id", "ad_id", "scope_id", "changed_element", "held_fixed")}
+                    for a in c["arms"]
+                ],
+            }
+            for c in tb.get_ab_tests()
+        ],
     }
 
 
 def llm_spec(req: Request, tb: Toolbox, llm: GeminiClient, pack: dict[str, Any]) -> PlanSpec:
-    out = llm.generate_json(purpose="interpret_request", system=SYSTEM,
-                            prompt="EVIDENCE PACK (JSON):\n" + compact(pack), schema=SPEC_SCHEMA)
+    out = llm.generate_json(
+        purpose="interpret_request", system=SYSTEM, prompt="EVIDENCE PACK (JSON):\n" + compact(pack), schema=SPEC_SCHEMA
+    )
     out["unit_values"] = {u["ad_id"]: u["value_usd"] for u in out.get("unit_values") or []}
     out["test"] = {k: v for k, v in (out.get("test") or {}).items() if k in TestPlan.__dataclass_fields__}
     spec = PlanSpec.from_dict(out)
@@ -263,10 +383,16 @@ def llm_spec(req: Request, tb: Toolbox, llm: GeminiClient, pack: dict[str, Any])
     return spec
 
 
-SOLVER_KNOWN = re.compile(r"pending|misses|miss the|fails? the|not eligible|ineligible|secondary|"
-                          r"rate|cap\b|limit of|zero spend|no spend room|confirmed outcomes", re.I)
-REQUIREMENT_TERMS = re.compile(r"requires?|must|only approved|reserved for|needs? the|cannot be used|clearance|"
-                               r"handoff|approval|names the other|closed|hard stop|not satisfy|only presentation", re.I)
+SOLVER_KNOWN = re.compile(
+    r"pending|misses|miss the|fails? the|not eligible|ineligible|secondary|"
+    r"rate|cap\b|limit of|zero spend|no spend room|confirmed outcomes",
+    re.I,
+)
+REQUIREMENT_TERMS = re.compile(
+    r"requires?|must|only approved|reserved for|needs? the|cannot be used|clearance|"
+    r"handoff|approval|names the other|closed|hard stop|not satisfy|only presentation",
+    re.I,
+)
 CHOICE_TERMS = re.compile(r"block|reservation|fixed booking|booking options|cannot be prorated|options?\b", re.I)
 
 
@@ -340,8 +466,10 @@ def _adopt_rule_numbers(spec: PlanSpec, rules: PlanSpec, notes: list[str]) -> No
         spec.min_confirmed_outcomes = rules.min_confirmed_outcomes
     if rules.shared_caps:
         if _cap_key(spec.shared_caps) != _cap_key(rules.shared_caps):
-            notes.append(f"shared_caps llm={[(s.ad_ids, s.cap_usd) for s in spec.shared_caps]} rules="
-                         f"{[(s.ad_ids, s.cap_usd) for s in rules.shared_caps]}")
+            notes.append(
+                f"shared_caps llm={[(s.ad_ids, s.cap_usd) for s in spec.shared_caps]} rules="
+                f"{[(s.ad_ids, s.cap_usd) for s in rules.shared_caps]}"
+            )
         spec.shared_caps = rules.shared_caps
     for ad, v in rules.unit_values.items():
         if spec.unit_values.get(ad) != v:
@@ -355,7 +483,8 @@ def _adopt_rule_structure(spec: PlanSpec, rules: PlanSpec, notes: list[str]) -> 
     """Fixed booking options and test pricing from the rule reader win when present."""
     if rules.mode == "fixed_options":
         if spec.mode != "fixed_options" or _single_line_options(spec.options) != {
-                (o.lines[0].ad_id, o.lines[0].scope_id, o.lines[0].amount_usd) for o in rules.options}:
+            (o.lines[0].ad_id, o.lines[0].scope_id, o.lines[0].amount_usd) for o in rules.options
+        }:
             notes.append("fixed options differ between llm and rules; rules used")
         spec.mode, spec.options, spec.max_options = "fixed_options", rules.options, rules.max_options
         spec.projection_rule = rules.projection_rule
@@ -377,8 +506,9 @@ def merge(rules: PlanSpec, llm: PlanSpec | None, tb: Toolbox) -> tuple[PlanSpec,
     spec = llm
     notes = ground_llm_spec(spec, tb)
     spec.exclusions = [e for e in spec.exclusions if e.ad_id in ads and (e.scope_id in (None, *scopes))]
-    spec.options = [o for o in spec.options
-                    if o.lines and all(ln.ad_id in ads and ln.scope_id in scopes for ln in o.lines)]
+    spec.options = [
+        o for o in spec.options if o.lines and all(ln.ad_id in ads and ln.scope_id in scopes for ln in o.lines)
+    ]
     if spec.mode == "fixed_options" and not spec.options:
         notes.append("llm asked for fixed options but none were valid; using greedy")
         spec.mode = "greedy"
@@ -399,8 +529,13 @@ def needs_llm_reading(req: Request, tb: Toolbox) -> bool:
     q = req.question
     notes = " ".join(lim["reason"] for lim in tb.get_ad_limits() if lim["effective_at_cutoff"])
     text = q + " " + notes
-    return bool(REQUIREMENT_TERMS.search(text) or CHOICE_TERMS.search(q) or "shared" in q.lower()
-                or "contribution" in text.lower() or re.search(r"at least \d+ confirmed", q))
+    return bool(
+        REQUIREMENT_TERMS.search(text)
+        or CHOICE_TERMS.search(q)
+        or "shared" in q.lower()
+        or "contribution" in text.lower()
+        or re.search(r"at least \d+ confirmed", q)
+    )
 
 
 def interpret(req: Request, tb: Toolbox, llm: GeminiClient | None, pack: dict[str, Any]) -> tuple[PlanSpec, list[str]]:

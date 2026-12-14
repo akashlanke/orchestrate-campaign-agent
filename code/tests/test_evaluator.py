@@ -20,9 +20,13 @@ with open(DATASET / "sample_marketing_requests.csv", newline="", encoding="utf-8
     REQS = {r["case_id"]: r for r in csv.DictReader(fh)}
 with open(DATASET / "sample_output.csv", newline="", encoding="utf-8") as fh:
     GOLD = {r["case_id"]: r for r in csv.DictReader(fh)}
-FULL_TRACE = {"steps": [{"kind": "tool", "name": n} for n in
-                        ("get_brief", "list_scopes", "query_performance", "get_ad_limits", "inspect_creative")]
-              + [{"kind": "llm", "name": "interpret"}]}
+FULL_TRACE = {
+    "steps": [
+        {"kind": "tool", "name": n}
+        for n in ("get_brief", "list_scopes", "query_performance", "get_ad_limits", "inspect_creative")
+    ]
+    + [{"kind": "llm", "name": "interpret"}]
+}
 FUNDED = next(cid for cid, r in GOLD.items() if json.loads(r["allocations_json"]))
 
 

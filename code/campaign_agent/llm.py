@@ -68,8 +68,9 @@ class UsageLedger:
     def summary(self) -> dict[str, Any]:
         per_model: dict[str, dict[str, Any]] = {}
         for c in self.calls:
-            m = per_model.setdefault(c.model, {"calls": 0, "cache_hits": 0, "input_tokens": 0,
-                                               "output_tokens": 0, "by_purpose": {}})
+            m = per_model.setdefault(
+                c.model, {"calls": 0, "cache_hits": 0, "input_tokens": 0, "output_tokens": 0, "by_purpose": {}}
+            )
             m["calls"] += 1
             m["cache_hits"] += int(c.cached)
             m["input_tokens"] += c.input_tokens
@@ -99,8 +100,13 @@ def _media_part(path: Path) -> dict[str, Any]:
 
 
 # Free-tier requests per minute (kept slightly under the published limits).
-RPM = {"gemini-3.5-flash-lite": 14, "gemini-3.1-flash-lite": 14, "gemini-3.5-flash": 4,
-       "gemma-4-26b-a4b-it": 3, "gemma-4-31b-it": 3}  # gemma free tier: 16k input tokens/min
+RPM = {
+    "gemini-3.5-flash-lite": 14,
+    "gemini-3.1-flash-lite": 14,
+    "gemini-3.5-flash": 4,
+    "gemma-4-26b-a4b-it": 3,
+    "gemma-4-31b-it": 3,
+}  # gemma free tier: 16k input tokens/min
 
 
 class RateLimiter:
@@ -148,8 +154,13 @@ class GeminiClient:
         self.writer_chain: list[str] | None = None
         self._rr = 0
         self._rr_lock = threading.Lock()
-        keys = api_key or os.environ.get("GEMINI_API_KEYS") or os.environ.get("GEMINI_API_KEY") \
-            or os.environ.get("GOOGLE_API_KEY") or ""
+        keys = (
+            api_key
+            or os.environ.get("GEMINI_API_KEYS")
+            or os.environ.get("GEMINI_API_KEY")
+            or os.environ.get("GOOGLE_API_KEY")
+            or ""
+        )
         # several keys (e.g. one per free-tier project) are tried in turn for each model
         self.api_keys = [k.strip() for k in keys.split(",") if k.strip()]
         self.api_key = self.api_keys[0] if self.api_keys else None
@@ -190,8 +201,16 @@ class GeminiClient:
                     self._cache_put(key, cached)
                     break
         if cached is not None:
-            self.ledger.add(CallRecord(cached.get("model", chain[0]), purpose, cached["usage"]["input_tokens"],
-                                       cached["usage"]["output_tokens"], True, 0.0))
+            self.ledger.add(
+                CallRecord(
+                    cached.get("model", chain[0]),
+                    purpose,
+                    cached["usage"]["input_tokens"],
+                    cached["usage"]["output_tokens"],
+                    True,
+                    0.0,
+                )
+            )
             return cached["json"]
         if not self.available:
             raise LLMError("GEMINI_API_KEY is not set")
@@ -211,7 +230,7 @@ class GeminiClient:
         last_error: Exception | None = None
         with self._rr_lock:
             self._rr = (self._rr + 1) % max(len(self.api_keys), 1)
-            keys = self.api_keys[self._rr:] + self.api_keys[:self._rr]  # spread load across keys
+            keys = self.api_keys[self._rr :] + self.api_keys[: self._rr]  # spread load across keys
         for m, k in [(m, k) for m in chain for k in keys]:
             if (m, k) in self._exhausted:
                 continue
@@ -224,7 +243,8 @@ class GeminiClient:
                 continue
             latency = time.time() - start
             text = "".join(
-                p.get("text", "") for p in resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                p.get("text", "")
+                for p in resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
                 if not p.get("thought")
             )
             usage = resp.get("usageMetadata", {})
@@ -237,8 +257,15 @@ class GeminiClient:
                 self.ledger.add(CallRecord(m, purpose, in_tok, out_tok, False, latency))
                 continue
             self.ledger.add(CallRecord(m, purpose, in_tok, out_tok, False, latency))
-            self._cache_put(key, {"json": parsed, "usage": {"input_tokens": in_tok, "output_tokens": out_tok},
-                                  "model": m, "purpose": purpose})
+            self._cache_put(
+                key,
+                {
+                    "json": parsed,
+                    "usage": {"input_tokens": in_tok, "output_tokens": out_tok},
+                    "model": m,
+                    "purpose": purpose,
+                },
+            )
             return parsed
         raise LLMError(f"all models failed for {purpose}: {last_error}")
 
@@ -251,9 +278,15 @@ class GeminiClient:
         throttled = 0
         for _ in range(self.max_retries):
             LIMITER.wait(f"{model}|{key[-6:]}")
-            req = urllib.request.Request(url, data=data, method="POST", headers={
-                "Content-Type": "application/json", "x-goog-api-key": key,
-            })
+            req = urllib.request.Request(
+                url,
+                data=data,
+                method="POST",
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": key,
+                },
+            )
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
                     return json.loads(r.read().decode("utf-8"))

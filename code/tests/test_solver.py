@@ -35,8 +35,10 @@ class TestSamples(unittest.TestCase):
             with self.subTest(case=cid):
                 plan = plan_for(req)
                 mine = sorted((a.candidate.ad_id, a.candidate.scope_id, a.amount_usd) for a in plan.allocations)
-                ref = sorted((a["ad_variant_id"], a["scope"]["scope_id"], float(a["allocation_usd"]))
-                             for a in json.loads(gold[cid]["allocations_json"]))
+                ref = sorted(
+                    (a["ad_variant_id"], a["scope"]["scope_id"], float(a["allocation_usd"]))
+                    for a in json.loads(gold[cid]["allocations_json"])
+                )
                 self.assertEqual(mine, ref)
                 self.assertAlmostEqual(plan.unallocated_usd, float(gold[cid]["unallocated_budget_usd"]))
 

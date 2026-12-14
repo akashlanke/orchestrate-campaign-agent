@@ -25,6 +25,7 @@ class StubToolbox:
 
     def candidates(self):
         from helpers import candidate
+
         return [candidate(a, s["scope_id"]) for a in self._ads for s in self._scopes]
 
 
@@ -38,9 +39,11 @@ class TestRuleReader(unittest.TestCase):
         self.assertEqual(read("Require at least 12 confirmed outcomes per placement.").min_confirmed_outcomes, 12)
 
     def test_shared_cap_takes_latest_term_effective_by_cutoff(self):
-        q = ("A shared cap covers ad_1 and ad_2 together. The shared cap published and effective on 2026-01-10 was "
-             "$80. The shared cap published and effective on 2026-02-20 is $105. The shared cap published and "
-             "effective on 2026-04-01 is $300.")
+        q = (
+            "A shared cap covers ad_1 and ad_2 together. The shared cap published and effective on 2026-01-10 was "
+            "$80. The shared cap published and effective on 2026-02-20 is $105. The shared cap published and "
+            "effective on 2026-04-01 is $300."
+        )
         spec = read(q, as_of="2026-03-01")
         self.assertEqual([(c.ad_ids, c.cap_usd) for c in spec.shared_caps], [(["ad_1", "ad_2"], 105.0)])
 
@@ -50,8 +53,9 @@ class TestRuleReader(unittest.TestCase):
         self.assertEqual(read(q, as_of="2026-01-15").unit_values, {})
 
     def test_test_pricing_and_slot(self):
-        req = request(question="Propose a test slot in North using at least $40 of media per arm plus a one-time "
-                               "$15 setup fee.")
+        req = request(
+            question="Propose a test slot in North using at least $40 of media per arm plus a one-time $15 setup fee."
+        )
         spec = rule_spec(req, StubToolbox(req))
         self.assertTrue(spec.test.requested)
         self.assertEqual((spec.test.per_arm_usd, spec.test.fixed_fee_usd, spec.test.slot_scope_id), (40, 15, "s1"))
@@ -59,10 +63,24 @@ class TestRuleReader(unittest.TestCase):
 
     def test_indivisible_block_from_limit_note(self):
         req = request(question="Book one complete block only.")
-        limits = [{"limit_id": "lim_1", "ad_id": "ad_1", "scope_id": "s1", "max_spend_usd": 150,
-                   "effective_at_cutoff": True, "reason": "Indivisible $150 booking. Contribution is $9.20."},
-                  {"limit_id": "lim_2", "ad_id": "ad_2", "scope_id": "s1", "max_spend_usd": 90,
-                   "effective_at_cutoff": False, "reason": "Indivisible $90 booking."}]
+        limits = [
+            {
+                "limit_id": "lim_1",
+                "ad_id": "ad_1",
+                "scope_id": "s1",
+                "max_spend_usd": 150,
+                "effective_at_cutoff": True,
+                "reason": "Indivisible $150 booking. Contribution is $9.20.",
+            },
+            {
+                "limit_id": "lim_2",
+                "ad_id": "ad_2",
+                "scope_id": "s1",
+                "max_spend_usd": 90,
+                "effective_at_cutoff": False,
+                "reason": "Indivisible $90 booking.",
+            },
+        ]
         spec = rule_spec(req, StubToolbox(req, limits=limits))
         self.assertEqual(spec.mode, "fixed_options")
         self.assertEqual([(o.lines[0].ad_id, o.lines[0].amount_usd) for o in spec.options], [("ad_1", 150.0)])
@@ -77,12 +95,18 @@ class TestRuleReader(unittest.TestCase):
 class TestGrounding(unittest.TestCase):
     def test_drops_terms_not_stated_in_request(self):
         req = request(question="Allocate the budget.")
-        spec = PlanSpec(unit_values={"ad_1": 50.0}, shared_caps=[SharedCap(["ad_1", "ad_2"], 70)],
-                        min_confirmed_outcomes=5, exclusions=[Exclusion("ad_1", None, "looks weak")],
-                        mode="fixed_options", options=[BookingOption("x", [OptionLine("ad_1", "s1", 100)])])
+        spec = PlanSpec(
+            unit_values={"ad_1": 50.0},
+            shared_caps=[SharedCap(["ad_1", "ad_2"], 70)],
+            min_confirmed_outcomes=5,
+            exclusions=[Exclusion("ad_1", None, "looks weak")],
+            mode="fixed_options",
+            options=[BookingOption("x", [OptionLine("ad_1", "s1", 100)])],
+        )
         notes = ground_llm_spec(spec, StubToolbox(req))
-        self.assertEqual((spec.unit_values, spec.shared_caps, spec.min_confirmed_outcomes, spec.exclusions),
-                         ({}, [], None, []))
+        self.assertEqual(
+            (spec.unit_values, spec.shared_caps, spec.min_confirmed_outcomes, spec.exclusions), ({}, [], None, [])
+        )
         self.assertEqual((spec.mode, spec.options), ("greedy", []))
         self.assertEqual(len(notes), 5)
 

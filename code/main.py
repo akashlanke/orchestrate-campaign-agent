@@ -33,12 +33,21 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--traces", default=str(HERE / "traces"))
     p.add_argument("--usage", default=str(HERE / "runs" / "usage.json"))
     p.add_argument("--cache", default=str(HERE / "cache"))
-    p.add_argument("--model", default="gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-26b-a4b-it",
-                   help="comma-separated fallback chain for interpretation and writing")
-    p.add_argument("--vlm-model", default="gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite",
-                   help="comma-separated fallback chain for creative inspection")
-    p.add_argument("--writer-model", default=None,
-                   help="comma-separated chain for the plan writer (default: start on a second free model)")
+    p.add_argument(
+        "--model",
+        default="gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-26b-a4b-it",
+        help="comma-separated fallback chain for interpretation and writing",
+    )
+    p.add_argument(
+        "--vlm-model",
+        default="gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite",
+        help="comma-separated fallback chain for creative inspection",
+    )
+    p.add_argument(
+        "--writer-model",
+        default=None,
+        help="comma-separated chain for the plan writer (default: start on a second free model)",
+    )
     p.add_argument("--no-self-review", action="store_true", help="skip the critic -> revise pass")
     p.add_argument("--no-warm", action="store_true", help="inspect creatives lazily instead of up front")
     p.add_argument("--workers", type=int, default=4)
@@ -56,13 +65,19 @@ def main() -> int:
         requests = [r for r in requests if r.case_id in wanted]
 
     ledger = UsageLedger()
-    llm = None if args.offline else GeminiClient(args.model.split(","), cache_dir=Path(args.cache) / "llm", ledger=ledger)
+    llm = (
+        None if args.offline else GeminiClient(args.model.split(","), cache_dir=Path(args.cache) / "llm", ledger=ledger)
+    )
     if llm is not None and args.writer_model:
         llm.writer_chain = args.writer_model.split(",")
     if llm is not None and not llm.available:
         print("GEMINI_API_KEY not set: running deterministic fallback only", file=sys.stderr)
         llm = None
-    vlm = None if llm is None else GeminiClient(args.vlm_model.split(","), cache_dir=Path(args.cache) / "llm", ledger=ledger)
+    vlm = (
+        None
+        if llm is None
+        else GeminiClient(args.vlm_model.split(","), cache_dir=Path(args.cache) / "llm", ledger=ledger)
+    )
     inspector = CreativeInspector(ds, vlm, Path(args.cache) / "creative_cards.json")
     if vlm is not None and not args.no_warm:
         n = inspector.warm(workers=min(args.workers, 6))
@@ -96,8 +111,13 @@ def main() -> int:
             if r.case_id in rows:
                 w.writerow(rows[r.case_id])
 
-    usage = {"requests": len(requests), "completed": len(rows), "elapsed_s": round(time.time() - t0, 1),
-             "models": ledger.summary(), "failures": failures}
+    usage = {
+        "requests": len(requests),
+        "completed": len(rows),
+        "elapsed_s": round(time.time() - t0, 1),
+        "models": ledger.summary(),
+        "failures": failures,
+    }
     Path(args.usage).parent.mkdir(parents=True, exist_ok=True)
     Path(args.usage).write_text(json.dumps(usage, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in usage.items() if k != "models"}), file=sys.stderr)

@@ -88,13 +88,19 @@ class PlanSpec:
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> PlanSpec:
         d = dict(d)
+
         def pick(cls_, x):
             return cls_(**{k: v for k, v in x.items() if k in cls_.__dataclass_fields__})
+
         d["shared_caps"] = [pick(SharedCap, x) for x in d.get("shared_caps") or [] if x.get("ad_ids")]
         d["exclusions"] = [pick(Exclusion, x) for x in d.get("exclusions") or [] if x.get("ad_id")]
         d["options"] = [
-            BookingOption(**{**{k: v for k, v in o.items() if k in BookingOption.__dataclass_fields__},
-                             "lines": [pick(OptionLine, ln) for ln in o.get("lines") or []]})
+            BookingOption(
+                **{
+                    **{k: v for k, v in o.items() if k in BookingOption.__dataclass_fields__},
+                    "lines": [pick(OptionLine, ln) for ln in o.get("lines") or []],
+                }
+            )
             for o in d.get("options") or []
         ]
         d["test"] = TestPlan(**(d.get("test") or {}))

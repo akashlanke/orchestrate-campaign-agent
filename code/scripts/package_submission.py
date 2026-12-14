@@ -82,8 +82,16 @@ def check_output() -> None:
         rows = list(reader)
     with open(ROOT / "dataset" / "marketing_requests.csv", newline="", encoding="utf-8") as fh:
         expected = [r["case_id"] for r in csv.DictReader(fh)]
-    header = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
-              "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
+    header = [
+        "case_id",
+        "allocations_json",
+        "unallocated_budget_usd",
+        "decision_metrics_json",
+        "creative_recommendations_json",
+        "comparisons_json",
+        "evidence_refs_json",
+        "rationale",
+    ]
     assert reader.fieldnames == header, "output.csv header mismatch"
     assert [r["case_id"] for r in rows] == expected, "output.csv case_ids do not match the scored requests"
     assert b"\r\n" not in path.read_bytes(), "output.csv must use LF line endings"

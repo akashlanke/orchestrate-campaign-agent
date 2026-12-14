@@ -48,9 +48,18 @@ CARD_SCHEMA: dict[str, Any] = {
         "opening": {"type": "STRING"},
         "product_first_visible": {"type": "STRING"},
         "on_screen_text": {"type": "ARRAY", "items": {"type": "STRING"}},
-        "scenes": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "start": {"type": "STRING"}, "end": {"type": "STRING"}, "description": {"type": "STRING"}},
-            "required": ["start", "end", "description"]}},
+        "scenes": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "start": {"type": "STRING"},
+                    "end": {"type": "STRING"},
+                    "description": {"type": "STRING"},
+                },
+                "required": ["start", "end", "description"],
+            },
+        },
         "people": {"type": "STRING"},
         "setting": {"type": "STRING"},
         "product_details": {"type": "STRING"},
@@ -70,10 +79,10 @@ on_screen_text (exact captions with times converted to ORIGINAL-video time by ad
 scenes (start/end in ORIGINAL-video time), cta_moments, notable_details."""
 
 
-
 def _mmss(ms: float) -> str:
     """Format milliseconds as MM:SS.s for the video-window prompt."""
     return f"{int(ms // 60000):02d}:{(ms % 60000) / 1000:04.1f}"
+
 
 class CreativeInspector:
     """Builds and caches creative cards for ads."""
@@ -103,8 +112,11 @@ class CreativeInspector:
         kind = "video" if path.suffix.lower() in {".mp4", ".mov", ".webm"} else "image"
         try:
             card = self.llm.generate_json(
-                purpose="creative_inspection", system=VLM_SYSTEM,
-                prompt=VLM_PROMPT.format(kind=kind), schema=CARD_SCHEMA, media=[path],
+                purpose="creative_inspection",
+                system=VLM_SYSTEM,
+                prompt=VLM_PROMPT.format(kind=kind),
+                schema=CARD_SCHEMA,
+                media=[path],
             )
         except LLMError:
             with self._lock:
@@ -127,15 +139,38 @@ class CreativeInspector:
             return None
         with tempfile.TemporaryDirectory() as tmp:
             clip = Path(tmp) / "clip.mp4"
-            cmd = ["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{start_ms / 1000:.3f}", "-i", str(path),
-                   "-t", f"{(end_ms - start_ms) / 1000:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-                   "-crf", "28", "-c:a", "aac", "-b:a", "64k", str(clip)]
+            cmd = [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-y",
+                "-ss",
+                f"{start_ms / 1000:.3f}",
+                "-i",
+                str(path),
+                "-t",
+                f"{(end_ms - start_ms) / 1000:.3f}",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "28",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "64k",
+                str(clip),
+            ]
             try:
                 subprocess.run(cmd, check=True, timeout=120)
                 card = self.llm.generate_json(
-                    purpose="creative_window_inspection", system=VLM_SYSTEM,
+                    purpose="creative_window_inspection",
+                    system=VLM_SYSTEM,
                     prompt=WINDOW_PROMPT.format(start=_mmss(start_ms), end=_mmss(end_ms), offset_s=start_ms / 1000),
-                    schema=CARD_SCHEMA, media=[clip])
+                    schema=CARD_SCHEMA,
+                    media=[clip],
+                )
             except (subprocess.SubprocessError, OSError, LLMError):
                 with self._lock:
                     self._failed.add(key)

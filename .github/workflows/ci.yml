@@ -19,7 +19,9 @@ jobs:
       - name: Install dev tools
         run: pip install "ruff>=0.6" "mypy>=1.10"
       - name: Lint
-        run: ruff check .
+        run: |
+          ruff check .
+          ruff format --check .
       - name: Type check
         run: mypy code/campaign_agent code/main.py code/evaluation
       - name: Tests

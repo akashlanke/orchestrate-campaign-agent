@@ -19,8 +19,12 @@ CONFIRMED, PENDING, UNAVAILABLE = "confirmed", "pending", "unavailable"
 # Reports that carry the success event's name but are not a qualifying count
 # (operational exports that include repeats and unchecked rows). They explain
 # demand but never replace a signed or reconciled count.
-NON_QUALIFYING_DEFINITIONS = ("operational dashboard", "dashboard export", "dashboard placeholder",
-                              "provisional browser-session")
+NON_QUALIFYING_DEFINITIONS = (
+    "operational dashboard",
+    "dashboard export",
+    "dashboard placeholder",
+    "provisional browser-session",
+)
 
 
 def is_qualifying_report(row: Row) -> bool:
@@ -30,10 +34,7 @@ def is_qualifying_report(row: Row) -> bool:
 
 def latest_report(rows: list[Row], as_of: str, **match: Any) -> Row | None:
     """Most recent report published by ``as_of`` that matches every field."""
-    visible = [
-        r for r in rows
-        if r["reported_on"] <= as_of and all(r.get(k) == v for k, v in match.items())
-    ]
+    visible = [r for r in rows if r["reported_on"] <= as_of and all(r.get(k) == v for k, v in match.items())]
     return max(visible, key=lambda r: (r["reported_on"], r["report_id"])) if visible else None
 
 
@@ -122,8 +123,7 @@ def _outcome(ds: DataStore, deliveries: list[Row], req: Request) -> tuple[Outcom
 
 def _secondary(ds: DataStore, deliveries: list[Row], req: Request) -> tuple[Secondary, list[Row]]:
     reports = [
-        latest_report(ds.secondary_by_delivery.get(d["delivery_id"], []), req.as_of,
-                      metric=req.secondary_metric)
+        latest_report(ds.secondary_by_delivery.get(d["delivery_id"], []), req.as_of, metric=req.secondary_metric)
         for d in deliveries
     ]
     found = [r for r in reports if r]
@@ -144,7 +144,8 @@ def _secondary(ds: DataStore, deliveries: list[Row], req: Request) -> tuple[Seco
 def active_ad_limit(ds: DataStore, scope_id: str, ad_id: str, as_of: str) -> Row | None:
     """The ad-specific limit in force at ``as_of`` (published and effective)."""
     rows = [
-        r for r in ds.limits_by_scope_ad.get((scope_id, ad_id), [])
+        r
+        for r in ds.limits_by_scope_ad.get((scope_id, ad_id), [])
         if r["reported_on"] <= as_of and r["effective_on"] <= as_of
     ]
     return max(rows, key=lambda r: (r["effective_on"], r["reported_on"], r["limit_id"])) if rows else None
@@ -167,14 +168,16 @@ def build_candidates(ds: DataStore, req: Request) -> list[Candidate]:
                 for r in ds.outcomes_by_delivery.get(d["delivery_id"], []):
                     if r["stage"] == "funnel" and r["reported_on"] <= req.as_of and r["count"] is not None:
                         funnel[r["event"]] = funnel.get(r["event"], 0) + r["count"]
-            out.append(Candidate(
-                ad_id=ad_id,
-                scope=scope,
-                deliveries=dels,
-                spend_usd=sum(d["spend_usd"] for d in dels),
-                outcome=outcome,
-                secondary=secondary,
-                funnel=funnel,
-                ad_limit=active_ad_limit(ds, scope["scope_id"], ad_id, req.as_of),
-            ))
+            out.append(
+                Candidate(
+                    ad_id=ad_id,
+                    scope=scope,
+                    deliveries=dels,
+                    spend_usd=sum(d["spend_usd"] for d in dels),
+                    outcome=outcome,
+                    secondary=secondary,
+                    funnel=funnel,
+                    ad_limit=active_ad_limit(ds, scope["scope_id"], ad_id, req.as_of),
+                )
+            )
     return out

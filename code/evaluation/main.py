@@ -41,8 +41,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 
-COLUMNS = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
-           "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
+COLUMNS = [
+    "case_id",
+    "allocations_json",
+    "unallocated_budget_usd",
+    "decision_metrics_json",
+    "creative_recommendations_json",
+    "comparisons_json",
+    "evidence_refs_json",
+    "rationale",
+]
 REQUIRED_TOOLS = {"get_brief", "list_scopes", "query_performance", "get_ad_limits", "inspect_creative"}
 TOL = 0.011
 
@@ -74,11 +82,14 @@ class Records:
         self.dataset = dataset
         self.rows: dict[str, list[dict[str, Any]]] = {}
         for name, (file, table) in {
-            "scopes": ("case_scopes.sqlite", "case_scopes"), "ads": ("ads.sqlite", "ads"),
-            "limits": ("ad_limits.sqlite", "ad_limits"), "deliveries": ("delivery_report.sqlite", "delivery_report"),
+            "scopes": ("case_scopes.sqlite", "case_scopes"),
+            "ads": ("ads.sqlite", "ads"),
+            "limits": ("ad_limits.sqlite", "ad_limits"),
+            "deliveries": ("delivery_report.sqlite", "delivery_report"),
             "outcomes": ("outcome_reports.sqlite", "outcome_reports"),
             "secondary": ("secondary_reports.sqlite", "secondary_reports"),
-            "ab": ("ab_tests.sqlite", "ab_tests"), "segments": ("video_segment_metrics.sqlite", "video_segment_metrics"),
+            "ab": ("ab_tests.sqlite", "ab_tests"),
+            "segments": ("video_segment_metrics.sqlite", "video_segment_metrics"),
         }.items():
             con = sqlite3.connect(f"file:{dataset / file}?mode=ro", uri=True)
             con.row_factory = sqlite3.Row
@@ -111,8 +122,9 @@ class Records:
             self.sec_by_del[r["delivery_id"]].append(r)
 
     def known(self, sid: str) -> bool:
-        return (sid in self.scope or sid in self.ad or sid in self.delivery or sid in self.dated
-                or sid in self.ab_reported)
+        return (
+            sid in self.scope or sid in self.ad or sid in self.delivery or sid in self.dated or sid in self.ab_reported
+        )
 
     def pair_metrics(self, req: dict[str, str], ad_id: Any, scope_id: Any) -> dict[str, Any]:
         """Independent recomputation of one (ad, scope) pair."""
@@ -120,17 +132,28 @@ class Records:
         spend = sum(d["spend_usd"] for d in dels)
         out_counts, sec_n, sec_d, o_ok, s_ok = 0, 0, 0, bool(dels), bool(dels)
         for d in dels:
-            outs = sorted((r for r in self.out_by_del[d["delivery_id"]]
-                           if r["event"] == req["success_event"] and r["reported_on"] <= req["as_of"]
-                           and "operational dashboard" not in (r["measurement_definition"] or "").lower()),
-                          key=lambda r: (r["reported_on"], r["report_id"]))
+            outs = sorted(
+                (
+                    r
+                    for r in self.out_by_del[d["delivery_id"]]
+                    if r["event"] == req["success_event"]
+                    and r["reported_on"] <= req["as_of"]
+                    and "operational dashboard" not in (r["measurement_definition"] or "").lower()
+                ),
+                key=lambda r: (r["reported_on"], r["report_id"]),
+            )
             if not outs or outs[-1]["count"] is None:
                 o_ok = False
             else:
                 out_counts += outs[-1]["count"]
-            secs = sorted((r for r in self.sec_by_del[d["delivery_id"]]
-                           if r["metric"] == req["secondary_metric"] and r["reported_on"] <= req["as_of"]),
-                          key=lambda r: (r["reported_on"], r["report_id"]))
+            secs = sorted(
+                (
+                    r
+                    for r in self.sec_by_del[d["delivery_id"]]
+                    if r["metric"] == req["secondary_metric"] and r["reported_on"] <= req["as_of"]
+                ),
+                key=lambda r: (r["reported_on"], r["report_id"]),
+            )
             if not secs or secs[-1]["numerator"] is None or not secs[-1]["denominator"]:
                 s_ok = False
             else:
@@ -138,12 +161,20 @@ class Records:
                 sec_d += secs[-1]["denominator"]
         rate = 100 * sec_n / sec_d if s_ok and sec_d else None
         lim = float(req["secondary_limit_pct"])
-        meets = None if rate is None else (rate <= lim + 1e-9 if req["secondary_operator"] == "<=" else rate >= lim - 1e-9)
+        meets = (
+            None if rate is None else (rate <= lim + 1e-9 if req["secondary_operator"] == "<=" else rate >= lim - 1e-9)
+        )
         return {"spend": spend, "outcomes": out_counts if o_ok else None, "rate": rate, "meets": meets}
 
     def active_limit(self, scope_id: str, ad_id: str, as_of: str) -> dict[str, Any] | None:
-        rows = [r for r in self.rows["limits"] if r["scope_id"] == scope_id and r["ad_id"] == ad_id
-                and r["reported_on"] <= as_of and r["effective_on"] <= as_of]
+        rows = [
+            r
+            for r in self.rows["limits"]
+            if r["scope_id"] == scope_id
+            and r["ad_id"] == ad_id
+            and r["reported_on"] <= as_of
+            and r["effective_on"] <= as_of
+        ]
         return max(rows, key=lambda r: (r["effective_on"], r["reported_on"], r["limit_id"])) if rows else None
 
 
@@ -193,8 +224,9 @@ def _check_trace(rv: CaseReview, trace: dict[str, Any] | None) -> None:
             rv.warnings.append(note)
 
 
-def _check_citations(rv: CaseReview, ctx: CaseContext, refs: list[dict[str, Any]],
-                     allocs: list[dict[str, Any]]) -> None:
+def _check_citations(
+    rv: CaseReview, ctx: CaseContext, refs: list[dict[str, Any]], allocs: list[dict[str, Any]]
+) -> None:
     """Evidence: every cited record exists and was published by the cutoff."""
     rec, as_of, case_id = ctx.rec, ctx.as_of, ctx.req["case_id"]
     cited = [r.get("source_id") for r in refs]
@@ -237,8 +269,9 @@ def _check_placement(rv: CaseReview, ctx: CaseContext, ad: Any, sid: Any) -> Non
         rv.decision.append(f"{ad}@{sid}: secondary limit not established as met (rate={m['rate']})")
 
 
-def _check_decision(rv: CaseReview, ctx: CaseContext, allocs: list[dict[str, Any]],
-                    row: dict[str, str]) -> tuple[set[tuple[Any, Any]], float]:
+def _check_decision(
+    rv: CaseReview, ctx: CaseContext, allocs: list[dict[str, Any]], row: dict[str, str]
+) -> tuple[set[tuple[Any, Any]], float]:
     """Decision: allocations are valid, within every cap and reconcile to the budget.
 
     Returns the funded (ad, scope) pairs and the reported unallocated amount for the later checks.
@@ -290,10 +323,14 @@ def _check_metric_row(rv: CaseReview, ctx: CaseContext, m: dict[str, Any]) -> No
         if not ind["outcomes"]:
             rv.reasoning.append(f"{ad}@{sid}: reported confirmed cost but outcomes are not confirmed")
         elif abs(prim.get("value", 0) - ind["spend"] / ind["outcomes"]) > TOL:
-            rv.reasoning.append(f"{ad}@{sid}: cost per outcome {prim.get('value')} != "
-                                f"{ind['spend'] / ind['outcomes']:.2f} recomputed")
-    if (objective == "max_confirmed_outcomes" and prim.get("status") == "confirmed"
-            and prim.get("value") != ind["outcomes"]):
+            rv.reasoning.append(
+                f"{ad}@{sid}: cost per outcome {prim.get('value')} != {ind['spend'] / ind['outcomes']:.2f} recomputed"
+            )
+    if (
+        objective == "max_confirmed_outcomes"
+        and prim.get("status") == "confirmed"
+        and prim.get("value") != ind["outcomes"]
+    ):
         rv.reasoning.append(f"{ad}@{sid}: outcome count {prim.get('value')} != {ind['outcomes']} recomputed")
     if sec.get("status") == "confirmed":
         if ind["rate"] is None or abs(sec.get("value", -1) - ind["rate"]) > TOL:
@@ -342,8 +379,9 @@ def _check_comparisons(rv: CaseReview, ctx: CaseContext, comps: list[dict[str, A
             rv.reasoning.append(f"comparison with unknown status {status}")
 
 
-def _check_deliverables(rv: CaseReview, ctx: CaseContext, row: dict[str, str],
-                        creatives: list[dict[str, Any]], comps: list[dict[str, Any]]) -> None:
+def _check_deliverables(
+    rv: CaseReview, ctx: CaseContext, row: dict[str, str], creatives: list[dict[str, Any]], comps: list[dict[str, Any]]
+) -> None:
     """Reasoning and warnings: creative advice is grounded and the explicit asks are answered."""
     for cr in creatives:
         ad = cr.get("ad_variant_id")
@@ -354,8 +392,9 @@ def _check_deliverables(rv: CaseReview, ctx: CaseContext, row: dict[str, str],
     if not (row.get("rationale") or "").strip():
         rv.reasoning.append("empty rationale")
     q = ctx.req["question"].lower()
-    if any(k in q for k in ("propose", "design a test", "a/b test", "follow-up")) and \
-            not any(c.get("status") == "proposed" for c in comps):
+    if any(k in q for k in ("propose", "design a test", "a/b test", "follow-up")) and not any(
+        c.get("status") == "proposed" for c in comps
+    ):
         rv.warnings.append("request asks for a test but none is proposed")
     if ("timestamp" in q or "peer creative" in q) and not creatives:
         rv.warnings.append("request asks about creative detail but no creative recommendation was made")
@@ -389,14 +428,25 @@ def review_case(rec: Records, req: dict[str, str], row: dict[str, str], trace: d
 def compare_gold(rv: CaseReview, row: dict[str, str], gold: dict[str, str]) -> None:
     def pairs(js: str) -> set[tuple[str, str, float]]:
         return {(a["ad_variant_id"], a["scope"]["scope_id"], float(a["allocation_usd"])) for a in json.loads(js)}
+
     mine, ref = pairs(row["allocations_json"]), pairs(gold["allocations_json"])
     gm = {(m["ad_variant_id"], m["scope"]["scope_id"]): m for m in json.loads(gold["decision_metrics_json"])}
     om = {(m["ad_variant_id"], m["scope"]["scope_id"]): m for m in json.loads(row["decision_metrics_json"])}
-    matched = sum(1 for k, g in gm.items() if k in om
-                  and om[k]["primary"].get("status") == g["primary"].get("status")
-                  and om[k]["secondary"].get("status") == g["secondary"].get("status")
-                  and (g["primary"].get("value") is None or abs((om[k]["primary"].get("value") or 0) - g["primary"]["value"]) <= TOL)
-                  and (g["secondary"].get("value") is None or abs((om[k]["secondary"].get("value") or 0) - g["secondary"]["value"]) <= TOL))
+    matched = sum(
+        1
+        for k, g in gm.items()
+        if k in om
+        and om[k]["primary"].get("status") == g["primary"].get("status")
+        and om[k]["secondary"].get("status") == g["secondary"].get("status")
+        and (
+            g["primary"].get("value") is None
+            or abs((om[k]["primary"].get("value") or 0) - g["primary"]["value"]) <= TOL
+        )
+        and (
+            g["secondary"].get("value") is None
+            or abs((om[k]["secondary"].get("value") or 0) - g["secondary"]["value"]) <= TOL
+        )
+    )
     g_cmp = Counter(c["status"] for c in json.loads(gold["comparisons_json"]))
     o_cmp = Counter(c["status"] for c in json.loads(row["comparisons_json"]))
     rv.gold = {
@@ -405,7 +455,7 @@ def compare_gold(rv: CaseReview, row: dict[str, str], gold: dict[str, str]) -> N
         "metric_rows_matched": f"{matched}/{len(gm)}",
         "comparison_types": f"ours {dict(o_cmp)} vs worked {dict(g_cmp)}",
         "creative_recs": f"ours {len(json.loads(row['creative_recommendations_json']))} vs worked "
-                         f"{len(json.loads(gold['creative_recommendations_json']))}",
+        f"{len(json.loads(gold['creative_recommendations_json']))}",
     }
     if mine != ref:
         rv.warnings.append(f"allocation differs from worked plan: ours {sorted(mine)} vs {sorted(ref)}")
@@ -421,35 +471,53 @@ plan (allocations, metrics, creative recommendations, comparisons, rationale), a
    with credit given to a specific element only when the comparison isolates it?
 Return verdict "ok" or "concern" and a one-sentence note naming the main gap if any."""
 
-JUDGE_SCHEMA = {"type": "OBJECT", "properties": {
-    "covers_request": {"type": "BOOLEAN"}, "rationale_consistent": {"type": "BOOLEAN"},
-    "claims_supported": {"type": "BOOLEAN"}, "verdict": {"type": "STRING", "enum": ["ok", "concern"]},
-    "note": {"type": "STRING"}}, "required": ["covers_request", "rationale_consistent", "claims_supported",
-                                              "verdict", "note"]}
+JUDGE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "covers_request": {"type": "BOOLEAN"},
+        "rationale_consistent": {"type": "BOOLEAN"},
+        "claims_supported": {"type": "BOOLEAN"},
+        "verdict": {"type": "STRING", "enum": ["ok", "concern"]},
+        "note": {"type": "STRING"},
+    },
+    "required": ["covers_request", "rationale_consistent", "claims_supported", "verdict", "note"],
+}
 
 
 def judge_case(llm: Any, req: dict[str, str], row: dict[str, str]) -> dict[str, Any]:
-    payload = {"question": req["question"], "budget_usd": req["budget_usd"], "objective": req["objective"],
-               "secondary": f"{req['secondary_metric']} {req['secondary_operator']} {req['secondary_limit_pct']}%",
-               **{k: (json.loads(row[k]) if k.endswith("_json") else row[k]) for k in COLUMNS if k != "decision_metrics_json"}}
-    return llm.generate_json(purpose="judge", system=JUDGE_SYSTEM, prompt=json.dumps(payload, ensure_ascii=False),
-                             schema=JUDGE_SCHEMA)
+    payload = {
+        "question": req["question"],
+        "budget_usd": req["budget_usd"],
+        "objective": req["objective"],
+        "secondary": f"{req['secondary_metric']} {req['secondary_operator']} {req['secondary_limit_pct']}%",
+        **{k: (json.loads(row[k]) if k.endswith("_json") else row[k]) for k in COLUMNS if k != "decision_metrics_json"},
+    }
+    return llm.generate_json(
+        purpose="judge", system=JUDGE_SYSTEM, prompt=json.dumps(payload, ensure_ascii=False), schema=JUDGE_SCHEMA
+    )
 
 
 # ------------------------------------------------------------------ report
 def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) -> None:
     verdicts = Counter(r.verdict for r in reviews)
-    lines = ["# Evaluation report", "",
-             f"Run: `{header['output']}` against `{header['requests']}` ({len(reviews)} cases).", "",
-             "Every case is checked in three layers, re-deriving facts from SQLite with the evaluator's own",
-             "queries: **Evidence** (trace shows the brief, scopes, performance, limits and creatives were",
-             "retrieved; every cited ID exists and was published by `as_of`), **Reasoning** (metrics match an",
-             "independent recomputation; analyzed comparisons exist and were visible at the cutoff; test",
-             "cost/fit arithmetic is right; creative recommendations point at real ads) and **Decision**",
-             "(allocations reconcile to the budget; every funded placement is eligible, within scope caps",
-             "and in-force ad limits, has a confirmed outcome and passes the secondary limit).",
-             "", "## Summary", "",
-             "| Verdict | Cases |", "| --- | --- |"]
+    lines = [
+        "# Evaluation report",
+        "",
+        f"Run: `{header['output']}` against `{header['requests']}` ({len(reviews)} cases).",
+        "",
+        "Every case is checked in three layers, re-deriving facts from SQLite with the evaluator's own",
+        "queries: **Evidence** (trace shows the brief, scopes, performance, limits and creatives were",
+        "retrieved; every cited ID exists and was published by `as_of`), **Reasoning** (metrics match an",
+        "independent recomputation; analyzed comparisons exist and were visible at the cutoff; test",
+        "cost/fit arithmetic is right; creative recommendations point at real ads) and **Decision**",
+        "(allocations reconcile to the budget; every funded placement is eligible, within scope caps",
+        "and in-force ad limits, has a confirmed outcome and passes the secondary limit).",
+        "",
+        "## Summary",
+        "",
+        "| Verdict | Cases |",
+        "| --- | --- |",
+    ]
     lines += [f"| {k} | {v} |" for k, v in sorted(verdicts.items())]
     issue_counts: Counter[tuple[str, str]] = Counter()
     for r in reviews:
@@ -461,19 +529,32 @@ def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) 
         lines += [f"| {k[0]} | {k[1]} | {v} |" for k, v in issue_counts.most_common(15)]
     if header.get("gold"):
         g = header["gold"]
-        lines += ["", "## Agreement with the worked sample plans", "",
-                  f"- Allocation exact match: **{g['alloc']}/{g['n']}**",
-                  f"- Unallocated budget exact match: **{g['unalloc']}/{g['n']}**",
-                  f"- Decision-metric rows matching (value and status): **{g['rows']}**"]
+        lines += [
+            "",
+            "## Agreement with the worked sample plans",
+            "",
+            f"- Allocation exact match: **{g['alloc']}/{g['n']}**",
+            f"- Unallocated budget exact match: **{g['unalloc']}/{g['n']}**",
+            f"- Decision-metric rows matching (value and status): **{g['rows']}**",
+        ]
     if header.get("judge"):
         judged = [r for r in reviews if r.judge]
         ok = sum(1 for r in judged if r.judge and r.judge.get("verdict") == "ok")
-        lines += ["", "## LLM judge", "",
-                  f"`{header['judge']}` reviewed {len(judged)} cases for request coverage, rationale consistency and "
-                  f"claim support: **{ok} ok, {len(judged) - ok} concern**. Judge notes are advisory and appear in "
-                  "the Notes column; they never change a deterministic verdict."]
-    lines += ["", "## Verdicts by case", "",
-              "| case_id | Verdict | Evidence | Reasoning | Decision | Notes |", "| --- | --- | --- | --- | --- | --- |"]
+        lines += [
+            "",
+            "## LLM judge",
+            "",
+            f"`{header['judge']}` reviewed {len(judged)} cases for request coverage, rationale consistency and "
+            f"claim support: **{ok} ok, {len(judged) - ok} concern**. Judge notes are advisory and appear in "
+            "the Notes column; they never change a deterministic verdict.",
+        ]
+    lines += [
+        "",
+        "## Verdicts by case",
+        "",
+        "| case_id | Verdict | Evidence | Reasoning | Decision | Notes |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
 
     def cell(items: list[str]) -> str:
         return "ok" if not items else "<br>".join(i.replace("|", "/") for i in items[:4])
@@ -484,11 +565,20 @@ def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) 
             notes.append(f"judge: {r.judge.get('verdict')} - {r.judge.get('note', '')}")
         if r.gold:
             notes.append("worked plan: " + ", ".join(f"{k}={v}" for k, v in r.gold.items()))
-        lines.append(f"| {r.case_id} | **{r.verdict}** | {cell(r.evidence)} | {cell(r.reasoning)} | "
-                     f"{cell(r.decision)} | {'<br>'.join(n.replace('|', '/') for n in notes[:4]) or '-'} |")
-    lines += ["", "## Steps reviewed per case", "",
-              "Each trace in `traces/<case_id>.json` lists the tool calls, the PlanSpec, the solver result and",
-              "the writer checks. Typical sequence:", "", f"`{next((r.steps for r in reviews if r.steps), '')}`", ""]
+        lines.append(
+            f"| {r.case_id} | **{r.verdict}** | {cell(r.evidence)} | {cell(r.reasoning)} | "
+            f"{cell(r.decision)} | {'<br>'.join(n.replace('|', '/') for n in notes[:4]) or '-'} |"
+        )
+    lines += [
+        "",
+        "## Steps reviewed per case",
+        "",
+        "Each trace in `traces/<case_id>.json` lists the tool calls, the PlanSpec, the solver result and",
+        "the writer checks. Typical sequence:",
+        "",
+        f"`{next((r.steps for r in reviews if r.steps), '')}`",
+        "",
+    ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -501,8 +591,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--gold", default=None, help="worked plans CSV (sample_output.csv) to compare against")
     p.add_argument("--report", default=str(HERE / "evaluation.md"))
     p.add_argument("--judge", action="store_true", help="add an LLM review of each plan")
-    p.add_argument("--judge-sample", type=int, default=0,
-                   help="judge only a seeded random sample of N cases (0 = all)")
+    p.add_argument("--judge-sample", type=int, default=0, help="judge only a seeded random sample of N cases (0 = all)")
     p.add_argument("--judge-model", default="gemini-3.1-flash-lite,gemini-3.5-flash-lite")
     p.add_argument("--json", default=str(HERE / "evaluation.json"))
     p.add_argument("--cache", default=str(HERE.parent / "cache"))
@@ -530,9 +619,12 @@ def _make_judge(args: argparse.Namespace) -> Any:
 def _gold_summary(reviews: list[CaseReview]) -> dict[str, Any]:
     gr = [r.gold for r in reviews if r.gold]
     matched = [tuple(int(x) for x in g["metric_rows_matched"].split("/")) for g in gr]
-    return {"n": len(gr), "alloc": sum(g["allocation_exact"] for g in gr),
-            "unalloc": sum(g["unallocated_exact"] for g in gr),
-            "rows": f"{sum(m[0] for m in matched)}/{sum(m[1] for m in matched)}"}
+    return {
+        "n": len(gr),
+        "alloc": sum(g["allocation_exact"] for g in gr),
+        "unalloc": sum(g["unallocated_exact"] for g in gr),
+        "rows": f"{sum(m[0] for m in matched)}/{sum(m[1] for m in matched)}",
+    }
 
 
 def main() -> int:
@@ -569,17 +661,44 @@ def main() -> int:
                 rv.warnings.append(f"judge failed: {exc}")
         reviews.append(rv)
 
-    header: dict[str, Any] = {"output": args.output, "requests": args.requests,
-                              "judge": args.judge_model if llm else None}
+    header: dict[str, Any] = {
+        "output": args.output,
+        "requests": args.requests,
+        "judge": args.judge_model if llm else None,
+    }
     if gold:
         header["gold"] = _gold_summary(reviews)
     write_report(Path(args.report), reviews, header)
-    Path(args.json).write_text(json.dumps([{"case_id": r.case_id, "verdict": r.verdict, "evidence": r.evidence,
-                                            "reasoning": r.reasoning, "decision": r.decision, "warnings": r.warnings,
-                                            "judge": r.judge, "gold": r.gold} for r in reviews], indent=1), encoding="utf-8")
-    print(json.dumps({"cases": len(reviews), "verdicts": Counter(r.verdict for r in reviews),
-                      "extra_rows": sorted(set(rows) - set(reqs)),
-                      "header_ok": header_ok, **({"gold": header["gold"]} if gold else {})}))
+    Path(args.json).write_text(
+        json.dumps(
+            [
+                {
+                    "case_id": r.case_id,
+                    "verdict": r.verdict,
+                    "evidence": r.evidence,
+                    "reasoning": r.reasoning,
+                    "decision": r.decision,
+                    "warnings": r.warnings,
+                    "judge": r.judge,
+                    "gold": r.gold,
+                }
+                for r in reviews
+            ],
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    print(
+        json.dumps(
+            {
+                "cases": len(reviews),
+                "verdicts": Counter(r.verdict for r in reviews),
+                "extra_rows": sorted(set(rows) - set(reqs)),
+                "header_ok": header_ok,
+                **({"gold": header["gold"]} if gold else {}),
+            }
+        )
+    )
     if llm is not None:
         Path(HERE / "judge_usage.json").write_text(json.dumps(llm.ledger.summary(), indent=1), encoding="utf-8")
     return 0

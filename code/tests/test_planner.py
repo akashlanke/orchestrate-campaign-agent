@@ -20,9 +20,13 @@ class TestRanking(unittest.TestCase):
 
     def test_blocked_placements_are_not_ranked(self):
         req = request()
-        cands = [candidate("ad_1", "s1", eligible=False), candidate("ad_2", "s1", secondary_ok=False),
-                 candidate("ad_3", "s1", secondary_pending=True), candidate("ad_4", "s1", outcomes=None),
-                 candidate("ad_5", "s1")]
+        cands = [
+            candidate("ad_1", "s1", eligible=False),
+            candidate("ad_2", "s1", secondary_ok=False),
+            candidate("ad_3", "s1", secondary_pending=True),
+            candidate("ad_4", "s1", outcomes=None),
+            candidate("ad_5", "s1"),
+        ]
         self.assertEqual([c.ad_id for c in rank(req, cands)], ["ad_5"])
 
     def test_net_value_uses_value_minus_incentive(self):
@@ -66,8 +70,11 @@ class TestGreedy(unittest.TestCase):
         self.assertEqual(funded(plan), [("ad_1", "s1", 30.0, "capacity")])
 
     def test_shared_cap_across_ads(self):
-        cands = [candidate("ad_1", "s1", outcomes=20), candidate("ad_2", "s2", outcomes=15),
-                 candidate("ad_3", "s3", outcomes=5)]
+        cands = [
+            candidate("ad_1", "s1", outcomes=20),
+            candidate("ad_2", "s2", outcomes=15),
+            candidate("ad_3", "s3", outcomes=5),
+        ]
         spec = PlanSpec(shared_caps=[SharedCap(["ad_1", "ad_2"], 60)])
         plan = build_plan(request(budget_usd=100), cands, spec)
         self.assertEqual(funded(plan), [("ad_1", "s1", 60.0, "shared_cap"), ("ad_3", "s3", 40.0, "budget")])
@@ -119,8 +126,12 @@ class TestFixedOptions(unittest.TestCase):
         self.assertEqual(plan.option_results[0].reasons, ["ad_9 has no delivery record in s1"])
 
     def test_projected_secondary_must_meet_limit(self):
-        opt = BookingOption("block", [OptionLine("ad_1", "s1", 100)], projected_secondary_numerator=8,
-                            projected_secondary_denominator=100)
+        opt = BookingOption(
+            "block",
+            [OptionLine("ad_1", "s1", 100)],
+            projected_secondary_numerator=8,
+            projected_secondary_denominator=100,
+        )
         plan = build_plan(request(), [candidate("ad_1", "s1")], PlanSpec(mode="fixed_options", options=[opt]))
         self.assertFalse(plan.option_results[0].feasible)
         self.assertIn("misses the 5% limit", plan.option_results[0].reasons[0])

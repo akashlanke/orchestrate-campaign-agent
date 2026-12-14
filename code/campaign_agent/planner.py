@@ -107,8 +107,9 @@ def block_reason(req: Request, cand: Candidate, spec: PlanSpec | None) -> str | 
 
 def rank(req: Request, cands: list[Candidate], spec: PlanSpec | None = None) -> list[Candidate]:
     """Fundable candidates, best efficiency first (ties: more outcomes, then stable ids)."""
-    scored = [(eff, c) for c in cands
-              if block_reason(req, c, spec) is None and (eff := efficiency(req, c, spec)) is not None]
+    scored = [
+        (eff, c) for c in cands if block_reason(req, c, spec) is None and (eff := efficiency(req, c, spec)) is not None
+    ]
     scored.sort(key=lambda ec: (-ec[0], -(ec[1].outcome.count or 0), ec[1].scope_id, ec[1].ad_id))
     return [c for _, c in scored]
 
@@ -145,8 +146,11 @@ def _greedy(req: Request, cands: list[Candidate], spec: PlanSpec, budget: float)
         if remaining <= EPS:
             break
         limits = {"budget": remaining, "scope_cap": scope_room(cand), **_ad_cap(cand)}
-        groups = [i for i, sc in enumerate(spec.shared_caps)
-                  if cand.ad_id in sc.ad_ids and (not sc.scope_ids or cand.scope_id in sc.scope_ids)]
+        groups = [
+            i
+            for i, sc in enumerate(spec.shared_caps)
+            if cand.ad_id in sc.ad_ids and (not sc.scope_ids or cand.scope_id in sc.scope_ids)
+        ]
         for i in groups:
             limits["shared_cap"] = min(limits.get("shared_cap", math.inf), shared_left[i])
         binding, amount = min(limits.items(), key=lambda kv: kv[1])
@@ -163,8 +167,13 @@ def _greedy(req: Request, cands: list[Candidate], spec: PlanSpec, budget: float)
     for c in cands:
         if c.eligible and c.scope.get("max_spend_usd") is not None:
             headroom[c.scope_id] = scope_room(c)
-    return Plan(allocations, round(budget - sum(a.amount_usd for a in allocations), 2), ranked,
-                _blocked(req, cands, spec), headroom=headroom)
+    return Plan(
+        allocations,
+        round(budget - sum(a.amount_usd for a in allocations), 2),
+        ranked,
+        _blocked(req, cands, spec),
+        headroom=headroom,
+    )
 
 
 # ---------------------------------------------------------------- options
@@ -182,8 +191,9 @@ def _projected_outcomes(ln: OptionLine, cand: Candidate) -> float:
     return 0.0
 
 
-def _line_issues(req: Request, opt: BookingOption, ln: OptionLine, cand: Candidate, spec: PlanSpec,
-                 scope_total: float) -> list[str]:
+def _line_issues(
+    req: Request, opt: BookingOption, ln: OptionLine, cand: Candidate, spec: PlanSpec, scope_total: float
+) -> list[str]:
     """Every reason one booking line cannot be funded as offered."""
     issues: list[str] = []
     if not cand.eligible:
@@ -206,8 +216,9 @@ def _line_issues(req: Request, opt: BookingOption, ln: OptionLine, cand: Candida
     return issues
 
 
-def _evaluate_option(req: Request, opt: BookingOption, by_key: dict[tuple[str, str], Candidate], spec: PlanSpec,
-                     budget: float) -> OptionResult:
+def _evaluate_option(
+    req: Request, opt: BookingOption, by_key: dict[tuple[str, str], Candidate], spec: PlanSpec, budget: float
+) -> OptionResult:
     """Project one indivisible booking option and list every reason it is infeasible."""
     reasons: list[str] = []
     outcomes = 0.0
@@ -232,7 +243,9 @@ def _evaluate_option(req: Request, opt: BookingOption, by_key: dict[tuple[str, s
     if opt.projected_secondary_denominator:
         rate = 100 * (opt.projected_secondary_numerator or 0) / opt.projected_secondary_denominator
         if _secondary_breach(req, rate, req.secondary_limit_pct):
-            reasons.append(f"projected {req.secondary_metric} {rate:.2f}% misses the {req.secondary_limit_pct:g}% limit")
+            reasons.append(
+                f"projected {req.secondary_metric} {rate:.2f}% misses the {req.secondary_limit_pct:g}% limit"
+            )
     if total > budget + EPS:
         reasons.append(f"costs ${total:g}, above the ${budget:g} budget")
     net = value - total if has_value else None
@@ -256,8 +269,13 @@ def _fixed_options(req: Request, cands: list[Candidate], spec: PlanSpec, budget:
         for ln in r.option.lines:
             allocations.append(Allocation(by_key[(ln.ad_id, ln.scope_id)], float(ln.amount_usd), "option"))
     spent = sum(a.amount_usd for a in allocations)
-    return Plan(allocations, round(budget - spent, 2), rank(req, cands, spec),
-                _blocked(req, cands, spec), option_results=results)
+    return Plan(
+        allocations,
+        round(budget - spent, 2),
+        rank(req, cands, spec),
+        _blocked(req, cands, spec),
+        option_results=results,
+    )
 
 
 def build_plan(req: Request, cands: list[Candidate], spec: PlanSpec | None = None) -> Plan:
