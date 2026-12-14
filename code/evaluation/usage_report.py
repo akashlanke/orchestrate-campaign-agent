@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from campaign_agent.llm import PRICES  # noqa: E402
+from campaign_agent.llm import PRICES
 
 
 def main() -> int:

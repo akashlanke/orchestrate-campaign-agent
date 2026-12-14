@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 
 from .data import Request
 from .metrics import Candidate
-from .spec import BookingOption, PlanSpec
+from .spec import BookingOption, OptionLine, PlanSpec
 
 EPS = 1e-9
 
@@ -68,6 +68,7 @@ def unit_value(req: Request, cand: Candidate, spec: PlanSpec | None = None) -> f
 
 
 def net_value(req: Request, cand: Candidate, spec: PlanSpec | None = None) -> float | None:
+    """Historical net value of a placement: outcome value minus what was spent."""
     v = unit_value(req, cand, spec)
     if v is None or cand.outcome.count is None:
         return None
@@ -86,6 +87,7 @@ def efficiency(req: Request, cand: Candidate, spec: PlanSpec | None = None) -> f
 
 
 def block_reason(req: Request, cand: Candidate, spec: PlanSpec | None) -> str | None:
+    """The first reason a placement cannot be funded, or None when it can."""
     reason = cand.fundable_reason
     if reason:
         return reason
@@ -104,8 +106,16 @@ def block_reason(req: Request, cand: Candidate, spec: PlanSpec | None) -> str | 
 
 
 def rank(req: Request, cands: list[Candidate], spec: PlanSpec | None = None) -> list[Candidate]:
-    ok = [c for c in cands if block_reason(req, c, spec) is None]
-    return sorted(ok, key=lambda c: (-efficiency(req, c, spec), -(c.outcome.count or 0), c.scope_id, c.ad_id))
+    """Fundable candidates, best efficiency first (ties: more outcomes, then stable ids)."""
+    scored = [(eff, c) for c in cands
+              if block_reason(req, c, spec) is None and (eff := efficiency(req, c, spec)) is not None]
+    scored.sort(key=lambda ec: (-ec[0], -(ec[1].outcome.count or 0), ec[1].scope_id, ec[1].ad_id))
+    return [c for _, c in scored]
+
+
+def _blocked(req: Request, cands: list[Candidate], spec: PlanSpec) -> dict[tuple[str, str], str]:
+    """Why each unfundable (ad, scope) pair was left out."""
+    return {(c.ad_id, c.scope_id): why for c in cands if (why := block_reason(req, c, spec))}
 
 
 # ---------------------------------------------------------------- greedy
@@ -138,7 +148,7 @@ def _greedy(req: Request, cands: list[Candidate], spec: PlanSpec, budget: float)
         groups = [i for i, sc in enumerate(spec.shared_caps)
                   if cand.ad_id in sc.ad_ids and (not sc.scope_ids or cand.scope_id in sc.scope_ids)]
         for i in groups:
-            limits[f"shared_cap"] = min(limits.get("shared_cap", math.inf), shared_left[i])
+            limits["shared_cap"] = min(limits.get("shared_cap", math.inf), shared_left[i])
         binding, amount = min(limits.items(), key=lambda kv: kv[1])
         amount = math.floor(amount + EPS)
         if amount <= 0:
@@ -154,12 +164,51 @@ def _greedy(req: Request, cands: list[Candidate], spec: PlanSpec, budget: float)
         if c.eligible and c.scope.get("max_spend_usd") is not None:
             headroom[c.scope_id] = scope_room(c)
     return Plan(allocations, round(budget - sum(a.amount_usd for a in allocations), 2), ranked,
-                {(c.ad_id, c.scope_id): r for c in cands if (r := block_reason(req, c, spec))},
-                headroom=headroom)
+                _blocked(req, cands, spec), headroom=headroom)
 
 
 # ---------------------------------------------------------------- options
-def _evaluate_option(req: Request, opt: BookingOption, by_key: dict, spec: PlanSpec, budget: float) -> OptionResult:
+def _secondary_breach(req: Request, rate_pct: float, limit_pct: float) -> bool:
+    """True when a projected secondary rate falls on the wrong side of the limit."""
+    return rate_pct > limit_pct + EPS if req.secondary_operator == "<=" else rate_pct < limit_pct - EPS
+
+
+def _projected_outcomes(ln: OptionLine, cand: Candidate) -> float:
+    """Outcomes the line is expected to buy: the stated projection, else the historical rate."""
+    if ln.projected_outcomes is not None:
+        return float(ln.projected_outcomes)
+    if cand.outcome.count and cand.spend_usd:
+        return math.floor(ln.amount_usd * cand.outcome.count / cand.spend_usd + EPS)
+    return 0.0
+
+
+def _line_issues(req: Request, opt: BookingOption, ln: OptionLine, cand: Candidate, spec: PlanSpec,
+                 scope_total: float) -> list[str]:
+    """Every reason one booking line cannot be funded as offered."""
+    issues: list[str] = []
+    if not cand.eligible:
+        issues.append(f"{ln.scope_id} is not eligible")
+    if opt.projected_secondary_denominator is None:
+        r = cand.fundable_reason
+        if r and ("secondary" in r or "outcome" in r):
+            issues.append(f"{ln.ad_id} in {ln.scope_id}: {r}")
+    issues += [ex.reason for ex in spec.exclusions if ex.ad_id == ln.ad_id and ex.scope_id in (None, ln.scope_id)]
+    cap = cand.scope.get("max_spend_usd")
+    if cap is not None and scope_total > float(cap) + EPS:
+        issues.append(f"{ln.scope_id} cap ${cap:g} is below ${scope_total:g}")
+    if cand.ad_limit is not None and ln.amount_usd > float(cand.ad_limit["max_spend_usd"]) + EPS:
+        issues.append(f"{cand.ad_limit['limit_id']} caps {ln.ad_id} at ${cand.ad_limit['max_spend_usd']:g}")
+    lim = spec.per_line_secondary_limit_pct
+    if lim is not None and ln.projected_secondary_denominator:
+        lr = 100 * (ln.projected_secondary_numerator or 0) / ln.projected_secondary_denominator
+        if _secondary_breach(req, lr, lim):
+            issues.append(f"{ln.ad_id} in {ln.scope_id} projects {lr:.2f}%, outside the {lim:g}% market cap")
+    return issues
+
+
+def _evaluate_option(req: Request, opt: BookingOption, by_key: dict[tuple[str, str], Candidate], spec: PlanSpec,
+                     budget: float) -> OptionResult:
+    """Project one indivisible booking option and list every reason it is infeasible."""
     reasons: list[str] = []
     outcomes = 0.0
     value = 0.0
@@ -167,39 +216,14 @@ def _evaluate_option(req: Request, opt: BookingOption, by_key: dict, spec: PlanS
     per_scope: dict[str, float] = {}
     has_value = req.objective == "net_value"
     for ln in opt.lines:
-        cand: Candidate | None = by_key.get((ln.ad_id, ln.scope_id))
+        cand = by_key.get((ln.ad_id, ln.scope_id))
         if cand is None:
             reasons.append(f"{ln.ad_id} has no delivery record in {ln.scope_id}")
             continue
-        if not cand.eligible:
-            reasons.append(f"{ln.scope_id} is not eligible")
-        if opt.projected_secondary_denominator is None:
-            r = cand.fundable_reason
-            if r and "secondary" in r:
-                reasons.append(f"{ln.ad_id} in {ln.scope_id}: {r}")
-            elif r and "outcome" in r:
-                reasons.append(f"{ln.ad_id} in {ln.scope_id}: {r}")
-        for ex in spec.exclusions:
-            if ex.ad_id == ln.ad_id and ex.scope_id in (None, ln.scope_id):
-                reasons.append(ex.reason)
         per_scope[ln.scope_id] = per_scope.get(ln.scope_id, 0) + ln.amount_usd
-        cap = cand.scope.get("max_spend_usd")
-        if cap is not None and per_scope[ln.scope_id] > float(cap) + EPS:
-            reasons.append(f"{ln.scope_id} cap ${cap:g} is below ${per_scope[ln.scope_id]:g}")
-        if cand.ad_limit is not None and ln.amount_usd > float(cand.ad_limit["max_spend_usd"]) + EPS:
-            reasons.append(f"{cand.ad_limit['limit_id']} caps {ln.ad_id} at ${cand.ad_limit['max_spend_usd']:g}")
-        if ln.projected_outcomes is not None:
-            proj = float(ln.projected_outcomes)
-        elif cand.outcome.count and cand.spend_usd:
-            proj = math.floor(ln.amount_usd * cand.outcome.count / cand.spend_usd + EPS)
-        else:
-            proj = 0.0
+        reasons += _line_issues(req, opt, ln, cand, spec, per_scope[ln.scope_id])
+        proj = _projected_outcomes(ln, cand)
         outcomes += proj
-        lim = spec.per_line_secondary_limit_pct
-        if lim is not None and ln.projected_secondary_denominator:
-            lr = 100 * (ln.projected_secondary_numerator or 0) / ln.projected_secondary_denominator
-            if (lr > lim + EPS) if req.secondary_operator == "<=" else (lr < lim - EPS):
-                reasons.append(f"{ln.ad_id} in {ln.scope_id} projects {lr:.2f}%, outside the {lim:g}% market cap")
         uv = unit_value(req, cand, spec)
         if uv is not None:
             value += uv * proj
@@ -207,8 +231,7 @@ def _evaluate_option(req: Request, opt: BookingOption, by_key: dict, spec: PlanS
             has_value = False
     if opt.projected_secondary_denominator:
         rate = 100 * (opt.projected_secondary_numerator or 0) / opt.projected_secondary_denominator
-        ok = rate <= req.secondary_limit_pct + EPS if req.secondary_operator == "<=" else rate >= req.secondary_limit_pct - EPS
-        if not ok:
+        if _secondary_breach(req, rate, req.secondary_limit_pct):
             reasons.append(f"projected {req.secondary_metric} {rate:.2f}% misses the {req.secondary_limit_pct:g}% limit")
     if total > budget + EPS:
         reasons.append(f"costs ${total:g}, above the ${budget:g} budget")
@@ -234,8 +257,7 @@ def _fixed_options(req: Request, cands: list[Candidate], spec: PlanSpec, budget:
             allocations.append(Allocation(by_key[(ln.ad_id, ln.scope_id)], float(ln.amount_usd), "option"))
     spent = sum(a.amount_usd for a in allocations)
     return Plan(allocations, round(budget - spent, 2), rank(req, cands, spec),
-                {(c.ad_id, c.scope_id): r for c in cands if (r := block_reason(req, c, spec))},
-                option_results=results)
+                _blocked(req, cands, spec), option_results=results)
 
 
 def build_plan(req: Request, cands: list[Candidate], spec: PlanSpec | None = None) -> Plan:

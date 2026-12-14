@@ -86,7 +86,7 @@ class PlanSpec:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "PlanSpec":
+    def from_dict(cls, d: dict[str, Any]) -> PlanSpec:
         d = dict(d)
         def pick(cls_, x):
             return cls_(**{k: v for k, v in x.items() if k in cls_.__dataclass_fields__})

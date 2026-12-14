@@ -115,8 +115,9 @@ def _outcome(ds: DataStore, deliveries: list[Row], req: Request) -> tuple[Outcom
         pending = next((r for r in reports if r is not None and r["count"] is None), None)
         status = PENDING if pending else UNAVAILABLE
         return Outcome(status, None, pending), [r for r in reports if r]
-    total = sum(r["count"] for r in reports)
-    return Outcome(CONFIRMED, total, reports[-1]), reports
+    confirmed = [r for r in reports if r is not None]  # every delivery has a counted report here
+    total = sum(r["count"] for r in confirmed)
+    return Outcome(CONFIRMED, total, confirmed[-1]), confirmed
 
 
 def _secondary(ds: DataStore, deliveries: list[Row], req: Request) -> tuple[Secondary, list[Row]]:

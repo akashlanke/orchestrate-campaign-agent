@@ -18,11 +18,19 @@ from .creative import CreativeInspector
 from .data import DataStore, Request
 from .interpreter import creative_digest, evidence_pack, interpret
 from .llm import GeminiClient, LLMError
-from .planner import Plan, build_plan
-from .spec import PlanSpec
+from .planner import build_plan
 from .tools import Toolbox, Trace, compact
-from .writer import (ab_readouts, critique, allocations_json, decision_metrics_json, evidence_refs, fallback_sections,
-                     llm_sections, test_feasibility, verify_llm_sections)
+from .writer import (
+    ab_readouts,
+    allocations_json,
+    critique,
+    decision_metrics_json,
+    evidence_refs,
+    fallback_sections,
+    llm_sections,
+    test_feasibility,
+    verify_llm_sections,
+)
 
 OUTPUT_COLUMNS = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
                   "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
@@ -64,7 +72,8 @@ class CampaignAgent:
                  for a in tb.peer_ads()] if (spec.wants_creative_recommendation or spec.reference_delivery_ids) else []
         references = [r for d in spec.reference_delivery_ids if (r := tb.get_delivery(d))]
 
-        sections, write_notes = None, []
+        sections: dict[str, Any] | None = None
+        write_notes: list[str] = []
         if self.llm is not None and self.llm.available:
             try:
                 draft = llm_sections(req, self.llm, pack, plan, spec, readouts, segments, test_numbers, peers, references)

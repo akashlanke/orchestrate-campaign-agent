@@ -16,7 +16,7 @@ from typing import Any
 
 from .data import Request
 from .llm import GeminiClient, LLMError
-from .spec import BookingOption, Exclusion, OptionLine, PlanSpec, SharedCap, TestPlan
+from .spec import BookingOption, OptionLine, PlanSpec, SharedCap, TestPlan
 from .tools import Toolbox, compact
 
 MONEY = r"\$?\s?(\d+(?:,\d{3})*(?:\.\d+)?)"
@@ -27,10 +27,9 @@ def _f(x: str) -> float:
 
 
 # --------------------------------------------------------------------- rules
-def rule_spec(req: Request, tb: Toolbox) -> PlanSpec:
+def _read_evidence_terms(req: Request, spec: PlanSpec) -> None:
+    """Minimum confirmed outcomes and a shared cap stated in the question."""
     q = req.question
-    spec = PlanSpec(source="rules")
-
     m = re.search(r"Require at least (\d+) confirmed outcomes", q)
     if m:
         spec.min_confirmed_outcomes = int(m.group(1))
@@ -44,6 +43,10 @@ def rule_spec(req: Request, tb: Toolbox) -> PlanSpec:
             d, v = max(live)
             spec.shared_caps.append(SharedCap(ads, v, source=f"question: shared cap effective {d}"))
 
+
+def _read_contribution_terms(req: Request, spec: PlanSpec) -> None:
+    """Signed per-outcome contribution values that are effective at the cutoff."""
+    q = req.question
     m = re.search(r"contribution terms published and effective on (\d{4}-\d{2}-\d{2}) are (.+?)\.(?:\s|$)", q)
     if m and m.group(1) <= req.as_of:
         pat = MONEY + r" per qualifying \w+ for (ad_\d+)|" + MONEY + r" for (ad_\d+)"
@@ -52,57 +55,79 @@ def rule_spec(req: Request, tb: Toolbox) -> PlanSpec:
         if "already reflect" in q:
             spec.incentive_already_included = True
 
-    # indivisible blocks / reservations described in the signed limit notes
-    if "complete block" in q or "full-budget alternatives" in q:
-        spec.mode = "fixed_options"
-        spec.max_options = 1
-        spec.projection_rule = "historical_rate_floor"
-        for lim in tb.get_ad_limits():
-            if not lim["effective_at_cutoff"]:
-                continue
-            reason = lim["reason"]
-            if not re.search(r"indivisible|full \$?\d+ booking|full-budget|full block", reason, re.I):
-                continue
-            # keep only the latest effective note per (scope, ad)
-            spec.options = [o for o in spec.options
-                            if not (o.lines[0].ad_id == lim["ad_id"] and o.lines[0].scope_id == lim["scope_id"])]
-            spec.options.append(BookingOption(
-                name=f"{lim['ad_id']} block in {lim['scope_id']}",
-                lines=[OptionLine(lim["ad_id"], lim["scope_id"], float(lim["max_spend_usd"]))],
-                source=lim["limit_id"]))
-            cm = re.search(r"[Cc]ontribution is " + MONEY, reason)
-            if cm:
-                spec.unit_values[lim["ad_id"]] = _f(cm.group(1))
-        if "subtract the per-order incentive" in q:
-            spec.incentive_already_included = False
 
-    # test pricing and slot
+def _read_booking_blocks(req: Request, tb: Toolbox, spec: PlanSpec) -> None:
+    """Indivisible blocks / reservations described in the signed limit notes."""
+    q = req.question
+    if "complete block" not in q and "full-budget alternatives" not in q:
+        return
+    spec.mode = "fixed_options"
+    spec.max_options = 1
+    spec.projection_rule = "historical_rate_floor"
+    for lim in tb.get_ad_limits():
+        if not lim["effective_at_cutoff"]:
+            continue
+        reason = lim["reason"]
+        if not re.search(r"indivisible|full \$?\d+ booking|full-budget|full block", reason, re.I):
+            continue
+        # keep only the latest effective note per (scope, ad)
+        spec.options = [o for o in spec.options
+                        if not (o.lines[0].ad_id == lim["ad_id"] and o.lines[0].scope_id == lim["scope_id"])]
+        spec.options.append(BookingOption(
+            name=f"{lim['ad_id']} block in {lim['scope_id']}",
+            lines=[OptionLine(lim["ad_id"], lim["scope_id"], float(lim["max_spend_usd"]))],
+            source=lim["limit_id"]))
+        cm = re.search(r"[Cc]ontribution is " + MONEY, reason)
+        if cm:
+            spec.unit_values[lim["ad_id"]] = _f(cm.group(1))
+    if "subtract the per-order incentive" in q:
+        spec.incentive_already_included = False
+
+
+def _read_test_terms(req: Request, tb: Toolbox, spec: PlanSpec) -> None:
+    """Test pricing (per-arm media, one-time fee) and the test slot's scope."""
+    q = req.question
     m = re.search(r"(?:at least|at) " + MONEY + r" of media (?:per|for each) arm", q)
-    if m:
-        spec.test.requested = True
-        spec.test.per_arm_usd = _f(m.group(1))
-        fee = re.search(r"one-time " + MONEY + r" (?:setup )?fee", q)
-        if fee:
-            spec.test.fixed_fee_usd = _f(fee.group(1))
-        slot = re.search(r"test slot in ([A-Z][\w–\- ]+?) using", q)
-        if slot:
-            region = slot.group(1).strip()
-            for s in tb.list_scopes():
-                if s["eligible"] and s["region"] == region:
-                    spec.test.slot_scope_id = s["scope_id"]
-                    break
+    if not m:
+        return
+    spec.test.requested = True
+    spec.test.per_arm_usd = _f(m.group(1))
+    fee = re.search(r"one-time " + MONEY + r" (?:setup )?fee", q)
+    if fee:
+        spec.test.fixed_fee_usd = _f(fee.group(1))
+    slot = re.search(r"test slot in ([A-Z][\w–\- ]+?) using", q)
+    if slot:
+        region = slot.group(1).strip()
+        spec.test.slot_scope_id = next(
+            (s["scope_id"] for s in tb.list_scopes() if s["eligible"] and s["region"] == region), None)
 
+
+TEST_PROPOSAL_TERMS = ("propose", "test", "comparison", "a/b", "follow-up", "experiment", "rerun")
+TEST_READOUT_TERMS = ("completed", "finished test", "a/b report", "readout", "both completed arms",
+                      "credits a single creative edit", "trial", "experiment delivery", "assigned-arm",
+                      "reported caption lift", "comparison actually")
+CREATIVE_TERMS = ("creative", "opening", "timestamp", "copy", "edit", "still", "image", "headline", "peer", "cut",
+                  "shot", "sentence", "message", "framing", "idea")
+
+
+def _read_intents(req: Request, spec: PlanSpec) -> None:
+    """Which optional deliverables the request asks for."""
+    q = req.question
     spec.reference_delivery_ids = re.findall(r"delivery_\d+", q)
-
     ql = q.lower()
-    spec.wants_proposed_test = any(k in ql for k in (
-        "propose", "test", "comparison", "a/b", "follow-up", "experiment", "rerun"))
-    spec.wants_completed_test_readout = any(k in ql for k in (
-        "completed", "finished test", "a/b report", "readout", "both completed arms", "credits a single creative edit",
-        "trial", "experiment delivery", "assigned-arm", "reported caption lift", "comparison actually"))
-    spec.wants_creative_recommendation = any(k in ql for k in (
-        "creative", "opening", "timestamp", "copy", "edit", "still", "image", "headline", "peer", "cut", "shot",
-        "sentence", "message", "framing", "idea"))
+    spec.wants_proposed_test = any(k in ql for k in TEST_PROPOSAL_TERMS)
+    spec.wants_completed_test_readout = any(k in ql for k in TEST_READOUT_TERMS)
+    spec.wants_creative_recommendation = any(k in ql for k in CREATIVE_TERMS)
+
+
+def rule_spec(req: Request, tb: Toolbox) -> PlanSpec:
+    """Read the numeric contract terms that use fixed wording, without a model."""
+    spec = PlanSpec(source="rules")
+    _read_evidence_terms(req, spec)
+    _read_contribution_terms(req, spec)
+    _read_booking_blocks(req, tb, spec)
+    _read_test_terms(req, tb, spec)
+    _read_intents(req, spec)
     return spec
 
 
@@ -253,14 +278,13 @@ def ground_llm_spec(spec: PlanSpec, tb: Toolbox) -> list[str]:
     """Drop LLM terms that are not grounded in the request or an in-force limit note."""
     notes: list[str] = []
     q = tb.req.question
-    in_force = [l for l in tb.get_ad_limits() if l["effective_at_cutoff"]]
-    source_text = q + " " + " ".join(l["reason"] for l in in_force)
+    in_force = [lim for lim in tb.get_ad_limits() if lim["effective_at_cutoff"]]
+    source_text = q + " " + " ".join(lim["reason"] for lim in in_force)
     nums = _numbers(source_text)
     has_requirements = bool(REQUIREMENT_TERMS.search(source_text))
 
     kept = []
     for e in spec.exclusions:
-        basis = getattr(e, "basis", None)
         if SOLVER_KNOWN.search(e.reason or "") and not REQUIREMENT_TERMS.search(e.reason or ""):
             notes.append(f"dropped solver-known exclusion {e.ad_id}@{e.scope_id}")
         elif not has_requirements:
@@ -301,26 +325,21 @@ def _valid_ids(tb: Toolbox) -> tuple[set[str], set[str]]:
     return {c.ad_id for c in cands}, {c.scope_id for c in cands}
 
 
-def merge(rules: PlanSpec, llm: PlanSpec | None, tb: Toolbox) -> tuple[PlanSpec, list[str]]:
-    """LLM spec with verbatim numeric terms from the rule reader; returns disagreements."""
-    if llm is None:
-        return rules, ["llm unavailable; rule reading used"]
-    notes: list[str] = []
-    ads, scopes = _valid_ids(tb)
-    spec = llm
-    notes += ground_llm_spec(spec, tb)
-    spec.exclusions = [e for e in spec.exclusions if e.ad_id in ads and (e.scope_id in (None, *scopes))]
-    spec.options = [o for o in spec.options
-                    if o.lines and all(ln.ad_id in ads and ln.scope_id in scopes for ln in o.lines)]
-    if spec.mode == "fixed_options" and not spec.options:
-        notes.append("llm asked for fixed options but none were valid; using greedy")
-        spec.mode = "greedy"
+def _cap_key(caps: list[SharedCap]) -> list[tuple[list[str], float]]:
+    return [(sorted(c.ad_ids), c.cap_usd) for c in caps]
 
+
+def _single_line_options(options: list[BookingOption]) -> set[tuple[str, str, float]]:
+    return {(o.lines[0].ad_id, o.lines[0].scope_id, o.lines[0].amount_usd) for o in options if len(o.lines) == 1}
+
+
+def _adopt_rule_numbers(spec: PlanSpec, rules: PlanSpec, notes: list[str]) -> None:
+    """Numeric terms the rule reader found verbatim override the model's reading."""
     if rules.min_confirmed_outcomes is not None and spec.min_confirmed_outcomes != rules.min_confirmed_outcomes:
         notes.append(f"min_confirmed_outcomes llm={spec.min_confirmed_outcomes} rules={rules.min_confirmed_outcomes}")
         spec.min_confirmed_outcomes = rules.min_confirmed_outcomes
     if rules.shared_caps:
-        if [(sorted(s.ad_ids), s.cap_usd) for s in spec.shared_caps] != [(sorted(s.ad_ids), s.cap_usd) for s in rules.shared_caps]:
+        if _cap_key(spec.shared_caps) != _cap_key(rules.shared_caps):
             notes.append(f"shared_caps llm={[(s.ad_ids, s.cap_usd) for s in spec.shared_caps]} rules="
                          f"{[(s.ad_ids, s.cap_usd) for s in rules.shared_caps]}")
         spec.shared_caps = rules.shared_caps
@@ -330,20 +349,41 @@ def merge(rules: PlanSpec, llm: PlanSpec | None, tb: Toolbox) -> tuple[PlanSpec,
             spec.unit_values[ad] = v
     if rules.unit_values:
         spec.incentive_already_included = rules.incentive_already_included
+
+
+def _adopt_rule_structure(spec: PlanSpec, rules: PlanSpec, notes: list[str]) -> None:
+    """Fixed booking options and test pricing from the rule reader win when present."""
     if rules.mode == "fixed_options":
-        if spec.mode != "fixed_options" or {(o.lines[0].ad_id, o.lines[0].scope_id, o.lines[0].amount_usd)
-                                            for o in spec.options if len(o.lines) == 1} != \
-                {(o.lines[0].ad_id, o.lines[0].scope_id, o.lines[0].amount_usd) for o in rules.options}:
+        if spec.mode != "fixed_options" or _single_line_options(spec.options) != {
+                (o.lines[0].ad_id, o.lines[0].scope_id, o.lines[0].amount_usd) for o in rules.options}:
             notes.append("fixed options differ between llm and rules; rules used")
         spec.mode, spec.options, spec.max_options = "fixed_options", rules.options, rules.max_options
         spec.projection_rule = rules.projection_rule
     if rules.test.per_arm_usd is not None:
         spec.test.requested = True
         spec.test.per_arm_usd = rules.test.per_arm_usd
-        spec.test.fixed_fee_usd = rules.test.fixed_fee_usd if rules.test.fixed_fee_usd is not None else spec.test.fixed_fee_usd
+        if rules.test.fixed_fee_usd is not None:
+            spec.test.fixed_fee_usd = rules.test.fixed_fee_usd
         spec.test.slot_scope_id = rules.test.slot_scope_id or spec.test.slot_scope_id
     if spec.test.per_arm_usd is not None and not spec.test.arms:
         spec.test.arms = 2
+
+
+def merge(rules: PlanSpec, llm: PlanSpec | None, tb: Toolbox) -> tuple[PlanSpec, list[str]]:
+    """LLM spec with verbatim numeric terms from the rule reader; returns disagreements."""
+    if llm is None:
+        return rules, ["llm unavailable; rule reading used"]
+    ads, scopes = _valid_ids(tb)
+    spec = llm
+    notes = ground_llm_spec(spec, tb)
+    spec.exclusions = [e for e in spec.exclusions if e.ad_id in ads and (e.scope_id in (None, *scopes))]
+    spec.options = [o for o in spec.options
+                    if o.lines and all(ln.ad_id in ads and ln.scope_id in scopes for ln in o.lines)]
+    if spec.mode == "fixed_options" and not spec.options:
+        notes.append("llm asked for fixed options but none were valid; using greedy")
+        spec.mode = "greedy"
+    _adopt_rule_numbers(spec, rules, notes)
+    _adopt_rule_structure(spec, rules, notes)
     spec.reference_delivery_ids = sorted(set(spec.reference_delivery_ids) | set(rules.reference_delivery_ids))
     spec.source = "llm+rules"
     return spec, notes
@@ -357,7 +397,7 @@ def needs_llm_reading(req: Request, tb: Toolbox) -> bool:
     interpretation call cannot change the plan and is skipped (saves ~40% of calls).
     """
     q = req.question
-    notes = " ".join(l["reason"] for l in tb.get_ad_limits() if l["effective_at_cutoff"])
+    notes = " ".join(lim["reason"] for lim in tb.get_ad_limits() if lim["effective_at_cutoff"])
     text = q + " " + notes
     return bool(REQUIREMENT_TERMS.search(text) or CHOICE_TERMS.search(q) or "shared" in q.lower()
                 or "contribution" in text.lower() or re.search(r"at least \d+ confirmed", q))

@@ -144,7 +144,7 @@ class GeminiClient:
     ):
         self.models = [model] if isinstance(model, str) else list(model)
         self.model = self.models[0]
-        self._exhausted: set[str] = set()
+        self._exhausted: set[tuple[str, str]] = set()  # (model, key) pairs out of quota
         self.writer_chain: list[str] | None = None
         self._rr = 0
         self._rr_lock = threading.Lock()
@@ -232,7 +232,7 @@ class GeminiClient:
             out_tok = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
             try:
                 parsed = json.loads(_strip_fence(text))
-            except json.JSONDecodeError as exc:
+            except json.JSONDecodeError:
                 last_error = LLMError(f"{m} returned invalid JSON for {purpose}: {text[:200]}")
                 self.ledger.add(CallRecord(m, purpose, in_tok, out_tok, False, latency))
                 continue

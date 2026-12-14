@@ -19,10 +19,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
-from campaign_agent.agent import OUTPUT_COLUMNS, CampaignAgent, save_trace  # noqa: E402
-from campaign_agent.creative import CreativeInspector  # noqa: E402
-from campaign_agent.data import DataStore, load_requests  # noqa: E402
-from campaign_agent.llm import GeminiClient, UsageLedger  # noqa: E402
+from campaign_agent.agent import OUTPUT_COLUMNS, CampaignAgent, save_trace
+from campaign_agent.creative import CreativeInspector
+from campaign_agent.data import DataStore, load_requests
+from campaign_agent.llm import GeminiClient, UsageLedger
 
 
 def parse_args() -> argparse.Namespace:
@@ -78,7 +78,7 @@ def main() -> int:
             cid = futures[fut]
             try:
                 res = fut.result()
-            except Exception as exc:  # keep the batch going; report at the end
+            except Exception as exc:  # noqa: BLE001 - one bad case must not stop the batch; reported at the end
                 failures.append(f"{cid}: {exc!r}")
                 continue
             rows[cid] = res.row

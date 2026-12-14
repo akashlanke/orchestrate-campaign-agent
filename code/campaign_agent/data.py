@@ -63,7 +63,7 @@ class Request:
     secondary_limit_pct: float
 
     @classmethod
-    def from_row(cls, row: dict[str, str]) -> "Request":
+    def from_row(cls, row: dict[str, str]) -> Request:
         return cls(
             case_id=row["case_id"],
             campaign_id=row["campaign_id"],

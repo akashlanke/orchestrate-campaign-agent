@@ -10,8 +10,9 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from .creative import CreativeInspector
 from .data import DataStore, Request
@@ -101,7 +102,7 @@ class Toolbox:
         def run():
             out = []
             for s in self.ds.scopes_by_case.get(self.req.case_id, []):
-                for (sid, ad), rows in self.ds.limits_by_scope_ad.items():
+                for (sid, _ad), rows in self.ds.limits_by_scope_ad.items():
                     if sid != s["scope_id"]:
                         continue
                     for r in rows:

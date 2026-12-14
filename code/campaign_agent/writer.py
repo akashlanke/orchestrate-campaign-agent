@@ -11,13 +11,12 @@ computed are overwritten with the computed values.
 
 from __future__ import annotations
 
-import math
 import re
 from datetime import date
-from typing import Any
+from typing import Any, overload
 
 from .data import Request
-from .llm import GeminiClient, LLMError
+from .llm import GeminiClient
 from .metrics import CONFIRMED, PENDING, Candidate
 from .planner import Plan, efficiency, net_value
 from .spec import PlanSpec
@@ -25,7 +24,12 @@ from .tools import Toolbox, compact
 
 
 # ----------------------------------------------------------------- helpers
-def _num(x: float | None, nd: int = 2) -> float | int | None:
+@overload
+def _num(x: float, nd: int = 2) -> float: ...
+@overload
+def _num(x: None, nd: int = 2) -> None: ...
+def _num(x: float | None, nd: int = 2) -> float | None:
+    """Round for display; whole numbers come back as int (which is also a float for typing)."""
     if x is None:
         return None
     r = round(float(x), nd)
@@ -117,25 +121,50 @@ def _secondary_detail(req: Request, c: Candidate) -> str:
     rep = c.secondary.report
     name = _humanize(req.secondary_metric)
     if c.secondary.status == PENDING:
-        return f"{name} is pending. Expected {_day(rep and rep.get('settles_on'))}."
+        return f"{name} is pending. Expected {_day(rep.get('settles_on') if rep else None)}."
     if c.secondary.status == CONFIRMED:
-        return f"{name} was {c.secondary.numerator} of {c.secondary.denominator} over {rep['window_days']} days."
+        window = rep["window_days"] if rep else "?"
+        return f"{name} was {c.secondary.numerator} of {c.secondary.denominator} over {window} days."
     return f"{name} has no usable value at the cutoff."
+
+
+class _Refs:
+    """Ordered, de-duplicated evidence citations."""
+
+    def __init__(self) -> None:
+        self.items: list[dict[str, str]] = []
+        self._seen: set[str] = set()
+
+    def add(self, sid: str | None, detail: str) -> None:
+        if sid and sid not in self._seen:
+            self._seen.add(sid)
+            self.items.append({"source_id": sid, "detail": detail})
+
+
+def _cite_candidate(refs: _Refs, req: Request, c: Candidate, funded: set[tuple[str, str]]) -> None:
+    """Outcome, secondary and binding-limit records behind one placement."""
+    region = _region(c.scope)
+    if c.outcome.report:
+        if c.outcome.status == CONFIRMED:
+            refs.add(c.outcome.report["report_id"], f"{region} qualifying outcome report for {c.ad_id}: "
+                                                    f"{c.outcome.count} {req.success_event} on {_usd(c.spend_usd)} spend.")
+        else:
+            refs.add(c.outcome.report["report_id"], f"{region} qualifying outcome for {c.ad_id} is "
+                                                    f"{c.outcome.status}; expected {_day(c.outcome.report.get('settles_on'))}.")
+    if c.secondary.report:
+        refs.add(c.secondary.report["report_id"], f"{c.ad_id} in {region}: {_secondary_detail(req, c)}")
+    if c.ad_limit is not None and ((c.ad_id, c.scope_id) in funded or c.ad_limit["max_spend_usd"] == 0):
+        refs.add(c.ad_limit["limit_id"], f"{c.ad_id} in {region} is limited to "
+                                         f"{_usd(c.ad_limit['max_spend_usd'])}: {c.ad_limit['reason']}")
 
 
 def evidence_refs(req: Request, cands: list[Candidate], plan: Plan, spec: PlanSpec,
                   extra: list[dict[str, str]] | None = None) -> list[dict[str, str]]:
-    refs: list[dict[str, str]] = []
-    seen: set[str] = set()
-
-    def add(sid: str | None, detail: str) -> None:
-        if sid and sid not in seen:
-            seen.add(sid)
-            refs.append({"source_id": sid, "detail": detail})
-
-    add(req.case_id, f"{_goal_phrase(req)}. The budget is {_usd(req.budget_usd)} and the evidence cutoff is "
-                     f"{_day(req.as_of)}. Secondary limit: {req.secondary_metric} {req.secondary_operator} "
-                     f"{req.secondary_limit_pct:g}%.")
+    """Every record the plan relies on: the request, eligible scopes, reports, limits and funded deliveries."""
+    refs = _Refs()
+    refs.add(req.case_id, f"{_goal_phrase(req)}. The budget is {_usd(req.budget_usd)} and the evidence cutoff is "
+                          f"{_day(req.as_of)}. Secondary limit: {req.secondary_metric} {req.secondary_operator} "
+                          f"{req.secondary_limit_pct:g}%.")
     scopes: dict[str, list[Candidate]] = {}
     for c in cands:
         scopes.setdefault(c.scope_id, []).append(c)
@@ -145,30 +174,19 @@ def evidence_refs(req: Request, cands: list[Candidate], plan: Plan, spec: PlanSp
         if not scope.get("eligible"):
             continue
         cap = scope.get("max_spend_usd")
-        add(sid, f"Eligible placement in {_region(scope)}." + (f" Spend cap {_usd(cap)}." if cap is not None else ""))
+        refs.add(sid, f"Eligible placement in {_region(scope)}." + (f" Spend cap {_usd(cap)}." if cap is not None else ""))
         for c in sorted(group, key=lambda c: (-(efficiency(req, c, spec) or -1))):
-            if c.outcome.report:
-                if c.outcome.status == CONFIRMED:
-                    add(c.outcome.report["report_id"], f"{_region(scope)} qualifying outcome report for {c.ad_id}: "
-                                                      f"{c.outcome.count} {req.success_event} on {_usd(c.spend_usd)} spend.")
-                else:
-                    add(c.outcome.report["report_id"], f"{_region(scope)} qualifying outcome for {c.ad_id} is "
-                                                      f"{c.outcome.status}; expected {_day(c.outcome.report.get('settles_on'))}.")
-            if c.secondary.report:
-                add(c.secondary.report["report_id"], f"{c.ad_id} in {_region(scope)}: {_secondary_detail(req, c)}")
-            if c.ad_limit is not None and ((c.ad_id, c.scope_id) in funded or c.ad_limit["max_spend_usd"] == 0):
-                add(c.ad_limit["limit_id"], f"{c.ad_id} in {_region(scope)} is limited to "
-                                            f"{_usd(c.ad_limit['max_spend_usd'])}: {c.ad_limit['reason']}")
+            _cite_candidate(refs, req, c, funded)
     for a in plan.allocations:
         c = a.candidate
         for d in c.deliveries:
-            add(d["delivery_id"], f"{c.ad_id} ran in {_region(c.scope)} on {_day(d['delivery_date'])}. "
-                                  f"{_usd(d['spend_usd'])} spent, {d['impressions']:,} impressions, {d['clicks']:,} clicks.")
+            refs.add(d["delivery_id"], f"{c.ad_id} ran in {_region(c.scope)} on {_day(d['delivery_date'])}. "
+                                       f"{_usd(d['spend_usd'])} spent, {d['impressions']:,} impressions, {d['clicks']:,} clicks.")
     for sc in spec.shared_caps:
-        add(f"{req.case_id}", f"Shared cap {_usd(sc.cap_usd)} across {', '.join(sc.ad_ids)}")
+        refs.add(req.case_id, f"Shared cap {_usd(sc.cap_usd)} across {', '.join(sc.ad_ids)}")
     for item in extra or []:
-        add(item.get("source_id"), item.get("detail", ""))
-    return refs
+        refs.add(item.get("source_id"), item.get("detail", ""))
+    return refs.items
 
 
 # ------------------------------------------------------------ test numbers

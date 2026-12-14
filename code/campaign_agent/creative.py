@@ -70,6 +70,11 @@ on_screen_text (exact captions with times converted to ORIGINAL-video time by ad
 scenes (start/end in ORIGINAL-video time), cta_moments, notable_details."""
 
 
+
+def _mmss(ms: float) -> str:
+    """Format milliseconds as MM:SS.s for the video-window prompt."""
+    return f"{int(ms // 60000):02d}:{(ms % 60000) / 1000:04.1f}"
+
 class CreativeInspector:
     """Builds and caches creative cards for ads."""
 
@@ -127,10 +132,9 @@ class CreativeInspector:
                    "-crf", "28", "-c:a", "aac", "-b:a", "64k", str(clip)]
             try:
                 subprocess.run(cmd, check=True, timeout=120)
-                fmt = lambda ms: f"{int(ms // 60000):02d}:{(ms % 60000) / 1000:04.1f}"
                 card = self.llm.generate_json(
                     purpose="creative_window_inspection", system=VLM_SYSTEM,
-                    prompt=WINDOW_PROMPT.format(start=fmt(start_ms), end=fmt(end_ms), offset_s=start_ms / 1000),
+                    prompt=WINDOW_PROMPT.format(start=_mmss(start_ms), end=_mmss(end_ms), offset_s=start_ms / 1000),
                     schema=CARD_SCHEMA, media=[clip])
             except (subprocess.SubprocessError, OSError, LLMError):
                 with self._lock:
