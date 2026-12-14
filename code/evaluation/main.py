@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import random
 import sqlite3
 import sys
 from collections import Counter, defaultdict
@@ -113,7 +114,7 @@ class Records:
         return (sid in self.scope or sid in self.ad or sid in self.delivery or sid in self.dated
                 or sid in self.ab_reported)
 
-    def pair_metrics(self, req: dict[str, str], ad_id: str, scope_id: str) -> dict[str, Any]:
+    def pair_metrics(self, req: dict[str, str], ad_id: Any, scope_id: Any) -> dict[str, Any]:
         """Independent recomputation of one (ad, scope) pair."""
         dels = [d for d in self.by_scope[scope_id] if d["ad_id"] == ad_id and d["delivery_date"] <= req["as_of"]]
         spend = sum(d["spend_usd"] for d in dels)
@@ -158,38 +159,49 @@ def _parse_json(review: CaseReview, row: dict[str, str], col: str) -> list[dict[
     return val
 
 
-def review_case(rec: Records, req: dict[str, str], row: dict[str, str], trace: dict[str, Any] | None) -> CaseReview:
-    rv = CaseReview(req["case_id"])
-    as_of = req["as_of"]
-    budget = float(req["budget_usd"] or 0)
-    case_scopes = {s["scope_id"] for s in rec.rows["scopes"] if s["case_id"] == req["case_id"]}
+@dataclass
+class CaseContext:
+    """What every check needs to know about the request under review."""
 
-    allocs = _parse_json(rv, row, "allocations_json")
-    metrics = _parse_json(rv, row, "decision_metrics_json")
-    creatives = _parse_json(rv, row, "creative_recommendations_json")
-    comps = _parse_json(rv, row, "comparisons_json")
-    refs = _parse_json(rv, row, "evidence_refs_json")
+    rec: Records
+    req: dict[str, str]
+    case_scopes: set[str]
 
-    # ---------------- evidence
+    @property
+    def as_of(self) -> str:
+        return self.req["as_of"]
+
+    @property
+    def budget(self) -> float:
+        return float(self.req["budget_usd"] or 0)
+
+
+def _check_trace(rv: CaseReview, trace: dict[str, Any] | None) -> None:
+    """Evidence: the agent actually retrieved the inputs it reasons about."""
     if trace is None:
         rv.evidence.append("no agent trace for this case")
-    else:
-        called = {s["name"] for s in trace.get("steps", []) if s.get("kind") == "tool"}
-        missing = REQUIRED_TOOLS - called
-        if missing:
-            rv.evidence.append(f"trace is missing tool calls: {sorted(missing)}")
-        llm_steps = [s["name"] for s in trace.get("steps", []) if s.get("kind") == "llm"]
-        rv.steps = " → ".join(dict.fromkeys(s["name"] for s in trace.get("steps", [])))
-        if not llm_steps:
-            rv.warnings.append("no model step recorded (deterministic fallback)")
-        for n in trace.get("interpreter_notes", []) + trace.get("writer_notes", []):
-            if "failed" in n or "unavailable" in n:
-                rv.warnings.append(n)
+        return
+    steps = trace.get("steps", [])
+    missing = REQUIRED_TOOLS - {s["name"] for s in steps if s.get("kind") == "tool"}
+    if missing:
+        rv.evidence.append(f"trace is missing tool calls: {sorted(missing)}")
+    rv.steps = " → ".join(dict.fromkeys(s["name"] for s in steps))
+    if not any(s.get("kind") == "llm" for s in steps):
+        rv.warnings.append("no model step recorded (deterministic fallback)")
+    for note in trace.get("interpreter_notes", []) + trace.get("writer_notes", []):
+        if "failed" in note or "unavailable" in note:
+            rv.warnings.append(note)
+
+
+def _check_citations(rv: CaseReview, ctx: CaseContext, refs: list[dict[str, Any]],
+                     allocs: list[dict[str, Any]]) -> None:
+    """Evidence: every cited record exists and was published by the cutoff."""
+    rec, as_of, case_id = ctx.rec, ctx.as_of, ctx.req["case_id"]
     cited = [r.get("source_id") for r in refs]
-    if req["case_id"] not in cited:
+    if case_id not in cited:
         rv.warnings.append("request itself is not cited")
     for sid in cited:
-        if sid == req["case_id"]:
+        if sid == case_id:
             continue
         if not sid or not rec.known(sid):
             rv.evidence.append(f"cites unknown source {sid}")
@@ -201,13 +213,41 @@ def review_case(rec: Records, req: dict[str, str], row: dict[str, str], trace: d
         if sid in rec.delivery and rec.delivery[sid]["delivery_date"] > as_of:
             rv.evidence.append(f"cites delivery {sid} that ran after the cutoff")
     for a in allocs:
-        if a.get("scope", {}).get("scope_id") not in cited:
-            rv.warnings.append(f"funded scope {a.get('scope', {}).get('scope_id')} not cited")
+        scope_id = a.get("scope", {}).get("scope_id")
+        if scope_id not in cited:
+            rv.warnings.append(f"funded scope {scope_id} not cited")
 
-    # ---------------- decision
+
+def _check_placement(rv: CaseReview, ctx: CaseContext, ad: Any, sid: Any) -> None:
+    """Decision: one funded (ad, scope) pair is eligible, a client ad, confirmed and within the secondary limit."""
+    rec, req = ctx.rec, ctx.req
+    scope = rec.scope.get(sid)
+    if sid not in ctx.case_scopes or scope is None:
+        rv.decision.append(f"{sid} is not a scope of this request")
+        return
+    if not scope["eligible"]:
+        rv.decision.append(f"{ad}@{sid}: scope is not eligible")
+    ad_row = rec.ad.get(ad)
+    if ad_row is None or ad_row["campaign_id"] != req["campaign_id"] or ad_row["ad_source"] != "campaign":
+        rv.decision.append(f"{ad} is not a client ad of {req['campaign_id']}")
+    m = rec.pair_metrics(req, ad, sid)
+    if not m["outcomes"]:
+        rv.decision.append(f"{ad}@{sid}: funded without a confirmed qualifying outcome at cutoff")
+    if m["meets"] is not True:
+        rv.decision.append(f"{ad}@{sid}: secondary limit not established as met (rate={m['rate']})")
+
+
+def _check_decision(rv: CaseReview, ctx: CaseContext, allocs: list[dict[str, Any]],
+                    row: dict[str, str]) -> tuple[set[tuple[Any, Any]], float]:
+    """Decision: allocations are valid, within every cap and reconcile to the budget.
+
+    Returns the funded (ad, scope) pairs and the reported unallocated amount for the later checks.
+    """
+    rec, budget = ctx.rec, ctx.budget
     total = 0.0
-    per_scope: Counter[str] = Counter()
-    per_pair: Counter[tuple[str, str]] = Counter()
+    # ids come from the agent's JSON and are not trusted to be strings
+    per_scope: defaultdict[Any, float] = defaultdict(float)
+    per_pair: defaultdict[tuple[Any, Any], float] = defaultdict(float)
     for a in allocs:
         ad, sid, amt = a.get("ad_variant_id"), a.get("scope", {}).get("scope_id"), a.get("allocation_usd")
         if not isinstance(amt, (int, float)) or amt < 0:
@@ -216,21 +256,9 @@ def review_case(rec: Records, req: dict[str, str], row: dict[str, str], trace: d
         total += amt
         per_scope[sid] += amt
         per_pair[(ad, sid)] += amt
-        scope = rec.scope.get(sid)
-        if sid not in case_scopes or scope is None:
-            rv.decision.append(f"{sid} is not a scope of this request")
-            continue
-        if not scope["eligible"]:
-            rv.decision.append(f"{ad}@{sid}: scope is not eligible")
-        if ad not in rec.ad or rec.ad[ad]["campaign_id"] != req["campaign_id"] or rec.ad[ad]["ad_source"] != "campaign":
-            rv.decision.append(f"{ad} is not a client ad of {req['campaign_id']}")
-        m = rec.pair_metrics(req, ad, sid)
-        if m["outcomes"] is None or m["outcomes"] == 0:
-            rv.decision.append(f"{ad}@{sid}: funded without a confirmed qualifying outcome at cutoff")
-        if m["meets"] is not True:
-            rv.decision.append(f"{ad}@{sid}: secondary limit not established as met (rate={m['rate']})")
+        _check_placement(rv, ctx, ad, sid)
     for (ad, sid), amt in per_pair.items():
-        lim = rec.active_limit(sid, ad, as_of)
+        lim = rec.active_limit(sid, ad, ctx.as_of)
         if lim and amt > lim["max_spend_usd"] + TOL:
             rv.decision.append(f"{ad}@{sid}: ${amt:g} exceeds {lim['limit_id']} (${lim['max_spend_usd']:g})")
     for sid, amt in per_scope.items():
@@ -246,75 +274,114 @@ def review_case(rec: Records, req: dict[str, str], row: dict[str, str], trace: d
         rv.decision.append(f"allocations ${total:g} exceed the ${budget:g} budget")
     if abs(total + unalloc - budget) > TOL:
         rv.decision.append(f"allocations ${total:g} + unallocated ${unalloc:g} != budget ${budget:g}")
+    return set(per_pair), unalloc
 
-    # ---------------- reasoning
-    for m in metrics:
-        ad, sid = m.get("ad_variant_id"), m.get("scope", {}).get("scope_id")
-        if sid not in case_scopes:
-            rv.reasoning.append(f"metric row for {ad}@{sid} is outside the request's scopes")
-            continue
-        ind = rec.pair_metrics(req, ad, sid)
-        prim, sec = m.get("primary", {}), m.get("secondary", {})
-        if req["objective"] == "cost_per_outcome" and prim.get("status") == "confirmed":
-            if not ind["outcomes"]:
-                rv.reasoning.append(f"{ad}@{sid}: reported confirmed cost but outcomes are not confirmed")
-            elif abs(prim.get("value", 0) - ind["spend"] / ind["outcomes"]) > TOL:
-                rv.reasoning.append(f"{ad}@{sid}: cost per outcome {prim.get('value')} != "
-                                    f"{ind['spend'] / ind['outcomes']:.2f} recomputed")
-        if req["objective"] == "max_confirmed_outcomes" and prim.get("status") == "confirmed" \
-                and prim.get("value") != ind["outcomes"]:
-            rv.reasoning.append(f"{ad}@{sid}: outcome count {prim.get('value')} != {ind['outcomes']} recomputed")
-        if sec.get("status") == "confirmed":
-            if ind["rate"] is None or abs(sec.get("value", -1) - ind["rate"]) > TOL:
-                rv.reasoning.append(f"{ad}@{sid}: secondary {sec.get('value')} != {ind['rate']} recomputed")
-            if sec.get("meets_limit") != ind["meets"]:
-                rv.reasoning.append(f"{ad}@{sid}: meets_limit {sec.get('meets_limit')} != {ind['meets']}")
-        elif sec.get("meets_limit") is not None:
-            rv.reasoning.append(f"{ad}@{sid}: non-confirmed secondary carries meets_limit={sec.get('meets_limit')}")
-    funded_pairs = set(per_pair)
-    reported_pairs = {(m.get("ad_variant_id"), m.get("scope", {}).get("scope_id")) for m in metrics}
-    if funded_pairs - reported_pairs:
-        rv.reasoning.append(f"funded pairs without metrics: {sorted(funded_pairs - reported_pairs)}")
 
+def _check_metric_row(rv: CaseReview, ctx: CaseContext, m: dict[str, Any]) -> None:
+    """Reasoning: one reported metric row matches the independent recomputation."""
+    ad, sid = m.get("ad_variant_id"), m.get("scope", {}).get("scope_id")
+    if sid not in ctx.case_scopes:
+        rv.reasoning.append(f"metric row for {ad}@{sid} is outside the request's scopes")
+        return
+    objective = ctx.req["objective"]
+    ind = ctx.rec.pair_metrics(ctx.req, ad, sid)
+    prim, sec = m.get("primary", {}), m.get("secondary", {})
+    if objective == "cost_per_outcome" and prim.get("status") == "confirmed":
+        if not ind["outcomes"]:
+            rv.reasoning.append(f"{ad}@{sid}: reported confirmed cost but outcomes are not confirmed")
+        elif abs(prim.get("value", 0) - ind["spend"] / ind["outcomes"]) > TOL:
+            rv.reasoning.append(f"{ad}@{sid}: cost per outcome {prim.get('value')} != "
+                                f"{ind['spend'] / ind['outcomes']:.2f} recomputed")
+    if (objective == "max_confirmed_outcomes" and prim.get("status") == "confirmed"
+            and prim.get("value") != ind["outcomes"]):
+        rv.reasoning.append(f"{ad}@{sid}: outcome count {prim.get('value')} != {ind['outcomes']} recomputed")
+    if sec.get("status") == "confirmed":
+        if ind["rate"] is None or abs(sec.get("value", -1) - ind["rate"]) > TOL:
+            rv.reasoning.append(f"{ad}@{sid}: secondary {sec.get('value')} != {ind['rate']} recomputed")
+        if sec.get("meets_limit") != ind["meets"]:
+            rv.reasoning.append(f"{ad}@{sid}: meets_limit {sec.get('meets_limit')} != {ind['meets']}")
+    elif sec.get("meets_limit") is not None:
+        rv.reasoning.append(f"{ad}@{sid}: non-confirmed secondary carries meets_limit={sec.get('meets_limit')}")
+
+
+def _check_analyzed(rv: CaseReview, ctx: CaseContext, c: dict[str, Any]) -> None:
+    cid = c.get("comparison_id")
+    if cid not in ctx.rec.ab_reported:
+        rv.reasoning.append(f"analyzed comparison {cid} does not exist")
+    elif ctx.rec.ab_reported[cid] > ctx.as_of:
+        rv.reasoning.append(f"analyzed comparison {cid} was reported after the cutoff")
+    elif not set(c.get("arms", [])) <= ctx.rec.ab_arms[cid]:
+        rv.reasoning.append(f"{cid}: arms {c.get('arms')} are not the recorded arms")
+    if not c.get("finding"):
+        rv.reasoning.append(f"{cid}: analyzed comparison has no finding")
+
+
+def _check_proposed(rv: CaseReview, c: dict[str, Any], unalloc: float) -> None:
+    for k in ("arms", "varied", "held_fixed"):
+        if not c.get(k):
+            rv.reasoning.append(f"proposed test lacks {k}")
+    if not c.get("decision_rule"):
+        rv.reasoning.append("proposed test lacks a decision rule")
+    if "estimated_cost_usd" in c:
+        avail = c.get("available_for_test_usd")
+        if avail is not None and abs(avail - unalloc) > TOL:
+            rv.reasoning.append(f"test budget {avail} != unallocated {unalloc}")
+        if avail is not None and c.get("fits_budget") != (avail + 1e-9 >= c["estimated_cost_usd"]):
+            rv.reasoning.append("fits_budget contradicts the cost estimate")
+
+
+def _check_comparisons(rv: CaseReview, ctx: CaseContext, comps: list[dict[str, Any]], unalloc: float) -> None:
+    """Reasoning: analyzed comparisons are real and visible; proposed tests are complete and costed."""
     for c in comps:
-        if c.get("status") == "analyzed":
-            cid = c.get("comparison_id")
-            if cid not in rec.ab_reported:
-                rv.reasoning.append(f"analyzed comparison {cid} does not exist")
-            elif rec.ab_reported[cid] > as_of:
-                rv.reasoning.append(f"analyzed comparison {cid} was reported after the cutoff")
-            elif not set(c.get("arms", [])) <= rec.ab_arms[cid]:
-                rv.reasoning.append(f"{cid}: arms {c.get('arms')} are not the recorded arms")
-            if not c.get("finding"):
-                rv.reasoning.append(f"{cid}: analyzed comparison has no finding")
-        elif c.get("status") == "proposed":
-            for k in ("arms", "varied", "held_fixed"):
-                if not c.get(k):
-                    rv.reasoning.append(f"proposed test lacks {k}")
-            if not c.get("decision_rule"):
-                rv.reasoning.append("proposed test lacks a decision rule")
-            if "estimated_cost_usd" in c:
-                avail = c.get("available_for_test_usd")
-                if avail is not None and abs(avail - unalloc) > TOL:
-                    rv.reasoning.append(f"test budget {avail} != unallocated {unalloc}")
-                if avail is not None and c.get("fits_budget") != (avail + 1e-9 >= c["estimated_cost_usd"]):
-                    rv.reasoning.append("fits_budget contradicts the cost estimate")
+        status = c.get("status")
+        if status == "analyzed":
+            _check_analyzed(rv, ctx, c)
+        elif status == "proposed":
+            _check_proposed(rv, c, unalloc)
         else:
-            rv.reasoning.append(f"comparison with unknown status {c.get('status')}")
+            rv.reasoning.append(f"comparison with unknown status {status}")
+
+
+def _check_deliverables(rv: CaseReview, ctx: CaseContext, row: dict[str, str],
+                        creatives: list[dict[str, Any]], comps: list[dict[str, Any]]) -> None:
+    """Reasoning and warnings: creative advice is grounded and the explicit asks are answered."""
     for cr in creatives:
         ad = cr.get("ad_variant_id")
-        if ad is not None and ad not in rec.ad:
+        if ad is not None and ad not in ctx.rec.ad:
             rv.reasoning.append(f"creative recommendation for unknown ad {ad}")
         if not cr.get("element") or not cr.get("proposed_change"):
             rv.reasoning.append("creative recommendation lacks element or proposed change")
     if not (row.get("rationale") or "").strip():
         rv.reasoning.append("empty rationale")
-    q = req["question"].lower()
+    q = ctx.req["question"].lower()
     if any(k in q for k in ("propose", "design a test", "a/b test", "follow-up")) and \
             not any(c.get("status") == "proposed" for c in comps):
         rv.warnings.append("request asks for a test but none is proposed")
     if ("timestamp" in q or "peer creative" in q) and not creatives:
         rv.warnings.append("request asks about creative detail but no creative recommendation was made")
+
+
+def review_case(rec: Records, req: dict[str, str], row: dict[str, str], trace: dict[str, Any] | None) -> CaseReview:
+    """Review one case across the evidence, decision and reasoning layers."""
+    rv = CaseReview(req["case_id"])
+    ctx = CaseContext(rec, req, {s["scope_id"] for s in rec.rows["scopes"] if s["case_id"] == req["case_id"]})
+
+    allocs = _parse_json(rv, row, "allocations_json")
+    metrics = _parse_json(rv, row, "decision_metrics_json")
+    creatives = _parse_json(rv, row, "creative_recommendations_json")
+    comps = _parse_json(rv, row, "comparisons_json")
+    refs = _parse_json(rv, row, "evidence_refs_json")
+
+    _check_trace(rv, trace)
+    _check_citations(rv, ctx, refs, allocs)
+    funded_pairs, unalloc = _check_decision(rv, ctx, allocs, row)
+    for m in metrics:
+        _check_metric_row(rv, ctx, m)
+    reported_pairs = {(m.get("ad_variant_id"), m.get("scope", {}).get("scope_id")) for m in metrics}
+    if funded_pairs - reported_pairs:
+        rv.reasoning.append(f"funded pairs without metrics: {sorted(funded_pairs - reported_pairs)}")
+    _check_comparisons(rv, ctx, comps, unalloc)
+    _check_deliverables(rv, ctx, row, creatives, comps)
     return rv
 
 
@@ -384,7 +451,7 @@ def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) 
              "", "## Summary", "",
              "| Verdict | Cases |", "| --- | --- |"]
     lines += [f"| {k} | {v} |" for k, v in sorted(verdicts.items())]
-    issue_counts = Counter()
+    issue_counts: Counter[tuple[str, str]] = Counter()
     for r in reviews:
         for layer in ("evidence", "reasoning", "decision", "warnings"):
             for msg in getattr(r, layer):
@@ -400,7 +467,7 @@ def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) 
                   f"- Decision-metric rows matching (value and status): **{g['rows']}**"]
     if header.get("judge"):
         judged = [r for r in reviews if r.judge]
-        ok = sum(1 for r in judged if r.judge.get("verdict") == "ok")
+        ok = sum(1 for r in judged if r.judge and r.judge.get("verdict") == "ok")
         lines += ["", "## LLM judge", "",
                   f"`{header['judge']}` reviewed {len(judged)} cases for request coverage, rationale consistency and "
                   f"claim support: **{ok} ok, {len(judged) - ok} concern**. Judge notes are advisory and appear in "
@@ -425,8 +492,8 @@ def write_report(path: Path, reviews: list[CaseReview], header: dict[str, Any]) 
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main() -> int:
-    p = argparse.ArgumentParser()
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Review every case of an output.csv against the corpus.")
     p.add_argument("--dataset", default=str(ROOT / "dataset"))
     p.add_argument("--output", default=str(ROOT / "output.csv"))
     p.add_argument("--requests", default=str(ROOT / "dataset" / "marketing_requests.csv"))
@@ -439,30 +506,46 @@ def main() -> int:
     p.add_argument("--judge-model", default="gemini-3.1-flash-lite,gemini-3.5-flash-lite")
     p.add_argument("--json", default=str(HERE / "evaluation.json"))
     p.add_argument("--cache", default=str(HERE.parent / "cache"))
-    args = p.parse_args()
+    return p.parse_args()
 
-    rec = Records(Path(args.dataset))
-    with open(args.requests, newline="", encoding="utf-8") as fh:
-        reqs = {r["case_id"]: r for r in csv.DictReader(fh)}
-    with open(args.output, newline="", encoding="utf-8") as fh:
+
+def _read_csv(path: str | Path) -> tuple[list[str] | None, dict[str, dict[str, str]]]:
+    """Return the header and the rows keyed by case_id."""
+    with open(path, newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
-        header_ok = reader.fieldnames == COLUMNS
         rows = {r["case_id"]: r for r in reader}
-    gold = None
-    if args.gold:
-        with open(args.gold, newline="", encoding="utf-8") as fh:
-            gold = {r["case_id"]: r for r in csv.DictReader(fh)}
+        return list(reader.fieldnames or []) or None, rows
 
-    llm = None
-    if args.judge:
-        from campaign_agent.llm import GeminiClient
-        llm = GeminiClient(args.judge_model.split(","), cache_dir=Path(args.cache) / "llm")
-        if not llm.available:
-            llm = None
+
+def _make_judge(args: argparse.Namespace) -> Any:
+    """The optional LLM judge, or None when it is off or no API key is set."""
+    if not args.judge:
+        return None
+    from campaign_agent.llm import GeminiClient
+
+    llm = GeminiClient(args.judge_model.split(","), cache_dir=Path(args.cache) / "llm")
+    return llm if llm.available else None
+
+
+def _gold_summary(reviews: list[CaseReview]) -> dict[str, Any]:
+    gr = [r.gold for r in reviews if r.gold]
+    matched = [tuple(int(x) for x in g["metric_rows_matched"].split("/")) for g in gr]
+    return {"n": len(gr), "alloc": sum(g["allocation_exact"] for g in gr),
+            "unalloc": sum(g["unallocated_exact"] for g in gr),
+            "rows": f"{sum(m[0] for m in matched)}/{sum(m[1] for m in matched)}"}
+
+
+def main() -> int:
+    args = parse_args()
+    rec = Records(Path(args.dataset))
+    _, reqs = _read_csv(args.requests)
+    fieldnames, rows = _read_csv(args.output)
+    header_ok = fieldnames == COLUMNS
+    gold = _read_csv(args.gold)[1] if args.gold else None
+    llm = _make_judge(args)
 
     judge_ids = set(reqs)
     if args.judge_sample:
-        import random
         judge_ids = set(random.Random(13).sample(sorted(reqs), min(args.judge_sample, len(reqs))))
     reviews: list[CaseReview] = []
     for cid, req in reqs.items():
@@ -482,24 +565,20 @@ def main() -> int:
         if llm is not None and cid in judge_ids:
             try:
                 rv.judge = judge_case(llm, req, row)
-            except Exception as exc:  # judge is advisory
+            except Exception as exc:  # noqa: BLE001 - the judge is advisory and must never fail a review
                 rv.warnings.append(f"judge failed: {exc}")
         reviews.append(rv)
-    extra = set(rows) - set(reqs)
+
     header: dict[str, Any] = {"output": args.output, "requests": args.requests,
                               "judge": args.judge_model if llm else None}
     if gold:
-        gr = [r for r in reviews if r.gold]
-        header["gold"] = {"n": len(gr), "alloc": sum(r.gold["allocation_exact"] for r in gr),
-                          "unalloc": sum(r.gold["unallocated_exact"] for r in gr),
-                          "rows": f"{sum(int(r.gold['metric_rows_matched'].split('/')[0]) for r in gr)}/"
-                                  f"{sum(int(r.gold['metric_rows_matched'].split('/')[1]) for r in gr)}"}
+        header["gold"] = _gold_summary(reviews)
     write_report(Path(args.report), reviews, header)
     Path(args.json).write_text(json.dumps([{"case_id": r.case_id, "verdict": r.verdict, "evidence": r.evidence,
                                             "reasoning": r.reasoning, "decision": r.decision, "warnings": r.warnings,
                                             "judge": r.judge, "gold": r.gold} for r in reviews], indent=1), encoding="utf-8")
-    counts = Counter(r.verdict for r in reviews)
-    print(json.dumps({"cases": len(reviews), "verdicts": counts, "extra_rows": sorted(extra),
+    print(json.dumps({"cases": len(reviews), "verdicts": Counter(r.verdict for r in reviews),
+                      "extra_rows": sorted(set(rows) - set(reqs)),
                       "header_ok": header_ok, **({"gold": header["gold"]} if gold else {})}))
     if llm is not None:
         Path(HERE / "judge_usage.json").write_text(json.dumps(llm.ledger.summary(), indent=1), encoding="utf-8")
