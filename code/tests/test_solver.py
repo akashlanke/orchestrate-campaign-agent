@@ -10,12 +10,12 @@ CODE = Path(__file__).resolve().parents[1]
 DATASET = CODE.parent / "dataset"
 sys.path.insert(0, str(CODE))
 
-from campaign_agent.creative import CreativeInspector  # noqa: E402
-from campaign_agent.data import DataStore, load_requests  # noqa: E402
-from campaign_agent.interpreter import rule_spec  # noqa: E402
-from campaign_agent.metrics import CONFIRMED, PENDING, build_candidates  # noqa: E402
-from campaign_agent.planner import build_plan  # noqa: E402
-from campaign_agent.tools import Toolbox, Trace  # noqa: E402
+from campaign_agent.creative import CreativeInspector
+from campaign_agent.data import DataStore, load_requests
+from campaign_agent.interpreter import rule_spec
+from campaign_agent.metrics import CONFIRMED, PENDING, build_candidates
+from campaign_agent.planner import build_plan
+from campaign_agent.tools import Toolbox, Trace
 
 DS = DataStore(DATASET)
 SAMPLES = {r.case_id: r for r in load_requests(DATASET / "sample_marketing_requests.csv")}
