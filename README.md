@@ -1,5 +1,7 @@
 # Campaign Allocation Agent: HackerRank Orchestrate (December 2026)
 
+[![CI](https://github.com/akashlanke/orchestrate-campaign-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/akashlanke/orchestrate-campaign-agent/actions/workflows/ci.yml)
+
 An AI agent that answers **"Are the campaigns working?"** for 30 client campaigns. For each of
 500 marketing requests it decides which ads to fund, where to run them and how much to spend.
 It also recommends creative edits and A/B tests, and it cites every record behind each number.
@@ -26,6 +28,10 @@ python3 code/main.py              # writes output.csv and code/traces/
 python3 code/evaluation/main.py   # writes code/evaluation/evaluation.md
 python3 -m unittest discover -s code/tests
 ```
+
+**Development:** standard library only at runtime. `pip install ruff mypy`, then
+`ruff check . && ruff format --check . && mypy code/campaign_agent code/main.py code/evaluation`.
+CI runs lint, type checks, the 46 unit tests and an offline smoke run on the worked samples.
 
 Author: **Akash Lanke**. The challenge statement and dataset are © HackerRank and come from
 the official starter repository.
