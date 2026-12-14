@@ -1,4 +1,38 @@
-# HackerRank Orchestrate - December 2026
+# Campaign Allocation Agent: HackerRank Orchestrate (December 2026)
+
+An AI agent that answers **"Are the campaigns working?"** for 30 client campaigns. For each of
+500 marketing requests it decides which ads to fund, where to run them and how much to spend.
+It also recommends creative edits and A/B tests, and it cites every record behind each number.
+
+**Architecture:** the tools pull point-in-time evidence. An LLM interpreter, guarded by a
+grounding check, turns the request's terms into a typed PlanSpec. A deterministic solver
+computes the allocation. The writer LLM drafts the text, a critic reviews it, the writer
+revises, and a verifier checks the final output. Gemini also inspects every image and video
+(VLM).
+
+| Result | Value |
+| --- | --- |
+| Worked samples: allocations / unallocated / metric rows | 37/37 · 37/37 · 270/270 exact |
+| Scored requests completed | 500/500, all pass the evaluator's evidence, reasoning and decision checks |
+| Models | Gemini 3.5 / 3.1 Flash-Lite (free tier), Gemma 4 fallback |
+
+**Full documentation:** [`code/README.md`](code/README.md) ·
+**Evaluation:** [`code/evaluation/evaluation.md`](code/evaluation/evaluation.md) ·
+**Cost:** [`code/evaluation/usage_report.md`](code/evaluation/usage_report.md)
+
+```bash
+export GEMINI_API_KEY=...
+python3 code/main.py              # writes output.csv and code/traces/
+python3 code/evaluation/main.py   # writes code/evaluation/evaluation.md
+python3 -m unittest discover -s code/tests
+```
+
+Author: **Akash Lanke**. The challenge statement and dataset are © HackerRank and come from
+the official starter repository.
+
+---
+
+## Original challenge statement
 
 ## Are the Campaigns Working?
 
