@@ -1,0 +1,299 @@
+{
+ "case_id": "case_618",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-24",
+ "elapsed_s": 0.29,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "would showing the exact workflow earlier change qualified orders?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The test is awaiting approval and should not affect today's spend.",
+   "Current allocation should respect the effective spend caps."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_45@scope_1447": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157974.093,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157974.093,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157974.093,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_618"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157974.132,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.187,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.187,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_618"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157974.187,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_618"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157974.187,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157974.187,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157974.188,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_618"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157974.204,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would showing the exact workflow earlier change qualified orders?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Current allocation should respect the effective spend caps.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157974.204,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_618"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157974.204,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would showing the exact workflow earlier change qualified orders?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The test is awaiting approval and should not affect today's spend.\",\"Current allocation should respect the effective spend caps.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157974.204,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_41\",\"scope_1447\",95.0,\"ad_limit\"],[\"ad_42\",\"scope_1448\",65.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157974.204,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157974.204,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_618"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157974.231,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.24,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.277,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad ad_41 in California achieved a cost per qualifying outcome of $5.43 with a secondary rate of 5.56%.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad ad_42 in Texas achieved a cost per qualifying outcome of $7.96 with a secondary rate of 6.67%.\"},{\"source_id\":\"ad_45\",\"detail\":\"Ad ad_45 in California was blocked because its secondary rate of 15.0% missed the client limit of <= 10%.\"}],\"rationale\":\"Split the $160 budget by allocating $95.00 to ad_41 in California and $65.00 to ad_42 in Texas. The proposed creative comparison should not affect today's spend because the test is awaiting approval and no completed comparison data is available yet. Ad_41 is limited by ad-limit_614 at $95.00. Ad_45 is blocked because its secondary rate of 15.0% misses the client limit of 10%. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157974.308,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a recommendation for a comparison that addresses the client's specific question regarding whether showing the exact workflow earlier changes qualified orders.\",\"The draft does not define the criteria for what constitutes a 'qualified order' based on the provided instruction to count one paid and fulfilled Fold8 switcher order per eligible household kept through the return window.\"]}"
+  },
+  {
+   "t": 1797157974.313,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard workflow\",\"Early workflow\"],\"varied\":[\"Workflow timing in video\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if early workflow lowers cost per retained_eligible_fold8_switcher_order and eligible_fold8_return_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad ad_41 in California achieved 308 qualifying outcomes at $5.43 per outcome with a 5.56% return rate.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad ad_42 in Texas achieved 210 qualifying outcomes at $7.96 per outcome with a 6.67% return rate.\"},{\"source_id\":\"ad_45\",\"detail\":\"Ad ad_45 in California was blocked with a 15.0% return rate missing the client limit of <= 10%.\"}],\"rationale\":\"Split the $160 budget by allocating $95.00 to ad_41 in California and $65.00 to ad_42 in Texas. A qualified order is defined as one paid and fulfilled Fold8 switcher order per eligible household kept through the return window. The proposed creative comparison asking if showing the exact workflow earlier changes qualified orders should not affect today's spend because the test is awaiting approval and no completed comparison data is available yet. Ad_41 is capped at $95.00 by ad-limit_614. Ad_45 is blocked because its secondary rate of 15.0% misses the client limit of 10%. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157974.337,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state whether the proposed creative comparison should affect today's spend as requested in the prompt.\",\"The draft does not provide a recommendation on whether the proposed comparison addresses the client's question regarding the workflow timing.\"]}"
+  },
+  {
+   "t": 1797157974.384,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Standard workflow\",\"Early workflow\"],\"varied\":[\"Workflow timing in video\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if early workflow lowers cost per retained_eligible_fold8_switcher_order and eligible_fold8_return_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad ad_41 in California achieved 308 qualifying outcomes at $5.43 per outcome with a 5.56% return rate under outcome-report_5154.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad ad_42 in Texas achieved 210 qualifying outcomes at $7.96 per outcome with a 6.67% return rate under outcome-report_5156.\"},{\"source_id\":\"ad_45\",\"detail\":\"Ad ad_45 in California was blocked because its 15.0% return rate missed the client limit of <= 10%.\"}],\"rationale\":\"Split the $160 budget by allocating $95.00 to ad_41 in California and $65.00 to ad_42 in Texas. The proposed creative comparison asking if showing the exact workflow earlier changes qualified orders should not affect today's spend because the test is awaiting approval. The proposed test does address the client's question regarding workflow timing by testing whether an earlier demonstration impacts performance. Ad_41 is capped at $95.00 by ad-limit_614. Ad_45 is blocked because its secondary rate of 15.0% misses the client limit of 10%. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157974.386,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

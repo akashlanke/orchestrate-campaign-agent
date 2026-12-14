@@ -1,0 +1,258 @@
+{
+ "case_id": "case_58",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-28",
+ "elapsed_s": 0.21,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_184@scope_241": "qualifying outcome is pending at cutoff",
+   "ad_132@scope_242": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.121,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157969.121,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_58",
+    "as_of": "2026-08-28",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157969.121,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.122,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.15,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_58",
+    "as_of": "2026-08-28"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_131\",\"scope_241\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_58",
+    "as_of": "2026-08-28"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.195,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_184\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the added caption line 'Create a draft in the sandbox, then publish your first test campaign.' but wait for outcome report outcome-report_5213 to settle.\",\"reason\":\"Ad ad_184 generated 570 drafts and an 8.77% failure rate meeting the 10% limit, but its qualifying outcomes are currently pending.\",\"source_id\":\"delivery_698\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_58\",\"decision_rule\":null,\"finding\":\"Arm arm_01 spent $615.9, achieved 55 qualifying outcomes at $11.20 per outcome, and recorded an 8.89% secondary rate passing the limit. Arm arm_02 spent $615.9, has pending outcomes with null cost per outcome, and recorded an 8.77% secondary rate passing the limit. Arm arm_02 outcome report outcome-report_5213 is pending, so it does not change today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy addition\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_184 lowers cost per verified_first_sandbox_campaign_published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"outcome-report_1450\",\"detail\":\"Confirmed 55 qualifying outcomes for ad_131 in Texas.\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"Qualifying outcomes for ad_184 are pending at the cutoff.\"}],\"rationale\":\"Texas should finance incumbent ad_131 for $120.00 because newer ad_184 has pending qualifying outcomes and cannot go live today. Ad_131 achieved 55 confirmed outcomes at $11.20 per outcome with an 8.89% failure rate, which successfully meets the 10% limit. Ad_184 spent $615.9 with 570 drafts created and an 8.77% failure rate, but its primary outcome report outcome-report_5213 remains pending at cutoff. There is $0.00 unallocated money. Waiting for ad_184 outcome report to settle is required before any switch.\"}"
+  },
+  {
+   "t": 1797157969.238,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of one first sandbox campaign that passes publication verification per eligible marketer as requested.\",\"The comparison analysis attributes the performance of arm_01 to the primary copy addition, but the 'varied' section lists multiple changes (caption addition plus original first sentence modification), violating the requirement to not credit one element when several things changed.\",\"The draft does not explicitly state what can go live today with the required timestamp/image detail/copy line for the recommended ad_131.\"]}"
+  },
+  {
+   "t": 1797157969.255,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the original first sentence 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'\",\"reason\":\"Ad ad_131 achieved 55 qualifying outcomes at $11.20 per outcome with an 8.89% failure rate confirming 1 first sandbox campaign per eligible marketer via outcome-report_1450.\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The test cannot isolate the element because the arm notes show both the caption addition and wording adjustments changed simultaneously.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_58\",\"finding\":\"Arm arm_01 spent $615.9, achieved 55 qualifying outcomes at $11.20 per outcome, and recorded an 8.89% secondary rate passing the 10% limit. Arm arm_02 spent $615.9, has pending qualifying outcomes with null cost per outcome, and recorded an 8.77% secondary rate passing the limit. Arm arm_02 outcome report outcome-report_5213 is pending, so it does not change today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy addition\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_184 lowers cost per verified_first_sandbox_campaign_published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_1450\",\"detail\":\"Confirmed 55 qualifying outcomes for ad_131 in Texas.\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"Qualifying outcomes for ad_184 are pending at the cutoff.\"}],\"rationale\":\"Texas should finance incumbent ad_131 for $120.00 because newer ad_184 has pending qualifying outcomes and cannot go live today. Ad_131 achieved 55 confirmed outcomes at $11.20 per outcome with an 8.89% failure rate, which successfully meets the 10% limit and yields one first sandbox campaign passing publication verification per eligible marketer according to outcome-report_1450. Ad_184 spent $615.9 with 570 drafts created and an 8.77% failure rate, but its primary outcome report outcome-report_5213 remains pending at cutoff. There is $0.00 unallocated money. Waiting for ad_184 outcome report to settle is required before any switch.\"}"
+  },
+  {
+   "t": 1797157969.269,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to reconstruct the assigned-arm readout for the comparison ab-test_58, as the finding section incorrectly attributes the same 55 outcomes and $11.20 cost to arm_01 while stating arm_02 has pending outcomes, despite the arm notes implying they are distinct arms.\",\"The draft does not explicitly verify what has actually passed the first-publication check for the newer LinkedIn sandbox ad (ad_184) beyond stating the report is pending.\",\"The comparison ab-test_58 lists 'same spend per arm' as a held-fixed variable, which contradicts the provided allocation data where ad_131 is allocated $120.00 and ad_184 is not allocated any funds in the current plan.\"]}"
+  },
+  {
+   "t": 1797157969.291,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Retain the original first sentence 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'\",\"reason\":\"Ad ad_131 achieved 55 qualifying outcomes at $11.20 per outcome with an 8.89% failure rate confirming 1 first sandbox campaign per eligible marketer via outcome-report_1450.\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"source_id\":\"ad_131\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\",\"mutually exclusive assignment roster and matched audit window.\"],\"comparison_id\":\"ab-test_58\",\"finding\":\"Arm arm_01 spent $615.9, achieved 55 qualifying outcomes at $11.20 per outcome, and recorded an 8.89% secondary rate passing the 10% limit via secondary-report_795. Arm arm_02 spent $615.9, has pending qualifying outcomes under outcome-report_5213 with a null cost per outcome, and recorded an 8.77% secondary rate passing the limit via secondary-report_797. Arm arm_02 outcome report is pending, so it does not change today's plan.\"},{\"status\":\"proposed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy addition\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_184 lowers cost per verified_first_sandbox_campaign_published and first_sandbox_publish_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_1450\",\"detail\":\"Confirmed 55 qualifying outcomes for ad_131 in Texas.\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"Qualifying outcomes for ad_184 are pending at the cutoff.\"}],\"rationale\":\"Texas should finance incumbent ad_131 for $120.00 because newer ad_184 has pending qualifying outcomes and cannot go live today. Ad_131 achieved 55 confirmed outcomes at $11.20 per outcome with an 8.89% failure rate, successfully meeting the 10% limit and yielding one first sandbox campaign passing publication verification per eligible marketer via outcome-report_1450. Arm arm_02 spent $615.9 with 570 drafts created and an 8.77% failure rate, but its qualifying outcome report outcome-report_5213 remains pending at cutoff, failing the first-publication check for the new ad. There is $0.00 unallocated money. Waiting for ad_184's outcome report to settle is required before any switch.\"}"
+  },
+  {
+   "t": 1797157969.294,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

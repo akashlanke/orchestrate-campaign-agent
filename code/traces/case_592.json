@@ -1,0 +1,317 @@
+{
+ "case_id": "case_592",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-22",
+ "elapsed_s": 0.3,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 28.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_315",
+   "result_needed_by": "2026-04-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does a clearer booking cue increase test drive attendance for small fleets?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to applicable caps.",
+   "Assess a separate test slot in Greater London using the balance after rollout allocations."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_usd": 57.0,
+  "excluded": {
+   "ad_76@scope_315": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.854,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797157973.855,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_592",
+    "as_of": "2026-04-22",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.855,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.899,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_592",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157973.994,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":28.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_315\",\"result_needed_by\":\"2026-04-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a clearer booking cue increase test drive attendance for small fleets?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to applicable caps.\",\"Assess a separate test slot in Greater London using the balance after rollout allocations.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157973.994,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157973.994,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":28.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_315\",\"result_needed_by\":\"2026-04-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a clearer booking cue increase test drive attendance for small fleets?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Use mature evidence to fund approved rollout placements in Greater London and West Midlands up to applicable caps.\",\"Assess a separate test slot in Greater London using the balance after rollout allocations.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157973.995,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_75\",\"scope_315\",69.0,\"ad_limit\"],[\"ad_76\",\"scope_316\",78.0,\"scope_cap\"]]",
+   "unallocated": 57.0
+  },
+  {
+   "t": 1797157973.995,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_592",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.995,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157974.015,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.022,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.023,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.044,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.044,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_75\",\"element\":\"CTA\",\"proposed_change\":\"Change CTA from Learn More to Book Now\",\"reason\":\"Ad 75 achieved $4.52 cost per outcome and 16.0% no-show rate within limits, but ad 76 showed stronger booking intent with Book Now despite missing the secondary limit in Greater London.\",\"reference\":\"Learn More\",\"source_id\":\"ad_75\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_75 booking cue test\",\"ad_76 booking cue test\"],\"varied\":[\"CTA and ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"spend per arm ($28)\"],\"comparison_id\":null,\"decision_rule\":\"Switch if clearer booking cue lowers cost per attended test drive and dealer no-show rate stays at or below 18% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 in Greater London spent $69.00 with 23 qualifying outcomes at $4.52 per outcome and a 16.0% no-show rate.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 in West Midlands spent $78.00 with 16 qualifying outcomes at $6.50 per outcome and a 15.22% no-show rate.\"}],\"rationale\":\"Run ad 75 in Greater London up to its $69.00 cap and ad 76 in West Midlands up to its $78.00 cap. Ad 75 costs $4.52 per attended test drive with a 16.0% no-show rate, while ad 76 costs $6.50 per outcome with a 15.22% no-show rate, both meeting the 18% limit. Ad 76 in Greater London is blocked because its 20.69% no-show rate misses the client limit. The $57.00 unallocated budget fully supports the proposed $56.00 test ($28 per arm) in Greater London. This test is affordable and fits within the $420 testing allowance, and the April 26 decision deadline supports running it.\"}"
+  },
+  {
+   "t": 1797157974.059,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to count one attended Kangoo E-Tech test drive in the featured trim per eligible business as requested.\",\"The creative recommendation attributes the performance of ad 75 to the CTA change, but the comparison section admits that the test varies both CTA and ad copy, violating the requirement to avoid crediting one element when multiple things changed.\",\"The comparison section proposes testing ad 75 vs ad 76, but the rationale states ad 76 is blocked in Greater London due to the no-show rate, making the proposed test design invalid for that location.\"]}"
+  },
+  {
+   "t": 1797157974.118,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_76\",\"element\":\"primary copy\",\"proposed_change\":\"Update ad_76 copy to align with ad_75 while retaining the booking cue\",\"reason\":\"Ad_76 failed the secondary no-show limit at 20.69% in Greater London, so copy adjustments are needed before scaling.\",\"reference\":\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\"source_id\":\"ad_76\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm A: ad_75 baseline copy\",\"Arm B: ad_75 with book-now framing\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm ($28)\"],\"comparison_id\":null,\"decision_rule\":\"Switch if clearer booking cue lowers cost per attended test drive and dealer no-show rate stays at or below 18% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad_75 achieved 23 qualifying outcomes confirmed via outcome-report_1583 at $4.52 per outcome with a 16.0% no-show rate.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad_76 in Greater London achieved 30 qualifying outcomes at $3.47 per outcome but failed the secondary limit with a 20.69% no-show rate.\"}],\"rationale\":\"Deploy ad_75 in Greater London up to its $69.00 cap and ad_76 in West Midlands up to its $78.00 cap. Ad_75 recorded 23 qualifying outcomes at $4.52 per outcome with a 16.0% no-show rate under outcome-report_1583, while ad_76 in West Midlands recorded 16 qualifying outcomes at $6.50 per outcome with a 15.22% no-show rate under outcome-report_1585, both meeting the 18% limit. Ad_76 in Greater London is blocked because its 20.69% no-show rate misses the client limit. The $57.00 unallocated budget fully supports the proposed $56.00 test at $28 per arm. Each eligible business counts one attended Kangoo E-Tech test drive in the featured trim.\"}"
+  },
+  {
+   "t": 1797157974.123,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The creative recommendation for ad_76 attributes the failure of the no-show rate to the copy, but the comparison logic changes multiple elements (copy and booking cue) without isolating the impact.\",\"The draft fails to specify a review date for the proposed test, which is required to determine if the timeline supports the decision rule.\",\"The draft does not explicitly state what can go live today regarding the timestamp or specific copy line for the test arms.\"]}"
+  },
+  {
+   "t": 1797157974.153,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_76\",\"element\":\"primary copy\",\"proposed_change\":\"Update ad_76 primary copy to match ad_75 style while keeping the Book Now CTA.\",\"reason\":\"Ad_76 missed the 18% no-show limit at 20.69% in Greater London, so copy adjustments are needed before scaling.\",\"reference\":\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\"source_id\":\"ad_76\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm A: ad_75 baseline\",\"Arm B: ad_75 with book-now framing\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm ($28)\"],\"comparison_id\":null,\"decision_rule\":\"Switch if clearer booking cue lowers cost per attended eligible test drive and dealer no-show rate stays at or below 18% after both arms settle by 2026-04-26.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad_75 achieved 23 qualifying outcomes confirmed via outcome-report_1583 at $4.52 per outcome with a 16.0% no-show rate.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad_76 in Greater London achieved 30 qualifying outcomes at $3.47 per outcome but failed the secondary limit with a 20.69% no-show rate under secondary-report_863.\"}],\"rationale\":\"Deploy ad_75 in Greater London up to its $69.00 cap and ad_76 in West Midlands up to its $78.00 cap. Ad_75 recorded 23 qualifying outcomes under outcome-report_1583 at $4.52 per outcome with a 16.0% no-show rate, while ad_76 in West Midlands recorded 16 qualifying outcomes under outcome-report_1585 at $6.50 per outcome with a 15.22% no-show rate, both meeting the 18% limit. Ad_76 in Greater London is blocked because its 20.69% no-show rate misses the client limit under secondary-report_863. The $57.00 unallocated budget fully supports the proposed $56.00 test at $28 per arm with a review date of 2026-04-26. Each eligible business counts one attended Kangoo E-Tech test drive in the featured trim.\"}"
+  },
+  {
+   "t": 1797157974.155,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

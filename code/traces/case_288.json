@@ -1,0 +1,283 @@
+{
+ "case_id": "case_288",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-15",
+ "elapsed_s": 0.22,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2155"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks for a benchmark review using delivery_2155 as a reference, but delivery_2155 is associated with ad_28 in scope_1219, which is ineligible for this request.",
+   "Budget for this request is 145.0 USD, constrained by the scope_1220 max_spend_usd."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_28@scope_1219",
+  "dropped solver-known exclusion ad_29@scope_1221"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_28@scope_1219": "scope is not eligible for this request",
+   "ad_29@scope_1221": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.063,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797157971.063,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_288",
+    "as_of": "2026-03-15",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.063,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.101,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.114,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.114,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157971.114,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.114,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_288",
+    "as_of": "2026-03-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.114,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797157971.114,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_1219\",\"reason\":\"scope_1219 is not eligible for this request\",\"basis\":\"market_closed\"},{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_1221\",\"reason\":\"scope_1221 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for a benchmark review using delivery_2155 as a reference, but delivery_2155 is associated with ad_28 in scope_1219, which is ineligible for this request.\",\"Budget for this request is 145.0 USD, constrained by the scope_1220 max_spend_usd.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2155\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks for a benchmark review using delivery_2155 as a reference, but delivery_2155 is associated with ad_28 in scope_1219, which is ineligible for this request.\",\"Budget for this request is 145.0 USD, constrained by the scope_1220 max_spend_usd.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_28@scope_1219",
+    "dropped solver-known exclusion ad_29@scope_1221"
+   ]
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_28\",\"scope_1220\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_288",
+    "as_of": "2026-03-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.151,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2155"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157971.185,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2155\",\"detail\":\"Reference delivery 2155 measured landing engaged sessions rather than four active lines and completed ports, making it an invalid benchmark.\"}],\"rationale\":\"Spend $145 on ad_28 in scope_1220 within Dallas–Fort Worth. Delivery 2155 is not a valid benchmark because it measured engaged landing sessions instead of four active lines and completed ports, and it belongs to scope_1219 which is ineligible for this request. Ad_28 in scope_1220 achieved a qualifying cost per outcome of $5.40 and met the secondary transfer failure rate limit of 6.67%. Ad_29 is blocked in this scope because the solver allocated the entire $145 budget to ad_28. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.199,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state where to spend for households with four active lines and completed ports, as it only mentions the scope and ad ID without confirming if this specific allocation targets the requested household segment.\",\"The draft does not provide a calculation or explanation of how the $145 budget aligns with the cost per outcome of $5.40 to determine the expected volume of qualifying households.\"]}"
+  },
+  {
+   "t": 1797157971.239,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2155\",\"detail\":\"Reference delivery 2155 measured landing engaged sessions rather than four active lines and completed ports, making it an invalid benchmark.\"},{\"source_id\":\"scope_1220\",\"detail\":\"Scope 1220 targets family plan shoppers comparing four-line costs in Dallas–Fort Worth and is eligible for this request.\"}],\"rationale\":\"Spend the $145 budget on ad_28 in scope_1220 to target family plan shoppers in Dallas–Fort Worth for households with four active lines and completed ports. Delivery 2155 is not a valid benchmark because it measured engaged landing sessions instead of four active lines and completed ports, and it belongs to scope_1219 which is ineligible. Ad_28 in scope_1220 achieved a qualifying cost per outcome of $5.40 and a secondary transfer failure rate of 6.67%, which meets the 10% limit. At $5.40 per outcome, the $145 budget is expected to yield approximately 26 qualifying households. Ad_29 is blocked because the solver allocated the entire $145 budget to ad_28, leaving $0 unallocated money.\"}"
+  },
+  {
+   "t": 1797157971.264,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a concrete calculation for the number of households expected to be credited based on the specific criteria of four active lines and completed ports within seven days, as the current estimate of 26 households is based on a generic cost per outcome rather than the specific conversion rate for the requested segment.\",\"The draft does not explicitly state what can go live today regarding the specific timestamp or copy line required for the ad_28 execution.\"]}"
+  },
+  {
+   "t": 1797157971.284,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_28\",\"element\":\"headline\",\"proposed_change\":\"Highlight the $25 per month per line offer for four lines directly in the primary copy.\",\"reason\":\"Ad 28 achieved a qualifying cost per outcome of $5.40 in scope_1220.\",\"reference\":\"AT&T unlimited starting at $25 mo per line for 4 lines\",\"source_id\":\"ad_28\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2155\",\"detail\":\"Reference delivery 2155 measured landing engaged sessions rather than four active lines and completed ports, making it an invalid benchmark.\"},{\"source_id\":\"scope_1220\",\"detail\":\"Scope 1220 targets family plan shoppers comparing four-line costs in Dallas–Fort Worth and is eligible for this request.\"}],\"rationale\":\"Spend the $145 budget on ad_28 in scope_1220 to target family plan shoppers in Dallas–Fort Worth. Delivery 2155 is not a valid benchmark because it measured engaged sessions instead of four active lines and completed ports, and it belongs to an ineligible scope. Ad_28 in scope_1220 can go live today using static copy featuring 'AT&T unlimited starting at $25 mo per line for 4 lines' and the 'Shop Now' CTA. It achieved a qualifying cost per outcome of $5.40 with outcome-report_4520 and a secondary transfer failure rate of 6.67% under secondary-report_2194, meeting the 10% limit. Based on historical delivery 2152, ad_28 generated 105 qualifying outcomes at $5.40 per outcome, but no exact outcome count can be projected for the $145 budget without a specific conversion rate. Ad_29 is blocked because the solver allocated the entire $145 budget to ad_28, leaving $0.0 unallocated money.\"}"
+  },
+  {
+   "t": 1797157971.287,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

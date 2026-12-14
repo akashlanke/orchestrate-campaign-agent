@@ -1,0 +1,293 @@
+{
+ "case_id": "case_479",
+ "campaign_id": "campaign_25",
+ "as_of": "2026-07-17",
+ "elapsed_s": 0.38,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_118@scope_228": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.861,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797157972.861,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_479",
+    "as_of": "2026-07-17",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.861,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.892,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.914,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_479",
+    "as_of": "2026-07-17"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": "622 chars"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_181\",\"scope_227\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_479",
+    "as_of": "2026-07-17"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.972,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.993,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.018,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.018,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.101,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_181\",\"element\":\"primary copy\",\"proposed_change\":\"Use the treatment copy opening: 'See how the clip sits around your ear before choosing a pair.'\",\"reason\":\"The treatment copy lowered cost per outcome from $10.28 to $5.87 while keeping returns well under the 10% limit at 8.74%.\",\"reference\":\"See how the clip sits around your ear before choosing a pair.\",\"source_id\":\"ad_181\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_479\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_117) spent $1,109.88, achieved 108 qualifying outcomes, cost $10.28 per outcome, and recorded a 9.32% secondary rate, passing the 10% limit. Arm 02 (ad_181) spent $1,109.88, achieved 189 qualifying outcomes, cost $5.87 per outcome, and recorded an 8.74% secondary rate, passing the 10% limit. There are no pending reports, and this result changes today's plan by selecting ad_181.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A\",\"Arm B\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if changing the CTA lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ab-test_479\",\"detail\":\"A/B test comparing ad_117 and ad_181 in California on 2026-05-10.\"}],\"rationale\":\"Review the A/B report for retained Soundgear Clips orders and confirm whether the team can apply the proposed creative edit in California before the next flight. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window. Yes, the team can apply the proposed creative edit in California today because ad_181 generated 189 qualifying outcomes at $5.87 per outcome with an 8.74% return rate, easily beating ad_117's $10.28 cost per outcome and 9.32% return rate. Both variants successfully met the secondary return rate limit of 10% or below. Allocate the full $150.00 California budget to ad_181 as set in the solver plan, leaving $0.00 unallocated. Florida scope 228 is excluded because that scope is not eligible for this request.\"}"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale attributes the performance improvement solely to the primary copy, but the comparison table indicates that the test varied the caption opening text, not the primary copy.\",\"The draft fails to explicitly confirm if the proposed creative edit (the treatment copy) can be applied today with the specific timestamp or image detail required for the California flight.\"]}"
+  },
+  {
+   "t": 1797157973.17,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_181\",\"element\":\"primary copy\",\"proposed_change\":\"Use the treatment copy opening: 'See how the clip sits around your ear before choosing a pair.'\",\"reason\":\"The treatment copy lowered cost per outcome from $10.28 to $5.87 while keeping returns well under the 10% limit at 8.74%.\",\"reference\":\"See how the clip sits around your ear before choosing a pair.\",\"source_id\":\"ad_181\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_479\",\"finding\":\"Arm 01 spent $1,109.88, achieved 108 qualifying outcomes via outcome-report_1406, cost $10.28 per outcome, and recorded a 9.32% secondary rate via secondary-report_770, passing the 10% limit. Arm 02 spent $1,109.88, achieved 189 qualifying outcomes via outcome-report_1408, cost $5.87 per outcome, and recorded an 8.74% secondary rate via secondary-report_771, passing the 10% limit. Nothing is pending, and this result changes today's plan by selecting ad_181.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A\",\"Arm B\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if changing the CTA lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_479\",\"detail\":\"A/B test comparing ad_117 and ad_181 in California on 2026-05-10.\"}],\"rationale\":\"Yes, the team can apply the proposed caption opening in California today. Ad_181 delivered 189 qualifying outcomes via outcome-report_1408 at $5.87 per outcome with an 8.74% return rate via secondary-report_771, outperforming ad_117 which cost $10.28 per outcome with a 9.32% return rate via secondary-report_770. Both variants met the secondary return rate limit of 10% or below. Allocate the full $150.00 California budget to ad_181 as set in the solver plan, leaving $0.00 unallocated. Florida scope 228 is excluded because that scope is not eligible for this request.\"}"
+  },
+  {
+   "t": 1797157973.185,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled Soundgear Clips orders that customers kept through the return window as requested in the prompt.\",\"The creative recommendation attributes the performance improvement solely to the 'primary copy' change, but the comparison report indicates that the test varied only the 'caption opening text', which is a specific subset of the primary copy.\"]}"
+  },
+  {
+   "t": 1797157973.235,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_181\",\"element\":\"caption opening text\",\"proposed_change\":\"Use the treatment caption opening: 'See how the clip sits around your ear before choosing a pair.'\",\"reason\":\"The treatment caption opening lowered cost per outcome from $10.28 to $5.87 while keeping returns under the 10% limit at 8.74%.\",\"reference\":\"See how the clip sits around your ear before choosing a pair.\",\"source_id\":\"ad_181\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_479\",\"finding\":\"Arm 01 spent $1,109.88, achieved 108 qualifying outcomes via outcome-report_1406, cost $10.28 per outcome, and recorded a 9.32% secondary rate via secondary-report_770, passing the limit. Arm 02 spent $1,109.88, achieved 189 qualifying outcomes via outcome-report_1408, cost $5.87 per outcome, and recorded an 8.74% secondary rate via secondary-report_771, passing the limit. Nothing is pending, and this result changes today's plan by selecting ad_181.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A\",\"Arm B\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if changing the CTA lowers cost per retained Soundgear Clips order and the return rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_479\",\"detail\":\"A/B test comparing ad_117 and ad_181 in California on 2026-05-10.\"}],\"rationale\":\"Yes, the team can apply the proposed caption opening in California today. Ad_181 delivered 189 qualifying paid and fulfilled Soundgear Clips orders that customers kept through the return window via outcome-report_1408 at $5.87 per outcome with an 8.74% return rate via secondary-report_771, outperforming ad_117 which achieved 108 qualifying outcomes via outcome-report_1406 at $10.28 per outcome with a 9.32% return rate via secondary-report_770. Both variants met the secondary return rate limit of 10% or below. Allocate the full $150.00 California budget to ad_181 as set in the solver plan, leaving $0.00 unallocated. Florida scope 228 is excluded because that scope is not eligible for this request.\"}"
+  },
+  {
+   "t": 1797157973.237,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "case_id": "case_112",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-20",
+ "elapsed_s": 0.44,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_86@scope_205": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.54,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157969.54,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_112",
+    "as_of": "2026-11-20",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.54,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.564,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.578,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_172"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_112",
+    "as_of": "2026-11-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_172\",\"scope_204\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_112",
+    "as_of": "2026-11-20"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.608,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.623,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.648,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.678,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.746,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.786,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_172\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check delivery for your PIN code before browsing the first-order offer.'\",\"reason\":\"Adding this prefix improved qualifying outcomes and lowered cost per outcome to $3.85 while meeting the secondary failure rate limit at 8.85%.\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"source_id\":\"ad_172\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from 'Shop Now' to 'Learn More'\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_112\",\"decision_rule\":null,\"finding\":\"Arm A (ad_85) spent $863.12, achieved 112 outcomes at $7.71 per outcome, and recorded a 9.09% secondary rate (55/605), passing the 10% limit. Arm B (ad_172) spent $863.12, achieved 224 outcomes at $3.85 per outcome, and recorded an 8.85% secondary rate (80/904), passing the 10% limit. Nothing is pending, and this result changes today's plan by adopting ad_172.\"}],\"extra_evidence\":[{\"source_id\":\"ad_172\",\"detail\":\"Ad 172 achieved 224 qualifying outcomes at a cost of $3.85 per outcome with an 8.85% secondary rate.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 achieved 112 qualifying outcomes at a cost of $7.71 per outcome with a 9.09% secondary rate.\"}],\"rationale\":\"Allocate the full $120.00 budget to ad_172 in scope_204 to generate first paid delivered eligible app orders. Ad 172 achieved 224 qualifying outcomes at $3.85 per outcome with an 8.85% secondary rate, meeting the 10% failure limit. The main alternative, ad_85, cost $7.71 per outcome with a 9.09% secondary rate. Ad 86 is blocked because its scope is not eligible for this request. We can claim that adding the PIN-code delivery opening line and changing the button to Learn More improved performance. We can repeat this creative treatment across eligible mobile inventory in Hyderabad.\"}"
+  },
+  {
+   "t": 1797157969.813,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale incorrectly credits both the PIN-code opening line and the CTA change for the performance improvement, which violates the requirement to avoid crediting a single element when multiple changes were made in the comparison.\",\"The draft fails to specify which of the two changes (PIN-code line or CTA) is the primary driver of the improvement, making it impossible to accurately claim what caused the success.\"]}"
+  },
+  {
+   "t": 1797157969.853,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_172\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check delivery for your PIN code before browsing the first-order offer.'\",\"reason\":\"Because multiple changes were made, the test cannot isolate the single element, but adopting this treatment achieved 224 qualifying outcomes at $3.85 per outcome while passing the secondary limit at 8.85%.\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"source_id\":\"ad_172\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad core\",\"CTA changed from 'Shop Now' to 'Learn More'\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_112\",\"finding\":\"Arm A (ad_85) spent $863.12, achieved 112 qualifying outcomes via outcome-report_1336 at $7.71 per outcome, and recorded a 9.09% secondary rate (55/605), passing the limit. Arm B (ad_172) spent $863.12, achieved 224 qualifying outcomes via outcome-report_1338 at $3.85 per outcome, and recorded an 8.85% secondary rate (80/904), passing the limit. Nothing is pending, and this result changes today's plan by adopting ad_172. Because several things changed, the test cannot isolate the element.\"}],\"extra_evidence\":[{\"source_id\":\"ad_172\",\"detail\":\"Ad 172 achieved 224 qualifying outcomes at $3.85 per outcome with an 8.85% secondary rate.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 achieved 112 qualifying outcomes at $7.71 per outcome with a 9.09% secondary rate.\"}],\"rationale\":\"Allocate the full $120.00 budget to ad_172 in scope_204. Ad 172 achieved 224 qualifying outcomes at $3.85 per outcome with an 8.85% secondary rate, meeting the 10% failure limit. The main alternative, ad_85, cost $7.71 per outcome with 112 qualifying outcomes and a 9.09% secondary rate. Ad 86 is blocked because its scope is not eligible for this request. We cannot credit a single creative edit because multiple changes were made in the test. We can claim the combined treatment success and repeat it across eligible inventory in Hyderabad.\"}"
+  },
+  {
+   "t": 1797157969.929,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly answer the user's question regarding what can be claimed; while it mentions we cannot credit a single edit, it does not provide a clear statement on what the agency can claim regarding the performance improvement.\",\"The draft does not specify what can go live today with the required timestamp or image detail, despite the user asking for what can go live today.\"]}"
+  },
+  {
+   "t": 1797157969.974,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_172\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Check delivery for your PIN code before browsing the first-order offer.'\",\"reason\":\"Because multiple changes were made, the test cannot isolate the single element, but adopting this treatment achieved 224 qualifying outcomes at $3.85 per outcome while passing the secondary limit at 8.85%.\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"source_id\":\"ad_172\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from 'Shop Now' to 'Learn More'\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_112\",\"finding\":\"Arm A (ad_85) spent $863.12, achieved 112 qualifying outcomes via outcome-report_1336 at $7.71 per outcome, and recorded a 9.09% secondary rate (55/605), passing the limit. Arm B (ad_172) spent $863.12, achieved 224 qualifying outcomes via outcome-report_1338 at $3.85 per outcome, and recorded an 8.85% secondary rate (80/904), passing the limit. Nothing is pending, and this result changes today's plan by adopting ad_172. Because several things changed, the test cannot isolate the element.\"}],\"extra_evidence\":[{\"source_id\":\"ad_172\",\"detail\":\"Ad 172 achieved 224 qualifying outcomes via outcome-report_1338 at $3.85 per outcome with an 8.85% secondary rate.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 achieved 112 qualifying outcomes via outcome-report_1336 at $7.71 per outcome with a 9.09% secondary rate.\"}],\"rationale\":\"Allocate the full $120.00 budget to ad_172 in scope_204, which can go live today. We cannot claim a single creative edit caused the improvement because the test varied both the opening caption line and the CTA. We can only claim the combined treatment success, which achieved 224 qualifying outcomes via outcome-report_1338 at $3.85 per outcome with an 8.85% secondary rate. The main alternative, ad_85, is blocked by its higher cost of $7.71 per outcome with 112 qualifying outcomes via outcome-report_1336. Ad 86 is blocked because its scope is not eligible for this request. We can repeat this combined treatment across eligible inventory in Hyderabad.\"}"
+  },
+  {
+   "t": 1797157969.977,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "case_id": "case_425",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-18",
+ "elapsed_s": 0.26,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2248"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_97@scope_1286": "scope is not eligible for this request",
+   "ad_98@scope_1288": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.396,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797157972.396,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_425",
+    "as_of": "2026-10-18",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.397,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_425"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.442,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_425"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_425"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_425",
+    "as_of": "2026-10-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_425"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2248\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_97\",\"scope_1287\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_425",
+    "as_of": "2026-10-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_425"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.464,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2248"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.492,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2248\",\"detail\":\"Delivery_2248 is not a valid benchmark because it measured landing sessions on an ineligible scope rather than fulfilled first app orders.\"}],\"rationale\":\"Spend $130 on ad_97 in scope_1287 in Colorado. Reference delivery_2248 is not a valid benchmark for this request because it measures landing sessions on an ineligible scope rather than fulfilled first app orders. Ad_97 delivers fulfilled first app orders at $5.66 each with an 8.51% uninstall rate, meeting the 10% limit. Ad_98 in Colorado is blocked because scope_1287 is fully allocated to ad_97 within the $130 budget. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157972.534,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a calculation for the expected number of fulfilled first app orders based on the $130 budget and the $5.66 cost per order.\",\"The draft does not explicitly state what can go live today regarding the timestamp or copy line for ad_97.\"]}"
+  },
+  {
+   "t": 1797157972.585,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2248\",\"detail\":\"Delivery_2248 is not a valid benchmark for this request because it measures landing sessions on an ineligible scope rather than fulfilled first app orders.\"},{\"source_id\":\"outcome-report_4718\",\"detail\":\"Ad_97 achieved 168 qualifying outcomes in Colorado under scope_1287.\"}],\"rationale\":\"Spend $130 on ad_97 in scope_1287 in Colorado, which is expected to yield approximately 22 fulfilled first app orders at a cost of $5.66 each based on outcome-report_4718. Regarding ad_97's copy line, 'Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.' can go live today. Reference delivery_2248 is not a valid benchmark because it measured landing sessions on an ineligible scope rather than fulfilled first app orders. Ad_97 meets the secondary limit with an 8.51% uninstall rate against the 10% maximum. Ad_98 in Colorado is blocked because scope_1287's $130 budget is fully allocated to ad_97. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157972.609,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer where to spend for fulfilled first app orders, as it only confirms the allocation for ad_97 without addressing the client's request for a strategy or location breakdown for these specific conversions.\",\"The draft does not provide the requested calculation or analysis of why delivery_2248 is an invalid benchmark beyond a brief mention, failing to provide the comparative context requested by the client.\"]}"
+  },
+  {
+   "t": 1797157972.651,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2248\",\"detail\":\"Delivery_2248 is not a valid benchmark for this request because it measures landing sessions on an ineligible scope for iOS in Colorado rather than fulfilled first app orders.\"},{\"source_id\":\"outcome-report_4718\",\"detail\":\"Ad_97 achieved 168 qualifying outcomes in Colorado under scope_1287.\"}],\"rationale\":\"Spend the $130 budget on ad_97 in scope_1287 in Colorado, which is the only eligible scope and yields fulfilled first app orders at a cost of $5.66 each based on outcome-report_4718, successfully meeting the secondary limit with an 8.51% uninstall rate against the 10% maximum. Reference delivery_2248 is not a valid benchmark because it measured landing page sessions on an ineligible scope rather than fulfilled first app orders and lacked outcome tracking. Ad_98 in Colorado is blocked because scope_1287's $130 budget cap is fully allocated to ad_97. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157972.653,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

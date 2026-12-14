@@ -1,0 +1,285 @@
+{
+ "case_id": "case_172",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-22",
+ "elapsed_s": 0.4,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_usd": 78.0,
+  "excluded": {
+   "ad_75@scope_406": "no confirmed qualifying outcomes",
+   "ad_75@scope_407": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.09,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797157970.09,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_172",
+    "as_of": "2026-04-22",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157970.09,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.13,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_172",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_76\",\"scope_406\",77.0,\"ad_limit\"]]",
+   "unallocated": 78.0
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_172",
+    "as_of": "2026-04-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.159,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.184,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.214,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.261,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.304,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_75\",\"element\":\"headline\",\"proposed_change\":\"Change primary copy and CTA to match ad_76 by asking fleet owners to book an electric test drive with a participating dealer.\",\"reason\":\"Ad_75 generated zero qualifying outcomes and $448.88 in spend, whereas ad_76 drove 44 confirmed outcomes at a cost of $12.11 each.\",\"reference\":\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\"source_id\":\"ad_75\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_75_revised\",\"ad_76_control\"],\"varied\":[\"ad copy and CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_75_revised lowers cost per attended eligible test drive and dealer_no_show_rate stays at or below 18.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 spent $448.88 with 37,873 impressions and zero qualifying outcomes.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 delivered 44 qualifying outcomes at $12.11 per outcome with a 15.93% no-show rate.\"}],\"rationale\":\"Commit $77.00 to ad_76 in Greater London for attended eligible Kangoo E-Tech test drives, reaching 44 confirmed outcomes at $12.11 each and a 15.93% dealer no-show rate. Ad 75 is blocked due to zero confirmed qualifying outcomes after $448.88 in spend. Recommend a follow-up creative test for ad_75 since the current cohort has a settled count of zero. There is $78.00 in unallocated money remaining in scope_406, but it cannot be deployed to ad_75 until the creative is revised and tested.\"}"
+  },
+  {
+   "t": 1797157970.323,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale recommends a follow-up creative test for ad_75, which contradicts the account note stating to recommend this only if the current cohort has a settled count of zero, while the rationale simultaneously acknowledges the count is zero but then claims it cannot be deployed until the creative is revised.\",\"The creative recommendation attributes the poor performance of ad_75 solely to the headline, but the comparison proposal changes both the ad copy and the CTA, violating the instruction to not credit one creative element when the comparison changed several things.\",\"The draft fails to answer what can be committed now regarding the unallocated $78.00, as it only mentions the $77.00 allocation for ad_76.\"]}"
+  },
+  {
+   "t": 1797157970.384,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_75\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to ask fleet operators to book a test drive with a participating dealer.\",\"reason\":\"Ad_75 generated zero qualifying outcomes across $448.88 in spend, whereas ad_76 drove 44 confirmed outcomes at a cost of $12.11 each.\",\"reference\":\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\"source_id\":\"ad_75\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_75_revised\",\"ad_76_control\"],\"varied\":[\"ad copy\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_75_revised lowers cost per attended_eligible_kangoo_e_tech_test_drive and dealer_no_show_rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 spent $448.88 with 37,873 impressions and zero qualifying outcomes under outcome-report_1903.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 delivered 44 qualifying outcomes at $12.11 per outcome with a 15.93% no-show rate.\"}],\"rationale\":\"Commit $77.00 to ad_76 in Greater London for attended eligible Kangoo E-Tech test drives, reaching 44 confirmed outcomes under outcome-report_1901 at $12.11 each and a 15.93% dealer no-show rate. Ad 75 is blocked due to zero confirmed qualifying outcomes in outcome-report_1903. Because the current cohort has a settled count of zero, recommend a follow-up creative test for ad_75. The remaining $78.00 in unallocated money in scope_406 cannot be committed today because ad_76 is capped at $77.00 by ad-limit_88 and ad_75 has zero qualifying outcomes.\"}"
+  },
+  {
+   "t": 1797157970.421,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today, specifically missing the timestamp or copy line for the proposed ad_75 revision.\",\"The comparison design is invalid because it varies both ad copy and CTA while claiming to hold spend per arm fixed, which contradicts the budget constraints and the fact that ad_76 is capped at $77.00.\",\"The rationale credits the performance difference between ad_75 and ad_76 to the creative, but the comparison proposal changes multiple elements (copy and CTA) simultaneously, violating the requirement to isolate variables.\"]}"
+  },
+  {
+   "t": 1797157970.492,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_75\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'\",\"reason\":\"Ad_75 generated zero qualifying outcomes across $448.88 in spend, whereas ad_76 drove 44 confirmed outcomes at a cost of $12.11 each.\",\"reference\":\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\"source_id\":\"ad_75\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_75_revised\",\"ad_76_control\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_75_revised lowers cost per attended_eligible_kangoo_e_tech_test_drive and dealer_no_show_rate stays at or below 18% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 spent $448.88 with 37,873 impressions and zero qualifying outcomes under outcome-report_1903.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 delivered 44 qualifying outcomes at $12.11 per outcome with a 15.93% no-show rate under outcome-report_1901.\"}],\"rationale\":\"Commit $77.00 to ad_76 in Greater London for attended eligible Kangoo E-Tech test drives, reaching 44 confirmed outcomes under outcome-report_1901 at $12.11 each and a 15.93% dealer no-show rate. Ad 75 is blocked due to zero confirmed qualifying outcomes in outcome-report_1903. Because the current cohort has a settled count of zero, recommend a follow-up creative test for ad_75 revising its primary copy. The remaining $78.00 in unallocated money in scope_406 cannot be committed today because ad_76 is capped at $77.00 by ad-limit_88 and ad_75 has zero qualifying outcomes.\"}"
+  },
+  {
+   "t": 1797157970.494,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

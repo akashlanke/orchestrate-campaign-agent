@@ -1,0 +1,267 @@
+{
+ "case_id": "case_482",
+ "campaign_id": "campaign_22",
+ "as_of": "2026-07-22",
+ "elapsed_s": 0.26,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_usd": 68.0,
+  "excluded": {
+   "ad_102@scope_574": "no confirmed qualifying outcomes",
+   "ad_102@scope_575": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.879,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797157972.879,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_482",
+    "as_of": "2026-07-22",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157972.88,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.914,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_482",
+    "as_of": "2026-07-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": "677 chars"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157972.932,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_101\",\"scope_574\",67.0,\"ad_limit\"]]",
+   "unallocated": 68.0
+  },
+  {
+   "t": 1797157972.933,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_482",
+    "as_of": "2026-07-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.933,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.95,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.966,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.982,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"headline\",\"proposed_change\":\"Highlight the Da Hong Pao oolong variant more prominently and add a clear call to action button.\",\"reason\":\"ad_102 has a settled count of zero qualifying outcomes, confirming the need for a creative revision.\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_101\",\"ad_102\"],\"varied\":[\"creative variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_102 lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"ad_101 achieved 48 qualifying outcomes at $11.25 cost per outcome with a 5.94% cancellation rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 recorded 0 confirmed qualifying outcomes in Los Angeles under scope_574.\"}],\"rationale\":\"Commit $67.00 to ad_101 in Los Angeles, which achieved 48 qualifying outcomes at a cost of $11.25 per outcome and a 5.94% cancellation rate meeting the 8% limit. Ad_102 is blocked because it has zero confirmed qualifying outcomes in Los Angeles. Because the current cohort for ad_102 has a settled count of zero, we recommend a follow-up creative test comparing ad_101 and ad_102 with equal spend. There is $68.00 in unallocated money remaining in scope_574 that cannot be spent until ad_102 proves viable.\"}"
+  },
+  {
+   "t": 1797157972.996,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's question regarding what can be committed now, as it only discusses the $67.00 allocation for ad_101 and leaves the remaining $68.00 unallocated without a clear commitment strategy.\",\"The comparison section claims to hold the CTA and copy fixed while proposing a creative revision for ad_102 that includes adding a clear call to action button, which contradicts the claim that the CTA is held fixed.\",\"The draft does not explicitly state what would change the plan or trigger a shift in the test design beyond the settled count condition.\"]}"
+  },
+  {
+   "t": 1797157973.064,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"headline\",\"proposed_change\":\"Incorporate a clear call to action button and emphasize the Da Hong Pao oolong variant.\",\"reason\":\"ad_102 recorded a settled count of zero qualifying outcomes under outcome-report_2484, confirming the creative needs revision.\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_101\",\"ad_102\"],\"varied\":[\"creative visual and product focus\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_102 lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"ad_101 achieved 48 qualifying outcomes under outcome-report_2482 at $11.25 cost per outcome with a 5.94% cancellation rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 recorded 0 confirmed qualifying outcomes under outcome-report_2484 in Los Angeles under scope_574.\"}],\"rationale\":\"Commit $67.00 to ad_101 in Los Angeles, which achieved 48 qualifying outcomes under outcome-report_2482 at $11.25 per outcome and a 5.94% cancellation rate, meeting the 8% limit. Ad_102 is blocked because it has a settled count of zero qualifying outcomes under outcome-report_2484. Because the current cohort for ad_102 has a settled count of zero, the account note triggers a follow-up creative test for ad_102. There is $68.00 in unallocated money remaining in scope_574 that cannot be spent today due to ad_102 being blocked. Discovering a positive qualifying outcome count for a revised ad_102 would change the plan and unlock further spending.\"}"
+  },
+  {
+   "t": 1797157973.1,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can be committed today regarding the follow-up test for ad_102, given the $68.00 unallocated budget.\",\"The comparison section incorrectly claims that 'spend per arm' is held fixed, which contradicts the fact that ad_102 is blocked and has zero spend while ad_101 is allocated $67.00.\",\"The creative recommendation attributes the need for revision solely to the settled count of zero, ignoring that the comparison changed both the creative visual and the product focus simultaneously.\"]}"
+  },
+  {
+   "t": 1797157973.139,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_102\",\"element\":\"headline\",\"proposed_change\":\"Incorporate a clear call to action button and emphasize the Da Hong Pao oolong variant.\",\"reason\":\"ad_102 recorded a settled count of zero qualifying outcomes under outcome-report_2484, and the test changed both the creative visual and product focus simultaneously.\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"source_id\":\"ad_102\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_101\",\"ad_102\"],\"varied\":[\"creative visual and product focus\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_102 lowers cost per fulfilled_paid_featured_tiramisu_drink_order and paid_pickup_cancellation_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_101\",\"detail\":\"ad_101 achieved 48 qualifying outcomes under outcome-report_2482 at $11.25 cost per outcome with a 5.94% cancellation rate.\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 recorded 0 confirmed qualifying outcomes under outcome-report_2484 in Los Angeles under scope_574.\"}],\"rationale\":\"Commit $67.00 to ad_101 in Los Angeles, which achieved 48 qualifying outcomes under outcome-report_2482 at $11.25 per outcome and a 5.94% cancellation rate, meeting the 8% limit. Ad_102 is blocked today due to having zero confirmed qualifying outcomes under outcome-report_2484, meaning nothing from the unallocated $68.00 can be committed to ad_102 for now. Because the current cohort for ad_102 has a settled count of zero, the account note triggers a follow-up creative test for ad_102 once revised. Discovering a positive qualifying outcome count for a revised ad_102 would change the plan and unlock further spending.\"}"
+  },
+  {
+   "t": 1797157973.141,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

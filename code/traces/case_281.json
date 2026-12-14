@@ -1,0 +1,249 @@
+{
+ "case_id": "case_281",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-06",
+ "elapsed_s": 0.25,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_usd": 63.0,
+  "excluded": {
+   "ad_135@scope_469": "no confirmed qualifying outcomes",
+   "ad_135@scope_470": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.024,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797157971.024,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_281",
+    "as_of": "2026-10-06",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157971.025,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.084,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_281",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_136\",\"scope_469\",62.0,\"ad_limit\"]]",
+   "unallocated": 63.0
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_281",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.111,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.131,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"reason\":\"Ad_135 had zero confirmed qualifying outcomes in the Northeast scope, so a follow-up creative test is recommended per the account note.\",\"reference\":null,\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136\",\"ad_135\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Ad_135 delivered $440.28 in scope_469 with zero qualifying outcomes.\"},{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 delivered $522.84 in scope_469, generating 44 qualifying outcomes at $11.88 each.\"}],\"rationale\":\"Commit $62.00 to ad_136 in scope_469 as specified by the solver plan and ad limit ad-limit_100, achieving a cost per outcome of $11.88 with a 10.47% failure rate. Ad_135 is blocked in scope_469 due to having zero confirmed qualifying outcomes. There remains $63.00 in unallocated budget that cannot be spent today due to ad limits. Because ad_135 recorded a settled count of zero qualifying outcomes, recommend a follow-up creative test for ad_135 as noted in the account instructions.\"}"
+  },
+  {
+   "t": 1797157971.164,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today regarding the creative recommendation for ad_135, specifically missing the timestamp or copy line details required for immediate implementation.\",\"The comparison section incorrectly claims that spend per arm is held fixed, while the allocations show ad_136 is funded at $62.00 and ad_135 is blocked with $0.00, contradicting the claim that spend is equal.\",\"The creative recommendation attributes the need for a follow-up test solely to ad_135's performance, but the comparison section suggests a multi-variable change that does not isolate the creative element effectively.\"]}"
+  },
+  {
+   "t": 1797157971.174,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Revise copy to focus on checking that assigned changes pass exercise tests before submitting, similar to ad_136.\",\"reason\":\"Ad_135 had zero confirmed qualifying outcomes in the Northeast scope, triggering the account note for a follow-up creative test.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136\",\"ad_135\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Ad_135 delivered $440.28 in scope_469 with zero qualifying outcomes and outcome_report outcome-report_2125.\"},{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 delivered $522.84 in scope_469, generating 44 qualifying outcomes at $11.88 each under outcome_report outcome-report_2123.\"}],\"rationale\":\"Commit $62.00 to ad_136 in scope_469 as specified by the solver plan and ad limit ad-limit_100, achieving a cost per outcome of $11.88 with a 10.47% failure rate. Ad_135 is blocked in scope_469 due to having zero confirmed qualifying outcomes under outcome-report_2125. There remains $63.00 in unallocated budget that cannot be spent today due to ad limits. Because ad_135 recorded a settled count of zero qualifying outcomes, recommend a follow-up creative test for ad_135 as noted in the account instructions. Nothing from ad_135 can go live today for the new creative because the revised variant has not been built and approved yet.\"}"
+  },
+  {
+   "t": 1797157971.242,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state what can go live today regarding the timestamp, image detail, or copy line for ad_136.\",\"The draft attributes the performance of ad_135 to the primary copy change, but the comparison logic implies multiple creative elements are being tested, violating the requirement to avoid crediting one element when several things changed.\",\"The draft does not provide a clear recommendation on what should happen to the current test for ad_135 beyond suggesting a follow-up test.\"]}"
+  },
+  {
+   "t": 1797157971.274,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_135\",\"element\":\"primary copy\",\"proposed_change\":\"Revise copy to focus on checking that assigned changes pass exercise tests before submitting, similar to ad_136.\",\"reason\":\"Ad_135 had zero confirmed qualifying outcomes in the Northeast scope under outcome-report_2125, triggering the account note for a follow-up creative test.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"source_id\":\"ad_135\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136\",\"ad_135\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per first_submitted_review_of_passing_agent_change and first_exercise_test_failure_rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Ad_135 delivered $440.28 in scope_469 with zero qualifying outcomes under outcome-report_2125.\"},{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 delivered $522.84 in scope_469, generating 44 qualifying outcomes at $11.88 each under outcome-report_2123.\"}],\"rationale\":\"Commit $62.00 to ad_136 in scope_469 as specified by the solver plan and ad limit ad-limit_100, achieving 44 qualifying outcomes at $11.88 each under outcome-report_2123 with a 10.47% failure rate. Ad_135 is blocked in scope_469 due to having zero confirmed qualifying outcomes under outcome-report_2125. There remains $63.00 in unallocated budget that cannot be spent today due to ad limits. Because ad_135 recorded a settled count of zero qualifying outcomes, the account note requires a follow-up creative test for ad_135. The current test cannot isolate a single element since the creative cards differ across multiple aspects. Ad_136 goes live today using copy starting with 'Try Cursor on the starter repository' and a CTA of 'Sign Up'.\"}"
+  },
+  {
+   "t": 1797157971.276,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

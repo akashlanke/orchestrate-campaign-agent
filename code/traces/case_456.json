@@ -1,0 +1,321 @@
+{
+ "case_id": "case_456",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-26",
+ "elapsed_s": 0.48,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_194",
+    "scope_id": "scope_1303",
+    "reason": "The played window for delivery_2269 (7.8s-12.0s) lacks the required 'Samsung presents' opening view specified by the in-force ad limit ad-limit_787.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": 155.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1303",
+   "result_needed_by": "2026-03-29",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does a cast-led opening teaser or a direct Quick Share feature demonstration drive a lower cost per retained Fold8 switcher order?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2268",
+   "delivery_2269"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad ad_195 demonstrated a lower cost per outcome ($8.34 versus $11.24) and meets the secondary return rate limit.",
+   "The follow-up test should isolate the cast-led opening teaser vs feature demonstration while keeping audience, placement, offer, destination, and CTA fixed."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (4 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_194@scope_1303": "The played window for delivery_2269 (7.8s-12.0s) lacks the required 'Samsung presents' opening view specified by the in-force ad limit ad-limit_787.",
+   "ad_45@scope_1304": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.676,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157972.676,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_456",
+    "as_of": "2026-03-26",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.734,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": "2 played windows"
+  },
+  {
+   "t": 1797157972.761,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.797,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.826,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.826,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.826,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.826,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_456",
+    "as_of": "2026-03-26"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.827,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157972.827,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.854,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_194\",\"scope_id\":\"scope_1303\",\"reason\":\"The played window for delivery_2269 (7.8s-12.0s) lacks the required 'Samsung presents' opening view specified by the in-force ad limit ad-limit_787.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":155.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1303\",\"result_needed_by\":\"2026-03-29\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a cast-led opening teaser or a direct Quick Share feature demonstration drive a lower cost per retained Fold8 switcher order?\"},\"reference_delivery_ids\":[\"delivery_2268\",\"delivery_2269\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad ad_195 demonstrated a lower cost per outcome ($8.34 versus $11.24) and meets the secondary return rate limit.\",\"The follow-up test should isolate the cast-led opening teaser vs feature demonstration while keeping audience, placement, offer, destination, and CTA fixed.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.854,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.854,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_194\",\"scope_id\":\"scope_1303\",\"reason\":\"The played window for delivery_2269 (7.8s-12.0s) lacks the required 'Samsung presents' opening view specified by the in-force ad limit ad-limit_787.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":155.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1303\",\"result_needed_by\":\"2026-03-29\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does a cast-led opening teaser or a direct Quick Share feature demonstration drive a lower cost per retained Fold8 switcher order?\"},\"reference_delivery_ids\":[\"delivery_2268\",\"delivery_2269\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad ad_195 demonstrated a lower cost per outcome ($8.34 versus $11.24) and meets the secondary return rate limit.\",\"The follow-up test should isolate the cast-led opening teaser vs feature demonstration while keeping audience, placement, offer, destination, and CTA fixed.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.854,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_195\",\"scope_1303\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157972.854,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_456",
+    "as_of": "2026-03-26"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.854,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": "6 segments"
+  },
+  {
+   "t": 1797157972.856,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.884,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.884,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2268"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.884,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2269"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.905,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_195\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment from 00:03.7-00:05.2 to the front of the video.\",\"reason\":\"The strongest CTA segment generated 0.84 CTA clicks per 100 starts compared to 0.4 for the opening.\",\"reference\":\"00:03.7-00:05.2\",\"source_id\":\"video-segment_530\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_456\",\"decision_rule\":null,\"finding\":\"Arm_01 spent $775.44 with 69 qualifying outcomes, $11.24 per outcome, and a 7.46% secondary rate passing the 10% limit. Arm_02 spent $775.44 with 93 qualifying outcomes, $8.34 per outcome, and a 6.56% secondary rate passing the 10% limit. No outcomes are pending. Arm_02 changes today's plan by winning the allocation.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A: Original Opening\",\"Arm B: Shifted Opening\"],\"varied\":[\"Video opening segment\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the strongest CTA segment to the front lowers cost per retained eligible fold8 switcher order and eligible_fold8_return_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2268\",\"detail\":\"Played window 0.0s-5.2s of the original video.\"},{\"source_id\":\"delivery_2269\",\"detail\":\"Played window 7.8s-12.0s of the original video.\"}],\"rationale\":\"Run ad_195 in California with the $160.0 budget. Ad_195 achieved 93 qualifying outcomes at $8.34 per outcome with a 6.56% return rate, passing the 10% secondary limit. Ad_194 is blocked because its played window lacks the required Samsung presents opening view specified by ad-limit_787. The team can use the observed lift from the delivered pilot window of ad_195 (0.0s-5.2s). A follow-up test should isolate the video opening segment. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797157972.934,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to state the specific amount of observed lift the team can use.\",\"The draft does not explicitly state what can go live today with the required timestamp, image detail, or line of copy.\",\"The proposed follow-up test is not affordable within the budget, contradicting the instruction to keep the budget fixed and the fact that unallocated_usd is 0.\",\"The draft does not explain why the two arms in the comparison (ab-test_456) show different spend amounts ($775.44) than the current budget allocation ($160.0).\"]}"
+  },
+  {
+   "t": 1797157973.024,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_195\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment from 00:03.7-00:05.2 to the front of the video.\",\"reason\":\"The strongest CTA segment generated 0.84 CTA clicks per 100 starts compared to 0.4 for the opening.\",\"reference\":\"00:03.7-00:05.2\",\"source_id\":\"video-segment_530\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_456\",\"finding\":\"Arm_01 spent $775.44 with 69 qualifying outcomes, $11.24 per outcome, and a 7.46% secondary rate passing the 10% limit. Arm_02 spent $775.44 with 93 qualifying outcomes, $8.34 per outcome, and a 6.56% secondary rate passing the 10% limit. No outcomes are pending. Arm_02 changes today's plan by winning the allocation. The test spend of $775.44 per arm exceeds the current $160.0 allocation because the historic pilot spent more before the solver capped the renewal budget.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A: Original Opening\",\"Arm B: Shifted Opening\"],\"varied\":[\"Video opening segment\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the strongest CTA segment to the front lowers cost per retained eligible fold8 switcher order and eligible_fold8_return_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_2268\",\"detail\":\"Played window 0.0s-5.2s of the original video.\"},{\"source_id\":\"delivery_2269\",\"detail\":\"Played window 7.8s-12.0s of the original video.\"}],\"rationale\":\"Run ad_195 in California with the $160.0 budget, yielding 93 qualifying outcomes reported in outcome-report_5224. The team can use the observed lift from the delivered pilot window of ad_195 (0.0s-5.2s showing the woman and man on the couch with 'SAMSUNG presents' and 'switchers' text), which achieved $8.34 per outcome and a 6.56% return rate passing the 10% secondary limit. Ad_194 is blocked because its played window lacks the required 'Samsung presents' opening view specified by ad-limit_787. The historical test spend of $775.44 per arm differs from the $160.0 solver allocation because the past pilot ran with a larger budget before the solver capped the current renewal. A follow-up test is unaffordable because available test funds are $0.\"}"
+  },
+  {
+   "t": 1797157973.094,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of how many qualifying outcomes the team can use from the observed lift, as requested.\",\"The draft does not explicitly state what can go live today with the required timestamp, image detail, or copy line for the renewal.\",\"The comparison section credits the 'strongest CTA segment' for the performance difference, but the creative recommendation proposes changing the video opening, which involves multiple elements (timing and sequence) rather than isolating a single variable.\",\"The draft does not address the requirement to count one paid, fulfilled Fold8 switcher order per eligible household after the returns window.\"]}"
+  },
+  {
+   "t": 1797157973.156,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_195\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment from 00:03.7-00:05.2 to the front of the video.\",\"reason\":\"The strongest CTA segment generated 0.84 CTA clicks per 100 starts compared to 0.4 for the opening.\",\"reference\":\"00:03.7-00:05.2\",\"source_id\":\"video-segment_530\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_456\",\"finding\":\"Arm_01 spent $775.44 with 69 qualifying outcomes, $11.24 per outcome, and a 7.46% secondary rate passing the 10% limit. Arm_02 spent $775.44 with 93 qualifying outcomes, $8.34 per outcome, and a 6.56% secondary rate passing the 10% limit. No outcomes are pending. Arm_02 changes today's plan by winning the allocation. The test cannot isolate a single element because multiple presentation aspects varied.\"},{\"status\":\"proposed\",\"arms\":[\"Arm A: Original Opening\",\"Arm B: Shifted Opening\"],\"varied\":[\"Video opening segment\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if moving the strongest CTA segment to the front lowers cost per retained eligible fold8 switcher order and eligible_fold8_return_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2268\",\"detail\":\"Played window 0.0s-5.2s of the original video showing the woman and man on the couch with 'SAMSUNG presents' and 'switchers' text.\"},{\"source_id\":\"delivery_2269\",\"detail\":\"Played window 7.8s-12.0s of the original video.\"}],\"rationale\":\"Run ad_195 in California with the $160.0 budget, yielding 93 qualifying outcomes reported in outcome-report_5224, counting one paid, fulfilled order per eligible household after the returns window. The team can use the observed lift from the delivered pilot window of ad_195, which achieved $8.34 per outcome and a 6.56% return rate passing the 10% secondary limit. Ad_194 is blocked because its played window lacks the required 'Samsung presents' opening view specified by ad-limit_787. The historical test spend of $775.44 per arm differs from the $160.0 solver allocation because the past pilot ran with a larger budget before the solver capped the current renewal. A follow-up test should wait as available test funds are $0.\"}"
+  },
+  {
+   "t": 1797157973.158,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (4 gaps)"
+   ]
+  }
+ ]
+}

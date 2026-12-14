@@ -1,0 +1,266 @@
+{
+ "case_id": "case_238",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-14",
+ "elapsed_s": 0.13,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": 9,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_444",
+    "reason": "Ad 98 has a hard spend limit of $65.00 per ad-limit_95, which is insufficient to meet the $130.00 total budget requirement for the remaining spend.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [
+   {
+    "name": "Maximize Ad 97",
+    "lines": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_444",
+      "amount_usd": 130.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "Client request to commit remaining $130 budget."
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 98 is excluded due to the $65.00 ad-limit_95 constraint which prevents it from utilizing the full $130.00 budget.",
+   "Minimum confirmed outcomes requirement of 9 is met by ad_97 (20 confirmed outcomes)."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_98@scope_444": "Ad 98 has a hard spend limit of $65.00 per ad-limit_95, which is insufficient to meet the $130.00 total budget requirement for the remaining spend."
+  },
+  "option_results": [
+   {
+    "name": "Maximize Ad 97",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 21.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157970.651,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797157970.651,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_238",
+    "as_of": "2026-10-14",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157970.652,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.669,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.673,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.673,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157970.673,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.673,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_238",
+    "as_of": "2026-10-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.673,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797157970.673,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.723,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_98\",\"scope_id\":\"scope_444\",\"reason\":\"Ad 98 has a hard spend limit of $65.00 per ad-limit_95, which is insufficient to meet the $130.00 total budget requirement for the remaining spend.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Maximize Ad 97\",\"lines\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_444\",\"amount_usd\":130.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request to commit remaining $130 budget.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 98 is excluded due to the $65.00 ad-limit_95 constraint which prevents it from utilizing the full $130.00 budget.\",\"Minimum confirmed outcomes requirement of 9 is met by ad_97 (20 confirmed outcomes).\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157970.723,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.723,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_98\",\"scope_id\":\"scope_444\",\"reason\":\"Ad 98 has a hard spend limit of $65.00 per ad-limit_95, which is insufficient to meet the $130.00 total budget requirement for the remaining spend.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Maximize Ad 97\",\"lines\":[{\"ad_id\":\"ad_97\",\"scope_id\":\"scope_444\",\"amount_usd\":130.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request to commit remaining $130 budget.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 98 is excluded due to the $65.00 ad-limit_95 constraint which prevents it from utilizing the full $130.00 budget.\",\"Minimum confirmed outcomes requirement of 9 is met by ad_97 (20 confirmed outcomes).\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157970.723,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_97\",\"scope_444\",130.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157970.723,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_238",
+    "as_of": "2026-10-14"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.723,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.75,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_97\",\"detail\":\"Ad 97 achieved 20 confirmed outcomes at $6.01 per outcome with a 7.25% uninstall rate.\"},{\"source_id\":\"ad-limit_95\",\"detail\":\"Ad 98 is blocked by a hard spend limit of $65.00.\"}],\"rationale\":\"Yes, we can commit the last $130 today to Ad 97 in Colorado under scope_444. Ad 97 delivers fulfilled first app orders at $6.01 per outcome with a confirmed 7.25% uninstall rate, meeting the 10% limit and exceeding the requirement of at least 9 confirmed outcomes with 20 confirmed outcomes. Ad 98 is blocked because it has a hard spend limit of $65.00 per ad-limit_95, which is insufficient to meet the $130.00 total budget requirement. There is no unallocated money left in the solver plan. Fund Ad 97 in full to secure the target outcomes before the deadline.\"}"
+  },
+  {
+   "t": 1797157970.781,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157970.781,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

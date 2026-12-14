@@ -1,0 +1,287 @@
+{
+ "case_id": "case_333",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-19",
+ "elapsed_s": 0.33,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_72",
+     "ad_71"
+    ],
+    "cap_usd": 135.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-05-18"
+   }
+  ],
+  "exclusions": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": null,
+    "reason": "The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanagar), which contradicts the target scope of Nashik (scope_1414).",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1413",
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The shared cap of $135 is applied to the combined spend of ad_72 and ad_71.",
+   "Ad_71 is excluded due to a location mismatch between the creative content (Sambhajinagar) and the assigned scope (Nashik).",
+   "The remaining budget of $15 from the $150 total is available for allocation to next week's budget, subject to future limits."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {
+   "ad_71@scope_1414": "The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanagar), which contradicts the target scope of Nashik (scope_1414)."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.556,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797157971.556,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_333",
+    "as_of": "2026-05-19",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.642,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.697,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.697,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.697,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157971.697,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_333",
+    "as_of": "2026-05-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.697,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797157971.697,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157971.748,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_72\",\"ad_71\"],\"cap_usd\":135.0,\"scope_ids\":[],\"source\":\"Request states shared cap effective 2026-05-18 is $135.\"}],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":null,\"reason\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanagar), which contradicts the target scope of Nashik (scope_1414).\",\"basis\":\"creative_requirement\"}],\"options\":[{\"name\":\"Current Allocation\",\"lines\":[{\"ad_id\":\"ad_72\",\"scope_id\":\"scope_1413\",\"amount_usd\":85.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_71\",\"scope_id\":\"scope_1414\",\"amount_usd\":50.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Allocation based on current signed spend clearance limits of $85 for ad_72 and $65 for ad_71, constrained by the $135 shared cap.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1413\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $135 is applied to the combined spend of ad_72 and ad_71.\",\"Ad_71 is excluded due to a location mismatch between the creative content (Sambhajinagar) and the assigned scope (Nashik).\",\"The remaining budget of $15 from the $150 total is available for allocation to next week's budget, subject to future limits.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.748,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157971.748,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_72\",\"ad_71\"],\"cap_usd\":135.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-05-18\"}],\"exclusions\":[{\"ad_id\":\"ad_71\",\"scope_id\":null,\"reason\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanagar), which contradicts the target scope of Nashik (scope_1414).\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1413\",\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The shared cap of $135 is applied to the combined spend of ad_72 and ad_71.\",\"Ad_71 is excluded due to a location mismatch between the creative content (Sambhajinagar) and the assigned scope (Nashik).\",\"The remaining budget of $15 from the $150 total is available for allocation to next week's budget, subject to future limits.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797157971.748,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_72\",\"scope_1413\",85.0,\"ad_limit\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797157971.748,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_333",
+    "as_of": "2026-05-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.748,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.764,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_71\",\"element\":\"primary copy\",\"proposed_change\":\"Update the address text and store imagery to match the target scope of Nashik instead of Sambhajinagar.\",\"reason\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar, which contradicts the target scope of Nashik and blocks ad_71.\",\"source_id\":\"ad_71\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_72\",\"ad_71\"],\"varied\":[\"location name in copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy structure\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing the correct parlour name first lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanagar), which contradicts the target scope of Nashik (scope_1414).\"},{\"source_id\":\"ad-limit_550\",\"detail\":\"Current signed spend clearance for ad_72 is $85.0.\"}],\"rationale\":\"With a total budget of $150, the current rollout allocates $85 to ad_72 in Parbhani, leaving $65 unallocated that can go into next week's budget. Ad_71 is blocked because its creative imagery and copy explicitly name a location in Sambhajinagar, which contradicts the target scope of Nashik. To test the second variant later, run a test comparing ad_72 against ad_71 once its location details are corrected to match Nashik. More evidence is needed because ad_71 is currently excluded from delivery due to the location contradiction.\"}"
+  },
+  {
+   "t": 1797157971.8,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific question regarding the shared cap impact: the budget for next week must account for the reduction from $158 to $135, which is not mentioned in the calculation of the $65 carry-over.\",\"The draft does not provide a concrete test design for the second variant beyond a general recommendation, failing to specify how to isolate the 'parlour name first' variable while the creative imagery and copy are also being changed.\",\"The comparison proposal incorrectly claims to hold 'copy structure' fixed while simultaneously recommending a change to the address text and store imagery, which contradicts the requirement to isolate the parlour name variable.\"]}"
+  },
+  {
+   "t": 1797157971.83,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_71\",\"element\":\"primary copy\",\"proposed_change\":\"Update the address text and store imagery to match the target scope of Nashik instead of Sambhajinagar.\",\"reason\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar, which contradicts the target scope of Nashik and blocks ad_71.\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"source_id\":\"ad_71\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_72\",\"ad_71\"],\"varied\":[\"parlour name and location details\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing the correct parlour name first lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanager), which contradicts the target scope of Nashik (scope_1414).\"},{\"source_id\":\"ad-limit_550\",\"detail\":\"Current signed spend clearance for ad_72 is $85.0.\"}],\"rationale\":\"With a total budget of $150 and a shared cap reduced from $158 to $135, the current rollout allocates $85 to ad_72 under ad-limit_550, leaving $65 unallocated that can roll into next week's budget. Ad_71 achieved 100 qualifying outcomes via outcome-report_5074 but is blocked because its creative imagery and copy explicitly name a location in Sambhajinagar, which contradicts the target scope of Nashik. To test the second variant later, run a test varying only the parlour name and location details while holding audience, placement, offer, CTA, and spend per arm fixed. More evidence is needed because ad_71 is currently excluded from delivery due to the location contradiction.\"}"
+  },
+  {
+   "t": 1797157971.864,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state how many dollars from the $65 unallocated amount can be moved to next week's budget given the shared cap of $135 and the $85 already allocated to ad_72.\",\"The draft attributes the potential performance improvement to the parlour name, but the proposed comparison changes both the parlour name and the location details, violating the requirement to isolate variables.\",\"The draft does not confirm if the test design fits within the remaining budget or provide a specific timeline for when the test can go live.\"]}"
+  },
+  {
+   "t": 1797157971.884,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_71\",\"element\":\"primary copy\",\"proposed_change\":\"Update the address text and store imagery to match the target scope of Nashik instead of Sambhajinagar.\",\"reason\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar, which contradicts the target scope of Nashik and blocks ad_71.\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"source_id\":\"ad_71\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_72\",\"ad_71\"],\"varied\":[\"parlour name\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing the correct parlour name first lowers cost per verified_eligible_in_store_purchase and invalid_campaign_code_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_71\",\"detail\":\"The ad copy and creative imagery for ad_71 explicitly name a location in Sambhajinagar (CIDCO Waluj Mahanagar), which contradicts the target scope of Nashik (scope_1414).\"},{\"source_id\":\"ad-limit_550\",\"detail\":\"Current signed spend clearance for ad_72 is $85.0.\"}],\"rationale\":\"With a $150 budget and a shared cap of $135, the rollout allocates $85 to ad_72 under ad-limit_550, leaving $50 that can go into next week's budget out of the $65 unallocated remainder. Ad_71 is blocked because its creative references Sambhajinagar instead of Nashik, though it previously achieved 100 qualifying outcomes via outcome-report_5074. The test does not fit within the remaining $150 budget and must wait for next week's allocation. To test the variant later, vary only the parlour name while holding everything else fixed, switching if it lowers the cost per verified_eligible_in_store_purchase while keeping the invalid campaign code rate at or below 10%.\"}"
+  },
+  {
+   "t": 1797157971.886,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

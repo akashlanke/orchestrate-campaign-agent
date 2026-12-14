@@ -1,0 +1,280 @@
+{
+ "case_id": "case_465",
+ "campaign_id": "campaign_08",
+ "as_of": "2026-11-04",
+ "elapsed_s": 0.23,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-11-08",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "would a more explicit model check avoid low-quality starts?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad limit ad-limit_588 is not effective at cutoff (effective_on 2026-11-09) and must be ignored."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_usd": 10.0,
+  "excluded": {
+   "ad_154@scope_1431": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.784,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": "701 chars"
+  },
+  {
+   "t": 1797157972.784,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary_metric": "invalid_estimate_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.784,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.809,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.809,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.841,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_154"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.841,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.842,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157972.842,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.842,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": "701 chars"
+  },
+  {
+   "t": 1797157972.842,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157972.852,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-08\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would a more explicit model check avoid low-quality starts?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Ad limit ad-limit_588 is not effective at cutoff (effective_on 2026-11-09) and must be ignored.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.852,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157972.852,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-11-08\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"would a more explicit model check avoid low-quality starts?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Ad limit ad-limit_588 is not effective at cutoff (effective_on 2026-11-09) and must be ignored.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.852,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_37\",\"scope_1431\",57.0,\"ad_limit\"],[\"ad_38\",\"scope_1432\",88.0,\"ad_limit\"]]",
+   "unallocated": 10.0
+  },
+  {
+   "t": 1797157972.852,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.852,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.865,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_37\",\"ad_154\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if explicit model check lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_586\",\"detail\":\"Ad ad_37 has a current signed spend clearance limit of $57.0.\"},{\"source_id\":\"ad-limit_587\",\"detail\":\"Ad ad_38 has a current signed spend clearance limit of $88.0.\"}],\"rationale\":\"Split the $155 budget by allocating $57.0 to ad_37 in California and $88.0 to ad_38 in New York, leaving $10.0 unallocated due to ad limits. The proposed creative test should not affect today's spend because it is awaiting approval. Ad ad_154 is blocked as its secondary metric reaches 13.4%, missing the 8.00% client limit. Testing whether a more explicit model check avoids low-quality starts is proposed to evaluate if ad_154 can meet the threshold.\"}"
+  },
+  {
+   "t": 1797157972.875,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of the first completed trade-in estimate for a supported device and condition as requested.\",\"The draft does not explicitly state whether the proposed creative comparison addresses the question of avoiding low-quality starts, only that it is awaiting approval.\",\"The comparison proposal is invalid because it includes ad_154, which is a blocked option, and the draft contradicts itself by proposing a test for a blocked ad while acknowledging it misses the 8% limit.\"]}"
+  },
+  {
+   "t": 1797157972.899,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Include the explicit model check line 'Check whether your Android model qualifies before starting an estimate.'\",\"reason\":\"The explicit model check addresses low-quality starts, though ad_154 currently misses the 8.00% secondary limit at 13.4%.\",\"reference\":\"Check whether your Android model qualifies before starting an estimate.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_37\",\"ad_154\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if explicit model check lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_5112\",\"detail\":\"Ad ad_37 recorded 190 qualifying outcomes in California.\"},{\"source_id\":\"outcome-report_5114\",\"detail\":\"Ad ad_38 recorded 120 qualifying outcomes in New York.\"},{\"source_id\":\"outcome-report_5116\",\"detail\":\"Ad ad_154 recorded 270 qualifying outcomes in California under outcome report outcome-report_5116.\"}],\"rationale\":\"Split $155 by allocating $57.0 to ad_37 in California and $88.0 to ad_38 in New York, leaving $10.0 unallocated due to ad limits. Ad ad_37 achieved 190 qualifying outcomes under outcome-report_5112, and ad_38 achieved 120 qualifying outcomes under outcome-report_5114. The proposed creative comparison addresses whether an explicit model check avoids low-quality starts, but it should not affect today's spend because the test is awaiting approval and ad_154 is currently blocked with a secondary rate of 13.4% via secondary-report_2451, missing the 8.00% client limit.\"}"
+  },
+  {
+   "t": 1797157972.981,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the total count of first completed trade-in estimates for a supported device and condition as requested in the question.\",\"The draft does not explicitly state how the $155 should be split across the two markets, as it leaves $10 unallocated instead of distributing the full budget as requested.\",\"The draft does not provide a recommendation on whether the proposed creative comparison should affect today's spend beyond stating it should not, failing to address the specific logic of the test design.\"]}"
+  },
+  {
+   "t": 1797157973.008,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_154\",\"element\":\"primary copy\",\"proposed_change\":\"Include the explicit model check line 'Check whether your Android model qualifies before starting an estimate.'\",\"reason\":\"The explicit model check addresses low-quality starts, though ad_154 currently misses the 8.00% secondary limit at 13.40% via secondary-report_2451.\",\"reference\":\"Check whether your Android model qualifies before starting an estimate.\",\"source_id\":\"ad_154\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_37\",\"ad_154\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if explicit model check lowers cost per first_completed_eligible_trade_in_estimate and invalid_estimate_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_5112\",\"detail\":\"Ad ad_37 recorded 190 qualifying outcomes in California.\"},{\"source_id\":\"outcome-report_5114\",\"detail\":\"Ad ad_38 recorded 120 qualifying outcomes in New York.\"},{\"source_id\":\"outcome-report_5116\",\"detail\":\"Ad ad_154 recorded 270 qualifying outcomes in California under outcome-report_5116.\"}],\"rationale\":\"Allocate the $155 budget by assigning $57.0 to ad_37 in California and $88.0 to ad_38 in New York, with $10.0 remaining unallocated due to ad limits. Ad ad_37 achieved 190 qualifying outcomes under outcome-report_5112, and ad_38 achieved 120 qualifying outcomes under outcome-report_5114. The proposed creative comparison addressing low-quality starts should not affect today's spend because the test is awaiting approval and ad_154 is currently blocked with a secondary rate of 13.40% under secondary-report_2451, which misses the 8.00% client limit.\"}"
+  },
+  {
+   "t": 1797157973.01,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

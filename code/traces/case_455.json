@@ -1,0 +1,340 @@
+{
+ "case_id": "case_455",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-19",
+ "elapsed_s": 0.37,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_216",
+    "scope_id": "scope_1301",
+    "reason": "Signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for the current Hyderabad inventory; ad_216 uses English copy ('New to Flipkart? Check the first-order offer...'), whereas ad_217 uses the required Telugu copy.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2265",
+   "delivery_2266"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad_217 meets the Hyderabad inventory trafficking requirement with Telugu body copy ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? ...') and can go live today.",
+   "Ad_216 is excluded because its English body copy does not satisfy the current Hyderabad inventory requirement specified in effective ad-limit_921.",
+   "Completed test arms (delivery_2265 / ad_216 and delivery_2266 / ad_217) compared English vs. Telugu body captions."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_216@scope_1301": "Signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for the current Hyderabad inventory; ad_216 uses English copy ('New to Flipkart? Check the first-order offer...'), whereas ad_217 uses the required Telugu copy.",
+   "ad_90@scope_1302": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.662,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157972.663,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_455",
+    "as_of": "2026-11-19",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.663,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_455"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.702,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_90"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.743,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.762,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.762,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_455"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.762,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_455"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.762,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_455",
+    "as_of": "2026-11-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.762,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157972.762,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_455"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.803,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_216\",\"scope_id\":\"scope_1301\",\"reason\":\"Signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for the current Hyderabad inventory; ad_216 uses English copy ('New to Flipkart? Check the first-order offer...'), whereas ad_217 uses the required Telugu copy.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2265\",\"delivery_2266\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_217 meets the Hyderabad inventory trafficking requirement with Telugu body copy ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? ...') and can go live today.\",\"Ad_216 is excluded because its English body copy does not satisfy the current Hyderabad inventory requirement specified in effective ad-limit_921.\",\"Completed test arms (delivery_2265 / ad_216 and delivery_2266 / ad_217) compared English vs. Telugu body captions.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.803,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_455"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.803,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_216\",\"scope_id\":\"scope_1301\",\"reason\":\"Signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for the current Hyderabad inventory; ad_216 uses English copy ('New to Flipkart? Check the first-order offer...'), whereas ad_217 uses the required Telugu copy.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2265\",\"delivery_2266\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad_217 meets the Hyderabad inventory trafficking requirement with Telugu body copy ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? ...') and can go live today.\",\"Ad_216 is excluded because its English body copy does not satisfy the current Hyderabad inventory requirement specified in effective ad-limit_921.\",\"Completed test arms (delivery_2265 / ad_216 and delivery_2266 / ad_217) compared English vs. Telugu body captions.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.803,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_217\",\"scope_1301\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157972.803,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_455",
+    "as_of": "2026-11-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.803,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_455"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.837,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.875,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.876,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.905,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.905,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2265"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.905,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2266"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.921,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_217\",\"element\":\"image\",\"proposed_change\":\"Maintain the approved male model showcasing a black short-sleeved Nike polo shirt against a plain white background alongside the Telugu caption.\",\"reason\":\"Ad_217 complies with the signed trafficking handoff requiring Telugu body copy in Hyderabad, delivering 69 outcomes at $7.38 per outcome while meeting the secondary failure rate limit of 7.81%.\",\"reference\":\"Seamless white studio backdrop with a young Black male model wearing a black Nike polo shirt.\",\"source_id\":\"delivery_2266\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The captions are written in different languages (English vs Telugu).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_455\",\"decision_rule\":null,\"finding\":\"Arm_01 (ad_216) spent $509.04, achieved 93 qualifying outcomes at $5.47 per outcome with a 7.46% secondary rate, meeting the 10% limit. Arm_02 (ad_217) spent $509.04, achieved 69 qualifying outcomes at $7.38 per outcome with a 7.81% secondary rate, meeting the 10% limit. No metrics are pending. Because ad_216 is blocked by the signed trafficking handoff requiring Telugu body copy for Hyderabad inventory, ad_217 goes live today.\"},{\"status\":\"proposed\",\"arms\":[\"Telugu Polo Image Variant\",\"Telugu Lifestyle Image Variant\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if lifestyle image lowers cost per first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_217\",\"detail\":\"Ad_217 uses the required Telugu body copy and achieved 69 qualifying outcomes at $7.38 per outcome.\"},{\"source_id\":\"ad_216\",\"detail\":\"Ad_216 uses English body copy and is blocked by ad-limit_921 for Hyderabad inventory.\"}],\"rationale\":\"Use ad_217 in Hyderabad with its Telugu copy for today's live deployment, spending $120.00 as allocated by the solver plan. Ad_216 is blocked because the signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for the current Hyderabad inventory, whereas ad_216 uses English copy. Ad_217 completed testing with 69 qualifying outcomes at $7.38 per outcome and a 7.81% secondary delivery failure rate, successfully meeting the 10% limit. There is $0.00 unallocated money remaining. The comparison supports the selection of ad_217 due to regulatory inventory compliance.\"}"
+  },
+  {
+   "t": 1797157972.957,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify what can go live today with the required timestamp, image detail, or line of copy.\",\"The draft does not explicitly state the credit for the first app order as requested.\",\"The draft does not provide a concrete follow-up A/B test on the rollout-ready creative within the approved language, as the proposed test is currently missing a comparison ID and specific parameters.\"]}"
+  },
+  {
+   "t": 1797157973.015,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_217\",\"element\":\"image\",\"proposed_change\":\"Maintain the approved male model showcasing a black short-sleeved Nike polo shirt against a plain white background alongside the Telugu caption.\",\"reason\":\"Ad_217 complies with the signed trafficking handoff requiring Telugu body copy in Hyderabad, delivering 69 outcomes at $7.38 per outcome while meeting the secondary failure rate limit of 7.81%.\",\"reference\":\"Seamless white studio backdrop with a young Black male model wearing a black Nike polo shirt.\",\"source_id\":\"delivery_2266\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The captions are written in different languages (English vs Telugu).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_455\",\"finding\":\"Arm_01 (ad_216) spent $509.04, achieved 93 qualifying outcomes at $5.47 per outcome with a 7.46% secondary rate, meeting the 10% limit. Arm_02 (ad_217) spent $509.04, achieved 69 qualifying outcomes at $7.38 per outcome with a 7.81% secondary rate, meeting the 10% limit. No metrics are pending. Because ad_216 is blocked by the signed trafficking handoff requiring Telugu body copy for Hyderabad inventory, ad_217 goes live today.\"},{\"status\":\"proposed\",\"arms\":[\"Telugu Polo Image Variant\",\"Telugu Lifestyle Image Variant\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if lifestyle image lowers cost per first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_217\",\"detail\":\"Ad_217 uses the required Telugu body copy and achieved 69 qualifying outcomes at $7.38 per outcome.\"},{\"source_id\":\"ad_216\",\"detail\":\"Ad_216 uses English body copy and is blocked by ad-limit_921 for Hyderabad inventory.\"}],\"rationale\":\"Use ad_217 in Hyderabad with its Telugu copy for today's live deployment, spending $120.00 as allocated by the solver plan. Credit one first app order once it is paid, delivered, and eligible for the campaign as reported in outcome-report_5269. Ad_216 is blocked because the signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for the current Hyderabad inventory, whereas ad_216 uses English copy. Ad_217 completed testing with 69 qualifying outcomes at $7.38 per outcome and a 7.81% secondary delivery failure rate, successfully meeting the 10% limit. There is $0.00 unallocated money remaining. The comparison supports the selection of ad_217 due to regulatory inventory compliance.\"}"
+  },
+  {
+   "t": 1797157973.019,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to cite the specific timestamp, image detail, or line of copy that can go live today as requested in the prompt.\",\"The draft does not explicitly state what can go live today based on the specific criteria requested.\",\"The draft fails to propose a follow-up A/B test on the rollout-ready creative, instead proposing a test on the image variant which is not the rollout-ready creative.\"]}"
+  },
+  {
+   "t": 1797157973.031,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_217\",\"element\":\"primary copy\",\"proposed_change\":\"Keep the Telugu body copy: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'\",\"reason\":\"Ad_217 complies with the signed trafficking handoff requiring Telugu body copy for Hyderabad inventory, achieving 69 qualifying outcomes at $7.38 per outcome.\",\"reference\":\"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\"source_id\":\"ad_217\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The captions are written in different languages (English vs Telugu).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_455\",\"finding\":\"Arm_01 (ad_216) spent $509.04, achieved 93 qualifying outcomes at $5.47 per outcome with a 7.46% secondary rate, passing the 10% limit. Arm_02 (ad_217) spent $509.04, achieved 69 qualifying outcomes at $7.38 per outcome with a 7.81% secondary rate, passing the 10% limit. No metrics are pending. Because ad_216 is blocked by the signed trafficking handoff requiring Telugu body copy, ad_217 goes live today.\"},{\"status\":\"proposed\",\"arms\":[\"Telugu Copy Arm A\",\"Telugu Copy Arm B\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if alternative CTA lowers cost per first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_217\",\"detail\":\"Ad_217 uses Telugu copy and achieved 69 qualifying outcomes under outcome-report_5269.\"},{\"source_id\":\"ad-limit_921\",\"detail\":\"Requires Telugu body copy for Hyderabad inventory, blocking ad_216.\"}],\"rationale\":\"Use ad_217 with its Telugu copy for today's live deployment in Hyderabad, spending $120.00 as allocated by the solver plan. Credit one first app order once it is paid, delivered, and eligible for the campaign as reported in outcome-report_5269 with 69 qualifying outcomes. Ad_216 is blocked because the signed trafficking handoff (ad-limit_921) requires the offer explanation in Telugu body copy for current Hyderabad inventory. Ad_217 successfully met the secondary delivery failure rate limit at 7.81%. There is $0.00 unallocated money remaining. The comparison supports selecting ad_217 due to regulatory inventory compliance.\"}"
+  },
+  {
+   "t": 1797157973.033,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

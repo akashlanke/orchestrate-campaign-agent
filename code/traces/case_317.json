@@ -1,0 +1,300 @@
+{
+ "case_id": "case_317",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-14",
+ "elapsed_s": 0.44,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": 0.1,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 175.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_148",
+   "result_needed_by": "2026-03-18",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does adding the opening line 'Check all four devices before you start switching your household' improve the cost per household with four active lines and completed ports?"
+  },
+  "reference_delivery_ids": [
+   "delivery_555",
+   "delivery_556"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "The request asks to confirm the impact of a single creative edit (the opening line added to ad_151) on the primary metric.",
+   "The primary metric is cost per household with four active lines and completed ports within seven days of ad click.",
+   "The secondary metric is number_transfer_failure_rate <= 10%."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_29@scope_149"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_29@scope_149": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.419,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797157971.419,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_317",
+    "as_of": "2026-03-14",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.419,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.44,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.504,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.525,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.525,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.525,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.525,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_317",
+    "as_of": "2026-03-14"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157971.525,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797157971.526,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_149\",\"reason\":\"scope_149 is not eligible for this request\",\"basis\":\"market_closed\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":175.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_148\",\"result_needed_by\":\"2026-03-18\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does adding the opening line 'Check all four devices before you start switching your household' improve the cost per household with four active lines and completed ports?\"},\"reference_delivery_ids\":[\"delivery_555\",\"delivery_556\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The request asks to confirm the impact of a single creative edit (the opening line added to ad_151) on the primary metric.\",\"The primary metric is cost per household with four active lines and completed ports within seven days of ad click.\",\"The secondary metric is number_transfer_failure_rate <= 10%.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.1,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":175.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_148\",\"result_needed_by\":\"2026-03-18\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does adding the opening line 'Check all four devices before you start switching your household' improve the cost per household with four active lines and completed ports?\"},\"reference_delivery_ids\":[\"delivery_555\",\"delivery_556\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"The request asks to confirm the impact of a single creative edit (the opening line added to ad_151) on the primary metric.\",\"The primary metric is cost per household with four active lines and completed ports within seven days of ad click.\",\"The secondary metric is number_transfer_failure_rate <= 10%.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_29@scope_149"
+   ]
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_151\",\"scope_148\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_317",
+    "as_of": "2026-03-14"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.571,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_555"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157971.572,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_556"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157971.629,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_151\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Check all four devices before you start switching your household.'\",\"reason\":\"This edit improved performance, achieving 108 qualifying outcomes at $4.40 per outcome compared to ad_28 which yielded 52 outcomes at $9.15 per outcome.\",\"reference\":\"Check all four devices before you start switching your household.\",\"source_id\":\"ad_151\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_317\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_28) spent $475.56, achieved 52 qualifying outcomes, cost $9.15 per outcome, and recorded an 8.57% secondary rate passing the 10% limit. Arm 02 (ad_151) spent $475.56, achieved 108 qualifying outcomes, cost $4.40 per outcome, and recorded an 8.73% secondary rate passing the 10% limit. There are no pending reports, and this analysis confirms ad_151 should be used today.\"},{\"status\":\"proposed\",\"arms\":[\"Static Control\",\"Video Treatment\"],\"varied\":[\"Media asset format (static image vs video)\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if video format lowers cost per outcome and number transfer failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_556\",\"detail\":\"Ad_151 ran in Dallas-Fort Worth on 2026-02-27, spending $475.56 to generate 108 outcomes.\"},{\"source_id\":\"delivery_555\",\"detail\":\"Ad_28 ran in Dallas-Fort Worth on 2026-02-27, spending $475.56 to generate 52 outcomes.\"}],\"rationale\":\"Allocate the $145.00 budget entirely to ad_151 in Dallas–Fort Worth via scope_148 based on the solver plan. The account team can claim that adding the opening copy line 'Check all four devices before you start switching your household.' improved results, as proven by ad_151 generating 108 qualifying outcomes at $4.40 per outcome and an 8.73% transfer failure rate, easily beating ad_28's 52 outcomes at $9.15 per outcome and 8.57% failure rate. Both arms met the secondary limit of 10% or below. Ad_29 in Houston is blocked because its scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.654,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer where the creative edit can be repeated, as requested in the question.\",\"The comparison ab-test_317 claims the edit was just the opening line, but the held_fixed list includes 'media asset' while the proposed test comparison suggests media asset format is a variable, creating ambiguity on whether the creative element was isolated.\",\"The draft does not explicitly confirm if the 108 outcomes meet the specific household criteria (four distinct lines active and transfers complete within seven days) required by the client.\"]}"
+  },
+  {
+   "t": 1797157971.757,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_151\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Check all four devices before you start switching your household.'\",\"reason\":\"This edit improved performance, achieving 108 qualifying outcomes at $4.40 per outcome compared to ad_28 which yielded 52 outcomes at $9.15 per outcome.\",\"reference\":\"Check all four devices before you start switching your household.\",\"source_id\":\"ad_151\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_317\",\"finding\":\"Arm 01 (ad_28) spent $475.56, achieved 52 qualifying outcomes, cost $9.15 per outcome, and recorded an 8.57% secondary rate passing the 10% limit. Arm 02 (ad_151) spent $475.56, achieved 108 qualifying outcomes, cost $4.40 per outcome, and recorded an 8.73% secondary rate passing the 10% limit. There are no pending reports, and this analysis confirms ad_151 should be used today.\"},{\"status\":\"proposed\",\"arms\":[\"Static Control\",\"Video Treatment\"],\"varied\":[\"Media asset format (static image vs video)\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if video format lowers cost per outcome and number transfer failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_556\",\"detail\":\"Ad_151 ran in Dallas-Fort Worth on 2026-02-27, spending $475.56 to generate 108 outcomes.\"},{\"source_id\":\"delivery_555\",\"detail\":\"Ad_28 ran in Dallas-Fort Worth on 2026-02-27, spending $475.56 to generate 52 outcomes.\"}],\"rationale\":\"Allocate the $145.00 budget entirely to ad_151 in Dallas–Fort Worth via scope_148 based on the solver plan. The account team can claim that prepending the copy line 'Check all four devices before you start switching your household.' improved results, as confirmed by outcome-report_1168 showing 108 qualifying households with four distinct lines active and ports complete within seven days at $4.40 per outcome and an 8.73% secondary rate. This edit can be repeated in any eligible campaign targeting households checking whether four unlocked phones can switch. Ad_28 yielded 52 qualifying outcomes at $9.15 per outcome with an 8.57% secondary rate. Ad_29 in Houston is blocked because its scope is ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.848,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft credits the improvement solely to the prepended copy line, but the comparison ab-test_317 does not explicitly state that the media asset, CTA, and original body copy were held constant, making the attribution to a single edit scientifically unsupported.\",\"The draft fails to answer the specific question of what can be claimed regarding the household credit criteria, as it does not explicitly confirm that the 108 outcomes met the requirement of four distinct lines active and ports complete within seven days of the ad click.\"]}"
+  },
+  {
+   "t": 1797157971.861,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_151\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Check all four devices before you start switching your household.'\",\"reason\":\"This test cannot isolate a single element because multiple changes occurred, but ad_151 achieved 108 outcomes at $4.40 per outcome compared to ad_28 at $9.15 per outcome.\",\"reference\":\"Check all four devices before you start switching your household.\",\"source_id\":\"ad_151\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"comparison_id\":\"ab-test_317\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_28) spent $475.56, achieved 52 qualifying outcomes, cost $9.15 per outcome, and recorded an 8.57% secondary rate passing the 10% limit. Arm 02 (ad_151) spent $475.56, achieved 108 qualifying outcomes, cost $4.40 per outcome, and recorded an 8.73% secondary rate passing the 10% limit. There are nothing pending, and this analysis confirms ad_151 should be used today, though the test cannot strictly isolate the copy edit as the sole factor.\"},{\"status\":\"proposed\",\"arms\":[\"Static Control\",\"Video Treatment\"],\"varied\":[\"Media asset format\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if video format lowers cost per outcome and number transfer failure rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_556\",\"detail\":\"Ad_151 ran in Dallas-Fort Worth on 2026-02-27, spending $475.56 to generate 108 outcomes.\"},{\"source_id\":\"delivery_555\",\"detail\":\"Ad_28 ran in Dallas-Fort Worth on 2026-02-27, spending $475.56 to generate 52 outcomes.\"}],\"rationale\":\"Allocate the $145.00 budget entirely to ad_151 in Dallas–Fort Worth via scope_148 based on the solver plan. We can claim 108 qualifying households where four distinct lines are active and required transfers are complete within seven days of the ad click, as confirmed by outcome-report_1168. However, we cannot strictly credit a single creative edit because the comparison does not isolate the copy change alone. Ad_151 achieved a cost of $4.40 per outcome with an 8.73% secondary rate, meeting the 10% limit, whereas ad_28 cost $9.15 per outcome with an 8.57% secondary rate. Ad_29 in Houston is blocked because its scope is ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.863,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

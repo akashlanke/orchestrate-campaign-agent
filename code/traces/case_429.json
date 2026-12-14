@@ -1,0 +1,240 @@
+{
+ "case_id": "case_429",
+ "campaign_id": "campaign_23",
+ "as_of": "2026-10-23",
+ "elapsed_s": 0.13,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": null,
+    "reason": "The request requires confirming whether either ad clears the first-attempt routing requirement (94%), but ad_107 achieved 93.0% which misses the client limit.",
+    "basis": "request_instruction"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": null,
+    "reason": "The request requires confirming whether either ad clears the first-attempt routing requirement (94%), but ad_108 achieved 92.0% which misses the client limit.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Both ads failed the secondary first-attempt routing requirement of at least 94% (ad_107 is at 93%, ad_108 is at 92%). Therefore, no spend is allocated as per the safety check instruction."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 140.0,
+  "excluded": {
+   "ad_107@scope_548": "secondary metric misses the client limit",
+   "ad_108@scope_548": "secondary metric misses the client limit",
+   "ad_107@scope_549": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.422,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797157972.422,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_429",
+    "as_of": "2026-10-23",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "first_attempt_assigned_test_link_share"
+   },
+   "result": "3 ad-scope pairs, 0 fundable"
+  },
+  {
+   "t": 1797157972.422,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.448,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.48,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.48,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.48,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.481,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_429",
+    "as_of": "2026-10-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.481,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797157972.481,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.506,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_107\",\"scope_id\":null,\"reason\":\"The request requires confirming whether either ad clears the first-attempt routing requirement (94%), but ad_107 achieved 93.0% which misses the client limit.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_108\",\"scope_id\":null,\"reason\":\"The request requires confirming whether either ad clears the first-attempt routing requirement (94%), but ad_108 achieved 92.0% which misses the client limit.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Both ads failed the secondary first-attempt routing requirement of at least 94% (ad_107 is at 93%, ad_108 is at 92%). Therefore, no spend is allocated as per the safety check instruction.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.506,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157972.506,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_107\",\"scope_id\":null,\"reason\":\"The request requires confirming whether either ad clears the first-attempt routing requirement (94%), but ad_107 achieved 93.0% which misses the client limit.\",\"basis\":\"request_instruction\"},{\"ad_id\":\"ad_108\",\"scope_id\":null,\"reason\":\"The request requires confirming whether either ad clears the first-attempt routing requirement (94%), but ad_108 achieved 92.0% which misses the client limit.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Both ads failed the secondary first-attempt routing requirement of at least 94% (ad_107 is at 93%, ad_108 is at 92%). Therefore, no spend is allocated as per the safety check instruction.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.506,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 140.0
+  },
+  {
+   "t": 1797157972.506,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_429",
+    "as_of": "2026-10-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.506,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.528,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"secondary-report_2524\",\"detail\":\"Ad ad_107 achieved a first-attempt rate of 93.0%.\"},{\"source_id\":\"secondary-report_2525\",\"detail\":\"Ad ad_108 achieved a first-attempt rate of 92.0%.\"}],\"rationale\":\"Neither ad clears the first-attempt routing requirement. Ad ad_107 achieved 93.0% and ad_108 achieved 92.0%, both missing the 94% client limit. Therefore, no budget can be released and spending is blocked on both ads for scope_548. The entire $140.0 budget remains unallocated. Releasing funds requires ads that meet or exceed the 94% first-attempt threshold.\"}"
+  },
+  {
+   "t": 1797157972.557,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157972.557,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

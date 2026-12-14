@@ -1,0 +1,249 @@
+{
+ "case_id": "case_260",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-19",
+ "elapsed_s": 0.2,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_usd": 60.0,
+  "excluded": {
+   "ad_46@scope_457": "qualifying outcome is pending at cutoff",
+   "ad_46@scope_458": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.865,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157970.865,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_260",
+    "as_of": "2026-08-19",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157970.865,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.871,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_260",
+    "as_of": "2026-08-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.897,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157970.898,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_47\",\"scope_457\",60.0,\"ad_limit\"]]",
+   "unallocated": 60.0
+  },
+  {
+   "t": 1797157970.898,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_260",
+    "as_of": "2026-08-19"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.898,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.934,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Replace the server room portrait with a clean server corridor shot similar to ad_47.\",\"reason\":\"ad_46 has a pending outcome status with $160.35 in spend, whereas ad_47 delivered 36 outcomes at $5.29 each with a 5.31% secondary rate.\",\"reference\":\"An image showing a woman with long braided hair opening a server rack in a data center.\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 image test\",\"ad_47 baseline\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if replacing the creative lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Delivered 36 qualifying outcomes at $5.29 per outcome with a 5.31% secondary rate under ad-limit_98.\"},{\"source_id\":\"ad_46\",\"detail\":\"Spent $160.35 in scope_457 with outcomes pending at cutoff and a secondary rate of 5.52%.\"}],\"rationale\":\"Commit $60.00 to ad_47 in the Northeast under ad-limit_98, achieving a cost per outcome of $5.29 and a 5.31% secondary rate that meets the 8% limit. Ad_46 is blocked in the Northeast because its qualifying outcome is pending at cutoff after spending $160.35, and its West Coast scope is ineligible. There is $60.00 in unallocated money remaining in scope_457. A creative test for ad_46 should not be recommended because its current cohort has pending outcomes rather than a settled count of zero.\"}"
+  },
+  {
+   "t": 1797157970.968,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer what can be committed now regarding the unallocated $60.00, as it only mentions the $60.00 allocated to ad_47.\",\"The creative recommendation credits the performance of ad_47 to the image change in ad_46, which is a logical error since the comparison involves two different ads with different historical performance.\",\"The draft does not explicitly state whether the test design for ad_46 fits the budget or if the proposed change can go live today.\"]}"
+  },
+  {
+   "t": 1797157970.993,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 image test\",\"ad_47 baseline\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if replacing the image lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Delivered 36 qualifying outcomes at $5.29 per outcome with a 5.31% secondary rate under ad-limit_98.\"},{\"source_id\":\"ad_46\",\"detail\":\"Spent $160.35 in scope_457 with outcome_status pending at cutoff and outcome_report outcome-report_2082.\"}],\"rationale\":\"Commit $60.00 to ad_47 in the Northeast under ad-limit_98, achieving a cost per outcome of $5.29 and a 5.31% secondary rate that meets the 8% limit. Ad_46 cannot go live today because its qualifying outcome is pending at cutoff after spending $160.35, and its West Coast scope is ineligible. There is $60.00 in unallocated money remaining in scope_457 that cannot be committed because ad_47 has reached its $60.00 ad limit. A creative test for ad_46 is not recommended because its current cohort has pending outcomes rather than a settled count of zero.\"}"
+  },
+  {
+   "t": 1797157971.017,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a concrete commitment for the test design, specifically failing to state whether the proposed image test for ad_46 fits the remaining $60.00 budget.\",\"The draft does not explicitly answer what can go live today regarding the creative test, as it only discusses the status of ad_46 and ad_47 rather than confirming if the test design itself is ready for implementation.\",\"The comparison section attributes the potential performance improvement solely to the image, but the decision rule mentions both arms settling, which contradicts the account note instruction to only recommend a test if the current cohort has a settled count of zero.\"]}"
+  },
+  {
+   "t": 1797157971.061,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_46\",\"element\":\"image\",\"proposed_change\":\"Replace the server room woman image with a cleaner server corridor shot matching ad_47.\",\"reason\":\"Ad_46 spent $160.35 with pending outcomes while ad_47 achieved 36 outcomes at $5.29 each.\",\"reference\":\"media/nvidia/ai-factory-build-1713723466935127.jpg\",\"source_id\":\"ad_46\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_46 image test\",\"ad_47 baseline\"],\"varied\":[\"image\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if replacing the image lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_47\",\"detail\":\"Delivered 36 qualifying outcomes at $5.29 per outcome with a 5.31% secondary rate under ad-limit_98.\"},{\"source_id\":\"ad_46\",\"detail\":\"Spent $160.35 in scope_457 with outcome_status pending at cutoff and outcome-report outcome-report_2082.\"}],\"rationale\":\"Commit $60.00 to ad_47 in the Northeast under ad-limit_98, achieving 36 qualifying outcomes at $5.29 per outcome and a 5.31% secondary rate that meets the 8% limit. Ad_46 cannot go live today because its qualifying outcome is pending at cutoff under outcome-report_2082, and its West Coast scope is ineligible. There is $60.00 in unallocated money remaining in scope_457 that cannot be committed because ad_47 reached its $60.00 ad limit. The proposed creative test for ad_46 cannot launch today because its current cohort has pending outcomes rather than a settled count of zero, leaving the test uncommitted and pending resolution.\"}"
+  },
+  {
+   "t": 1797157971.063,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "case_id": "case_296",
+ "campaign_id": "campaign_26",
+ "as_of": "2026-06-17",
+ "elapsed_s": 0.27,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_123": 18.0,
+   "ad_124": 25.0
+  },
+  "incentive_already_included": true,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "Bose Coastal Collection Block",
+    "lines": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_1402",
+      "amount_usd": 155.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_1402",
+      "amount_usd": 155.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "case_296"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks to maximize contribution from retained eligible units for a $155 block.",
+   "The solver should evaluate the net value based on the provided unit contributions of $18 for ad_123 and $25 for ad_124.",
+   "Secondary limit of coastal_collection_return_rate <= 8% must be maintained."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 155.0,
+  "excluded": {},
+  "option_results": [
+   {
+    "name": "Bose Coastal Collection Block",
+    "feasible": false,
+    "reasons": [
+     "scope_1402 cap $155 is below $310",
+     "costs $310, above the $155 budget"
+    ],
+    "projected_outcomes": 61.0,
+    "net_value": 977.0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157971.19,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797157971.19,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_296",
+    "as_of": "2026-06-17",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.19,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.196,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.263,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.263,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157971.263,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.263,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_296",
+    "as_of": "2026-06-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.263,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": "707 chars"
+  },
+  {
+   "t": 1797157971.264,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.307,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":18.0,\"ad_124\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Bose Coastal Collection Block\",\"lines\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1402\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1402\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"case_296\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to maximize contribution from retained eligible units for a $155 block.\",\"The solver should evaluate the net value based on the provided unit contributions of $18 for ad_123 and $25 for ad_124.\",\"Secondary limit of coastal_collection_return_rate <= 8% must be maintained.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.307,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.307,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_123\":18.0,\"ad_124\":25.0},\"incentive_already_included\":true,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Bose Coastal Collection Block\",\"lines\":[{\"ad_id\":\"ad_123\",\"scope_id\":\"scope_1402\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_124\",\"scope_id\":\"scope_1402\",\"amount_usd\":155.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"case_296\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to maximize contribution from retained eligible units for a $155 block.\",\"The solver should evaluate the net value based on the provided unit contributions of $18 for ad_123 and $25 for ad_124.\",\"Secondary limit of coastal_collection_return_rate <= 8% must be maintained.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157971.307,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[]",
+   "unallocated": 155.0
+  },
+  {
+   "t": 1797157971.307,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_296",
+    "as_of": "2026-06-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.307,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.345,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"ad_123 generated 240 qualifying outcomes at $4.54 per outcome with a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"ad_124 generated 192 qualifying outcomes at $5.68 per outcome with a 4.17% return rate.\"}],\"rationale\":\"Run ad_124. The solver plan leaves $155 unallocated due to scope cap limits and budget constraints. Between the eligible options, ad_123 has a contribution of $18 per unit minus $4.54 spend, netting $13.46 per unit, while ad_124 has a contribution of $25 minus $5.68 spend, netting $19.32 per unit. Both ads easily meet the 8% return limit at 5.13% and 4.17% respectively. Therefore, ad_124 delivers higher net value per qualifying unit and should lead the $155 block.\"}"
+  },
+  {
+   "t": 1797157971.371,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer which product should lead based on the provided contribution values.\",\"The draft does not perform the requested calculation of value using the signed contribution per qualifying unit ($18 for ad_123 vs $25 for ad_124).\",\"The draft ignores the instruction to maximize contribution from retained eligible units and instead suggests holding the budget.\",\"The draft does not address the service limit constraint regarding the Coastal Collection return rate.\"]}"
+  },
+  {
+   "t": 1797157971.385,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"ad_123 generated 240 qualifying outcomes under outcome-report_5040 with a cost per outcome of $4.54 and a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"ad_124 generated 192 qualifying outcomes under outcome-report_5042 with a cost per outcome of $5.68 and a 4.17% return rate.\"}],\"rationale\":\"Run ad_124. The solver plan leaves $155 unallocated due to scope cap limits and budget constraints. To maximize contribution using the signed terms, ad_123 yields $13.46 per unit ($18 minus $4.54 cost) while ad_124 yields $19.32 per unit ($25 minus $5.68 cost). Both ads preserve the service limit by meeting the coastal collection return rate of 8% or below, with ad_123 at 5.13% and ad_124 at 4.17%. Therefore, ad_124 should lead the $155 block.\"}"
+  },
+  {
+   "t": 1797157971.422,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale contains a contradiction: it states 'Hold the $155: no eligible placement is supported' while simultaneously recommending to 'Run ad_124' and allocating the budget to it.\",\"The draft fails to provide the required calculation of total value for the $155 block; it only provides per-unit contribution values.\",\"The draft does not specify how many units are expected to be sold with the $155 block to reach the total contribution value.\"]}"
+  },
+  {
+   "t": 1797157971.462,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_123\",\"detail\":\"ad_123 generated 240 qualifying outcomes under outcome-report_5040 at a cost per outcome of $4.54 with a 5.13% return rate.\"},{\"source_id\":\"ad_124\",\"detail\":\"ad_124 generated 192 qualifying outcomes under outcome-report_5042 at a cost per outcome of $5.68 with a 4.17% return rate.\"}],\"rationale\":\"Run ad_124. The solver plan leaves $155 unallocated due to scope cap limits and budget constraints. To maximize contribution using the signed terms, ad_123 yields a net contribution of $13.46 per unit while ad_124 yields $19.32 per unit. Both ads preserve the service limit by meeting the coastal collection return rate of 8% or below, with ad_123 at 5.13% and ad_124 at 4.17%. For the $155 block, ad_124 is projected to deliver approximately 27 qualifying units at $5.68 each, generating a total net contribution value of $521.64. Therefore, ad_124 should lead the $155 block.\"}"
+  },
+  {
+   "t": 1797157971.464,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

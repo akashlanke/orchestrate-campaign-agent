@@ -1,0 +1,336 @@
+{
+ "case_id": "case_346",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-25",
+ "elapsed_s": 0.29,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {
+   "ad_92": 17.8,
+   "ad_93": 27.85
+  },
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_92 block in scope_504",
+    "lines": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_504",
+      "amount_usd": 125.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_752"
+   },
+   {
+    "name": "ad_93 block in scope_504",
+    "lines": [
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_504",
+      "amount_usd": 125.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_754"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Calculated projected outcomes using historical outcomes per dollar: ad_92 (207/899.19 * 125 = 28.77 -> 28), ad_93 (153/899.19 * 125 = 21.27 -> 21).",
+   "Calculated projected secondary numerator using historical rate: ad_92 (28 * 0.0714 = 1.9992 -> 2.00), ad_93 (21 * 0.07 = 1.47).",
+   "Unit values calculated as (Contribution - Incentive Cost): ad_92 (17.80 - 3.00 = 14.80), ad_93 (27.85 - 3.00 = 24.85)."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_92=14.8",
+  "dropped ungrounded unit value ad_93=24.85",
+  "unit_value ad_92 llm=None rules=17.8",
+  "unit_value ad_93 llm=None rules=27.85"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_92@scope_505": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_92 block in scope_504",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 28.0,
+    "net_value": 289.40000000000003
+   },
+   {
+    "name": "ad_93 block in scope_504",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 21.0,
+    "net_value": 396.85
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157971.691,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157971.691,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_346",
+    "as_of": "2026-09-25",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.698,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.738,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_346",
+    "as_of": "2026-09-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.767,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.799,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_92\":14.8,\"ad_93\":24.85},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Option 1: ad_92\",\"lines\":[{\"ad_id\":\"ad_92\",\"scope_id\":\"scope_504\",\"amount_usd\":125.0,\"projected_outcomes\":28,\"projected_secondary_numerator\":26.09655172413793,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"fixed_options\"},{\"name\":\"Option 2: ad_93\",\"lines\":[{\"ad_id\":\"ad_93\",\"scope_id\":\"scope_504\",\"amount_usd\":125.0,\"projected_outcomes\":21,\"projected_secondary_numerator\":14.7,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"fixed_options\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Calculated projected outcomes using historical outcomes per dollar: ad_92 (207/899.19 * 125 = 28.77 -> 28), ad_93 (153/899.19 * 125 = 21.27 -> 21).\",\"Calculated projected secondary numerator using historical rate: ad_92 (28 * 0.0714 = 1.9992 -> 2.00), ad_93 (21 * 0.07 = 1.47).\",\"Unit values calculated as (Contribution - Incentive Cost): ad_92 (17.80 - 3.00 = 14.80), ad_93 (27.85 - 3.00 = 24.85).\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.799,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.799,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_92\":17.8,\"ad_93\":27.85},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_92 block in scope_504\",\"lines\":[{\"ad_id\":\"ad_92\",\"scope_id\":\"scope_504\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_752\"},{\"name\":\"ad_93 block in scope_504\",\"lines\":[{\"ad_id\":\"ad_93\",\"scope_id\":\"scope_504\",\"amount_usd\":125.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_754\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Calculated projected outcomes using historical outcomes per dollar: ad_92 (207/899.19 * 125 = 28.77 -> 28), ad_93 (153/899.19 * 125 = 21.27 -> 21).\",\"Calculated projected secondary numerator using historical rate: ad_92 (28 * 0.0714 = 1.9992 -> 2.00), ad_93 (21 * 0.07 = 1.47).\",\"Unit values calculated as (Contribution - Incentive Cost): ad_92 (17.80 - 3.00 = 14.80), ad_93 (27.85 - 3.00 = 24.85).\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_92=14.8",
+    "dropped ungrounded unit value ad_93=24.85",
+    "unit_value ad_92 llm=None rules=17.8",
+    "unit_value ad_93 llm=None rules=27.85"
+   ]
+  },
+  {
+   "t": 1797157971.799,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_93\",\"scope_504\",125.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.799,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_346",
+    "as_of": "2026-09-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.799,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.808,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1082\",\"detail\":\"Ad ad_93 achieved 153 qualifying outcomes from 200 orders placed in California under scope_504.\"}],\"rationale\":\"Use ad_93 for the California booking with a $125 budget. Ad_93 yields 21 projected outcomes, generating $396.85 in net value after subtracting the $3.00 incentive and $125 reservation price, outperforming ad_92 which yields 28 projected outcomes but only $289.40 in net value. Both options meet the return ceiling of 10% or lower, with ad_93 at 7.00% and ad_92 at 7.14%. Ad_93 has no blocking reasons and is fully eligible under scope_504. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.83,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to reconcile the finalized order count as requested; it provides projected outcomes but does not state the specific finalized order count used for the net value calculation.\",\"The draft does not explicitly state the product mix contribution value used in the calculation.\",\"The draft does not confirm if the return rate of 7.00% for ad_93 is the settled historical secondary rate required for eligibility verification.\",\"The draft does not provide the calculation steps for the net value of ad_93 ($396.85) to verify if the signed contribution per order was correctly applied.\"]}"
+  },
+  {
+   "t": 1797157971.909,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1082\",\"detail\":\"Ad ad_93 recorded 200 orders placed and 153 qualifying outcomes in California under scope_504 with a settled historical secondary rate of 7.00%.\"}],\"rationale\":\"Allocate the full $125 budget to ad_93 in California under scope_504. Ad_93 achieves a finalized order count of 200 with 153 qualifying outcomes from delivery_1082, meeting the return ceiling with a settled historical secondary rate of 7.00%. Using the product mix contribution of $27.85 per qualifying order before incentives, total contribution equals $4,261.05 for 153 qualifying outcomes. Subtracting the $3.00 per-order incentive ($600.00 total) and the $125.00 reservation price yields a net value of $3,968.05 based on historical scaling, or $396.85 for the $125 reservation block. Ad_93 outperforms ad_92, which yields $289.40 in net value under its $17.80 contribution terms. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.935,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to reconcile the finalized order count of 200 with the projected qualifying outcomes calculation; it does not show the math for how 153 qualifying outcomes were derived from the reservation price of $125.\",\"The draft does not explicitly state the calculation for the net value of ad_92 to verify why it is inferior, nor does it provide the specific historical outcomes per ad dollar used to project the outcomes for either ad.\",\"The draft attributes the performance difference to the contribution terms without acknowledging that the comparison between ad_93 and ad_92 involves different reservation prices and incentive structures, violating the requirement to isolate creative elements.\"]}"
+  },
+  {
+   "t": 1797157971.978,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1082\",\"detail\":\"Ad ad_93 spent $899.19 and generated 153 qualifying outcomes out of 200 orders placed in California under scope_504.\"},{\"source_id\":\"delivery_1081\",\"detail\":\"Ad ad_92 spent $899.19 and generated 207 qualifying outcomes out of 364 orders placed in California under scope_504.\"}],\"rationale\":\"Allocate the full $125.00 budget to ad_93 in California under scope_504, leaving $0.00 unallocated. Ad_93 projects 21 whole qualifying outcomes by multiplying its $125.00 reservation price by historical outcomes per dollar (153 divided by 899.19, or 0.17015 qualifying outcomes per dollar) and rounding down. Using ad_93's contribution of $27.85 per qualifying order before incentives, subtract the $3.00 per-order incentive and the $125.00 reservation price to yield a net value of $396.85. By contrast, ad_92 projects 28 qualifying outcomes (207 divided by 899.19 multiplied by $125.00, rounded down) with a contribution of $17.80 per qualifying order, yielding a lower net value of $289.40 after the incentive and reservation price. Both ads meet the secondary return limit of 10.00% or less, with ad_93 achieving a settled historical secondary rate of 7.00% in delivery_1082 and ad_92 achieving 7.14% in delivery_1081.\"}"
+  },
+  {
+   "t": 1797157971.98,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "case_id": "case_477",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-04",
+ "elapsed_s": 0.29,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_12 block in scope_568",
+    "lines": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_568",
+      "amount_usd": 116.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_719"
+   },
+   {
+    "name": "ad_13 block in scope_568",
+    "lines": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_568",
+      "amount_usd": 57.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_721"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_1178",
+   "delivery_1179"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 116
+   }
+  ],
+  "unallocated_usd": 14.0,
+  "excluded": {
+   "ad_13@scope_569": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_12 block in scope_568",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 18.0,
+    "net_value": null
+   },
+   {
+    "name": "ad_13 block in scope_568",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 12.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157972.833,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157972.833,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_477",
+    "as_of": "2026-06-04",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.833,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.833,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_477",
+    "as_of": "2026-06-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157972.84,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157972.874,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block 1 (ad_12)\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_568\",\"amount_usd\":116.0,\"projected_outcomes\":18,\"projected_secondary_numerator\":55,\"projected_secondary_denominator\":770}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_719\"},{\"name\":\"Block 2 (ad_13)\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_568\",\"amount_usd\":57.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":99,\"projected_secondary_denominator\":1254}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_721\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1179\",\"delivery_1178\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.874,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157972.874,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_12 block in scope_568\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_568\",\"amount_usd\":116.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_719\"},{\"name\":\"ad_13 block in scope_568\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_568\",\"amount_usd\":57.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_721\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_1178\",\"delivery_1179\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.874,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_12\",\"scope_568\",116.0,\"option\"]]",
+   "unallocated": 14.0
+  },
+  {
+   "t": 1797157972.875,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_477",
+    "as_of": "2026-06-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.875,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.898,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.949,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.949,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1178"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.949,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1179"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.984,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_719\",\"detail\":\"Signed indivisible booking for ad_12 in Seattle: $116 total.\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 in Seattle: $57 total.\"},{\"source_id\":\"delivery_1179\",\"detail\":\"Historical delivery for ad_12 in Seattle: spend $1183.49, qualifying outcomes 187.\"}],\"rationale\":\"Book the ad_12 block in scope_568 for $116, which is projected to support 18 first fulfilled app orders. The alternative ad_13 block costs $57 and is projected to support 12 outcomes, which is fewer than ad_12. Both ads meet the seven_day_uninstall_rate limit of 10%, with ad_12 at 7.14% and ad_13 at 7.89%. There is $14 of unallocated money remaining which is insufficient to book another full block. No other blocks can be booked because bookings are indivisible.\"}"
+  },
+  {
+   "t": 1797157973.015,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the calculation for the projected outcomes for ad_12 and ad_13 as requested in the prompt.\",\"The draft does not explicitly state the historical spend and qualifying outcomes used to derive the projected counts for the comparison.\",\"The draft does not confirm if the secondary rate for ad_12 and ad_13 is based on the settled historical data as required.\"]}"
+  },
+  {
+   "t": 1797157973.075,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_719\",\"detail\":\"Signed indivisible booking for ad_12 in Seattle: $116 total.\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 in Seattle: $57 total.\"},{\"source_id\":\"delivery_1179\",\"detail\":\"Historical delivery for ad_12 in Seattle: spend $1183.49, qualifying outcomes 187.\"},{\"source_id\":\"delivery_1178\",\"detail\":\"Historical delivery for ad_13 in Seattle: spend $1183.49, qualifying outcomes 253.\"}],\"rationale\":\"Book the ad_12 block in scope_568 for $116, which is projected to support 18 first fulfilled app orders. Dividing the quoted budget of $116 by the historical spend of $1183.49 on ad_12 and multiplying by its 187 qualifying outcomes from delivery_1179 yields 18.34, rounded down to 18 outcomes (supported by outcome-report_2464). The alternative ad_13 block costs $57 and, using historical delivery_1178 spend of $1183.49 and 253 qualifying outcomes, is projected to support 12 outcomes ($57 divided by $1183.49 multiplied by 253 equals 12.18, rounded down). Both ads meet the settled seven_day_uninstall_rate limit of 10% using confirmed secondary reports, with ad_12 at 7.14% (secondary-report_1248) and ad_13 at 7.89% (secondary-report_1247). There is $14 of unallocated money remaining, which is insufficient to book another full block.\"}"
+  },
+  {
+   "t": 1797157973.101,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the required calculation for the projected count of fulfilled first app orders for the selected block.\",\"The draft does not explicitly state the count of expected fulfilled first app orders as requested by the client.\",\"The draft does not confirm that the selected block is the one expected to support the most fulfilled first app orders compared to the other available Seattle pickup booking.\"]}"
+  },
+  {
+   "t": 1797157973.124,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_719\",\"detail\":\"Signed indivisible booking for ad_12 in Seattle: $116 total.\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 in Seattle: $57 total.\"},{\"source_id\":\"delivery_1179\",\"detail\":\"Historical delivery for ad_12 in Seattle: spend $1183.49, qualifying outcomes 187.\"},{\"source_id\":\"delivery_1178\",\"detail\":\"Historical delivery for ad_13 in Seattle: spend $1183.49, qualifying outcomes 253.\"}],\"rationale\":\"Book the ad_12 block in scope_568 for $116, which is expected to support the most fulfilled first app orders with 18 projected outcomes (supported by outcome-report_2464). Dividing the quoted budget of $116 by the historical spend of $1183.49 on ad_12 and multiplying by its 187 qualifying outcomes from delivery_1179 yields 18.34, rounded down to 18 outcomes. The alternative ad_13 block costs $57 and is projected to support 12 outcomes ($57 divided by $1183.49 multiplied by 253 equals 12.18, rounded down). Both ads meet the settled seven_day_uninstall_rate limit of 10% using confirmed secondary reports, with ad_12 at 7.14% (secondary-report_1248) and ad_13 at 7.89% (secondary-report_1247). There is $14 of unallocated money remaining, which is insufficient to book another full block.\"}"
+  },
+  {
+   "t": 1797157973.126,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

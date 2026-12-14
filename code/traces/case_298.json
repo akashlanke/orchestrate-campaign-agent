@@ -1,0 +1,273 @@
+{
+ "case_id": "case_298",
+ "campaign_id": "campaign_07",
+ "as_of": "2026-05-13",
+ "elapsed_s": 0.3,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 11,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_477",
+    "reason": "Qualifying outcome is pending at cutoff; request requires at least 11 confirmed outcomes before funding.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request requires at least 11 confirmed outcomes before funding an unproven option. Ad 33 has 0 confirmed outcomes, so it is excluded.",
+   "Ad 34 has 13 confirmed outcomes and is eligible for the remaining budget.",
+   "Ad 34 is subject to a $75.00 spend limit per ad-limit_101."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_usd": 75.0,
+  "excluded": {
+   "ad_33@scope_477": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.203,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797157971.203,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_298",
+    "as_of": "2026-05-13",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary_metric": "eligible_case_return_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157971.203,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.203,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157971.266,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.266,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157971.266,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157971.266,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_298",
+    "as_of": "2026-05-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.266,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": "681 chars"
+  },
+  {
+   "t": 1797157971.266,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157971.288,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_33\",\"scope_id\":\"scope_477\",\"reason\":\"Qualifying outcome is pending at cutoff; request requires at least 11 confirmed outcomes before funding.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 11 confirmed outcomes before funding an unproven option. Ad 33 has 0 confirmed outcomes, so it is excluded.\",\"Ad 34 has 13 confirmed outcomes and is eligible for the remaining budget.\",\"Ad 34 is subject to a $75.00 spend limit per ad-limit_101.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.289,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157971.289,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_33\",\"scope_id\":\"scope_477\",\"reason\":\"Qualifying outcome is pending at cutoff; request requires at least 11 confirmed outcomes before funding.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 11 confirmed outcomes before funding an unproven option. Ad 33 has 0 confirmed outcomes, so it is excluded.\",\"Ad 34 has 13 confirmed outcomes and is eligible for the remaining budget.\",\"Ad 34 is subject to a $75.00 spend limit per ad-limit_101.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157971.289,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_34\",\"scope_477\",75.0,\"ad_limit\"]]",
+   "unallocated": 75.0
+  },
+  {
+   "t": 1797157971.289,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_298",
+    "as_of": "2026-05-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.289,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.302,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_34\",\"detail\":\"Delivered 13 confirmed qualifying outcomes at $8.90 per outcome with an 8.00% return rate.\"},{\"source_id\":\"ad_33\",\"detail\":\"Blocked due to pending qualifying outcomes at the reporting cutoff.\"}],\"rationale\":\"We cannot commit the full $150 today because ad_34 is capped at $75.00 by ad-limit_101. Allocate $75.00 to ad_34, which generated 13 confirmed qualifying outcomes at $8.90 each and an 8.00% return rate. The remaining $75.00 must stay unallocated because ad_33 is blocked due to pending qualifying outcomes, violating the requirement for at least 11 confirmed outcomes before funding an unproven option. Thus, only $75.00 goes live today.\"}"
+  },
+  {
+   "t": 1797157971.371,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window as requested.\"]}"
+  },
+  {
+   "t": 1797157971.389,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_34\",\"detail\":\"Delivered 13 confirmed qualifying outcomes at $8.90 per outcome with an 8.00% return rate.\"},{\"source_id\":\"ad_33\",\"detail\":\"Blocked due to pending qualifying outcomes at the reporting cutoff.\"}],\"rationale\":\"We cannot commit the full $150 today because ad_34 is capped at $75.00 by ad-limit_101. Allocate $75.00 to ad_34, which generated 13 confirmed qualifying outcomes via outcome-report_2151 at $8.90 each and an 8.00% return rate. The remaining $75.00 remains unallocated because ad_33 is blocked due to pending qualifying outcomes, violating the requirement for at least 11 confirmed outcomes before funding an unproven option. Thus, only $75.00 goes live today.\"}"
+  },
+  {
+   "t": 1797157971.425,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window as requested in the question.\",\"The draft does not explicitly confirm if the $75.00 allocation for ad_34 can go live today given the booking deadline.\"]}"
+  },
+  {
+   "t": 1797157971.497,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_34\",\"detail\":\"Delivered 13 confirmed qualifying outcomes at $8.90 per outcome with an 8.00% return rate.\"},{\"source_id\":\"ad_33\",\"detail\":\"Blocked due to pending qualifying outcomes at the reporting cutoff.\"}],\"rationale\":\"We can commit $75.00 to ad_34 today before the booking deadline, leaving $75.00 unallocated. Ad_34 successfully generated 13 confirmed qualifying outcomes via outcome-report_2151 at $8.90 per outcome with an 8.00% return rate, meeting the requirement of at least 11 confirmed outcomes and passing the secondary limit. We cannot commit the full $150.00 because ad_34 is capped at $75.00 by ad-limit_101. The remaining $75.00 cannot fund ad_33 because its qualifying outcome is pending at cutoff, violating the requirement for confirmed outcomes.\"}"
+  },
+  {
+   "t": 1797157971.499,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

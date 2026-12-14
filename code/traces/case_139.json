@@ -1,0 +1,266 @@
+{
+ "case_id": "case_139",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-24",
+ "elapsed_s": 0.14,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 9,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request requires at least 9 confirmed outcomes before funding an unproven option; ad_42 has 11 confirmed outcomes, while ad_41 has 0 confirmed outcomes.",
+   "ad_42 is subject to a $80.00 spend limit per ad-limit_85.",
+   "Total budget for this request is $160.00."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_usd": 80.0,
+  "excluded": {
+   "ad_41@scope_386": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.784,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157969.785,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157969.785,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.819,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.837,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.837,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157969.837,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157969.837,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.837,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157969.837,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157969.842,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 9 confirmed outcomes before funding an unproven option; ad_42 has 11 confirmed outcomes, while ad_41 has 0 confirmed outcomes.\",\"ad_42 is subject to a $80.00 spend limit per ad-limit_85.\",\"Total budget for this request is $160.00.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.842,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157969.842,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request requires at least 9 confirmed outcomes before funding an unproven option; ad_42 has 11 confirmed outcomes, while ad_41 has 0 confirmed outcomes.\",\"ad_42 is subject to a $80.00 spend limit per ad-limit_85.\",\"Total budget for this request is $160.00.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157969.842,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_42\",\"scope_386\",80.0,\"ad_limit\"]]",
+   "unallocated": 80.0
+  },
+  {
+   "t": 1797157969.842,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.842,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.86,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 generated 11 confirmed qualifying outcomes at a cost of $6.62 per outcome, meeting the secondary limit with a 7.41% return rate.\"},{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 is blocked because its qualifying outcomes are pending at cutoff.\"}],\"rationale\":\"We cannot commit the full $160 today because ad_41 has pending qualifying outcomes at the cutoff and is blocked. We can fund ad_42 for $80, which generated 11 confirmed outcomes at $6.62 each, easily clearing the required 9 confirmed outcomes and meeting the secondary return rate limit of 7.41%. There is $80 left unallocated in scope_386 due to the ad limit on ad_42. Funding ad_41 instead would violate the rule requiring confirmed outcomes before funding an unproven option. Thus, $80 goes live on ad_42 today while the remaining $80 stays unallocated.\"}"
+  },
+  {
+   "t": 1797157969.905,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer the client's explicit question of whether the remaining $80 can be committed today, as it only explains why it is not being committed rather than confirming if it is possible to allocate it elsewhere or if the booking deadline forces a loss of the budget.\",\"The draft contradicts the budget status by stating $80 is left unallocated due to an ad limit on ad_42, but does not provide a plan or justification for why the remaining $80 cannot be applied to a different proven option to meet the full $160 request.\"]}"
+  },
+  {
+   "t": 1797157969.906,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 generated 11 confirmed qualifying outcomes at $6.62 per outcome under outcome-report_1831, meeting the secondary limit with a 7.41% return rate.\"},{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 is blocked because its qualifying outcomes are pending at cutoff under outcome-report_1832.\"}],\"rationale\":\"We cannot commit the full $160 today because $80 of the budget is blocked on ad_41 due to pending qualifying outcomes at the cutoff under outcome-report_1832, violating the rule requiring at least 9 confirmed outcomes before funding an unproven option. We can fund ad_42 for $80 today, which successfully delivered 11 confirmed qualifying outcomes under outcome-report_1831 at $6.62 per outcome and a 7.41% return rate that satisfies the secondary limit. The remaining $80 cannot be reallocated or committed elsewhere because ad_42 has reached its $80 ad limit under ad-limit_85 and scope_386 has no other eligible unblocked ads live today. Thus, exactly $80 goes live on ad_42 today while the remaining $80 stays unallocated.\"}"
+  },
+  {
+   "t": 1797157969.909,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's specific request to commit the full $160 today, instead stating that $80 must remain unallocated without proposing a solution to unlock or reallocate the funds to meet the total budget commitment.\",\"The draft contradicts the budget status by claiming ad_42 has reached its $80 limit, while the provided data shows $80 is already allocated to ad_42 and $80 remains unallocated, implying the plan should have identified a way to utilize the remaining funds if the goal is to commit the full $160.\"]}"
+  },
+  {
+   "t": 1797157969.924,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 generated 11 confirmed qualifying outcomes at $6.62 per outcome under outcome-report_1831, meeting the secondary limit with a 7.41% return rate.\"},{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 is blocked because its qualifying outcomes are pending at cutoff under outcome-report_1832.\"}],\"rationale\":\"We cannot commit the full $160 today because ad_41 is blocked by pending qualifying outcomes under outcome-report_1832, leaving its delivery unproven against our requirement of at least 9 confirmed outcomes. We can fund ad_42 for $80 today, which successfully delivered 11 confirmed qualifying outcomes under outcome-report_1831 at $6.62 per outcome and a 7.41% return rate that satisfies the secondary limit. The remaining $80 cannot be committed to ad_41 today due to the blocking reason, and ad_42 is capped at $80 by ad-limit_85. Thus, exactly $80 goes live on ad_42 today while the remaining $80 stays unallocated.\"}"
+  },
+  {
+   "t": 1797157969.926,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

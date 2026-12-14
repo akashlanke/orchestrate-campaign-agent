@@ -1,0 +1,260 @@
+{
+ "case_id": "case_622",
+ "campaign_id": "campaign_21",
+ "as_of": "2026-10-15",
+ "elapsed_s": 0.15,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157974.117,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797157974.118,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_622",
+    "as_of": "2026-10-15",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157974.118,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_622",
+    "as_of": "2026-10-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": "682 chars"
+  },
+  {
+   "t": 1797157974.126,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_97\",\"scope_1070\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_622",
+    "as_of": "2026-10-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157974.156,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157974.195,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_476\",\"detail\":\"Updated operations approval grants $130.0 max spend for ad_97 in Colorado under scope_1070.\"},{\"source_id\":\"ad-limit_478\",\"detail\":\"Approved local backup capacity grants $65.0 max spend for ad_98 in Texas under scope_1071.\"}],\"rationale\":\"We can allocate $130.0 of additional spend to ad_97 in Colorado, as prescribed by the solver plan and permitted by ad-limit_476. Texas ad_98 cannot receive additional spend before the cutoff because its current effective cap of $65.0 under ad-limit_478 restricts further allocation, and availability is local and non-transferable. There is $0.0 unallocated money remaining. The next release for Colorado is scheduled for October 20, 2026 under ad-limit_477, which falls after the October 19 decision deadline and cannot be utilized today.\"}"
+  },
+  {
+   "t": 1797157974.2,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer the specific question regarding which additional spend can be used for fulfilled first app orders, as it only discusses the total allocation for ad_97 without confirming if this spend meets the criteria of being for fulfilled first app orders.\",\"The draft does not provide the required calculation or confirmation that the $130.0 allocation is specifically tied to the first paid app order after an ad-attributed new install as requested.\"]}"
+  },
+  {
+   "t": 1797157974.217,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_476\",\"detail\":\"Updated operations approval grants $130.0 max spend for ad_97 in Colorado under scope_1070 for fulfilled first app orders.\"},{\"source_id\":\"outcome-report_4089\",\"detail\":\"ad_97 achieved 315 qualifying outcomes for fulfilled first app orders at $5.21 per outcome.\"}],\"rationale\":\"We can allocate $130.0 of additional spend to ad_97 in Colorado for fulfilled first app orders, backed by 315 qualifying outcomes confirmed in outcome-report_4089 at $5.21 per outcome and authorized by ad-limit_476. Texas ad_98 cannot receive additional spend before the cutoff because its current effective cap is restricted to $65.0 under ad-limit_478 and availability is local and non-transferable. There is $0.0 unallocated money remaining. The next release under ad-limit_477 is scheduled for October 20, 2026, which falls after our October 19 decision deadline and cannot be utilized today.\"}"
+  },
+  {
+   "t": 1797157974.233,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific calculation or count of how many fulfilled first app orders can be funded with the $130.0 budget based on the $5.21 per outcome cost.\",\"The draft does not explicitly confirm if the $130.0 allocation satisfies the secondary limit of a seven-day uninstall rate <= 10% as requested.\"]}"
+  },
+  {
+   "t": 1797157974.263,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_476\",\"detail\":\"Updated operations approval grants $130.0 max spend for ad_97 in Colorado under scope_1070 for fulfilled first app orders.\"},{\"source_id\":\"outcome-report_4089\",\"detail\":\"ad_97 achieved 315 qualifying outcomes for fulfilled first app orders at $5.21 per outcome.\"},{\"source_id\":\"secondary-report_2014\",\"detail\":\"ad_97 confirmed a seven-day uninstall rate of 6.12%, meeting the 10% limit.\"}],\"rationale\":\"We can allocate $130.0 of additional spend to ad_97 in Colorado, which funds approximately 24 fulfilled first app orders at $5.21 per outcome based on outcome-report_4089. This allocation satisfies the secondary limit with a confirmed seven-day uninstall rate of 6.12% in secondary-report_2014, meeting the 10% limit. Texas ad_98 cannot receive additional spend before the cutoff because its current effective cap is restricted to $65.0 under ad-limit_478 and availability is local and non-transferable. There is $0.0 unallocated money remaining. The next release under ad-limit_477 is scheduled for October 20, 2026, which falls after our October 19 decision deadline and cannot be utilized today.\"}"
+  },
+  {
+   "t": 1797157974.265,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

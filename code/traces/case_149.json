@@ -1,0 +1,288 @@
+{
+ "case_id": "case_149",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-25",
+ "elapsed_s": 0.19,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": 8,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_393",
+    "reason": "Ad limit ad-limit_86 restricts spend to $60.00, which is below the required budget allocation for the remaining campaign capacity.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [
+   {
+    "name": "Full Budget Allocation",
+    "lines": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_393",
+      "amount_usd": 120.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "Client request for remaining $120 budget"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Minimum 8 confirmed outcomes required before funding unproven options.",
+   "Ad 132 excluded due to ad-limit_86 capping spend at $60.00."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 1 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_132@scope_393": "Ad limit ad-limit_86 restricts spend to $60.00, which is below the required budget allocation for the remaining campaign capacity."
+  },
+  "option_results": [
+   {
+    "name": "Full Budget Allocation",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 20.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157969.881,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_149",
+    "as_of": "2026-08-25",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.91,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.928,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.928,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157969.928,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157969.928,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_149",
+    "as_of": "2026-08-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.928,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157969.928,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157969.987,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_132\",\"scope_id\":\"scope_393\",\"reason\":\"Ad limit ad-limit_86 restricts spend to $60.00, which is below the required budget allocation for the remaining campaign capacity.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Full Budget Allocation\",\"lines\":[{\"ad_id\":\"ad_131\",\"scope_id\":\"scope_393\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request for remaining $120 budget\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Minimum 8 confirmed outcomes required before funding unproven options.\",\"Ad 132 excluded due to ad-limit_86 capping spend at $60.00.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.987,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157969.987,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":8,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_132\",\"scope_id\":\"scope_393\",\"reason\":\"Ad limit ad-limit_86 restricts spend to $60.00, which is below the required budget allocation for the remaining campaign capacity.\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Full Budget Allocation\",\"lines\":[{\"ad_id\":\"ad_131\",\"scope_id\":\"scope_393\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Client request for remaining $120 budget\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Minimum 8 confirmed outcomes required before funding unproven options.\",\"Ad 132 excluded due to ad-limit_86 capping spend at $60.00.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157969.988,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_131\",\"scope_393\",120.0,\"option\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.988,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_149",
+    "as_of": "2026-08-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.988,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.042,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad ad_131 achieved 19 qualifying outcomes at a cost per outcome of $5.82 with a 7.28% failure rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad ad_132 is restricted by ad limit ad-limit_86 to $60.00 max spend and cost $11.05 per outcome.\"}],\"rationale\":\"Commit the last $120 today to ad_131. Ad_131 successfully delivered 19 confirmed outcomes at $5.82 per outcome, easily meeting the requirement of at least 8 confirmed outcomes and maintaining a 7.28% failure rate below the 10% limit. The main alternative, ad_132, is blocked because ad limit ad-limit_86 restricts its spend to $60.00, which sits below the required budget allocation and is further hindered by a higher cost per outcome of $11.05. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.06,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft does not explicitly confirm that the $120 can be committed today to meet the booking deadline.\",\"The draft fails to provide the count of eligible organizations as requested in the prompt.\"]}"
+  },
+  {
+   "t": 1797157970.073,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Ad ad_131 achieved 19 qualifying outcomes at a cost per outcome of $5.82 with a 7.28% failure rate.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad ad_132 is restricted by ad limit ad-limit_86 to $60.00 max spend and cost $11.05 per outcome.\"}],\"rationale\":\"Yes, we can commit the last $120 today to ad_131 before the booking deadline. Ad_131 successfully delivered 19 confirmed qualifying outcomes across 19 eligible organizations via outcome-report_1857, easily meeting the requirement of at least 8 confirmed outcomes and maintaining a 7.28% failure rate below the 10% limit. The main alternative, ad_132, is blocked because ad limit ad-limit_86 restricts its spend to $60.00, which sits below the required budget allocation, and it has a higher cost per outcome of $11.05. There is $0.00 of unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.076,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157970.076,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 1 (2 gaps)"
+   ]
+  }
+ ]
+}

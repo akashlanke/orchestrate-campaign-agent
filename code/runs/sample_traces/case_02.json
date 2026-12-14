@@ -1,0 +1,271 @@
+{
+ "case_id": "case_02",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-17",
+ "elapsed_s": 5.79,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_usd": 17.0,
+  "excluded": {
+   "ad_01@scope_35": "scope is not eligible for this request",
+   "ad_02@scope_35": "scope is not eligible for this request",
+   "ad_03@scope_35": "scope is not eligible for this request",
+   "ad_04@scope_35": "scope is not eligible for this request",
+   "ad_05@scope_35": "scope is not eligible for this request",
+   "ad_02@scope_40": "secondary metric is pending at cutoff",
+   "ad_03@scope_40": "secondary metric misses the client limit",
+   "ad_05@scope_40": "secondary metric misses the client limit",
+   "ad_01@scope_54": "secondary metric misses the client limit",
+   "ad_02@scope_54": "secondary metric misses the client limit",
+   "ad_04@scope_54": "secondary metric is pending at cutoff",
+   "ad_01@scope_64": "scope is not eligible for this request",
+   "ad_02@scope_64": "scope is not eligible for this request",
+   "ad_03@scope_64": "scope is not eligible for this request",
+   "ad_04@scope_64": "scope is not eligible for this request",
+   "ad_05@scope_64": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124736.9,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797124736.9,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_02",
+    "as_of": "2026-01-17",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_request_rejection_rate"
+   },
+   "result": "20 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797124736.9,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797124736.903,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124736.907,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124736.908,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_02",
+    "as_of": "2026-01-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797124736.909,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124736.917,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797124736.917,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124736.917,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797124736.917,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_05\",\"scope_54\",77.0,\"scope_cap\"],[\"ad_04\",\"scope_40\",77.0,\"scope_cap\"]]",
+   "unallocated": 17.0
+  },
+  {
+   "t": 1797124736.917,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_02",
+    "as_of": "2026-01-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124736.917,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797124742.677,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_21\",\"detail\":\"Delivery 21 generated 27 qualifying outcomes under scope_35 in Chicago, which is ineligible for this request.\"},{\"source_id\":\"scope_40\",\"detail\":\"Chicago scope 40 includes adults 18+ and is eligible for booking.\"}],\"rationale\":\"The 30 Chicago kit requests copied into the approval sheet came from delivery_21 under scope_35, which is an ineligible 18-24 age band and cannot be booked. Relying on the city name alone gives the wrong answer because Chicago contains both ineligible (scope_35) and eligible (scope_40) audiences. Based on the solver plan, allocate $77 to ad_05 in New York City (scope_54) and $77 to ad_04 in Chicago (scope_40), leaving $17 unallocated from the $171 on hand.\"}"
+  },
+  {
+   "t": 1797124742.681,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

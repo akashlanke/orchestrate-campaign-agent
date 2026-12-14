@@ -1,0 +1,240 @@
+{
+ "case_id": "case_178",
+ "campaign_id": "campaign_10",
+ "as_of": "2026-08-22",
+ "elapsed_s": 0.1,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 1 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_46@scope_746": "scope is not eligible for this request",
+   "ad_47@scope_746": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.142,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157970.142,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_178",
+    "as_of": "2026-08-22",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "6 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797157970.149,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.172,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_178",
+    "as_of": "2026-08-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_46\",\"scope_744\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_178",
+    "as_of": "2026-08-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.174,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.19,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1452\",\"detail\":\"ad_46 in scope_744 spent $320.44 and achieved 68 qualifying outcomes at $4.71 per outcome.\"},{\"source_id\":\"delivery_1454\",\"detail\":\"ad_46 in scope_745 spent $320.44 and achieved 32 qualifying outcomes at $10.01 per outcome.\"}],\"rationale\":\"Allocate the next spend to ad_46 in scope_744 for $120.00, yielding unique confirmed AI factory guide downloads at $4.71 per outcome with a 4.76% secondary rate that meets the 8% limit. The device and OS breakdown matters because mobile iOS traffic in the Northeast delivers efficiently at $4.71, whereas desktop web traffic in scope_745 costs $10.01 per outcome. Alternative ad_47 in scope_744 is blocked by a $0.00 scope cap. Scope_745 has zero room left with a $0.00 cap, and West Coast scopes are ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.209,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click as requested in the prompt.\",\"The draft does not explicitly state how many unique confirmed AI factory guide downloads are expected from the $120.00 allocation.\"]}"
+  },
+  {
+   "t": 1797157970.24,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1452\",\"detail\":\"ad_46 in scope_744 spent $320.44 and achieved 68 qualifying outcomes via outcome-report_3055.\"},{\"source_id\":\"delivery_1454\",\"detail\":\"ad_46 in scope_745 spent $320.44 and achieved 32 qualifying outcomes at $10.01 per outcome.\"}],\"rationale\":\"Allocate the next spend of $120.00 to ad_46 in scope_744, crediting the first confirmed delivery of the assigned AI factory guide after an eligible ad click to achieve approximately 25 unique confirmed AI factory guide downloads based on its $4.71 cost per outcome from outcome-report_3055. The device and OS breakdown matters because mobile iOS traffic in the Northeast delivers efficiently at $4.71 per outcome with a 4.76% secondary rate meeting the 8% limit, whereas desktop web traffic in scope_745 costs $10.01 per outcome. Alternative ad_47 in scope_744 is blocked by a $0.00 scope cap. Scope_745 has zero room left, and West Coast scopes are ineligible. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.243,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157970.243,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 1 (2 gaps)"
+   ]
+  }
+ ]
+}

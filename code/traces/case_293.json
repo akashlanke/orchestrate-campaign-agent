@@ -1,0 +1,352 @@
+{
+ "case_id": "case_293",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-02",
+ "elapsed_s": 0.27,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "Seattle video",
+    "lines": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_291",
+      "amount_usd": 60.0,
+      "projected_outcomes": 12,
+      "projected_secondary_numerator": 3,
+      "projected_secondary_denominator": 20
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "signed media plan"
+   },
+   {
+    "name": "Boston text",
+    "lines": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_292",
+      "amount_usd": 60.0,
+      "projected_outcomes": 8,
+      "projected_secondary_numerator": 1,
+      "projected_secondary_denominator": 20
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "signed media plan"
+   },
+   {
+    "name": "Two-market bundle",
+    "lines": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_291",
+      "amount_usd": 42.0,
+      "projected_outcomes": 10,
+      "projected_secondary_numerator": 1,
+      "projected_secondary_denominator": 12
+     },
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_292",
+      "amount_usd": 58.0,
+      "projected_outcomes": 7,
+      "projected_secondary_numerator": 1,
+      "projected_secondary_denominator": 18
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "signed media plan"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The 10% secondary limit applies to the rollout using combined projected uninstall and install counts.",
+   "Buy each option at most once.",
+   "The bundle overlaps both standalone buys."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 42
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_usd": 20.0,
+  "excluded": {
+   "ad_12@scope_291": "secondary metric misses the client limit"
+  },
+  "option_results": [
+   {
+    "name": "Seattle video",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 12.0,
+    "net_value": null
+   },
+   {
+    "name": "Boston text",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 8.0,
+    "net_value": null
+   },
+   {
+    "name": "Two-market bundle",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 17.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157971.164,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157971.164,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_293",
+    "as_of": "2026-06-02",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.196,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": "1 played windows"
+  },
+  {
+   "t": 1797157971.196,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157971.242,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.242,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.242,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.242,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_293",
+    "as_of": "2026-06-02"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.242,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157971.243,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.264,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Seattle video\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_291\",\"amount_usd\":60.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":3,\"projected_secondary_denominator\":20}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"signed media plan\"},{\"name\":\"Boston text\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_292\",\"amount_usd\":60.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":1,\"projected_secondary_denominator\":20}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"signed media plan\"},{\"name\":\"Two-market bundle\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_291\",\"amount_usd\":42.0,\"projected_outcomes\":10,\"projected_secondary_numerator\":1,\"projected_secondary_denominator\":12},{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_292\",\"amount_usd\":58.0,\"projected_outcomes\":7,\"projected_secondary_numerator\":1,\"projected_secondary_denominator\":18}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"signed media plan\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The 10% secondary limit applies to the rollout using combined projected uninstall and install counts.\",\"Buy each option at most once.\",\"The bundle overlaps both standalone buys.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157971.265,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157971.265,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Seattle video\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_291\",\"amount_usd\":60.0,\"projected_outcomes\":12,\"projected_secondary_numerator\":3,\"projected_secondary_denominator\":20}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"signed media plan\"},{\"name\":\"Boston text\",\"lines\":[{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_292\",\"amount_usd\":60.0,\"projected_outcomes\":8,\"projected_secondary_numerator\":1,\"projected_secondary_denominator\":20}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"signed media plan\"},{\"name\":\"Two-market bundle\",\"lines\":[{\"ad_id\":\"ad_13\",\"scope_id\":\"scope_291\",\"amount_usd\":42.0,\"projected_outcomes\":10,\"projected_secondary_numerator\":1,\"projected_secondary_denominator\":12},{\"ad_id\":\"ad_12\",\"scope_id\":\"scope_292\",\"amount_usd\":58.0,\"projected_outcomes\":7,\"projected_secondary_numerator\":1,\"projected_secondary_denominator\":18}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"signed media plan\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The 10% secondary limit applies to the rollout using combined projected uninstall and install counts.\",\"Buy each option at most once.\",\"The bundle overlaps both standalone buys.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157971.265,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_13\",\"scope_291\",42.0,\"option\"],[\"ad_12\",\"scope_292\",58.0,\"option\"]]",
+   "unallocated": 20.0
+  },
+  {
+   "t": 1797157971.265,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_293",
+    "as_of": "2026-06-02"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.265,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": "2 segments"
+  },
+  {
+   "t": 1797157971.313,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro shot of coffee swirling with creamer and the interactive app pickup time scheduling graphic overlay, moving the strongest CTA segment to the front.\",\"reason\":\"The 00:03-00:04 window achieved 5.31 CTA clicks per 100 starts compared to 1.54 for the opening window, significantly improving early engagement.\",\"reference\":\"00:03-00:04\",\"source_id\":\"video-segment_446\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_756\",\"detail\":\"Seattle video delivery generated 50 installs and 23 qualifying outcomes with an 8.00% uninstall rate.\"},{\"source_id\":\"delivery_757\",\"detail\":\"Boston text delivery generated 48 installs and 18 qualifying outcomes with an 8.33% uninstall rate.\"}],\"rationale\":\"Book the two-market bundle option, spending $42 on Seattle ad_13 and $58 on Boston ad_12 for a total of $100, leaving $20 unallocated which prevents scaling further standalone buys. This option projects 17 qualifying outcomes with a combined secondary rate of 6.67%, safely meeting the 10% limit. The standalone Seattle video option is blocked by the fixed booking structure and budget cap limitations, while Boston text alone yields fewer total outcomes. Unallocated money could fund a larger market test if additional budget were released.\"}"
+  },
+  {
+   "t": 1797157971.354,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale fails to explicitly state the total projected install count used to calculate the 6.67% secondary rate, which is required to verify the 10% limit compliance.\",\"The draft does not address the user's request to state the planned counts for installs and uninstalls for the chosen option.\",\"The creative recommendation attributes the improvement in engagement solely to the 'strongest CTA segment' being moved to the front, but the proposed change also includes adding a new 'macro shot of coffee swirling' element, which conflates multiple creative changes.\"]}"
+  },
+  {
+   "t": 1797157971.366,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro shot of coffee swirling with creamer from the 00:03-00:04 window.\",\"reason\":\"The 00:03-00:04 window achieved 5.31 CTA clicks per 100 starts compared to 1.54 for the opening window.\",\"reference\":\"00:03-00:04\",\"source_id\":\"video-segment_446\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_756\",\"detail\":\"Seattle video delivery generated 50 installs and 23 qualifying outcomes with an 8.00% uninstall rate.\"},{\"source_id\":\"delivery_757\",\"detail\":\"Boston text delivery generated 48 installs and 18 qualifying outcomes with an 8.33% uninstall rate.\"}],\"rationale\":\"Book the two-market bundle option, spending $42 on Seattle ad_13 and $58 on Boston ad_12 for a total of $100, leaving $20 unallocated out of the $120 budget. This option projects 17 qualifying outcomes, 30 total installs, and 2 total uninstalls, resulting in a combined secondary rate of 6.67% that meets the 10% limit. The standalone Seattle video option is blocked by the fixed booking structure, and Boston text alone yields fewer total outcomes. Unallocated money cannot fund additional standalone buys due to fixed booking rules.\"}"
+  },
+  {
+   "t": 1797157971.385,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly confirm if the two-market bundle qualifies as a valid rollout under the 10% secondary limit when compared against the standalone options' uninstall rates.\",\"The rationale claims the standalone Seattle video option is blocked by fixed booking rules, but does not explain why it is blocked given the budget allows for it.\",\"The draft does not address the specific requirement to state the planned counts for the chosen option clearly in a format that confirms the calculation of the 10% secondary limit.\"]}"
+  },
+  {
+   "t": 1797157971.43,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the macro shot of coffee swirling with creamer and the interactive app pickup time scheduling graphic overlay from the 00:03-00:04 window.\",\"reason\":\"The 00:03-00:04 window generated 5.31 CTA clicks per 100 starts compared to 1.54 for the original opening.\",\"reference\":\"00:03-00:04\",\"source_id\":\"video-segment_446\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_756\",\"detail\":\"Seattle video delivery generated 50 installs and 23 qualifying outcomes with an 8.00% uninstall rate.\"},{\"source_id\":\"delivery_757\",\"detail\":\"Boston text delivery generated 48 installs and 18 qualifying outcomes with an 8.33% uninstall rate.\"}],\"rationale\":\"Book the two-market bundle option, spending $42 on Seattle ad_13 and $58 on Boston ad_12 for a total of $100, leaving $20 unallocated out of the $120 budget. This option projects 17 qualifying outcomes from 30 total installs and 2 total uninstalls, yielding a combined 6.67% secondary rate that meets the 10% limit. The standalone Seattle video option is blocked because the solver plan restricts bookings to the signed fixed options and the two-market bundle maximizes projected outcomes within the $120 budget. Standalone Seattle video alone yields 12 qualifying outcomes via outcome-report_1511, but the fixed two-market bundle option delivers 17 total projected outcomes. Unallocated money cannot fund additional standalone buys due to fixed booking rules.\"}"
+  },
+  {
+   "t": 1797157971.432,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

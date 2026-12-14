@@ -1,0 +1,264 @@
+{
+ "case_id": "case_597",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-16",
+ "elapsed_s": 0.19,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 10,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_usd": 63.0,
+  "excluded": {
+   "ad_09@scope_642": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.89,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797157973.89,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_597",
+    "as_of": "2026-12-16",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157973.89,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.899,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_597",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157973.93,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157973.931,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157973.931,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":10,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Require at least 10 confirmed outcomes before funding an unproven option.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157973.931,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_11\",\"scope_642\",62.0,\"ad_limit\"]]",
+   "unallocated": 63.0
+  },
+  {
+   "t": 1797157973.931,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_597",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.931,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.953,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_11\",\"element\":\"image\",\"proposed_change\":\"Add an explicit call-to-action button or badge matching ad_09's Shop Now style.\",\"reason\":\"Ad 11 successfully drove 12 confirmed outcomes at $7.31 each, and adding a direct CTA element may improve conversion further.\",\"reference\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"source_id\":\"ad_11\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Spent $87.76 and generated 12 confirmed qualifying outcomes at a cost of $7.31 per outcome with a 3.54% secondary rate.\"},{\"source_id\":\"ad_09\",\"detail\":\"Spent $87.76 with 135 units ordered, but outcomes remain pending at cutoff.\"}],\"rationale\":\"We cannot commit the full $125 today because ad_11 is capped at $62.00 by ad-limit_125 and ad_09 has pending outcomes at the cutoff. Allocate $62.00 to ad_11, which produced 12 confirmed outcomes at $7.31 per outcome and a 3.54% secondary rate that meets the 6% limit. Ad_09 is blocked due to a pending outcome report, leaving $63.00 unallocated in scope_642. Funding an unproven option is avoided because ad_11 already meets our requirement of at least 10 confirmed outcomes.\"}"
+  },
+  {
+   "t": 1797157973.986,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of net fulfilled featured Apple units as requested by the client.\",\"The rationale states ad_11 is capped at $62.00 by ad-limit_125, but the provided budget is $125.00 and the unallocated amount is $63.00, which contradicts the claim that the full amount cannot be committed due to a cap on ad_11.\",\"The draft does not explicitly confirm what can go live today with the requested timestamp/image detail/copy line.\"]}"
+  },
+  {
+   "t": 1797157974.003,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_11\",\"element\":\"image\",\"proposed_change\":\"Add an explicit call-to-action button or badge matching ad_09's Shop Now style.\",\"reason\":\"Ad 11 successfully drove 12 confirmed outcomes at $7.31 each, and adding a direct CTA element may improve conversion further.\",\"reference\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"source_id\":\"ad_11\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Spent $87.76 and generated 12 confirmed qualifying outcomes at a cost of $7.31 per outcome with a 3.54% secondary rate.\"},{\"source_id\":\"ad_09\",\"detail\":\"Spent $87.76 with 135 units ordered, but outcomes remain pending at cutoff under outcome-report_2720.\"}],\"rationale\":\"We cannot commit the full $125 today because ad_11 is capped at $62.00 by ad-limit_125 and ad_09 is blocked with 135 units ordered under outcome-report_2720 due to pending outcomes. Allocate $62.00 to ad_11, which produced 12 confirmed net fulfilled featured Apple units under outcome-report_2719 at $7.31 per outcome and a 3.54% secondary rate that meets the 6% limit. Ad_09 cannot go live today because its qualifying outcomes are pending at cutoff, leaving $63.00 unallocated in scope_642. Funding an unproven option is avoided because ad_11 already successfully delivers 12 confirmed outcomes.\"}"
+  },
+  {
+   "t": 1797157974.034,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly confirm if the remaining $63.00 can be committed today as requested, or if it must remain unallocated due to the block on ad_09.\",\"The draft does not provide the specific calculation for the net fulfilled featured Apple units for ad_11 (total paid minus canceled/returned) to verify the 12 confirmed outcomes against the client's requirement.\",\"The draft does not address whether the proposed image change for ad_11 can go live today with the specified timestamp/image detail.\"]}"
+  },
+  {
+   "t": 1797157974.082,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_11\",\"detail\":\"Spent $87.76 and generated 12 confirmed qualifying outcomes out of 113 units ordered at a cost of $7.31 per outcome with a 3.54% secondary rate under outcome-report_2719.\"},{\"source_id\":\"ad_09\",\"detail\":\"Spent $87.76 with 135 units ordered, but outcomes remain pending at cutoff under outcome-report_2720.\"}],\"rationale\":\"We cannot commit the full $125 today because ad_11 is capped at $62.00 by ad-limit_125 and ad_09 is blocked with 135 units ordered under outcome-report_2720 due to pending outcomes. Allocate $62.00 to ad_11, which produced 12 confirmed net fulfilled featured Apple units after deductions under outcome-report_2719 at $7.31 per outcome and a 3.54% secondary rate that meets the 6% limit. Ad_09 cannot go live today because its qualifying outcomes are pending at cutoff, leaving $63.00 unallocated in scope_642. We cannot commit the last $125 today as requested because of the ad cap and pending status, and no image changes can go live today for ad_11.\"}"
+  },
+  {
+   "t": 1797157974.084,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

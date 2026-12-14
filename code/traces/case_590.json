@@ -1,0 +1,248 @@
+{
+ "case_id": "case_590",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-29",
+ "elapsed_s": 0.21,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_131@scope_641": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.845,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157973.845,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_590",
+    "as_of": "2026-08-29",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.845,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.871,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_590",
+    "as_of": "2026-08-29"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_131\",\"scope_640\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_590",
+    "as_of": "2026-08-29"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.906,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.981,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"image\",\"proposed_change\":\"Incorporate a clear product UI screenshot next to the lounge chair imagery to reinforce the sandbox exercise.\",\"reason\":\"ad_131 achieves the target cost per outcome at $4.96 while meeting the failure rate limit of 10.0%, and visual UI proof will further drive first sandbox publications.\",\"reference\":\"An image ad for LinkedIn showing a man reclining in an unconventional green lounge chair\",\"source_id\":\"ad_131\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Delivered in Texas under scope_640 with 80 qualifying outcomes at a $4.96 cost per outcome and a 10.0% failure rate.\"}],\"rationale\":\"Use ad_131 in Texas for the next $120 budget allocation. ad_131 achieved 80 qualifying outcomes at $4.96 per outcome with a 10.0% secondary failure rate, meeting the 10% limit. The alternative ad_132 is blocked from this budget because its cost per outcome is higher at $6.62. Furthermore, delivery of ad_131 in New York is excluded because scope_641 is not eligible for this request. There is no unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157973.995,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of eligible organizations as requested in the prompt.\",\"The draft does not explicitly confirm if the 10% failure rate is calculated based on the specific count of organizations required by the prompt.\"]}"
+  },
+  {
+   "t": 1797157974.012,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"image\",\"proposed_change\":\"Incorporate a clear product UI screenshot next to the lounge chair imagery to reinforce the sandbox exercise.\",\"reason\":\"ad_131 achieves a $4.96 cost per outcome with 80 qualifying outcomes and meets the 10.0% failure rate limit based on 21 failures out of 210 in secondary-report_1359.\",\"reference\":\"An image ad for LinkedIn showing a man reclining in an unconventional green lounge chair\",\"source_id\":\"ad_131\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Delivered in Texas under scope_640 with 80 qualifying outcomes via outcome-report_2712 at a $4.96 cost per outcome and a 10.0% failure rate.\"}],\"rationale\":\"Use ad_131 in Texas for the next $120 budget allocation, counting each eligible organization once for 80 qualifying outcomes confirmed in outcome-report_2712. ad_131 achieved an efficient $4.96 cost per outcome and met the 10.0% failure rate limit, backed by 21 failures out of 210 in secondary-report_1359. The alternative ad_132 is blocked by a higher cost per outcome of $6.62. Delivery in New York is excluded because scope_641 is not eligible for this request. There is zero unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157974.033,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state the count of eligible organizations as requested by the client question.\",\"The draft attributes the performance success solely to the image element in the creative recommendations, while the comparison logic implies the performance is tied to the ad variant as a whole.\"]}"
+  },
+  {
+   "t": 1797157974.053,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_131\",\"element\":\"primary copy\",\"proposed_change\":\"Highlight the sandbox exercise instruction clearly in the primary copy.\",\"reason\":\"ad_131 earns 80 qualifying outcomes at $4.96 per outcome and meets the 10.0% failure rate limit based on secondary-report_1359.\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"source_id\":\"ad_131\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_131\",\"detail\":\"Delivered in Texas under scope_640 with 80 qualifying outcomes via outcome-report_2712 at a $4.96 cost per outcome and a 10.0% failure rate.\"}],\"rationale\":\"Allocate the next $120 to ad_131 in Texas, which achieved 80 qualifying outcomes at $4.96 per outcome via outcome-report_2712, counting each eligible organization once. ad_131 met the 10.0% failure rate limit with 21 failures out of 210 in secondary-report_1359. The main alternative ad_132 is blocked by a higher cost per outcome of $6.62. Delivery in New York is excluded because scope_641 is not eligible for this request. There is zero unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157974.055,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

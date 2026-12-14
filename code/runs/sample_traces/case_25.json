@@ -1,0 +1,240 @@
+{
+ "case_id": "case_25",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-15",
+ "elapsed_s": 17.42,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 106.0,
+  "excluded": {
+   "ad_113@scope_15": "scope is not eligible for this request",
+   "ad_114@scope_15": "scope is not eligible for this request",
+   "ad_115@scope_15": "scope is not eligible for this request",
+   "ad_116@scope_15": "scope is not eligible for this request",
+   "ad_113@scope_53": "secondary metric misses the client limit",
+   "ad_114@scope_53": "secondary metric misses the client limit",
+   "ad_115@scope_53": "secondary metric misses the client limit",
+   "ad_116@scope_53": "secondary metric is pending at cutoff",
+   "ad_113@scope_85": "scope is not eligible for this request",
+   "ad_114@scope_85": "scope is not eligible for this request",
+   "ad_115@scope_85": "scope is not eligible for this request",
+   "ad_116@scope_85": "scope is not eligible for this request",
+   "ad_114@scope_94": "secondary metric is pending at cutoff",
+   "ad_115@scope_94": "secondary metric misses the client limit",
+   "ad_116@scope_94": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124811.124,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797124811.125,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_25",
+    "as_of": "2026-02-15",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "published_workflow_verification_rate"
+   },
+   "result": "16 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797124811.129,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": "4 played windows"
+  },
+  {
+   "t": 1797124811.129,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124811.129,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124811.13,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124811.13,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124811.13,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_25",
+    "as_of": "2026-02-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_113\",\"scope_94\",65.0,\"scope_cap\"]]",
+   "unallocated": 106.0
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_25",
+    "as_of": "2026-02-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124811.131,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": "32 segments"
+  },
+  {
+   "t": 1797124828.54,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_414\",\"detail\":\"Ad ad_113 delivered $50.0 spend in scope_94 on West Coast, producing 15 qualifying outcomes at $3.33 cost per outcome with a 94.00% secondary rate.\"}],\"rationale\":\"Allocate $65.0 to ad_113 in scope_94 on the West Coast, achieving $3.33 per outcome and a 94.00% secondary rate that meets the 94% floor exactly. Applying the operator to treat this exact 94.00% result as passing preserves eligibility, and if one of the 47 verified projects failed review while keeping the 50-builder cohort denominator fixed, the rate would drop to 92.00% and miss the limit. All other variants in scope_94 are blocked because ad_114 has a pending secondary report settling on 2026-02-16, ad_115 missed the secondary limit at 80.95%, and ad_116 missed the secondary limit at 90.00%. Scope_53 is capped at $0.0, leaving $106.0 unallocated.\"}"
+  },
+  {
+   "t": 1797124828.543,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

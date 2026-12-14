@@ -1,0 +1,239 @@
+{
+ "case_id": "case_519",
+ "campaign_id": "campaign_05",
+ "as_of": "2026-02-21",
+ "elapsed_s": 0.11,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 1 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_25@scope_987": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.199,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797157973.199,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_519",
+    "as_of": "2026-02-21",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "result": "4 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797157973.202,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.206,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_519",
+    "as_of": "2026-02-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": "1005 chars"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_24\",\"scope_984\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_519",
+    "as_of": "2026-02-21"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.214,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.238,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_24\",\"element\":\"primary copy\",\"proposed_change\":\"Highlight the API ownership angle in the headline to match US mobile audience engagement.\",\"reason\":\"Ad 24 achieved a cost per outcome of $2.73 in scope_984, outperforming the Canadian mobile segment at $3.49.\",\"reference\":\"Teams building the same API twice?\",\"source_id\":\"ad_24\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1814\",\"detail\":\"US mobile delivery achieved 138 confirmed qualifying outcomes at $2.73 per outcome with a 6.35% secondary failure rate.\"}],\"rationale\":\"The next spend should be backed by US mobile delivery on ad_24 in scope_984, which achieved the most efficient cost per outcome at $2.73 and met the secondary failure rate limit at 6.35%. The regional breakdown matters most because mobile users in the United States yielded 138 qualifying downloads compared to 108 in Canada on ad_25, while desktop scopes had zero budget or were ineligible. There is $0.0 unallocated money remaining as the $140.0 budget is fully deployed to scope_984.\"}"
+  },
+  {
+   "t": 1797157973.264,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state the total count of unique intended PDF downloads expected from the $140.0 allocation based on the $2.73 cost per outcome.\",\"The draft credits the performance improvement to the API ownership angle in the creative recommendations, but the comparison between ad_24 and ad_25 involves multiple variables (region and ad variant) rather than isolating the creative element.\"]}"
+  },
+  {
+   "t": 1797157973.281,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1814\",\"detail\":\"US mobile delivery on ad_24 achieved 138 confirmed qualifying outcomes at $2.73 per outcome with a 6.35% secondary failure rate.\"}],\"rationale\":\"The next spend should be backed by US mobile delivery on ad_24 in scope_984, which achieved the most efficient cost per outcome at $2.73 and met the secondary failure rate limit at 6.35% via secondary-report_1883. Based on the $2.73 cost per outcome, the $140.0 budget is expected to yield approximately 51 unique intended PDF downloads. The regional breakdown matters most because US mobile users yielded 138 qualifying downloads under outcome-report_3811, while Canadian mobile users on ad_25 cost $3.49 per outcome. Alternative scopes like desktop scopes had zero budget or were ineligible. There is $0.0 unallocated money remaining as the budget is fully deployed to scope_984.\"}"
+  },
+  {
+   "t": 1797157973.313,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157973.313,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 1 (2 gaps)"
+   ]
+  }
+ ]
+}

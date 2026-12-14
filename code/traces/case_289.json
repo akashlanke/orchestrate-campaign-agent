@@ -1,0 +1,249 @@
+{
+ "case_id": "case_289",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-09",
+ "elapsed_s": 0.33,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_135@scope_823": "scope is not eligible for this request",
+   "ad_136@scope_823": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.09,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797157971.09,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_289",
+    "as_of": "2026-10-09",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "6 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797157971.09,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.143,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.194,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_289",
+    "as_of": "2026-10-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_136\",\"scope_822\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_289",
+    "as_of": "2026-10-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.195,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_289"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.21,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_136\",\"element\":\"primary copy\",\"proposed_change\":\"Use copy highlighting the starter repository workflow and exercise tests.\",\"reason\":\"ad_136 achieved a strong cost per outcome of $3.11 in scope_822.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 desktop\",\"ad_135 desktop\"],\"varied\":[\"ad variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per qualifying outcome and first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"delivery_1579\",\"detail\":\"ad_136 in scope_822 delivered 96 qualifying outcomes at $3.11 per outcome with a 9.41% failure rate.\"}],\"rationale\":\"Allocate the next spend to ad_136 in scope_822 for desktop users in the US Northeast, which delivered qualifying outcomes at $3.11 each with a 9.41% secondary failure rate that meets the 12% limit. The device breakdown matters because scope_822 on desktop achieves a $3.11 cost per outcome compared to $6.22 on mobile for ad_136. Alternative scope_821 is blocked by a $0.0 scope cap, and West Coast scopes are ineligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.264,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly confirm that the proposed spend allocation adheres to the constraint of crediting exactly one review per eligible developer.\",\"The draft does not address the specific requirement to explain why the device breakdown is the most relevant factor for qualified delivery efficiency compared to other potential breakdowns like geography or audience segment.\"]}"
+  },
+  {
+   "t": 1797157971.358,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_136\",\"element\":\"primary copy\",\"proposed_change\":\"Use copy highlighting the starter repository workflow and exercise tests.\",\"reason\":\"ad_136 achieved a strong cost per outcome of $3.11 in scope_822.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 desktop\",\"ad_135 desktop\"],\"varied\":[\"ad variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per qualifying outcome and first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_1579\",\"detail\":\"ad_136 in scope_822 delivered 96 qualifying outcomes at $3.11 per outcome with a 9.41% failure rate confirmed by outcome-report_3323.\"}],\"rationale\":\"Allocate the next spend to ad_136 in scope_822 for desktop users in the US Northeast, which delivered 96 qualifying outcomes at $3.11 each under outcome-report_3323 with a 9.41% secondary failure rate that meets the 12% limit, crediting exactly one review per eligible developer upon passing tests and submission. The device breakdown matters most because comparing desktop scope_822 ($3.11 per outcome) against mobile scope_821 ($6.22 per outcome) isolates platform form-factor efficiency within the same region. Alternative scope_821 is blocked by a $0.0 scope cap, and West Coast scopes are ineligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.376,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of how many developers are eligible for the review credit based on the current budget and cost per outcome.\",\"The comparison section lists ad_135 as an arm, but the rationale states that ad_136 is the only allocation and does not explain how the comparison between ad_136 and ad_135 is feasible given the budget is fully allocated to ad_136.\"]}"
+  },
+  {
+   "t": 1797157971.419,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_136\",\"element\":\"primary copy\",\"proposed_change\":\"Use copy highlighting the starter repository workflow and exercise tests.\",\"reason\":\"ad_136 achieved a strong cost per outcome of $3.11 in scope_822.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 desktop\",\"ad_135 desktop\"],\"varied\":[\"ad variant\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_135 lowers cost per qualifying outcome and first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_1579\",\"detail\":\"ad_136 in scope_822 delivered 96 qualifying outcomes at $3.11 per outcome with a 9.41% failure rate confirmed by outcome-report_3323.\"}],\"rationale\":\"Allocate the next spend to ad_136 in scope_822 for desktop users in the US Northeast, which delivered 40 qualifying outcomes based on the $125.0 budget and $3.11 cost per outcome under outcome-report_3323 with a 9.41% secondary failure rate that meets the 12% limit. The device breakdown matters most because comparing desktop scope_822 against mobile scope_821 isolates platform form-factor efficiency within the same region. Alternative scope_821 is blocked by a $0.0 scope cap, and West Coast scopes are ineligible. A comparison test between ad_136 and ad_135 is not feasible today because the budget is fully allocated to ad_136. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.421,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "case_id": "case_180",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-20",
+ "elapsed_s": 0.2,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": 0.08,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_net_value",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request specifies an objective of net contribution, which is calculated as (outcomes * outcome_value_usd) - spend_usd.",
+   "The primary metric is net contribution from retained eligible playset orders.",
+   "The secondary metric is late_gift_delivery_rate <= 8%.",
+   "The budget for this specific request is $125.00, which is a subset of the total campaign budget."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped ungrounded unit value ad_50=26.0",
+  "dropped ungrounded unit value ad_51=26.0"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_50@scope_412": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.155,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797157970.155,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_180",
+    "as_of": "2026-12-20",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157970.159,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.166,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.183,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.183,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157970.183,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.183,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_180",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.183,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797157970.183,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.197,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{\"ad_50\":26.0,\"ad_51\":26.0},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.08,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies an objective of net contribution, which is calculated as (outcomes * outcome_value_usd) - spend_usd.\",\"The primary metric is net contribution from retained eligible playset orders.\",\"The secondary metric is late_gift_delivery_rate <= 8%.\",\"The budget for this specific request is $125.00, which is a subset of the total campaign budget.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157970.198,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.198,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":0.08,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_net_value\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request specifies an objective of net contribution, which is calculated as (outcomes * outcome_value_usd) - spend_usd.\",\"The primary metric is net contribution from retained eligible playset orders.\",\"The secondary metric is late_gift_delivery_rate <= 8%.\",\"The budget for this specific request is $125.00, which is a subset of the total campaign budget.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped ungrounded unit value ad_50=26.0",
+    "dropped ungrounded unit value ad_51=26.0"
+   ]
+  },
+  {
+   "t": 1797157970.198,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_411\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157970.198,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_180",
+    "as_of": "2026-12-20"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.198,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.231,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_940\",\"detail\":\"ad_50 in scope_411 achieved $5.01 cost per outcome with an 8.0% late gift delivery rate.\"}],\"rationale\":\"Allocate the next $125 to ad_50 in the Northeast scope_411, as specified in the solver plan. Ad_50 generated qualifying outcomes at a cost of $5.01 each while meeting the late gift delivery rate limit of 8.0%. Alternative ad_51 is less efficient with a cost per outcome of $6.81. Ad_50 in the Midwest scope_412 cannot be selected because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.249,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled orders for eligible playsets that customers keep through the return window as requested.\"]}"
+  },
+  {
+   "t": 1797157970.28,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_1919\",\"detail\":\"ad_50 in scope_411 secured 209 qualifying outcomes at $5.01 per outcome.\"},{\"source_id\":\"delivery_940\",\"detail\":\"ad_50 in scope_411 achieved an 8.0% late gift delivery rate meeting the 8% limit.\"}],\"rationale\":\"Allocate the next $125 to ad_50 in Northeast scope_411 following the solver plan. Ad_50 delivered 209 qualifying outcomes as confirmed in outcome-report_1919 at a cost of $5.01 each while meeting the late gift delivery rate limit at 8.0%. Alternative ad_51 is less efficient with a higher cost per outcome of $6.81 from outcome-report_1921. Ad_50 in Midwest scope_412 cannot be selected because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.336,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled orders for eligible playsets that customers keep through the return window as requested in the prompt.\",\"The draft does not explicitly confirm that the selected ad_50 meets the 8% late gift delivery rate cap, only stating it is at 8.0% without clarifying if this is within the limit.\"]}"
+  },
+  {
+   "t": 1797157970.349,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_1919\",\"detail\":\"ad_50 in scope_411 secured 209 qualifying outcomes at $5.01 per outcome.\"},{\"source_id\":\"secondary-report_1009\",\"detail\":\"ad_50 in scope_411 recorded an 8.0% late gift delivery rate, which meets the 8% limit.\"}],\"rationale\":\"Allocate the next $125 to ad_50 in Northeast scope_411 following the solver plan. Ad_50 delivered 209 qualifying outcomes, representing paid and fulfilled orders for eligible playsets that customers kept through the return window, as confirmed in outcome-report_1919 at a cost of $5.01 each. It successfully meets the late gift delivery rate cap at exactly 8.0% according to secondary-report_1009. Alternative ad_51 is blocked from taking this budget because it has a higher cost per outcome of $6.81 from outcome-report_1921. Ad_50 in Midwest scope_412 is excluded because that scope is not eligible for this request. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.352,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

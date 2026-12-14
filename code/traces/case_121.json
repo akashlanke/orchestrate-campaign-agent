@@ -1,0 +1,308 @@
+{
+ "case_id": "case_121",
+ "campaign_id": "campaign_20",
+ "as_of": "2026-09-23",
+ "elapsed_s": 0.25,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": 27.0,
+   "arms": 2,
+   "fixed_fee_usd": 6.0,
+   "slot_scope_id": "scope_319",
+   "result_needed_by": "2026-09-26",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Propose a test that gives buyers a size cue earlier to improve retention."
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Rollout budget for California (ad_92) is capped at 52.0 USD per ad-limit_58.",
+   "Rollout budget for New York (ad_93) is capped at 70.0 USD per scope_320.",
+   "Test budget requires 60.0 USD total (2 arms * 27.0 USD + 6.0 USD fee).",
+   "Total planned spend is 182.0 USD, within the 184.0 USD budget.",
+   "Comparison requires settled returns; decision deadline is 2026-09-26."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_93@scope_319",
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_usd": 62.0,
+  "excluded": {
+   "ad_93@scope_319": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.636,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157969.636,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_121",
+    "as_of": "2026-09-23",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.638,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.656,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_121",
+    "as_of": "2026-09-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.673,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.691,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_93\",\"scope_id\":\"scope_319\",\"reason\":\"Secondary metric exceeds the 10% return rate limit (13.11% observed).\",\"basis\":\"request_instruction\"}],\"options\":[{\"name\":\"Rollout and Test Allocation\",\"lines\":[{\"ad_id\":\"ad_92\",\"scope_id\":\"scope_319\",\"amount_usd\":52.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_93\",\"scope_id\":\"scope_320\",\"amount_usd\":70.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"Rollout placements in California and New York up to their applicable caps.\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":6.0,\"slot_scope_id\":\"scope_319\",\"result_needed_by\":\"2026-09-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose a test that gives buyers a size cue earlier to improve retention.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for California (ad_92) is capped at 52.0 USD per ad-limit_58.\",\"Rollout budget for New York (ad_93) is capped at 70.0 USD per scope_320.\",\"Test budget requires 60.0 USD total (2 arms * 27.0 USD + 6.0 USD fee).\",\"Total planned spend is 182.0 USD, within the 184.0 USD budget.\",\"Comparison requires settled returns; decision deadline is 2026-09-26.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.691,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.692,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":27.0,\"arms\":2,\"fixed_fee_usd\":6.0,\"slot_scope_id\":\"scope_319\",\"result_needed_by\":\"2026-09-26\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Propose a test that gives buyers a size cue earlier to improve retention.\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Rollout budget for California (ad_92) is capped at 52.0 USD per ad-limit_58.\",\"Rollout budget for New York (ad_93) is capped at 70.0 USD per scope_320.\",\"Test budget requires 60.0 USD total (2 arms * 27.0 USD + 6.0 USD fee).\",\"Total planned spend is 182.0 USD, within the 184.0 USD budget.\",\"Comparison requires settled returns; decision deadline is 2026-09-26.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_93@scope_319",
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797157969.692,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_92\",\"scope_319\",52.0,\"ad_limit\"],[\"ad_93\",\"scope_320\",70.0,\"scope_cap\"]]",
+   "unallocated": 62.0
+  },
+  {
+   "t": 1797157969.692,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_121",
+    "as_of": "2026-09-23"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.692,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.693,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.718,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.769,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate explicit size cues into the primary copy such as 'See available sizes' to match ad_93.\",\"reason\":\"Ad_92 achieved a qualifying cost per outcome of $3.54 and a passing secondary return rate of 7.55% under ad-limit_58, but adding size cues earlier may improve retention further based on the client request.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"source_id\":\"ad_92\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: Ad 92 Copy\",\"Arm 2: Ad 93 Copy\"],\"varied\":[\"Primary copy and CTA\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_93 copy lowers cost per retained eligible Air Monarch IV order and the eligible return rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"scope_319\",\"detail\":\"California scope_319 has a max spend of $91.0 and $39.0 of room left.\"},{\"source_id\":\"scope_320\",\"detail\":\"New York scope_320 has a max spend of $70.0 and $0.0 of room left.\"}],\"rationale\":\"Fund approved rollout placements using mature evidence: allocate $52.0 to ad_92 in California under ad-limit_58 and $70.0 to ad_93 in New York up to its scope cap. Ad_93 in California is blocked because its secondary return rate of 13.11% misses the client limit of 10%. With $62.0 unallocated, test feasibility confirms a separate test slot in California costs $60 total ($27 per arm plus a $6 setup fee) which fits the balance and leaves $2.0 room after the test. The test should evaluate giving buyers a size cue earlier to address the return rate.\"}"
+  },
+  {
+   "t": 1797157969.771,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify a review date for the test, which is required to determine if the timeline supports the decision-making process.\",\"The comparison attributes the potential performance shift to both 'Primary copy and CTA' while the creative recommendation only discusses changing the primary copy, creating an inconsistency in the attribution of the test results.\"]}"
+  },
+  {
+   "t": 1797157969.823,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"primary copy\",\"proposed_change\":\"Incorporate explicit size cues into the primary copy such as 'See available sizes' to match ad_93.\",\"reason\":\"Ad_92 achieved a qualifying cost per outcome of $3.54 and a passing secondary return rate of 7.55% under ad-limit_58, but adding size cues earlier may improve retention further based on the client request.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"source_id\":\"ad_92\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: Ad 92 Copy\",\"Arm 2: Ad 93 Copy\"],\"varied\":[\"Primary copy\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_93 copy lowers cost per retained eligible Air Monarch IV order and the eligible return rate stays at or below 10% after both arms settle by 2026-09-26.\"}],\"extra_evidence\":[{\"source_id\":\"scope_319\",\"detail\":\"California scope_319 has a max spend of $91.0 and $39.0 of room left.\"},{\"source_id\":\"scope_320\",\"detail\":\"New York scope_320 has a max spend of $70.0 and $0.0 of room left.\"}],\"rationale\":\"Fund approved rollout placements using mature evidence: allocate $52.0 to ad_92 in California under ad-limit_58 with 26 qualifying outcomes from outcome-report_1595, and $70.0 to ad_93 in New York up to its scope cap with 19 qualifying outcomes from outcome-report_1597. Ad_93 in California is blocked because its secondary return rate of 13.11% from secondary-report_869 misses the client limit of 10%. With $62.0 unallocated, test feasibility confirms a separate test slot in California costs $60 total ($27 per arm plus a $6 setup fee) which fits the balance and leaves $2.0 room after the test, with results reviewed by 2026-09-26. The test evaluates giving buyers a size cue earlier through primary copy to address the return rate while holding the CTA fixed.\"}"
+  },
+  {
+   "t": 1797157969.856,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The creative recommendation for ad_92 attributes the potential improvement in retention solely to the primary copy change, but the comparison design involves testing ad_92 copy against ad_93 copy, which may involve other underlying creative differences not explicitly isolated.\",\"The draft fails to specify what can go live today, including the required timestamp, image detail, or the specific copy line for the proposed test.\"]}"
+  },
+  {
+   "t": 1797157969.887,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_92\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to include 'See available sizes' as seen in ad_93.\",\"reason\":\"Ad_92 achieved a qualifying cost per outcome of $3.54 and a passing return rate of 7.55% under ad-limit_58, and adding size cues earlier addresses the client request.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"source_id\":\"ad_92\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: Ad 92 Copy\",\"Arm 2: Ad 93 Copy\"],\"varied\":[\"Primary copy\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_93 copy lowers cost per retained eligible Air Monarch IV order and the eligible return rate stays at or below 10% after both arms settle by 2026-09-26.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_58\",\"detail\":\"Signed placement clearance for ad_92 in California limits spend to $52.0.\"},{\"source_id\":\"scope_320\",\"detail\":\"New York scope_320 allows $70.0 spend for ad_93.\"}],\"rationale\":\"Fund approved rollout placements using mature evidence: allocate $52.0 to ad_92 in California under ad-limit_58 with 26 qualifying outcomes from outcome-report_1595, and $70.0 to ad_93 in New York up to its scope cap with 19 qualifying outcomes from outcome-report_1597. Ad_93 in California is blocked because its secondary return rate of 13.11% from secondary-report_869 misses the client limit of 10%. With $62.0 unallocated, test feasibility confirms a separate test slot in California costs $60 total ($27 per arm plus a $6 setup fee) which fits the balance and leaves $2.0 room after the test, with results reviewed by 2026-09-26. The test evaluates giving buyers a size cue earlier through primary copy to address retention while holding the CTA fixed.\"}"
+  },
+  {
+   "t": 1797157969.89,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

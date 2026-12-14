@@ -1,0 +1,251 @@
+{
+ "case_id": "case_255",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-10",
+ "elapsed_s": 0.21,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_58@scope_797": "scope is not eligible for this request",
+   "ad_61@scope_797": "scope is not eligible for this request",
+   "ad_58@scope_799": "scope is not eligible for this request",
+   "ad_61@scope_799": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.832,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797157970.832,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_255",
+    "as_of": "2026-04-10",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "6 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157970.832,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_255",
+    "as_of": "2026-04-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_61\",\"scope_798\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_255",
+    "as_of": "2026-04-10"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.833,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.866,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1542\",\"detail\":\"ad_61 on scope_798 achieved 92 qualifying outcomes at $2.79 per outcome with a 9.88% failure rate.\"}],\"rationale\":\"Allocate the next spend to ad_61 in scope_798 for $135.0, which delivers the most efficient qualified cost per outcome at $2.79 while keeping the publication failure rate at 9.88% below the 12% limit. The channel and placement breakdown matters here because scope_798 on dashboard_before_channel_connection is the only eligible scope for this request, whereas scope_797 and scope_799 are ineligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.875,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of workspaces that will be qualified for the first verified two-channel cross-posts with the proposed spend.\",\"The draft does not explain why the channel and placement breakdown is the specific metric that matters for determining efficiency in this context.\"]}"
+  },
+  {
+   "t": 1797157970.904,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1542\",\"detail\":\"ad_61 on scope_798 achieved 92 qualifying outcomes at $2.79 per outcome with a 9.88% failure rate and outcome-report_3242.\"}],\"rationale\":\"Allocate the next spend to ad_61 in scope_798 for $135.0, delivering 92 qualifying outcomes backed by the most efficient qualified cost per outcome at $2.79 while keeping the publication failure rate at 9.88% below the 12% limit, as reported in outcome-report_3242. The channel and placement breakdown matters because scope_798 specifically targets dashboard_before_channel_connection as the only eligible scope for this request, whereas scope_797 and scope_799 are ineligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.94,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of workspaces that qualify as first verified two-channel cross-posts as requested.\",\"The draft does not explicitly explain why the channel and placement breakdown matters in the context of the two-channel cross-post requirement, focusing instead on scope eligibility.\"]}"
+  },
+  {
+   "t": 1797157971.035,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1542\",\"detail\":\"ad_61 on scope_798 achieved 92 qualifying outcomes at $2.79 per outcome with a 9.88% failure rate and outcome-report_3242.\"}],\"rationale\":\"Allocate the next spend to ad_61 in scope_798 for $135.0, delivering 92 qualifying outcomes as confirmed first verified two-channel cross-posts in outcome-report_3242, backed by the most efficient qualified cost per outcome at $2.79 while keeping the failure rate at 9.88% below the 12% limit. The channel and placement breakdown matters because it distinguishes dashboard_before_channel_connection in scope_798, which is the only eligible scope for this request, from onboarding and workspace prompt channels in other scopes that are ineligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.038,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "case_id": "case_82",
+ "campaign_id": "campaign_29",
+ "as_of": "2026-10-06",
+ "elapsed_s": 0.23,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_135",
+     "ad_136"
+    ],
+    "cap_usd": 110.0,
+    "scope_ids": [],
+    "source": "question: shared cap effective 2026-10-05"
+   }
+  ],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": "2026-10-09",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "should the ad show a passing test result before the demo preview?"
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The client has $125 left to allocate in the current window.",
+   "Effective shared cap on 2026-10-05 is $110.",
+   "Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38
+   }
+  ],
+  "unallocated_usd": 15.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.297,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797157969.298,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.298,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.326,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.38,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.38,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.38,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157969.38,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.38,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": "699 chars"
+  },
+  {
+   "t": 1797157969.38,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157969.412,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":110.0,\"scope_ids\":[],\"source\":\"The shared cap published and effective on 2026-10-05 is $110.\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ad show a passing test result before the demo preview?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 left to allocate in the current window.\",\"Effective shared cap on 2026-10-05 is $110.\",\"Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.412,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157969.412,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[{\"ad_ids\":[\"ad_135\",\"ad_136\"],\"cap_usd\":110.0,\"scope_ids\":[],\"source\":\"question: shared cap effective 2026-10-05\"}],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":\"2026-10-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"should the ad show a passing test result before the demo preview?\"},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client has $125 left to allocate in the current window.\",\"Effective shared cap on 2026-10-05 is $110.\",\"Ad-limit for ad_135 is $72.0 and for ad_136 is $53.0.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157969.412,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_135\",\"scope_1381\",72.0,\"ad_limit\"],[\"ad_136\",\"scope_1382\",38.0,\"shared_cap\"]]",
+   "unallocated": 15.0
+  },
+  {
+   "t": 1797157969.412,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.412,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.439,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 variant A\",\"ad_136 variant B\"],\"varied\":[\"show a passing test result before the demo preview\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing a passing test result lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays at or below 12% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad-limit_490\",\"detail\":\"Current signed spend clearance for ad_135 on scope_1381 is max $72.0.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"Current signed spend clearance for ad_136 on scope_1382 is max $53.0.\"}],\"rationale\":\"For the current rollout, allocate $72.0 to ad_135 in the Northeast and $38.0 to ad_136 on the West Coast under the shared cap of $110.0. This leaves $15.0 unallocated out of the $125.0 budget, which can go into next week's budget to support first submitted reviews. Ad_136 is capped by the shared cap of $110.0 rather than its full $53.0 limit. To test the second variant later, run a test comparing the current version of ad_136 against a new variant showing a passing test result before the demo preview. The test is currently awaiting approval and should wait until the next window since the draft creative question is not yet live.\"}"
+  },
+  {
+   "t": 1797157969.478,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state how many dollars from the $15.0 unallocated amount can go into next week's budget specifically for the first submitted reviews of passing agent changes.\",\"The draft does not address the discrepancy between the $125.0 total budget and the $110.0 shared cap, specifically failing to explain why the remaining $15.0 cannot be utilized within the current shared cap constraints.\"]}"
+  },
+  {
+   "t": 1797157969.494,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 variant A\",\"ad_136 variant B\"],\"varied\":[\"show a passing test result before the demo preview\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing a passing test result lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad-limit_490\",\"detail\":\"Current signed spend clearance for ad_135 on scope_1381 is max $72.0.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"Current signed spend clearance for ad_136 on scope_1382 is max $53.0.\"}],\"rationale\":\"Allocate $72.0 to ad_135 in the Northeast and $38.0 to ad_136 on the West Coast under the current shared cap of $110.0. The $15.0 unallocated from the $125.0 total budget cannot be spent currently because ad_136 is blocked by the shared cap of $110.0, leaving those $15.0 to go into next week's budget to support first submitted reviews of passing agent changes. Ad_136 produced 50 qualifying outcomes under outcome-report_4990. To test the second variant later, run a test comparing the current version of ad_136 against a variant showing a passing test result before the demo preview once approved.\"}"
+  },
+  {
+   "t": 1797157969.512,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft states the $15.0 unallocated cannot be spent because ad_136 is blocked by the $110.0 cap, but the sum of allocations ($72.0 + $38.0) is $110.0, which is exactly the cap; the draft fails to explain why the remaining $15.0 cannot be allocated to ad_135 or a new ad if the cap is not exceeded.\",\"The draft does not provide a specific test design for the second variant, such as the required sample size or duration to reach statistical significance.\",\"The draft does not explicitly state how many dollars can go into next week's budget for the first submitted reviews of passing agent changes, only that the $15.0 is unallocated.\"]}"
+  },
+  {
+   "t": 1797157969.53,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Show a passing test result before the demo preview\",\"reason\":\"The draft creative question asks whether showing a passing test result before the demo preview improves first submitted reviews of passing agent changes.\",\"reference\":null,\"source_id\":\"ad_136\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_136 standard preview\",\"ad_136 passing test first\"],\"varied\":[\"show a passing test result before the demo preview\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if showing a passing test result lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays at or below 12% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_135\",\"detail\":\"Ad_135 produced 80 qualifying outcomes under outcome-report_4988.\"},{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 produced 50 qualifying outcomes under outcome-report_4990.\"}],\"rationale\":\"Allocate $72.0 to ad_135 in the Northeast and $38.0 to ad_136 on the West Coast under the current shared cap of $110.0. The remaining $15.0 can go into next week's budget to support first submitted reviews of passing agent changes because ad_135 has reached its ad-limit_490 spend clearance of $72.0 and ad_136 is constrained by the remaining capacity of the $110.0 shared cap. Ad_135 delivered 80 qualifying outcomes under outcome-report_4988, and ad_136 delivered 50 qualifying outcomes under outcome-report_4990. To test the second variant later once approved, run a comparison varying whether the ad shows a passing test result before the demo preview. The evidence does not support specifying sample sizes or test durations.\"}"
+  },
+  {
+   "t": 1797157969.532,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

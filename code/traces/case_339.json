@@ -1,0 +1,248 @@
+{
+ "case_id": "case_339",
+ "campaign_id": "campaign_11",
+ "as_of": "2026-12-18",
+ "elapsed_s": 0.14,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_50@scope_499": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.64,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797157971.64,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_339",
+    "as_of": "2026-12-18",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.645,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.653,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.668,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_339",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": "810 chars"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_50\",\"scope_498\",125.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_339",
+    "as_of": "2026-12-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.669,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.694,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1072\",\"detail\":\"Ad ad_50 generated 1703 playset_order_placed funnel events and 390 qualifying outcomes in scope scope_498.\"}],\"rationale\":\"To answer the client's question, playset carts and orders placed differ from the final result because carts reflect initial intent and orders placed track checkouts, whereas qualifying outcomes count paid, fulfilled orders that customers actually keep through the return window. For the next $125, allocate the entire budget to ad_50 in scope_498, which achieves a cost per outcome of $3.51 with 390 qualifying outcomes and a confirmed secondary late gift delivery rate of 5.34% meeting the 8% limit. Ad_51 is an alternative in the same scope with a higher cost per outcome of $4.56 and 300 qualifying outcomes. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.707,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled orders for eligible playsets that customers keep through the return window as requested by the client.\"]}"
+  },
+  {
+   "t": 1797157971.722,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"outcome-report_2223\",\"detail\":\"Ad ad_50 achieved 390 qualifying outcomes in scope scope_498.\"}],\"rationale\":\"Playset carts and orders placed differ from the final result because carts reflect initial intent and orders placed track checkouts, whereas qualifying outcomes count paid, fulfilled orders that customers actually keep through the return window. For the next $125, allocate the entire budget to ad_50 in scope_498, yielding 390 paid, fulfilled qualifying outcomes in outcome-report_2223 at a cost per outcome of $3.51. Ad_51 in the same scope is blocked from this budget by the solver plan and delivers 300 qualifying outcomes at a higher cost per outcome of $4.56. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.73,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid, fulfilled orders for eligible playsets that customers keep through the return window as requested.\",\"The draft does not explain why the specific numbers for carts, orders placed, and final results disagree beyond a general statement of intent versus fulfillment; it lacks the requested reconciliation of the data points.\"]}"
+  },
+  {
+   "t": 1797157971.775,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1072\",\"detail\":\"Ad ad_50 in scope_498 recorded 5402 clicks and 1703 playset_order_placed.\"},{\"source_id\":\"outcome-report_2223\",\"detail\":\"Ad ad_50 in scope_498 confirmed 390 qualifying outcomes.\"}],\"rationale\":\"Playset carts and orders placed differ from the final result because carts reflect initial intent and 1703 playset_order_placed count checkouts initiated, whereas the final result counts exactly 390 qualifying outcomes in outcome-report_2223 representing paid, fulfilled orders kept through the return window. For the next $125, allocate the entire budget to ad_50 in scope_498 as determined by the solver plan, achieving 390 qualifying outcomes at a cost per outcome of $3.51. Ad_51 in the same scope delivers only 300 qualifying outcomes at $4.56. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.778,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

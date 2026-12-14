@@ -1,0 +1,256 @@
+{
+ "case_id": "case_29",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-09-08",
+ "elapsed_s": 16.93,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Highest verified-publish count in the archive belongs to Dublin scope (scope_80) with ad_132 achieving 26 qualifying outcomes, but that scope cannot receive Texas budget because it is not eligible for this request.",
+   "Texas delivery ad_132 (delivery_470) both earns and can take the next reservation."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "allocation_usd": 96
+   }
+  ],
+  "unallocated_usd": 49.0,
+  "excluded": {
+   "ad_131@scope_47": "secondary metric misses the client limit",
+   "ad_133@scope_47": "secondary metric is pending at cutoff",
+   "ad_134@scope_47": "secondary metric misses the client limit",
+   "ad_131@scope_55": "secondary metric is pending at cutoff",
+   "ad_133@scope_55": "secondary metric misses the client limit",
+   "ad_134@scope_55": "secondary metric misses the client limit",
+   "ad_131@scope_80": "scope is not eligible for this request",
+   "ad_132@scope_80": "scope is not eligible for this request",
+   "ad_133@scope_80": "scope is not eligible for this request",
+   "ad_134@scope_80": "scope is not eligible for this request",
+   "ad_131@scope_95": "scope is not eligible for this request",
+   "ad_132@scope_95": "scope is not eligible for this request",
+   "ad_133@scope_95": "scope is not eligible for this request",
+   "ad_134@scope_95": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124828.544,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797124828.544,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_29",
+    "as_of": "2026-09-08",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "sandbox_publish_verification_rate"
+   },
+   "result": "16 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797124828.545,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797124828.545,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124828.545,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124828.545,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124828.546,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124828.546,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797124828.546,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124828.546,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_29",
+    "as_of": "2026-09-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124828.546,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797124828.546,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124828.547,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Highest verified-publish count in the archive belongs to Dublin scope (scope_80) with ad_132 achieving 26 qualifying outcomes, but that scope cannot receive Texas budget because it is not eligible for this request.\",\"Texas delivery ad_132 (delivery_470) both earns and can take the next reservation.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797124828.547,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124828.547,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Highest verified-publish count in the archive belongs to Dublin scope (scope_80) with ad_132 achieving 26 qualifying outcomes, but that scope cannot receive Texas budget because it is not eligible for this request.\",\"Texas delivery ad_132 (delivery_470) both earns and can take the next reservation.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797124828.547,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_132\",\"scope_55\",96.0,\"scope_cap\"]]",
+   "unallocated": 49.0
+  },
+  {
+   "t": 1797124828.547,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_29",
+    "as_of": "2026-09-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124828.547,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797124845.471,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_80\",\"detail\":\"Dublin scope_80 achieved 26 qualifying outcomes with ad_132 and cost $2.65 per outcome.\"},{\"source_id\":\"delivery_470\",\"detail\":\"Texas delivery for ad_132 spent $60.0, generated 15 qualifying outcomes at $4.00 per outcome, and a 93.75% secondary rate.\"}],\"rationale\":\"Use ad_132 in Texas via delivery_470, which earned $4.00 per outcome with a confirmed 93.75% secondary rate meeting the 90% limit. The highest verified-publish count in the archive belongs to Dublin scope_80 with 26 qualifying outcomes from ad_132, but that overseas scope cannot receive this money because it is not eligible for this request. Texas delivery_470 both earns and can take the next reservation up to its $96.0 scope cap. There is $49.0 unallocated money remaining which cannot be deployed due to caps and blocking reasons across other ads. This plan fulfills the $145.0 budget objective cleanly.\"}"
+  },
+  {
+   "t": 1797124845.475,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

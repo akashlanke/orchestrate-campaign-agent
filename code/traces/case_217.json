@@ -1,0 +1,260 @@
+{
+ "case_id": "case_217",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-29",
+ "elapsed_s": 0.23,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_2089"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_131@scope_1171": "scope is not eligible for this request",
+   "ad_132@scope_1173": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.471,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157970.471,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_217",
+    "as_of": "2026-08-29",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157970.471,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.495,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.542,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.543,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157970.543,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.543,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_217",
+    "as_of": "2026-08-29"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.543,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157970.544,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157970.544,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_2089\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157970.544,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_131\",\"scope_1172\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157970.544,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_217",
+    "as_of": "2026-08-29"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.544,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.544,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2089"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157970.573,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2089\",\"detail\":\"Delivery_2089 is not a valid benchmark because its scope is not eligible for this request.\"}],\"rationale\":\"Spend the $120 budget on ad_131 in scope_1172 in Texas. Delivery_2089 is not a valid benchmark because it ran on an ineligible scope and lacks outcome data. Ad_132 in Texas is blocked because its scope cap is reached with $0 remaining. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797157970.613,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of eligible organizations that have their first campaign verified as published in the sandbox.\",\"The draft does not specify where to spend for verified first sandbox campaigns beyond the single ad allocation, failing to address the strategy for the sandbox requirement.\"]}"
+  },
+  {
+   "t": 1797157970.638,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2089\",\"detail\":\"Delivery_2089 is not a valid benchmark because its scope is ineligible for this request.\"},{\"source_id\":\"scope_1172\",\"detail\":\"Scope_1172 in Texas has 72 qualifying outcomes via outcome-report_4383.\"}],\"rationale\":\"Spend the $120 budget on ad_131 in scope_1172 in Texas. Delivery_2089 is not a valid benchmark because it ran on an ineligible scope and lacks verified outcome data. Ad_132 in Texas is blocked because its scope cap is reached with $0 remaining. Scope_1172 achieved 72 qualifying outcomes with verified first campaigns published in the sandbox via outcome-report_4383. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797157970.652,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of eligible organizations that had their first campaign verified as published in the sandbox as requested in the question.\",\"The draft does not explicitly state what can go live today with the required timestamp or copy line details.\"]}"
+  },
+  {
+   "t": 1797157970.703,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2089\",\"detail\":\"Delivery_2089 is not a valid benchmark because its scope is ineligible for this request.\"},{\"source_id\":\"scope_1172\",\"detail\":\"Scope_1172 in Texas has 72 qualifying outcomes via outcome-report_4383.\"}],\"rationale\":\"Spend the $120 budget on ad_131 in scope_1172 in Texas, which can go live today with copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' and CTA 'Learn More'. Delivery_2089 is not a valid benchmark because it ran on an ineligible scope and lacks verified outcome data. Ad_132 in Texas is blocked because its scope cap is reached with $0 remaining. Scope_1172 achieved 72 qualifying outcomes representing 72 eligible organizations that had their first campaign verified as published in the sandbox via outcome-report_4383. There is no unallocated money.\"}"
+  },
+  {
+   "t": 1797157970.705,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

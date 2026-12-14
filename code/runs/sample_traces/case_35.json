@@ -1,0 +1,206 @@
+{
+ "case_id": "case_35",
+ "campaign_id": "campaign_17",
+ "as_of": "2026-04-15",
+ "elapsed_s": 16.2,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_usd": 20.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_35",
+    "as_of": "2026-04-15",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_35"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_35"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_35"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_35",
+    "as_of": "2026-04-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124854.668,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": "661 chars"
+  },
+  {
+   "t": 1797124854.669,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_35"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797124854.669,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797124854.669,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_76\",\"scope_126\",50.0,\"ad_limit\"]]",
+   "unallocated": 20.0
+  },
+  {
+   "t": 1797124854.669,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_35",
+    "as_of": "2026-04-15"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124854.669,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_35"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797124870.869,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_75\",\"detail\":\"Historical cost per attended drive is $3.00 with 15 outcomes.\"},{\"source_id\":\"ad_76\",\"detail\":\"Historical cost per attended drive is $5.00 with 12 outcomes.\"}],\"rationale\":\"Place $50 on ad_76 using its signed limit and leave $20 unallocated. Ask the dealer for ad_75 to reopen. Historical cost per attended drive was $3.00 for ad_75 and $5.00 for ad_76, making ad_75 the cheaper route at 10.00% secondary no-show rate. Ad_75 is currently blocked because its limit caps spend at $0.00 due to no remaining eligible appointments.\"}"
+  },
+  {
+   "t": 1797124870.871,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

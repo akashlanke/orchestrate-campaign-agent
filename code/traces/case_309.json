@@ -1,0 +1,251 @@
+{
+ "case_id": "case_309",
+ "campaign_id": "campaign_08",
+ "as_of": "2026-11-08",
+ "elapsed_s": 0.27,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "dropped analyzed comparison with unknown id None",
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_484"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_37@scope_484": "secondary metric misses the client limit",
+   "ad_37@scope_485": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.326,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": "701 chars"
+  },
+  {
+   "t": 1797157971.326,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_309",
+    "as_of": "2026-11-08",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary_metric": "invalid_estimate_rate"
+   },
+   "result": "3 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157971.326,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_309"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.381,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_309"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_309"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_309",
+    "as_of": "2026-11-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": "701 chars"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_309"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_38\",\"scope_484\",155.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_309",
+    "as_of": "2026-11-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.388,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_309"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.427,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_38\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to highlight the specific upgrade benefit seen in ad_37 while preserving the winning compliance rate.\",\"reason\":\"ad_38 safely meets the invalid estimate rate limit at 6.0%, whereas ad_37 misses the limit at 9.0% despite its lower cost per outcome.\",\"source_id\":\"ad_38\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"ad_38 achieved 196 qualifying outcomes at $7.40 per outcome and a 6.0% invalid estimate rate in California.\"},{\"source_id\":\"ad_37\",\"detail\":\"ad_37 was blocked in California because its 9.0% invalid estimate rate missed the 8% client limit.\"}],\"rationale\":\"Allocate the next $155 to ad_38 in California because it meets all success criteria with a valid invalid estimate rate of 6.0% and costs $7.40 per outcome. The main alternative, ad_37, is blocked in California because its secondary invalid estimate rate of 9.0% misses the client limit of 8%. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.462,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of the first completed trade-in estimate for a supported device and condition as requested in the prompt.\",\"The creative recommendation attributes the success of ad_38 to its compliance rate while suggesting a change based on ad_37, but the comparison section is empty, failing to formally contrast the performance metrics of the two ads.\"]}"
+  },
+  {
+   "t": 1797157971.502,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_38\",\"element\":\"primary copy\",\"proposed_change\":\"Update primary copy to highlight the specific upgrade benefit seen in ad_37 while preserving the winning compliance rate.\",\"reason\":\"ad_38 safely meets the invalid estimate rate limit at 6.0%, whereas ad_37 misses the limit at 9.0% despite its lower cost per outcome.\",\"source_id\":\"ad_38\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_37\",\"ad_38\"],\"varied\":[\"ad_copy\",\"cta\",\"media_path\"],\"held_fixed\":[\"scope_id\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\"],\"comparison_id\":null,\"decision_rule\":null,\"finding\":\"ad_37 spent $1450.96 with 266 qualifying outcomes, costing $5.45 per outcome, but its secondary rate of 9.0% failed the 8% limit. ad_38 spent $1450.96 with 196 qualifying outcomes, costing $7.40 per outcome, and its secondary rate of 6.0% passed the limit.\"}],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"ad_38 achieved 196 qualifying outcomes at $7.40 per outcome and a 6.0% invalid estimate rate in California.\"},{\"source_id\":\"ad_37\",\"detail\":\"ad_37 was blocked in California because its 9.0% invalid estimate rate missed the 8% client limit.\"}],\"rationale\":\"Allocate the next $155 to ad_38 in California because it meets all success criteria with a valid invalid estimate rate of 6.0% and costs $7.40 per outcome. Specifically, ad_38 recorded 196 qualifying outcomes in California under outcome-report_2177. The main alternative, ad_37, is blocked in California because its secondary invalid estimate rate of 9.0% misses the client limit of 8% (reported via secondary-report_1120). There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.527,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of first completed trade-in estimates for a supported device and condition as requested in the question.\",\"The creative recommendation suggests updating the primary copy of ad_38 to include elements from ad_37, which contradicts the requirement to avoid attributing success to one element when multiple changes are proposed.\"]}"
+  },
+  {
+   "t": 1797157971.597,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"ad_37\",\"ad_38\"],\"varied\":[\"ad_copy\",\"cta\",\"media_path\"],\"held_fixed\":[\"scope_id\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\"],\"comparison_id\":null,\"decision_rule\":null,\"finding\":\"ad_37 spent $1450.96 with 266 qualifying outcomes, costing $5.45 per outcome, and a 9.0% secondary rate that failed the 8% limit. ad_38 spent $1450.96 with 196 qualifying outcomes, costing $7.40 per outcome, and a 6.0% secondary rate that passed the limit.\"}],\"extra_evidence\":[{\"source_id\":\"ad_38\",\"detail\":\"ad_38 achieved 196 qualifying outcomes at $7.40 per outcome under outcome-report_2177 and a 6.0% invalid estimate rate in California.\"},{\"source_id\":\"ad_37\",\"detail\":\"ad_37 was blocked in California because its 9.0% secondary invalid estimate rate missed the 8% client limit.\"}],\"rationale\":\"Allocate the next $155 to ad_38 in California because it meets all success criteria with a valid invalid estimate rate of 6.0% and costs $7.40 per outcome. Specifically, ad_38 recorded 196 qualifying first completed trade-in estimates for a supported device and condition in California under outcome-report_2177. The main alternative, ad_37, is blocked in California because its secondary invalid estimate rate of 9.0% misses the client limit of 8% via secondary-report_1120, despite recording 266 qualifying outcomes under outcome-report_2175. There is $0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.599,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped analyzed comparison with unknown id None",
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

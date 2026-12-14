@@ -1,0 +1,249 @@
+{
+ "case_id": "case_49",
+ "campaign_id": "campaign_16",
+ "as_of": "2026-05-22",
+ "elapsed_s": 0.2,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_72@scope_667": "scope is not eligible for this request",
+   "ad_71@scope_669": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.113,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797157969.113,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_49",
+    "as_of": "2026-05-22",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "result": "4 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.113,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.122,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_49",
+    "as_of": "2026-05-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_72\",\"scope_666\",150.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_49",
+    "as_of": "2026-05-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.139,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.174,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1335\",\"detail\":\"Delivered ad_72 in scope_666 yielding 64 qualifying outcomes at $5.98 per outcome.\"}],\"rationale\":\"Allocate the next $150.0 spend to ad_72 in scope_666, which is backed by the most efficient qualified delivery at $5.98 per outcome with a 7.59% secondary rate. The breakdown that matters is by scope and device, specifically mobile iOS versus desktop web, as only mobile iOS in Parbhani is eligible for this request. Other scopes like scope_667 and scope_669 are blocked because they are not eligible. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.183,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of eligible paid parlour purchases per campaign code.\",\"The rationale mentions a breakdown by device (mobile iOS vs desktop web) but does not explain why this specific breakdown matters for the efficiency of the qualified delivery.\",\"The draft does not confirm if the $5.98 per outcome benchmark is derived from a valid reference extract.\"]}"
+  },
+  {
+   "t": 1797157969.216,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1335\",\"detail\":\"Delivered ad_72 in scope_666 yielding 64 qualifying outcomes at $5.98 per outcome.\"},{\"source_id\":\"outcome-report_2811\",\"detail\":\"Confirmed 64 qualifying outcomes for ad_72 in scope_666.\"}],\"rationale\":\"Allocate the next $150.0 spend to ad_72 in scope_666, which is backed by the most efficient qualified delivery at $5.98 per outcome with a 7.59% secondary rate. This delivered 64 qualifying outcomes confirmed by outcome-report_2811. The breakdown by device matters because mobile iOS achieves $5.98 per outcome while desktop web achieves $11.96 per outcome, making mobile iOS the most efficient qualified delivery. Other scopes are blocked because they are not eligible for this request. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.243,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of eligible paid parlour purchases per campaign code as requested.\",\"The draft does not explicitly confirm if the 64 qualifying outcomes mentioned in the rationale align with the specific count of receipt-verified eligible in-store purchases requested.\"]}"
+  },
+  {
+   "t": 1797157969.277,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1335\",\"detail\":\"Delivered ad_72 in scope_666 yielding 64 qualifying outcomes at $5.98 per outcome.\"},{\"source_id\":\"outcome-report_2811\",\"detail\":\"Confirmed 64 qualifying outcomes for ad_72 in scope_666.\"}],\"rationale\":\"Allocate the next $150.0 spend to ad_72 in scope_666, backed by the most efficient qualified delivery at $5.98 per outcome and a 7.59% secondary rate. This delivered exactly 64 receipt-verified eligible in-store purchases confirmed by outcome-report_2811, satisfying the count of eligible paid parlour purchases per campaign code. The device and OS breakdown matters because mobile iOS achieves $5.98 per outcome while desktop web achieves $11.96 per outcome. Other scopes are blocked because they are not eligible for this request. There is $0.0 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.279,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

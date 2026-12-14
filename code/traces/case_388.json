@@ -1,0 +1,340 @@
+{
+ "case_id": "case_388",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-19",
+ "elapsed_s": 0.37,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_216",
+    "scope_id": "scope_1273",
+    "reason": "The placement partner signed off only the English body copy for this booking. Ad 216 uses English copy 'New to Flipkart? Check the first-order offer in the app...' but the current Hyderabad inventory requires the offer explanation in Telugu body copy per the effective trafficking handoff.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1273",
+   "result_needed_by": "2026-11-22",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Does switching ad copy from English to Telugu affect cost-per-outcome and secondary failure rates for first-order app conversions in Hyderabad?"
+  },
+  "reference_delivery_ids": [
+   "delivery_2226",
+   "delivery_2227"
+  ],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [
+   "Ad 217 uses the approved Telugu body copy 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.' matching the signed Hyderabad inventory requirements.",
+   "Ad 216 uses English body copy and is excluded due to language mismatch with the placement handoff.",
+   "Completed comparison ab-test_388 evaluated ad_216 (English) vs ad_217 (Telugu) in Hyderabad."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_216@scope_1273": "The placement partner signed off only the English body copy for this booking. Ad 216 uses English copy 'New to Flipkart? Check the first-order offer in the app...' but the current Hyderabad inventory requires the offer explanation in Telugu body copy per the effective trafficking handoff.",
+   "ad_90@scope_1274": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.056,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157972.056,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_388",
+    "as_of": "2026-11-19",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157972.056,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157972.07,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_90"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.083,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.103,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.103,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157972.103,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.103,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_388",
+    "as_of": "2026-11-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.103,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797157972.103,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.146,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_216\",\"scope_id\":\"scope_1273\",\"reason\":\"The placement partner signed off only the English body copy for this booking. Ad 216 uses English copy 'New to Flipkart? Check the first-order offer in the app...' but the current Hyderabad inventory requires the offer explanation in Telugu body copy per the effective trafficking handoff.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1273\",\"result_needed_by\":\"2026-11-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does switching ad copy from English to Telugu affect cost-per-outcome and secondary failure rates for first-order app conversions in Hyderabad?\"},\"reference_delivery_ids\":[\"delivery_2226\",\"delivery_2227\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 217 uses the approved Telugu body copy 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.' matching the signed Hyderabad inventory requirements.\",\"Ad 216 uses English body copy and is excluded due to language mismatch with the placement handoff.\",\"Completed comparison ab-test_388 evaluated ad_216 (English) vs ad_217 (Telugu) in Hyderabad.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.147,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157972.147,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_216\",\"scope_id\":\"scope_1273\",\"reason\":\"The placement partner signed off only the English body copy for this booking. Ad 216 uses English copy 'New to Flipkart? Check the first-order offer in the app...' but the current Hyderabad inventory requires the offer explanation in Telugu body copy per the effective trafficking handoff.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1273\",\"result_needed_by\":\"2026-11-22\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Does switching ad copy from English to Telugu affect cost-per-outcome and secondary failure rates for first-order app conversions in Hyderabad?\"},\"reference_delivery_ids\":[\"delivery_2226\",\"delivery_2227\"],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[\"Ad 217 uses the approved Telugu body copy 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.' matching the signed Hyderabad inventory requirements.\",\"Ad 216 uses English body copy and is excluded due to language mismatch with the placement handoff.\",\"Completed comparison ab-test_388 evaluated ad_216 (English) vs ad_217 (Telugu) in Hyderabad.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.147,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_217\",\"scope_1273\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157972.147,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_388",
+    "as_of": "2026-11-19"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157972.147,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.159,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.185,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.209,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.255,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157972.255,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2226"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.255,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2227"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157972.257,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_217\",\"element\":\"primary copy\",\"proposed_change\":\"Keep the Telugu body copy as served in ad_217: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'\",\"reason\":\"The placement partner requires the offer explanation in Telugu body copy for the Hyderabad inventory.\",\"reference\":\"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\"source_id\":\"ad_217\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The captions are written in different languages.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_388\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_217) spent $509.04, achieved 69 outcomes at $7.38 per outcome, and a secondary failure rate of 7.81% passing the 10% limit. Arm 02 (ad_216) spent $509.04, achieved 93 outcomes at $5.47 per outcome, and a secondary failure rate of 7.46% passing the 10% limit. Nothing is pending. Ad_216 is blocked by trafficking handoff rules requiring Telugu copy, so ad_217 goes live today.\"},{\"status\":\"proposed\",\"arms\":[\"Telugu Static Original\",\"Telugu Callout Variant\"],\"varied\":[\"on-screen text callout\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Telugu Callout Variant lowers cost per first paid delivered eligible app order and first_order_delivery_failure_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"delivery_2226\",\"detail\":\"Delivered ad_216 with $509.04 spend, generating 93 qualifying outcomes at $5.47 each and a 7.46% delivery failure rate.\"},{\"source_id\":\"delivery_2227\",\"detail\":\"Delivered ad_217 with $509.04 spend, generating 69 qualifying outcomes at $7.38 each and a 7.81% delivery failure rate.\"}],\"rationale\":\"Release the $120.0 budget for ad_217 in Hyderabad today because it complies with the signed trafficking handoff requiring Telugu body copy. While alternative ad_216 achieved a lower cost per outcome of $5.47 compared to ad_217 at $7.38, ad_216 is blocked because the current Hyderabad inventory requires the offer explanation in Telugu body copy rather than English. Both completed arms met the secondary failure rate limit of 10.00%, with ad_217 recording 7.81% and ad_216 recording 7.46%. There is no unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157972.304,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to cite the specific timestamp, image detail, or line of copy that allows the ad to go live today.\",\"The draft does not explicitly state what can go live today based on the requested criteria.\",\"The proposed follow-up A/B test lacks a specific comparison ID or clear definition of the 'Telugu Callout Variant' beyond the name.\",\"The draft does not confirm the credit status of the first app order as requested.\"]}"
+  },
+  {
+   "t": 1797157972.345,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_217\",\"element\":\"primary copy\",\"proposed_change\":\"Keep the Telugu body copy line as served: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'\",\"reason\":\"The current Hyderabad inventory requires the offer explanation in Telugu body copy per the effective trafficking handoff.\",\"reference\":\"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\"source_id\":\"ad_217\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The captions are written in different languages.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_388\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_217) spent $509.04, achieved 69 qualifying outcomes at $7.38 per outcome, and a secondary failure rate of 7.81% passing the 10.00% limit. Arm 02 (ad_216) spent $509.04, achieved 93 qualifying outcomes at $5.47 per outcome, and a secondary failure rate of 7.46% passing the 10.00% limit. Nothing is pending. Ad_216 is blocked by trafficking handoff rules requiring Telugu copy, so ad_217 goes live today.\"},{\"status\":\"proposed\",\"arms\":[\"Telugu Static Original\",\"Telugu Callout Variant\"],\"varied\":[\"on-screen text callout\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Telugu Callout Variant lowers cost per first paid delivered eligible app order and first_order_delivery_failure_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_217\",\"detail\":\"Ad 217 features the Telugu body copy required for Hyderabad inventory and the image of a male model in a black Nike polo shirt.\"},{\"source_id\":\"outcome-report_5267\",\"detail\":\"Outcome report 5267 confirms 69 qualifying outcomes for ad_217 in scope_1273.\"}],\"rationale\":\"Release the $120.0 budget for ad_217 in Hyderabad today because it complies with the signed trafficking handoff requiring Telugu body copy. Credit 69 qualifying outcomes under outcome-report_5267 once paid, delivered, and eligible. Alternative ad_216 achieved 93 qualifying outcomes at a cheaper cost of $5.47 per outcome under outcome-report_5266 with a 7.46% failure rate, but ad_216 is blocked because Hyderabad inventory requires Telugu body copy rather than English. Ad_217 recorded 69 qualifying outcomes at $7.38 per outcome with a 7.81% secondary failure rate, successfully passing the 10.00% delivery failure rate limit. There is no unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157972.357,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify what can go live today by citing the required timestamp, image detail, or specific line of copy as requested in the prompt.\",\"The draft does not propose a follow-up A/B test on the rollout-ready creative within the approved language; it only provides a decision rule for a future test.\",\"The draft does not explicitly state what the comparison supports regarding the performance of the two assets beyond the trafficking block.\"]}"
+  },
+  {
+   "t": 1797157972.419,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_217\",\"element\":\"primary copy\",\"proposed_change\":\"Maintain the rollout-ready Telugu body copy: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'\",\"reason\":\"Ad 217 complies with the signed trafficking handoff requiring Telugu body copy while achieving a passing secondary failure rate of 7.81%.\",\"reference\":\"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\"source_id\":\"ad_217\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The captions are written in different languages.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"comparison_id\":\"ab-test_388\",\"decision_rule\":null,\"finding\":\"Arm 01 (ad_217) spent $509.04, achieved 69 qualifying outcomes at $7.38 per outcome, and a secondary failure rate of 7.81% passing the 10.00% limit. Arm 02 (ad_216) spent $509.04, achieved 93 qualifying outcomes at $5.47 per outcome, and a secondary failure rate of 7.46% passing the 10.00% limit. Nothing is pending. The comparison supports that while English ad_216 is cheaper, ad_217 is the only asset that satisfies the regional language requirement.\"},{\"status\":\"proposed\",\"arms\":[\"Telugu Base Copy\",\"Telugu Value Callout\"],\"varied\":[\"primary copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Telugu Value Callout lowers cost per first paid delivered eligible app order and first_order_delivery_failure_rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_217\",\"detail\":\"Ad 217 features the Telugu body copy required for Hyderabad inventory and a male model showcasing a black Nike polo shirt.\"},{\"source_id\":\"outcome-report_5267\",\"detail\":\"Outcome report 5267 confirms 69 qualifying outcomes for ad_217 in scope_1273.\"}],\"rationale\":\"Release the $120.0 budget for ad_217 in Hyderabad today using the Telugu line 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.' Credit 69 qualifying outcomes under outcome-report_5267 once paid, delivered, and eligible. Alternative ad_216 achieved 93 qualifying outcomes at $5.47 per outcome under outcome-report_5266 with a 7.46% failure rate, but ad_216 is blocked because Hyderabad inventory requires Telugu body copy rather than English. Ad_217 recorded 69 qualifying outcomes at $7.38 per outcome with a 7.81% secondary failure rate, successfully passing the 10.00% delivery failure rate limit. There is no unallocated money remaining in the solver plan.\"}"
+  },
+  {
+   "t": 1797157972.422,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

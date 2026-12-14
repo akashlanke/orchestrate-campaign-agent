@@ -1,0 +1,267 @@
+{
+ "case_id": "case_512",
+ "campaign_id": "campaign_02",
+ "as_of": "2026-12-17",
+ "elapsed_s": 0.19,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_980"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_981"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 28.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.12,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797157973.12,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_512",
+    "as_of": "2026-12-17",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797157973.127,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.127,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_512",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": "904 chars"
+  },
+  {
+   "t": 1797157973.138,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157973.188,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157973.188,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157973.188,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157973.188,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_11\",\"scope_980\",62.0,\"scope_cap\"],[\"ad_11\",\"scope_981\",35.0,\"scope_cap\"]]",
+   "unallocated": 28.0
+  },
+  {
+   "t": 1797157973.188,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_512",
+    "as_of": "2026-12-17"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.188,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.211,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1810\",\"detail\":\"Ad ad_11 in Twin Cities achieved 238 qualifying outcomes at $5.51 per outcome.\"},{\"source_id\":\"delivery_1811\",\"detail\":\"Ad ad_11 in Chicago achieved 112 qualifying outcomes at $12.43 per outcome.\"}],\"rationale\":\"Fund ad_11 in Twin Cities with $62.00 and Chicago with $35.00, targeting net fulfilled featured Apple units as credited in the latest planning deck. Ad_11 outperformed ad_09, delivering 238 qualifying outcomes at a cost of $5.51 per outcome in the Twin Cities scope, while satisfying the late gift fulfillment rate limit of 3.70% against the 6% maximum. Ad_11 also secured 112 outcomes in Chicago at $12.43 per outcome within its $35.00 scope cap. There is $28.00 unallocated money remaining due to scope cap limits across approved markets. Funding ad_11 captures the most confirmed outcomes within the available room of each approved market.\"}"
+  },
+  {
+   "t": 1797157973.256,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of net fulfilled featured Apple units for each market as requested.\",\"The draft credits ad_11 for the performance, but the comparison section is empty, failing to explain why ad_11 is superior to ad_09 beyond just stating the outcome counts.\",\"The draft does not address the specific request to identify which version should be funded, as it only mentions ad_11 without confirming if this is the single version to proceed with or if other versions were considered.\"]}"
+  },
+  {
+   "t": 1797157973.278,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1809\",\"detail\":\"Ad ad_09 in Twin Cities achieved 154 qualifying outcomes at $8.51 per outcome with a late gift fulfillment rate of 2.41%.\"},{\"source_id\":\"delivery_1810\",\"detail\":\"Ad ad_11 in Twin Cities achieved 238 qualifying outcomes at $5.51 per outcome with a late gift fulfillment rate of 3.70%.\"},{\"source_id\":\"delivery_1811\",\"detail\":\"Ad ad_11 in Chicago achieved 112 qualifying outcomes at $12.43 per outcome with a late gift fulfillment rate of 3.45%.\"}],\"rationale\":\"Fund ad_11 in Twin Cities with $62.00 and in Chicago with $35.00, targeting net fulfilled featured Apple units as credited in the latest planning deck. Ad_11 is the single version to fund because it outperformed ad_09 in the Twin Cities scope, delivering 238 qualifying outcomes via outcome-report_3802 at $5.51 per outcome compared to ad_09's 154 qualifying outcomes via outcome-report_3800 at $8.51 per outcome. Both ads met the secondary late gift fulfillment rate limit of 6.00% with ad_11 at 3.70% and ad_09 at 2.41%. Ad_11 also secured 112 qualifying outcomes in Chicago via outcome-report_3804 at $12.43 per outcome with a 3.45% secondary rate. There is $28.00 unallocated money remaining due to scope cap limits across approved markets.\"}"
+  },
+  {
+   "t": 1797157973.301,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of net fulfilled featured Apple units as requested in the client question.\",\"The draft does not explicitly identify which version of the creative should be funded, despite the performance deck crediting one specific creative for the results.\",\"The rationale attributes performance to ad_11 generally without clarifying if the creative version credited in the deck is the one being funded or if multiple versions were conflated in the comparison.\"]}"
+  },
+  {
+   "t": 1797157973.308,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1810\",\"detail\":\"Ad ad_11 in Twin Cities achieved 238 qualifying outcomes via outcome-report_3802 at $5.51 per outcome with a 3.70% late gift fulfillment rate.\"},{\"source_id\":\"delivery_1811\",\"detail\":\"Ad ad_11 in Chicago achieved 112 qualifying outcomes via outcome-report_3804 at $12.43 per outcome with a 3.45% late gift fulfillment rate.\"}],\"rationale\":\"Fund ad_11, the AirPods Max 2 creative version credited in the latest performance deck, with $62.00 in Twin Cities and $35.00 in Chicago. Ad_11 delivered 238 qualifying net fulfilled featured Apple units in Twin Cities via outcome-report_3802 and 112 qualifying units in Chicago via outcome-report_3804, meeting the secondary late gift fulfillment rate limit of 6.00% at 3.70% and 3.45% respectively. Ad_09 is blocked from funding because it underperformed with only 154 qualifying outcomes via outcome-report_3800 at a higher cost of $8.51 per outcome. There is $28.00 unallocated money remaining due to strict scope cap limits across approved markets.\"}"
+  },
+  {
+   "t": 1797157973.31,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

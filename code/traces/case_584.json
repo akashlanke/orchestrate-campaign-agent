@@ -1,0 +1,269 @@
+{
+ "case_id": "case_584",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-25",
+ "elapsed_s": 0.26,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Account note: Use the available room in each approved market where the delivery-level results support it."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 45.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.783,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157973.783,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797157973.784,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.824,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.894,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.894,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.894,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157973.894,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.894,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157973.894,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157973.911,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Use the available room in each approved market where the delivery-level results support it.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157973.911,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157973.911,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Account note: Use the available room in each approved market where the delivery-level results support it.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157973.911,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_42\",\"scope_1033\",80.0,\"scope_cap\"],[\"ad_42\",\"scope_1034\",35.0,\"scope_cap\"]]",
+   "unallocated": 45.0
+  },
+  {
+   "t": 1797157973.911,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.911,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.922,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1883\",\"detail\":\"Ad ad_42 achieved $6.16 cost per outcome in California scope_1033 with a secondary return rate of 6.25%.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"Ad ad_42 achieved $18.32 cost per outcome in Texas scope_1034 with a secondary return rate of 7.25%.\"}],\"rationale\":\"Fund ad_42 with $80.00 in California scope_1033 and $35.00 in Texas scope_1034, utilizing the full available room in each approved market. Ad ad_42 delivered a lower cost per retained Fold8 switcher order of $6.16 in California and $18.32 in Texas, both meeting the secondary return rate limit of <= 10% with rates of 6.25% and 7.25% respectively. Ad ad_41 in California is blocked by a higher cost per outcome of $10.77. There remains $45.00 in unallocated money, but scope caps of $80.00 in California and $35.00 in Texas prevent further spending there, leaving no room to expand today's plan.\"}"
+  },
+  {
+   "t": 1797157973.941,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide a count of how many retained Fold8 switcher orders are expected from the proposed $115.00 allocation based on the provided cost per outcome metrics.\",\"The draft does not explicitly state what can go live today regarding the specific creative version (ad_42) in terms of copy line or image detail as requested by the review criteria.\"]}"
+  },
+  {
+   "t": 1797157973.996,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_42\",\"element\":\"primary copy\",\"proposed_change\":\"Use ad_42 with copy 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.'\",\"reason\":\"Ad ad_42 is the winning creative version credited with the successful retained Fold8 switcher orders.\",\"reference\":\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\"source_id\":\"ad_42\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1883\",\"detail\":\"Ad ad_42 achieved $6.16 cost per outcome in California scope_1033 with 154 qualifying outcomes.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"Ad ad_42 achieved $18.32 cost per outcome in Texas scope_1034 with 55 qualifying outcomes.\"}],\"rationale\":\"Fund ad_42 with $80.00 in California scope_1033 and $35.00 in Texas scope_1034, utilizing the full available room in each approved market. Ad ad_42 can go live today featuring the Quick Share copy and delivered 154 qualifying outcomes in California at $6.16 per outcome under outcome-report_3959 and 55 qualifying outcomes in Texas at $18.32 per outcome under outcome-report_3961. Both markets met the secondary return rate limit of <= 10% with 6.25% and 7.25% respectively. Ad_41 is blocked by its higher cost per outcome of $10.77. There is $45.00 in unallocated money, but scope caps prevent further spending in California and Texas, leaving no room to expand today's plan.\"}"
+  },
+  {
+   "t": 1797157974.023,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of retained Fold8 switcher orders per eligible household as requested in the client question.\",\"The draft does not explicitly state what would change the plan if the return rate limit were adjusted or if the unallocated budget could be applied elsewhere.\"]}"
+  },
+  {
+   "t": 1797157974.04,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_42\",\"element\":\"primary copy\",\"proposed_change\":\"Use ad_42 with copy 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.'\",\"reason\":\"Ad ad_42 is the winning creative version credited with the successful retained Fold8 switcher orders.\",\"reference\":\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\",\"source_id\":\"ad_42\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1883\",\"detail\":\"Ad ad_42 achieved $6.16 cost per outcome in California scope_1033 with 154 qualifying outcomes.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"Ad ad_42 achieved $6.16 cost per outcome in California scope_1033 with 154 qualifying outcomes.\"}],\"rationale\":\"Fund ad_42 with $80.00 in California scope_1033 and $35.00 in Texas scope_1034, utilizing the full available room in each approved market. Ad ad_42 delivered 154 qualifying outcomes in California under outcome-report_3959 and 55 qualifying outcomes in Texas under outcome-report_3961, counting one paid and fulfilled Fold8 switcher order per eligible household. Both markets met the secondary return rate limit of <= 10% with 6.25% and 7.25% respectively. Ad_41 is blocked by its higher cost per outcome of $10.77 under outcome-report_3957. There is $45.00 in unallocated money, but scope caps prevent further spending in California and Texas; adjusting the scope caps or expanding to new scopes would change the plan and allow spending the remaining budget.\"}"
+  },
+  {
+   "t": 1797157974.043,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

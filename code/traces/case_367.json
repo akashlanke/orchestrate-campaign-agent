@@ -1,0 +1,260 @@
+{
+ "case_id": "case_367",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-03",
+ "elapsed_s": 0.27,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 65.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.883,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157971.883,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_367",
+    "as_of": "2026-06-03",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157971.883,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.883,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157971.924,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.924,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157971.924,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157971.924,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_367",
+    "as_of": "2026-06-03"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.924,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157971.924,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157972.002,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157972.002,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157972.002,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157972.002,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_12\",\"scope_880\",65.0,\"ad_limit\"]]",
+   "unallocated": 65.0
+  },
+  {
+   "t": 1797157972.003,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_367",
+    "as_of": "2026-06-03"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157972.003,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157972.052,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_301\",\"detail\":\"Ad ad_13 in Seattle has zero remaining capacity due to updated local operations approval for participating store pickup slots.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Ad ad_12 in Boston has an approved local backup capacity of $65.0.\"}],\"rationale\":\"Use Boston text ad ad_12 for $65.0 of additional spend because Seattle ad ad_13 has zero remaining capacity due to local operation restrictions. Ad ad_12 achieved 91 qualifying outcomes at a cost per outcome of $8.16 with a 6.45% secondary uninstall rate, which successfully meets the 10% limit. The Seattle ad ad_13 is blocked by a zero spend cap under ad-limit_301 due to updated operations approval for participating store pickup slots. There is $65.0 of unallocated money remaining in Boston that cannot be placed because of the $65.0 scope cap. Allocating this $65.0 in Boston maximizes the available budget before the next operating cutoff.\"}"
+  },
+  {
+   "t": 1797157972.056,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of additional first fulfilled orders that can be generated with the remaining $65.0 spend.\",\"The draft states there is $65.0 of unallocated money that cannot be placed due to a scope cap, yet the rationale simultaneously suggests allocating this same $65.0 to maximize budget, creating a contradiction regarding the feasibility of the spend.\"]}"
+  },
+  {
+   "t": 1797157972.084,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_301\",\"detail\":\"Ad ad_13 in Seattle has zero remaining capacity due to updated local operations approval for participating store pickup slots.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Ad ad_12 in Boston has an approved local backup capacity of $65.0 yielding 91 qualifying outcomes under outcome-report_3501.\"}],\"rationale\":\"Use Boston ad ad_12 for $65.0 of additional spend to generate approximately 7 additional first fulfilled orders based on its historical cost per outcome of $8.16. Ad ad_12 achieved 91 qualifying outcomes under outcome-report_3501 with a 6.45% secondary uninstall rate, meeting the 10% limit. Seattle ad ad_13 is blocked by ad-limit_301 with a zero spend cap due to updated local pickup slot approvals. There is $65.0 of unallocated money remaining in Boston that can be used up to its $65.0 scope cap, while Seattle has $130.0 of unallocated room that remains blocked by the zero cap. Deploying this $65.0 in Boston fully utilizes the available approved capacity before the next operating cutoff.\"}"
+  },
+  {
+   "t": 1797157972.129,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of additional first fulfilled orders that can be generated with the remaining $65.0 unallocated budget.\",\"The draft states there is $65.0 of unallocated money remaining in Boston that can be used up to its $65.0 scope cap, but the provided allocations show $65.0 is already allocated to ad_12, contradicting the claim that there is additional unallocated room in that scope.\",\"The draft does not confirm if the $65.0 can be deployed today before the next operating cutoff.\"]}"
+  },
+  {
+   "t": 1797157972.154,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad-limit_301\",\"detail\":\"Ad ad_13 in Seattle has zero remaining capacity due to updated local operations approval for participating store pickup slots.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Ad ad_12 in Boston has an approved local backup capacity of $65.0 yielding 91 qualifying outcomes under outcome-report_3501.\"}],\"rationale\":\"Use Boston ad ad_12 for the remaining $65.0 allocation under ad-limit_303 to generate additional first fulfilled orders. Ad ad_12 achieved 91 qualifying outcomes under outcome-report_3501 with a 6.45% secondary uninstall rate, which meets the 10% limit. Seattle ad ad_13 is blocked by ad-limit_301 with a zero cap due to updated local pickup slot approvals effective on 2026-06-02. There is $65.0 of unallocated money overall, but no additional spend can be used in Boston because its $65.0 scope cap is already fully utilized by ad_12, and Seattle remains blocked by the zero cap. Therefore, no additional spend beyond the solver plan can be deployed today before the next operating cutoff.\"}"
+  },
+  {
+   "t": 1797157972.156,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

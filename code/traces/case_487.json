@@ -1,0 +1,262 @@
+{
+ "case_id": "case_487",
+ "campaign_id": "campaign_01",
+ "as_of": "2026-01-27",
+ "elapsed_s": 0.29,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 9,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_usd": 60.0,
+  "excluded": {
+   "ad_01@scope_576": "qualifying outcome is pending at cutoff"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157972.946,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797157972.946,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797157972.954,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.019,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": "644 chars"
+  },
+  {
+   "t": 1797157973.041,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157973.077,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157973.077,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157973.077,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":9,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157973.077,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_05\",\"scope_576\",60.0,\"ad_limit\"]]",
+   "unallocated": 60.0
+  },
+  {
+   "t": 1797157973.077,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.077,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.084,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_05\",\"element\":\"primary copy\",\"proposed_change\":\"Anchor the copy with a direct call to action asking users to check their dresser model and order the free kit.\",\"reason\":\"Ad_05 achieved 11 confirmed outcomes at $8.12 per outcome and passed the secondary limit at 9.88%, but ad_01 is blocked by a pending outcome report.\",\"reference\":\"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\"source_id\":\"ad_05\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Spent $89.35 with 11 confirmed qualifying outcomes and a cost per outcome of $8.12.\"},{\"source_id\":\"ad_01\",\"detail\":\"Spent $89.35 with 105 kit requests started but qualifying outcomes pending at cutoff.\"}],\"rationale\":\"Commit $60 today to ad_05 under ad-limit_114, which generated 11 confirmed qualifying outcomes at $8.12 per outcome and met the secondary limit at 9.88%. Ad_01 cannot receive funding because its qualifying outcomes are pending at the cutoff. There is $60 of unallocated money left over that cannot be deployed because ad_05 has reached its approved $60 spending ceiling and ad_01 remains blocked.\"}"
+  },
+  {
+   "t": 1797157973.091,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's request to commit the full $120 today, stating $60 is unallocated and cannot be deployed, but does not explain why the remaining $60 cannot be allocated to other eligible options or if the spending ceiling is a hard constraint that can be adjusted.\",\"The draft does not explicitly confirm if the 11 outcomes for ad_05 meet the 'at least 9 confirmed outcomes' requirement for funding unproven options, as it only discusses ad_05's performance without clarifying if it is considered 'proven' or if the unallocated funds are being withheld due to a lack of other proven options.\"]}"
+  },
+  {
+   "t": 1797157973.134,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Spent $89.35 with 11 confirmed qualifying outcomes under outcome-report_2490 and a cost per outcome of $8.12.\"},{\"source_id\":\"ad_01\",\"detail\":\"Spent $89.35 with 105 kit requests started but outcome_status is pending under outcome-report_2491.\"}],\"rationale\":\"Commit $60 today to ad_05 under ad-limit_114, meeting the requirement of at least 9 confirmed outcomes with its 11 confirmed qualifying outcomes from outcome-report_2490 at $8.12 per outcome. We cannot commit the full $120 today because ad_05 is capped at $60 by ad-limit_114 and ad_01 is blocked due to a pending outcome report at the cutoff. The remaining $60 remains unallocated because no other eligible options are available to fund before the booking deadline.\"}"
+  },
+  {
+   "t": 1797157973.153,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft does not explicitly confirm if the $60 allocation to ad_05 meets the secondary limit requirement of a kit_eligibility_rejection_rate <= 12%.\",\"The draft fails to address the client's specific request to commit the full $120 today, only explaining why it cannot be done without proposing a solution or alternative for the remaining $60.\"]}"
+  },
+  {
+   "t": 1797157973.229,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_05\",\"detail\":\"Spent $89.35 with 11 confirmed qualifying outcomes under outcome-report_2490 at a cost per outcome of $8.12 and a secondary rejection rate of 9.88% under secondary-report_1260.\"},{\"source_id\":\"ad_01\",\"detail\":\"Spent $89.35 with 105 kit requests started but outcome_status is pending under outcome-report_2491.\"}],\"rationale\":\"Commit $60 today to ad_05 under ad-limit_114, meeting the requirement of at least 9 confirmed outcomes with its 11 confirmed qualifying outcomes from outcome-report_2490 at $8.12 per outcome and a passing secondary rejection rate of 9.88% under secondary-report_1260. We cannot commit the full $120 today because ad_05 is capped at $60 by ad-limit_114 and ad_01 is blocked due to a pending outcome report at the cutoff. The remaining $60 remains unallocated because no other eligible options are available to fund before the booking deadline.\"}"
+  },
+  {
+   "t": 1797157973.231,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "case_id": "case_637",
+ "campaign_id": "campaign_30",
+ "as_of": "2026-11-22",
+ "elapsed_s": 17.22,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 6.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": true,
+   "per_arm_usd": 25.0,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_328",
+   "result_needed_by": "2026-11-25",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": "Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum."
+  },
+  "reference_delivery_ids": [
+   "delivery_812"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Finance wants the Northeast Copilot rollout fully booked up to the signed cap before considering a copy experiment.",
+   "Ad 139 is bound by ad-limit_70 to a maximum spend of $120.0."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_328"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 30.0,
+  "excluded": {
+   "ad_142@scope_328": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124862.906,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797124862.906,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_637",
+    "as_of": "2026-11-22",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary_metric": "workflow_verification_failure_rate"
+   },
+   "result": "2 ad-scope pairs, 1 fundable"
+  },
+  {
+   "t": 1797124862.906,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_637"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_142"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_637"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_637"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_637",
+    "as_of": "2026-11-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": "752 chars"
+  },
+  {
+   "t": 1797124862.907,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_637"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Northeast Copilot rollout fully booked\",\"lines\":[{\"ad_id\":\"ad_139\",\"scope_id\":\"scope_328\",\"amount_usd\":120.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad_limits\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":6.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":25.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_328\",\"result_needed_by\":\"2026-11-25\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum.\"},\"reference_delivery_ids\":[\"delivery_812\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before considering a copy experiment.\",\"Ad 139 is bound by ad-limit_70 to a maximum spend of $120.0.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_637"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":6.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":true,\"per_arm_usd\":25.0,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_328\",\"result_needed_by\":\"2026-11-25\",\"delivery_days\":null,\"reporting_days\":null,\"question\":\"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum.\"},\"reference_delivery_ids\":[\"delivery_812\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before considering a copy experiment.\",\"Ad 139 is bound by ad-limit_70 to a maximum spend of $120.0.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_139\",\"scope_328\",120.0,\"ad_limit\"]]",
+   "unallocated": 30.0
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_637",
+    "as_of": "2026-11-22"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_637"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797124862.908,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_812"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797124880.122,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"Arm 1: Release Notes Copy\",\"Arm 2: Automatic PR Copy\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if Arm 2 lowers cost per first_verified_assigned_workflow_after_install and workflow_verification_failure_rate stays at or below 6% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 spent $80.00, generated 19 qualifying outcomes at $4.21 each, and achieved a 5.00% secondary failure rate.\"},{\"source_id\":\"ad_142\",\"detail\":\"Ad 142 spent $80.00, generated 22 qualifying outcomes at $3.64 each, but failed the secondary limit with an 8.33% verification failure rate.\"}],\"rationale\":\"Book ad_139 up to its signed cap of $120.00 under ad-limit_70, delivering 19 qualifying outcomes at $4.21 per outcome with a 5.00% secondary verification failure rate. Ad_142 is blocked because its 8.33% secondary rate misses the 6% client limit. The test is currently unaffordable with only $30.00 available for testing against a $50.00 estimated cost, resulting in a $20.00 shortfall against the $25.00-per-arm minimum. There is $30.00 in unallocated money in scope_328 that would change the plan if additional budget were freed.\"}"
+  },
+  {
+   "t": 1797124880.125,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "case_id": "case_63",
+ "campaign_id": "campaign_06",
+ "as_of": "2026-03-13",
+ "elapsed_s": 0.18,
+ "spec": {
+  "mode": "fixed_options",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [
+   {
+    "name": "ad_28 block in scope_345",
+    "lines": [
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_345",
+      "amount_usd": 131.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_707"
+   },
+   {
+    "name": "ad_29 block in scope_345",
+    "lines": [
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_345",
+      "amount_usd": 62.0,
+      "projected_outcomes": null,
+      "projected_secondary_numerator": null,
+      "projected_secondary_denominator": null
+     }
+    ],
+    "projected_secondary_numerator": null,
+    "projected_secondary_denominator": null,
+    "source": "ad-limit_709"
+   }
+  ],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": 10.0,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [
+   "delivery_837",
+   "delivery_838"
+  ],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "AT&T can book just one activation block in Dallas–Fort Worth. Book at most one complete block at its signed amount. No partial blocks."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Book the ad_28 block in Dallas–Fort Worth because it produces 15 completed house",
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131
+   }
+  ],
+  "unallocated_usd": 14.0,
+  "excluded": {
+   "ad_28@scope_346": "scope is not eligible for this request"
+  },
+  "option_results": [
+   {
+    "name": "ad_28 block in scope_345",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 15.0,
+    "net_value": null
+   },
+   {
+    "name": "ad_29 block in scope_345",
+    "feasible": true,
+    "reasons": [],
+    "projected_outcomes": 9.0,
+    "net_value": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "t": 1797157969.096,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797157969.096,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_63",
+    "as_of": "2026-03-13",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.096,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.099,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_63",
+    "as_of": "2026-03-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": "1081 chars"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.111,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"Block ad_28 (Dallas–Fort Worth)\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_345\",\"amount_usd\":131.0,\"projected_outcomes\":15,\"projected_secondary_numerator\":36,\"projected_secondary_denominator\":468}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_707\"},{\"name\":\"Block ad_29 (Dallas–Fort Worth)\",\"lines\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_345\",\"amount_usd\":62.0,\"projected_outcomes\":9,\"projected_secondary_numerator\":20,\"projected_secondary_denominator\":268}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_709\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"given\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_837\",\"delivery_838\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"AT&T can book just one activation block in Dallas–Fort Worth. Book at most one complete block at its signed amount. No partial blocks.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "3 limits"
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"ad_28 block in scope_345\",\"lines\":[{\"ad_id\":\"ad_28\",\"scope_id\":\"scope_345\",\"amount_usd\":131.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_707\"},{\"name\":\"ad_29 block in scope_345\",\"lines\":[{\"ad_id\":\"ad_29\",\"scope_id\":\"scope_345\",\"amount_usd\":62.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"ad-limit_709\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":10.0,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[\"delivery_837\",\"delivery_838\"],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"AT&T can book just one activation block in Dallas–Fort Worth. Book at most one complete block at its signed amount. No partial blocks.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "fixed_options"
+   },
+   "result": "[[\"ad_28\",\"scope_345\",131.0,\"option\"]]",
+   "unallocated": 14.0
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_63",
+    "as_of": "2026-03-13"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_837"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157969.114,
+   "kind": "tool",
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_838"
+   },
+   "result": "found"
+  },
+  {
+   "t": 1797157969.124,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_28\",\"detail\":\"Static ad variant ad_28 projected 15 completed households for its $131 block.\"},{\"source_id\":\"ad_29\",\"detail\":\"Video ad variant ad_29 projected 9 completed households for its $62 block.\"}],\"rationale\":\"Book ad_28 in Dallas–Fort Worth because it produces 15 completed households compared to 9 for ad_29, satisfying the objective of maximizing confirmed outcomes within the $131 signed block limit. Ad_28 achieves a cost per outcome of $8.63 with a 7.69% transfer-failure rate, meeting the 10% ceiling. Ad_29 is blocked from selection because its lower $62 block generates fewer outcomes. There is $14.00 in unallocated money remaining, which is insufficient to fund another complete block and does not change today's plan.\"}"
+  },
+  {
+   "t": 1797157969.137,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to calculate the projected count for the block as requested by the formula: (budget / historical spend) * qualifying outcomes.\",\"The draft does not explicitly state the final projected count of completed four-line households for the selected block.\",\"The draft does not confirm that the selected block is the one that produces more completed households compared to other available options in the region.\"]}"
+  },
+  {
+   "t": 1797157969.165,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_28\",\"detail\":\"Ad_28 historical spend was $414.16 with 48 qualifying outcomes, and its $131 signed block projects 15 completed households.\"},{\"source_id\":\"ad_29\",\"detail\":\"Ad_29 historical spend was $414.16 with 64 qualifying outcomes, and its $62 signed block projects 9 completed households.\"}],\"rationale\":\"Book the ad_28 block in Dallas–Fort Worth because it produces 15 completed households compared to 9 for ad_29, satisfying the objective of maximizing confirmed outcomes within the signed block limits. To compute the projected count, we divide the quoted budget by historical spend ($414.16) and multiply by qualifying outcomes, rounding down to whole outcomes. Ad_28 achieves this via ($131 / $414.16) * 48 = 15.18 outcomes, projected down to 15. Ad_29 produces ($62 / $414.16) * 64 = 9.57 outcomes, projected down to 9. Both ads meet the secondary transfer-failure ceiling of 10% with rates of 7.69% and 7.46% respectively. Ad_29 is blocked from selection because its signed block generates fewer total households. There is $14.00 in unallocated money remaining, which is insufficient to fund another complete block and does not change today's plan.\"}"
+  },
+  {
+   "t": 1797157969.225,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to calculate the projected count for the block as requested by the formula: (budget / historical spend) * qualifying outcomes.\",\"The draft does not explicitly state the final projected count of completed four-line households for the selected block.\",\"The draft does not confirm that the selected block is the one that produces more completed households compared to other available options in the region.\"]}"
+  },
+  {
+   "t": 1797157969.27,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_28\",\"detail\":\"Ad_28 historical spend was $414.16 with 48 qualifying outcomes under outcome-report_1682, and its $131 signed block projects 15 completed households.\"},{\"source_id\":\"ad_29\",\"detail\":\"Ad_29 historical spend was $414.16 with 64 qualifying outcomes under outcome-report_1681, and its $62 signed block projects 9 completed households.\"}],\"rationale\":\"Book the ad_28 block in Dallas–Fort Worth because it produces 15 completed households before the cutoff, outperforming ad_29 which projects 9 households. Applying the formula for the $131 block of ad_28 gives ($131 / $414.16) * 48 = 15.18, rounding down to 15 qualifying outcomes from outcome-report_1682. The $62 block of ad_29 yields ($62 / $414.16) * 64 = 9.57, rounding down to 9 qualifying outcomes from outcome-report_1681. Both ads satisfy the household transfer-failure ceiling of 10% with settled secondary rates of 7.69% for ad_28 and 7.46% for ad_29. Ad_29 produces fewer completed households and is blocked from selection. There is $14.00 of unallocated money remaining, which cannot fund another complete block and does not change today's plan.\"}"
+  },
+  {
+   "t": 1797157969.272,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Book the ad_28 block in Dallas–Fort Worth because it produces 15 completed house",
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

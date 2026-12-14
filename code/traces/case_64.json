@@ -1,0 +1,282 @@
+{
+ "case_id": "case_64",
+ "campaign_id": "campaign_28",
+ "as_of": "2026-08-27",
+ "elapsed_s": 0.13,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "Ad 131 is excluded because it does not use the required views-without-conversions creative and copy.",
+   "Ad 132 uses the correct views-without-conversions creative and copy."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_131@scope_1089": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.",
+   "ad_134@scope_1090": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.098,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157969.098,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_64",
+    "as_of": "2026-08-27",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.099,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.103,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.121,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.123,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.123,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.123,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.123,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_64",
+    "as_of": "2026-08-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.123,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": "678 chars"
+  },
+  {
+   "t": 1797157969.123,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.136,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_131\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 131 is excluded because it does not use the required views-without-conversions creative and copy.\",\"Ad 132 uses the correct views-without-conversions creative and copy.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.136,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.136,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_131\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, but ad_131 uses the designed-to-work creative and different copy.\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"Ad 131 is excluded because it does not use the required views-without-conversions creative and copy.\",\"Ad 132 uses the correct views-without-conversions creative and copy.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157969.136,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_132\",\"scope_1089\",120.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.136,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_64",
+    "as_of": "2026-08-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.136,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.153,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_132\",\"detail\":\"ad_132 uses views-without-conversions creative and copy and costs $8.17 per qualifying outcome with a 6.35% secondary rate.\"}],\"rationale\":\"Fund ad_132 in Texas under scope_1089 with the $120.00 budget. Keep ad_132 visible because it satisfies placement approval by using the views-without-conversions creative and copy. The draft-to-publish step should not appear before the high-level benefit as placement approval strictly mandates the views-without-conversions asset. Ad_131 is blocked because placement approval requires the shipped creative to use views-without-conversions creative and copy, whereas ad_131 uses the designed-to-work creative and different copy. Ad_134 is blocked because its scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.164,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the required count of eligible organizations verified as published in the sandbox.\",\"The draft does not explicitly state what exactly should be kept visible beyond the ad ID, such as specific timestamp or image details required for the placement review.\"]}"
+  },
+  {
+   "t": 1797157969.184,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_132\",\"element\":\"image\",\"proposed_change\":\"Keep the office breakroom image with the woman waving away smoke near a coffee apparatus and the on-screen text 'Cut the bull$pend.' visible.\",\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy.\",\"reference\":\"A woman standing in an office breakroom waving away smoke coming from a coffee apparatus next to her white mug while bold white text says Cut the bull$pend.\",\"source_id\":\"ad_132\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_132\",\"detail\":\"ad_132 achieved 36 qualifying outcomes via outcome-report_4144 at $8.17 per outcome and a 6.35% secondary rate.\"}],\"rationale\":\"Fund ad_132 in Texas under scope_1089 with the $120.00 budget. Keep the views-without-conversions creative and copy visible, showing the office breakroom and the on-screen text 'Cut the bull$pend.' exactly as required for placement approval. The draft-to-publish step should not appear before the high-level benefit because placement approval strictly mandates the views-without-conversions asset. Ad_131 is blocked because it uses the designed-to-work creative and different copy. Ad_134 is blocked because its scope is not eligible for this request. Eligible organizations count is 36 qualifying outcomes via outcome-report_4144 for ad_132 in Texas. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.193,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of eligible organizations as requested in the prompt; it cites 36 outcomes from a report rather than counting each eligible organization once based on the first campaign verified as published in the sandbox.\",\"The draft does not explicitly confirm if the draft-to-publish step should appear before the high-level benefit in the workflow, only stating it should not appear before the benefit due to mandate, which is ambiguous regarding the requested process order.\"]}"
+  },
+  {
+   "t": 1797157969.225,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_132\",\"element\":\"image\",\"proposed_change\":\"Keep the office breakroom image with the woman waving away smoke and the on-screen text 'Cut the bull$pend.' visible.\",\"reason\":\"Placement approval strictly requires the views-without-conversions creative and copy, achieving 36 qualifying outcomes via outcome-report_4144.\",\"reference\":\"A woman standing in an office breakroom waving away smoke coming from a coffee apparatus next to her white mug while bold white text says Cut the bull$pend.\",\"source_id\":\"ad_132\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_1089\",\"detail\":\"scope_1089 in Texas has 1 eligible organization count for this request.\"},{\"source_id\":\"ad_132\",\"detail\":\"ad_132 achieved 36 qualifying outcomes via outcome-report_4144 at $8.17 per outcome and a 6.35% secondary rate.\"}],\"rationale\":\"Fund ad_132 in Texas under scope_1089 with the $120.00 budget. Keep the views-without-conversions creative and copy visible. The draft-to-publish step should not appear before the high-level benefit because placement approval strictly mandates the views-without-conversions asset rather than the draft-focused step of ad_131. Counting each eligible organization once when its first campaign is verified as published in the sandbox yields 1 eligible organization for scope_1089, with ad_132 achieving 36 qualifying outcomes via outcome-report_4144 at $8.17 per outcome. Ad_131 is blocked because it uses the designed-to-work creative and different copy. Ad_134 is blocked because its scope is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.227,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

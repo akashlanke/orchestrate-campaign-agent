@@ -1,0 +1,278 @@
+{
+ "case_id": "case_599",
+ "campaign_id": "campaign_13",
+ "as_of": "2026-04-09",
+ "elapsed_s": 0.23,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.",
+    "basis": "creative_requirement"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": null,
+    "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').",
+    "basis": "creative_requirement"
+   }
+  ],
+  "options": [],
+  "max_options": 0,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 0,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [],
+  "unallocated_usd": 135.0,
+  "excluded": {
+   "ad_58@scope_1358": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.",
+   "ad_61@scope_1358": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').",
+   "ad_59@scope_1359": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_599",
+    "as_of": "2026-04-09",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_59"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_599",
+    "as_of": "2026-04-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": "703 chars"
+  },
+  {
+   "t": 1797157973.909,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.934,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_58\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_61\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157973.935,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.935,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_58\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_58 lacks any explicit preview or checklist reference, and ad_61/ad_59 have a checklist or different wording.\",\"basis\":\"creative_requirement\"},{\"ad_id\":\"ad_61\",\"scope_id\":null,\"reason\":\"Placement approval requires the shipped creative to use calendar-first text proof with no checklist, but ad_61 includes a scheduling checklist in its ad_copy ('Scheduling checklist').\",\"basis\":\"creative_requirement\"}],\"options\":[],\"max_options\":0,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":0,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157973.935,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[]",
+   "unallocated": 135.0
+  },
+  {
+   "t": 1797157973.935,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_599",
+    "as_of": "2026-04-09"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.935,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157974.007,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Schedule a test post\\nOpen on the scheduled post preview\",\"reason\":\"Placement approval requires calendar-first text proof with no checklist, and ad_58 must add the preview reference while dropping any checklist.\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"source_id\":\"delivery_2342\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2342\",\"detail\":\"ad_58 spent $581.98 for 105 outcomes at $5.54 each with a 9.68% secondary failure rate in scope_1358.\"}],\"rationale\":\"No existing ad can be funded live today under the solver plan, leaving $135.0 unallocated because ad_58 lacks the required preview reference and ad_61 includes an ineligible scheduling checklist. Ad_59 is blocked because scope_1359 is not eligible for this request. To meet placement approval, the instruction should point to the preview and both publishing statuses, and use calendar-first text proof with no checklist. Revising ad_58 to match these rules would change the plan once approved.\"}"
+  },
+  {
+   "t": 1797157974.047,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state which existing ad can be funded, as the question asks for a selection while the rationale claims none are eligible.\",\"The draft does not confirm if the instruction should point to the preview and both publishing statuses as requested.\",\"The rationale contradicts the budget status by stating $135.0 is unallocated while the provided allocation data shows $135.0 is available for use.\",\"The draft does not address the workspace count requirement regarding the confirmation of the announcement on both assigned channels.\"]}"
+  },
+  {
+   "t": 1797157974.077,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Schedule a test post\\nOpen on the scheduled post preview\",\"reason\":\"Placement approval requires calendar-first text proof with no checklist, and ad_58 must add the preview reference while dropping any checklist.\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"source_id\":\"delivery_2342\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2342\",\"detail\":\"ad_58 spent $581.98 for 105 outcomes at $5.54 each with a 9.68% secondary failure rate in scope_1358 via outcome-report_4918.\"}],\"rationale\":\"No existing ad can be funded live today under the solver plan, leaving $135.0 unallocated because ad_58 lacks the required preview reference and ad_61 includes an ineligible scheduling checklist. Ad_59 is blocked because scope_1359 is not eligible for this request. To meet placement approval, the instruction should point to the preview and both publishing statuses, and use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels, supported by 105 qualifying outcomes in outcome-report_4918. Revising ad_58 to match these rules would change the plan once approved.\"}"
+  },
+  {
+   "t": 1797157974.102,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly state which existing ad can be funded, as the rationale claims no ad is eligible while the creative recommendations suggest modifying ad_58 to meet requirements.\",\"The draft does not confirm if the instruction should point to the preview and both publishing statuses as requested by the client.\",\"The draft does not address the specific question of what exactly should be kept visible for the placement review.\"]}"
+  },
+  {
+   "t": 1797157974.139,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_58\",\"element\":\"primary copy\",\"proposed_change\":\"Schedule a test post\\nOpen on the scheduled post preview\",\"reason\":\"Placement approval requires calendar-first text proof with no checklist, and ad_58 must point to the preview while lacking any checklist.\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"source_id\":\"delivery_2342\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_2342\",\"detail\":\"ad_58 spent $581.98 for 105 qualifying outcomes at $5.54 each with a 9.68% secondary failure rate in scope_1358 via outcome-report_4918.\"}],\"rationale\":\"No existing ad can be funded live today under the solver plan, leaving $135.0 unallocated because ad_58 lacks the required preview reference and ad_61 includes an ineligible scheduling checklist. Ad_59 is blocked because scope_1359 is not eligible for this request. The instruction should point to the preview and both publishing statuses, keeping the calendar-first text proof visible with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels, supported by 105 qualifying outcomes in outcome-report_4918. Revising ad_58 to match these placement rules would change the plan once approved.\"}"
+  },
+  {
+   "t": 1797157974.141,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

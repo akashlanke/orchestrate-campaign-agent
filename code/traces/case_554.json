@@ -1,0 +1,248 @@
+{
+ "case_id": "case_554",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-06",
+ "elapsed_s": 0.18,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_113@scope_618": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.514,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797157973.514,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_554",
+    "as_of": "2026-02-06",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.514,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.546,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_554",
+    "as_of": "2026-02-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_114\",\"scope_617\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_554",
+    "as_of": "2026-02-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.57,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.594,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 generated 1,200 starter projects created and 144 qualifying outcomes at $4.79 cost per outcome.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 generated 864 starter projects created and 96 qualifying outcomes at $7.18 cost per outcome.\"}],\"rationale\":\"Allocate the next $145 to ad_114 in scope_617 for the US Northeast region. Starter projects created and qualifying outcomes disagree because a project creation is recorded when a draft is initialized, whereas a qualifying outcome requires the published URL and prescribed workflow to be fully verified. Ad_114 achieved 1,200 starter projects and 144 qualifying outcomes at $4.79 per outcome, outperforming ad_113 at $7.18 per outcome. Both ads meet the secondary failure rate limit of 10% or less. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.609,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to count one first published project per builder after URL and workflow verification as requested.\",\"The draft does not explicitly state where the next $145 should go based on the requested count, despite mentioning the allocation.\"]}"
+  },
+  {
+   "t": 1797157973.636,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved 144 qualifying outcomes in scope_617 at $4.79 cost per outcome under outcome-report_2632.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 achieved 96 qualifying outcomes in scope_617 at $7.18 cost per outcome under outcome-report_2633.\"}],\"rationale\":\"Allocate the next $145 to ad_114 in scope_617 for the US Northeast region, which delivered 144 verified first published projects under outcome-report_2632. Starter projects created and final verified outcomes disagree because a project creation is recorded when a draft is initialized, whereas a qualifying outcome counts only one first published project per builder after its URL and prescribed workflow are successfully verified. Ad_114 outperformed ad_113, which delivered 96 qualifying outcomes at $7.18 per outcome under outcome-report_2633. Both ads meet the secondary failure rate limit below 10%, and there is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.654,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of first published projects per builder as requested by the client.\",\"The draft does not explicitly state why the next $145 should go to ad_114 beyond mentioning it outperformed ad_113, failing to justify the allocation based on the specific budget constraint provided.\"]}"
+  },
+  {
+   "t": 1797157973.687,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 achieved 144 qualifying outcomes in scope_617 at $4.79 cost per outcome under outcome-report_2632.\"},{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 achieved 96 qualifying outcomes in scope_617 at $7.18 cost per outcome under outcome-report_2633.\"}],\"rationale\":\"Allocate the next $145 to ad_114 in scope_617 for the US Northeast region, which delivered 144 verified first published projects under outcome-report_2632. Starter projects created and final verified outcomes disagree because a project creation is recorded when a draft is initialized, whereas a qualifying outcome counts only one first published project per builder after its URL and prescribed workflow are successfully verified. Ad_114 should receive the full $145 budget because it achieved a lower cost per outcome of $4.79 compared to ad_113 at $7.18 under outcome-report_2633. Both ads meet the secondary failure rate limit below 10%, and there is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.689,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

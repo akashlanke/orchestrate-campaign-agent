@@ -1,0 +1,275 @@
+{
+ "case_id": "case_570",
+ "campaign_id": "campaign_03",
+ "as_of": "2026-06-04",
+ "elapsed_s": 0.34,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_146@scope_1336": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.608,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157973.608,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_570",
+    "as_of": "2026-06-04",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.636,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": "1 played windows"
+  },
+  {
+   "t": 1797157973.636,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": "copy only"
+  },
+  {
+   "t": 1797157973.655,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.681,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.681,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.681,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157973.681,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_570",
+    "as_of": "2026-06-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.682,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": "1080 chars"
+  },
+  {
+   "t": 1797157973.682,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": "6 limits"
+  },
+  {
+   "t": 1797157973.682,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157973.682,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_12\",\"scope_1335\",130.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157973.682,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_570",
+    "as_of": "2026-06-04"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.682,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": "4 segments"
+  },
+  {
+   "t": 1797157973.721,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.753,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.833,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the app pickup time scheduling graphic overlay and text 'Pick the time that works for you' set to the macro shot of coffee swirling.\",\"reason\":\"Moving the strongest CTA segment to the front leverages segment video-segment_462, which achieved 2.06 CTA clicks per 100 starts compared to the opening's 0.42.\",\"reference\":\"00:04-00:07.8\",\"source_id\":\"video-segment_462\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_12\",\"ad_13\"],\"varied\":[\"ad media and format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_13 lowers cost per first_fulfilled_attributed_app_order and seven_day_uninstall_rate stays at or below 10% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_12\",\"detail\":\"ad_12 spent $732.08 to generate 104 qualifying outcomes at a cost per outcome of $7.04 with a 6.52% secondary uninstall rate.\"},{\"source_id\":\"ad_13\",\"detail\":\"ad_13 spent $732.08 to generate 104 qualifying outcomes at a cost per outcome of $7.04 with a 7.84% secondary uninstall rate.\"},{\"source_id\":\"ad-limit_632\",\"detail\":\"Inventory confirmed a caption-only placement for ad_12 restricting attached images or video.\"}],\"rationale\":\"Allocate $130.00 to ad_12 in scope scope_1335 to fill Seattle's pickup placement. ad_12 meets the signed caption-only placement note requiring text-only delivery with Install Now, achieving a cost per outcome of $7.04 and a 6.52% uninstall rate that satisfies the 10% limit. While ad_13 has more creative evidence, it is blocked by ad-limit_635 requiring a caption-only format without motion assets under current inventory rules. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.887,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of one first fulfilled paid app order per attributed new install.\",\"The comparison section incorrectly claims that ad media and format are the only variables changed while holding copy fixed, despite the creative recommendation suggesting a specific wording change for the video overlay.\",\"The draft does not suggest a specific wording change for the text-only ad_12 to be used if testing this placement later.\"]}"
+  },
+  {
+   "t": 1797157973.903,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_12\",\"element\":\"headline\",\"proposed_change\":\"On a tight break? Order ahead in the Starbucks app and choose a pickup time at a participating store.\",\"reason\":\"This wording reinforces the pickup-time promise for future text-only placements.\",\"reference\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"source_id\":\"ad_12\"},{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the app pickup time scheduling graphic overlay and text 'Pick the time that works for you' set to the macro shot of coffee swirling.\",\"reason\":\"Moving the strongest CTA segment to the front leverages video-segment_462, which achieved 2.06 CTA clicks per 100 starts compared to the opening's 0.42.\",\"reference\":\"00:04-00:07.8\",\"source_id\":\"video-segment_462\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_12\",\"ad_13\"],\"varied\":[\"ad media and format\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_13 lowers cost per first_fulfilled_attributed_app_order and seven_day_uninstall_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_12\",\"detail\":\"ad_12 generated 104 qualifying outcomes confirmed by outcome-report_4859.\"},{\"source_id\":\"ad_13\",\"detail\":\"ad_13 generated 104 qualifying outcomes confirmed by outcome-report_4857.\"},{\"source_id\":\"ad-limit_632\",\"detail\":\"Inventory confirmed a caption-only placement for ad_12 restricting attached images or video.\"}],\"rationale\":\"Allocate $130.00 to ad_12 in scope scope_1335 to fill Seattle's pickup placement. ad_12 delivers 104 qualifying outcomes with a cost per outcome of $7.04 and a 6.52% secondary uninstall rate that satisfies the 10% limit. While ad_13 has more creative evidence, it is blocked by ad-limit_635 requiring a caption-only format without motion assets under current inventory rules. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.936,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the requested count of one first fulfilled paid app order per attributed new install.\",\"The comparison section incorrectly claims that 'ad media and format' are the only varied elements while stating that 'copy' is held fixed, despite ad_12 and ad_13 having different creative assets and copy.\"]}"
+  },
+  {
+   "t": 1797157973.95,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_12\",\"element\":\"headline\",\"proposed_change\":\"On a tight break? Order ahead in the Starbucks app and choose a pickup time at a participating store.\",\"reason\":\"This wording reinforces the pickup-time promise for future text-only placements.\",\"reference\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"source_id\":\"ad_12\"},{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"proposed_change\":\"Open with the app pickup time scheduling graphic overlay and text 'Pick the time that works for you' set to the macro shot of coffee swirling.\",\"reason\":\"Moving the strongest CTA segment to the front leverages video-segment_462, which achieved 2.06 CTA clicks per 100 starts compared to the opening's 0.42.\",\"reference\":\"00:04-00:07.8\",\"source_id\":\"video-segment_462\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_12\",\"ad_13\"],\"varied\":[\"ad media and copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_13 lowers cost per first_fulfilled_attributed_app_order and seven_day_uninstall_rate stays at or below 10% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_12\",\"detail\":\"ad_12 generated 104 qualifying outcomes confirmed by outcome-report_4859.\"},{\"source_id\":\"ad_13\",\"detail\":\"ad_13 generated 104 qualifying outcomes confirmed by outcome-report_4857.\"},{\"source_id\":\"ad-limit_632\",\"detail\":\"Inventory confirmed a caption-only placement for ad_12 restricting attached images or video.\"}],\"rationale\":\"Allocate $130.00 to ad_12 in scope scope_1335 to fill Seattle's pickup placement with 104 qualifying outcomes of first fulfilled paid app orders per attributed new install confirmed by outcome-report_4859. ad_12 achieves a cost per outcome of $7.04 and a 6.52% secondary uninstall rate that satisfies the 10% limit. While ad_13 has more creative evidence, it is blocked by ad-limit_635 requiring a caption-only format without motion assets under current inventory rules. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.952,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

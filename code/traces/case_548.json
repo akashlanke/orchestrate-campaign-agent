@@ -1,0 +1,250 @@
+{
+ "case_id": "case_548",
+ "campaign_id": "campaign_24",
+ "as_of": "2026-02-06",
+ "elapsed_s": 0.26,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "dropped rationale sentence contradicting the plan: Allocate the next $145 entirely to ad_113 in scope_609 because it achieved a bet",
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_113@scope_610": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.466,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797157973.467,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_548",
+    "as_of": "2026-02-06",
+    "success_event": "verified_first_published_working_project",
+    "secondary_metric": "post_publish_verification_failure_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.477,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_548"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.514,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_548"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_548"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_548",
+    "as_of": "2026-02-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": "660 chars"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_548"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_113\",\"scope_609\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_548",
+    "as_of": "2026-02-06"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157973.579,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_548"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.59,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 generated 480 starter projects created and 180 qualifying outcomes at a cost per outcome of $3.55.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 generated 1,000 starter projects created and 120 qualifying outcomes at a cost per outcome of $5.32.\"}],\"rationale\":\"Starter projects created and qualifying outcomes disagree because creating a draft starter project happens earlier in the funnel than the final verified first published project. Ad 113 generated 480 starter projects and 180 qualifying outcomes, whereas ad 114 produced 1,000 starter projects but only 120 qualifying outcomes due to lower conversion post-creation. Allocate the next $145 entirely to ad_113 in scope_609, as it achieved a lower cost per outcome of $3.55 compared to $5.32 for ad_114 while safely meeting the secondary verification failure rate limit at 7.29%. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.64,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's question regarding why the number of starter projects created and the final results disagree.\",\"The draft does not provide the requested count of one first published project per builder after verifying their URL and workflow.\",\"The draft does not explicitly state what the next $145 will be used for in relation to the identified discrepancy.\"]}"
+  },
+  {
+   "t": 1797157973.666,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 recorded 480 starter projects created and 180 qualifying outcomes backed by outcome-report_2604.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 recorded 1,000 starter projects created and 120 qualifying outcomes backed by outcome-report_2606.\"}],\"rationale\":\"Starter projects created and final qualifying outcomes disagree because building a draft happens earlier in the funnel before final verification of the URL and prescribed workflow. Ad 113 achieved 180 qualifying outcomes out of 480 starter projects under outcome-report_2604, whereas ad_114 reached 120 qualifying outcomes out of 1,000 starter projects under outcome-report_2606. Allocate the next $145 entirely to ad_113 in scope_609 because it delivered a superior cost per outcome of $3.55 compared to $5.32 for ad_114. Ad 113 also safely met the secondary limit with a 7.29% failure rate under secondary-report_1311. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.695,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to address the client's question regarding why the number of starter projects created and the final results disagree.\",\"The draft does not provide the requested count of one first published project per builder after verifying their URL and workflow.\",\"The draft does not explicitly state what the next $145 will be used for in relation to the identified discrepancy.\"]}"
+  },
+  {
+   "t": 1797157973.721,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_113\",\"detail\":\"Ad 113 recorded 480 starter projects created and 180 qualifying outcomes backed by outcome-report_2604.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 recorded 1,000 starter projects created and 120 qualifying outcomes backed by outcome-report_2606.\"}],\"rationale\":\"Starter projects created and final results disagree because initial project drafts occur earlier in the funnel, whereas final outcomes require URL verification and prescribed workflow checks. Ad 113 delivered 180 qualifying outcomes under outcome-report_2604, while ad 114 delivered 120 qualifying outcomes under outcome-report_2606. Allocate the next $145 entirely to ad_113 in scope_609 because it achieved a better cost per outcome of $3.55 compared to $5.32 for ad_114. Ad 113 also met the secondary limit with a 7.29% failure rate under secondary-report_1311. There is no unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.723,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "dropped rationale sentence contradicting the plan: Allocate the next $145 entirely to ad_113 in scope_609 because it achieved a bet",
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

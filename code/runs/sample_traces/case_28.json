@@ -1,0 +1,244 @@
+{
+ "case_id": "case_28",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-18",
+ "elapsed_s": 17.6,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_usd": 23.0,
+  "excluded": {
+   "ad_127@scope_22": "secondary metric misses the client limit",
+   "ad_130@scope_22": "secondary metric is pending at cutoff",
+   "ad_127@scope_62": "scope is not eligible for this request",
+   "ad_128@scope_62": "scope is not eligible for this request",
+   "ad_129@scope_62": "scope is not eligible for this request",
+   "ad_130@scope_62": "scope is not eligible for this request",
+   "ad_128@scope_81": "secondary metric misses the client limit",
+   "ad_130@scope_81": "secondary metric is pending at cutoff",
+   "ad_127@scope_86": "scope is not eligible for this request",
+   "ad_128@scope_86": "scope is not eligible for this request",
+   "ad_129@scope_86": "scope is not eligible for this request",
+   "ad_130@scope_86": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124824.262,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797124824.262,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_28",
+    "as_of": "2026-05-18",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "16 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797124824.265,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": "4 played windows"
+  },
+  {
+   "t": 1797124824.266,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124824.266,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124824.266,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_28",
+    "as_of": "2026-05-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_127\",\"scope_81\",76.0,\"scope_cap\"],[\"ad_128\",\"scope_22\",78.0,\"scope_cap\"]]",
+   "unallocated": 23.0
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_28",
+    "as_of": "2026-05-18"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124824.267,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": "32 segments"
+  },
+  {
+   "t": 1797124841.861,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_128\",\"element\":\"video opening\",\"proposed_change\":\"Move the strongest CTA segment from 00:02.8-00:04.2 to the front, featuring three women dancing and raising their hands inside a subway car.\",\"reason\":\"The strongest segment achieved 2.93 CTA clicks per 100 starts compared to 1.54 for the opening.\",\"reference\":\"00:02.8-00:04.2\",\"source_id\":\"video-segment_366\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_127\",\"ad_128\"],\"varied\":[\"creative copy and media\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if ad_127 lowers cost per retained order and substitution rate stays at or below 9% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"scope_81\",\"detail\":\"Scope 81 in the Northeast has max spend of $76.0.\"},{\"source_id\":\"scope_22\",\"detail\":\"Scope 22 in the Midwest has max spend of $78.0.\"}],\"rationale\":\"Commit $76.0 to ad_127 in the Northeast and $78.0 to ad_128 in the Midwest based on the solver plan. Ad_127 in scope 81 achieves a $2.70 cost per outcome with a passing secondary substitution rate of 4.76%. Ad_128 in scope 22 meets the limit at 4.76% substitution and $4.10 cost per outcome. Alternative placements in Midwest scope 22 like ad_127 failed the substitution limit at 17.86%, while ad_130 is blocked because its secondary metric report is pending until May 19, 2026. There is $23.0 unallocated money remaining which cannot be deployed without violating scope caps. This plan respects all client limits and deadlines.\"}"
+  },
+  {
+   "t": 1797124841.864,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

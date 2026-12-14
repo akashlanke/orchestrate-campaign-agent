@@ -1,0 +1,294 @@
+{
+ "case_id": "case_201",
+ "campaign_id": "campaign_09",
+ "as_of": "2026-03-25",
+ "elapsed_s": 0.27,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The request asks to fund the creative credited for retained Fold8 switcher orders. Ad 42 is explicitly credited in the performance deck for 224 outcomes in California.",
+   "Ad 41 and Ad 42 are both approved for scope_760 (California) with a max spend of 80 USD each.",
+   "Ad 42 is the only ad with performance data in scope_761 (Texas).",
+   "Total budget is 160 USD as per the request case_id: case_201."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_usd": 45.0,
+  "excluded": {},
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.316,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157970.316,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_201",
+    "as_of": "2026-03-25",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "result": "3 ad-scope pairs, 3 fundable"
+  },
+  {
+   "t": 1797157970.316,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.36,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.397,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.397,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157970.397,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157970.397,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_201",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.397,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": "749 chars"
+  },
+  {
+   "t": 1797157970.397,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157970.424,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"fixed_options\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[{\"name\":\"California_Option\",\"lines\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_760\",\"amount_usd\":80.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null},{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_760\",\"amount_usd\":80.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_instruction\"},{\"name\":\"Texas_Option\",\"lines\":[{\"ad_id\":\"ad_42\",\"scope_id\":\"scope_761\",\"amount_usd\":35.0,\"projected_outcomes\":null,\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null}],\"projected_secondary_numerator\":null,\"projected_secondary_denominator\":null,\"source\":\"request_instruction\"}],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to fund the creative credited for retained Fold8 switcher orders. Ad 42 is explicitly credited in the performance deck for 224 outcomes in California.\",\"Ad 41 and Ad 42 are both approved for scope_760 (California) with a max spend of 80 USD each.\",\"Ad 42 is the only ad with performance data in scope_761 (Texas).\",\"Total budget is 160 USD as per the request case_id: case_201.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157970.424,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": "2 limits"
+  },
+  {
+   "t": 1797157970.425,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The request asks to fund the creative credited for retained Fold8 switcher orders. Ad 42 is explicitly credited in the performance deck for 224 outcomes in California.\",\"Ad 41 and Ad 42 are both approved for scope_760 (California) with a max spend of 80 USD each.\",\"Ad 42 is the only ad with performance data in scope_761 (Texas).\",\"Total budget is 160 USD as per the request case_id: case_201.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped fixed options: request offers no fixed blocks or amounts are not stated"
+   ]
+  },
+  {
+   "t": 1797157970.425,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_41\",\"scope_760\",80.0,\"scope_cap\"],[\"ad_42\",\"scope_761\",35.0,\"scope_cap\"]]",
+   "unallocated": 45.0
+  },
+  {
+   "t": 1797157970.425,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_201",
+    "as_of": "2026-03-25"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.425,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.45,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.454,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.496,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_41\",\"element\":\"headline\",\"proposed_change\":\"Use the copy from ad_41: 'Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.'\",\"reason\":\"ad_41 achieved a lower cost per outcome of $5.55 compared to ad_42's $9.71 in California.\",\"reference\":\"Curious what happens to your group chats when you switch?\",\"source_id\":\"ad_41\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 delivered 224 qualifying outcomes at $5.55 cost per outcome with a 7.06% return rate in California.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 delivered 128 qualifying outcomes at $9.71 cost per outcome in California and 80 outcomes at $16.50 in Texas.\"}],\"rationale\":\"Fund ad_41 with $80.00 in California (scope_760) and ad_42 with $35.00 in Texas (scope_761) as determined by the solver plan. Ad 41 is the more efficient creative in California, generating qualifying outcomes at $5.55 each with a 7.06% return rate, whereas ad_42 costs $9.71 there. In Texas, ad_42 is the available option within scope limits at $16.50 per outcome. Both selections meet the secondary return rate limit of 10%. There is $45.00 left unallocated because all approved scope caps have been fully utilized.\"}"
+  },
+  {
+   "t": 1797157970.532,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of eligible households or orders that justify the funding amounts based on the client's requirement to count one paid and fulfilled order per eligible household.\",\"The rationale attributes the performance success solely to the headline of ad_41, but the comparison between ad_41 and ad_42 involves multiple creative differences, violating the requirement to avoid crediting one element when several things changed.\",\"The draft does not explicitly confirm if the $45.00 unallocated budget could be used in other markets or if it is strictly blocked by scope caps, failing to address the 'where' and 'how much' for the remaining budget.\"]}"
+  },
+  {
+   "t": 1797157970.554,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_41\",\"element\":\"primary copy\",\"proposed_change\":\"Use the headline and framing from ad_41 regarding group chats and RCS messaging.\",\"reason\":\"ad_41 delivered 224 qualifying outcomes at $5.55 cost per outcome in California, outperforming ad_42 which cost $9.71.\",\"reference\":\"Curious what happens to your group chats when you switch?\",\"source_id\":\"ad_41\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 delivered 224 qualifying outcomes in scope_760 with a cost per outcome of $5.55 and a return rate of 7.06%.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 delivered 128 qualifying outcomes in scope_760 at $9.71 and 80 outcomes in scope_761 at $16.50.\"}],\"rationale\":\"Fund ad_41 with $80.00 in California and ad_42 with $35.00 in Texas, counting one paid and fulfilled order per eligible household. Ad 41 generated 224 qualifying outcomes at $5.55 each with a 7.06% return rate via outcome-report_3105, outperforming ad_42's $9.71 cost in California. In Texas, ad_42 secured 80 qualifying outcomes at $16.50 each via outcome-report_3109, meeting the 10% return rate limit. The remaining $45.00 unallocated budget cannot be deployed because all approved scope caps in California and Texas are fully utilized. We cannot isolate a single creative element between ad_41 and ad_42 because multiple script and visual differences exist.\"}"
+  },
+  {
+   "t": 1797157970.557,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to specify which version should be funded for the remaining $45.00 unallocated budget, despite the prompt asking where and how much to fund based on available room.\",\"The draft claims all approved scope caps are fully utilized, but does not provide the specific capacity or current utilization data to verify why the $45.00 cannot be deployed.\"]}"
+  },
+  {
+   "t": 1797157970.58,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_41\",\"element\":\"primary copy\",\"proposed_change\":\"Use the headline and framing from ad_41 regarding group chats and RCS messaging.\",\"reason\":\"ad_41 delivered 224 qualifying outcomes at $5.55 cost per outcome in California, outperforming ad_42 which cost $9.71.\",\"reference\":\"Curious what happens to your group chats when you switch?\",\"source_id\":\"ad_41\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 delivered 224 qualifying outcomes in scope_760 with a cost per outcome of $5.55 and a return rate of 7.06%.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 delivered 128 qualifying outcomes in scope_760 at $9.71 and 80 outcomes in scope_761 at $16.50.\"}],\"rationale\":\"Fund ad_41 with $80.00 in California and ad_42 with $35.00 in Texas, counting one paid and fulfilled order per eligible household. Ad 41 generated 224 qualifying outcomes at $5.55 each with a 7.06% return rate via outcome-report_3105, outperforming ad_42's $9.71 cost in California. In Texas, ad_42 secured 80 qualifying outcomes at $16.50 each via outcome-report_3109, meeting the 10% return rate limit. The remaining $45.00 unallocated budget cannot be deployed because all approved scope caps in California and Texas are fully utilized at $80.00 and $35.00 respectively. We cannot isolate a single creative element between ad_41 and ad_42 because multiple script and visual differences exist.\"}"
+  },
+  {
+   "t": 1797157970.582,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

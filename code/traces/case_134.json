@@ -1,0 +1,275 @@
+{
+ "case_id": "case_134",
+ "campaign_id": "campaign_04",
+ "as_of": "2026-12-12",
+ "elapsed_s": 0.4,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (1 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_23@scope_143": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.76,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797157969.76,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_134",
+    "as_of": "2026-12-12",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.778,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.8,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.838,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_148"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_134",
+    "as_of": "2026-12-12"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": "1057 chars"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_148\",\"scope_142\",135.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_134",
+    "as_of": "2026-12-12"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.882,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.978,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.982,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.034,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_148\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Find a participating Secret Santa poster to start your gift claim.' and change the CTA to 'See Details'.\",\"reason\":\"This edit improved performance in Greater London, lowering cost per outcome from $7.67 to $3.37 while keeping the secondary rate at 6.54% below the 8.00% limit.\",\"reference\":\"Find a participating Secret Santa poster to start your gift claim.\",\"source_id\":\"ad_148\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_134\",\"decision_rule\":null,\"finding\":\"Arm A (ad_21) spent $506.16, produced 66 outcomes at $7.67 per outcome, and a 7.27% secondary rate passing the limit. Arm B (ad_148) spent $506.16, produced 150 outcomes at $3.37 per outcome, and a 6.54% secondary rate passing the limit. This comparison is analyzed and changes today's plan by backing ad_148.\"}],\"extra_evidence\":[{\"source_id\":\"ad_148\",\"detail\":\"ad_148 in Greater London achieved 150 confirmed outcomes at $3.37 per outcome with a 6.54% secondary rate.\"},{\"source_id\":\"ad_21\",\"detail\":\"ad_21 in Greater London achieved 66 confirmed outcomes at $7.67 per outcome with a 7.27% secondary rate.\"},{\"source_id\":\"ab-test_134\",\"detail\":\"AB test 134 compared ad_21 against ad_148 in Greater London on 2026-11-25.\"}],\"rationale\":\"We can claim that adding the specific poster-finding instruction to the caption and updating the CTA to 'See Details' successfully improved confirmed free-gift claims. We can repeat this creative structure across future local activation campaigns in Greater London. In scope_142, ad_148 delivered 150 confirmed claims at a cost per outcome of $3.37, while the control ad_21 cost $7.67 per outcome. Both met the secondary limit with secondary rates of 6.54% and 7.27% respectively against the 8.00% ceiling. We will allocate our $135.00 budget entirely to ad_148 in scope_142, leaving $0.00 unallocated.\"}"
+  },
+  {
+   "t": 1797157970.092,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale credits a single creative edit for the performance improvement, but the comparison analysis confirms that two variables were changed simultaneously (caption opening line and CTA button text), which contradicts the claim that a single edit is responsible.\",\"The draft fails to address the user's specific question regarding what can be claimed, as it attributes the success to a single edit despite the multi-variable change.\"]}"
+  },
+  {
+   "t": 1797157970.127,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_148\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Find a participating Secret Santa poster to start your gift claim.' and change the CTA to 'See Details'.\",\"reason\":\"This edit improved performance in Greater London, lowering cost per outcome from $7.67 to $3.37 while keeping the secondary rate at 6.54% below the 8.00% limit, though the test varied both the caption and CTA simultaneously.\",\"reference\":\"Find a participating Secret Santa poster to start your gift claim.\",\"source_id\":\"ad_148\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_134\",\"finding\":\"Arm A (ad_21) spent $506.16, produced 66 outcomes at $7.67 per outcome, and achieved a 7.27% secondary rate passing the limit. Arm B (ad_148) spent $506.16, produced 150 outcomes at $3.37 per outcome, and achieved a 6.54% secondary rate passing the limit. Because multiple elements changed simultaneously, the test cannot isolate a single creative edit.\"}],\"extra_evidence\":[{\"source_id\":\"ad_148\",\"detail\":\"ad_148 in Greater London achieved 150 confirmed outcomes at $3.37 per outcome with a 6.54% secondary rate.\"},{\"source_id\":\"ad_21\",\"detail\":\"ad_21 in Greater London achieved 66 confirmed outcomes at $7.67 per outcome with a 7.27% secondary rate.\"},{\"source_id\":\"ab-test_134\",\"detail\":\"AB test 134 compared ad_21 against ad_148 in Greater London on 2026-11-25.\"}],\"rationale\":\"We can claim that updating the ad with a poster-finding caption opening and a 'See Details' CTA successfully improved performance, but we cannot strictly credit a single creative edit because the comparison varied two elements simultaneously. In Greater London scope_142, ad_148 delivered 150 confirmed claims via outcome-report_1150 at $3.37 per outcome, outperforming control ad_21 which delivered 66 confirmed claims via outcome-report_1148 at $7.67 per outcome. Both ads met the secondary limit under 8.00% with rates of 6.54% and 7.27% respectively. We allocate our full $135.00 budget to ad_148 in scope_142, leaving $0.00 unallocated.\"}"
+  },
+  {
+   "t": 1797157970.139,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to answer where the creative edit could be repeated, as requested in the client question.\"]}"
+  },
+  {
+   "t": 1797157970.156,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_148\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Find a participating Secret Santa poster to start your gift claim.' and change the CTA to 'See Details'.\",\"reason\":\"This edit improved performance in Greater London, lowering cost per outcome from $7.67 to $3.37 while keeping the secondary rate at 6.54% below the 8.00% limit, though the test varied both the caption and CTA simultaneously.\",\"reference\":\"Find a participating Secret Santa poster to start your gift claim.\",\"source_id\":\"ad_148\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_134\",\"finding\":\"Arm A (ad_21) spent $506.16, produced 66 outcomes at $7.67 per outcome, and achieved a 7.27% secondary rate passing the limit. Arm B (ad_148) spent $506.16, produced 150 outcomes at $3.37 per outcome, and achieved a 6.54% secondary rate passing the limit. Because multiple elements changed simultaneously, the test cannot isolate a single creative edit.\"}],\"extra_evidence\":[{\"source_id\":\"ad_148\",\"detail\":\"ad_148 in Greater London achieved 150 confirmed outcomes at $3.37 per outcome with a 6.54% secondary rate.\"},{\"source_id\":\"ad_21\",\"detail\":\"ad_21 in Greater London achieved 66 confirmed outcomes at $7.67 per outcome with a 7.27% secondary rate.\"},{\"source_id\":\"ab-test_134\",\"detail\":\"AB test 134 compared ad_21 against ad_148 in Greater London on 2026-11-25.\"}],\"rationale\":\"We can claim that updating the ad with a poster-finding caption opening and a 'See Details' CTA successfully improved performance, but we cannot strictly credit a single creative edit because the comparison varied two elements simultaneously. We can repeat this creative in Greater London scope_142, where ad_148 delivered 150 confirmed claims via outcome-report_1150 at $3.37 per outcome, outperforming control ad_21 which delivered 66 confirmed claims via outcome-report_1148 at $7.67 per outcome. We cannot repeat it in West Midlands scope_143 because that scope is not eligible for this request, despite ad_23 having 180 confirmed outcomes via outcome-report_1152 at $2.39 per outcome. Both ads met the secondary limit under 8.00% with rates of 6.54% and 7.27% respectively. We allocate our full $135.00 budget to ad_148 in scope_142, leaving $0.00 unallocated.\"}"
+  },
+  {
+   "t": 1797157970.158,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (1 gaps)"
+   ]
+  }
+ ]
+}

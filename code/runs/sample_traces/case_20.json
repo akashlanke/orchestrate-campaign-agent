@@ -1,0 +1,291 @@
+{
+ "case_id": "case_20",
+ "campaign_id": "campaign_19",
+ "as_of": "2026-11-27",
+ "elapsed_s": 17.07,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_87",
+    "scope": {
+     "scope_id": "scope_34"
+    },
+    "allocation_usd": 94
+   },
+   {
+    "ad_variant_id": "ad_87",
+    "scope": {
+     "scope_id": "scope_09"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_usd": 23.0,
+  "excluded": {
+   "ad_85@scope_09": "secondary metric is pending at cutoff",
+   "ad_90@scope_09": "secondary metric misses the client limit",
+   "ad_85@scope_18": "scope is not eligible for this request",
+   "ad_86@scope_18": "scope is not eligible for this request",
+   "ad_87@scope_18": "scope is not eligible for this request",
+   "ad_89@scope_18": "scope is not eligible for this request",
+   "ad_90@scope_18": "scope is not eligible for this request",
+   "ad_85@scope_34": "secondary metric is pending at cutoff",
+   "ad_90@scope_34": "secondary metric misses the client limit",
+   "ad_85@scope_78": "scope is not eligible for this request",
+   "ad_86@scope_78": "scope is not eligible for this request",
+   "ad_87@scope_78": "scope is not eligible for this request",
+   "ad_89@scope_78": "scope is not eligible for this request",
+   "ad_90@scope_78": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797124790.166,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797124790.166,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_20",
+    "as_of": "2026-11-27",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_delivery_failure_rate"
+   },
+   "result": "20 ad-scope pairs, 6 fundable"
+  },
+  {
+   "t": 1797124790.167,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_20"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_87"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_89"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_90"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_20"
+   },
+   "result": "4 scopes"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_20"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_20",
+    "as_of": "2026-11-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": "653 chars"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_20"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_87\",\"scope_34\",94.0,\"scope_cap\"],[\"ad_87\",\"scope_09\",74.0,\"scope_cap\"]]",
+   "unallocated": 23.0
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_20",
+    "as_of": "2026-11-27"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797124790.168,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_20"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797124790.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124790.169,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797124807.235,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Use the winning copy from ad_87 across both scopes: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'\",\"reason\":\"Ad 87 achieves the lowest cost per qualifying outcome in both approved scopes while meeting the secondary delivery failure limit.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"source_id\":\"ad_87\"}],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"scope_34\",\"detail\":\"Hyderabad scope_34 approved for eligible first-time shoppers with max spend of $94.0.\"},{\"source_id\":\"scope_09\",\"detail\":\"Pune scope_09 approved for eligible first-time shoppers with max spend of $74.0.\"},{\"source_id\":\"ad_87\",\"detail\":\"Ad 87 generated 20 outcomes at $2.80 each in Hyderabad and 18 outcomes at $3.56 each in Pune, both passing the secondary delivery failure rate limit.\"}],\"rationale\":\"Extend ad 87 in Hyderabad under scope_34 and Pune under scope_09, fully utilizing $94.0 and $74.0 respectively. Ad 87 is the winning creative across both approved scopes, achieving a cost per qualifying outcome of $2.80 in Hyderabad and $3.56 in Pune with secondary delivery failure rates of 4.76% and 5.26%, easily satisfying the 11% limit. Other ads are blocked: ad_85 has pending secondary metrics settling on 2026-11-28, and ad_90 fails the secondary limit with rates above 17%. There is $23.0 in unallocated money remaining which cannot be spent because both scope caps are fully reached.\"}"
+  },
+  {
+   "t": 1797124807.238,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

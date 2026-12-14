@@ -1,0 +1,286 @@
+{
+ "case_id": "case_100",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-05",
+ "elapsed_s": 0.31,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": true,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": "scope_1383",
+   "result_needed_by": "2026-05-09",
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The client requested a split of $160 across the two approved markets (Northeast and Midwest).",
+   "Ad 129 is excluded due to failing the secondary metric limit.",
+   "The test question 'could an isolated first-flavor shot improve qualified orders?' is awaiting approval."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [
+  "dropped solver-known exclusion ad_129@scope_1383"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (3 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_129@scope_1383": "secondary metric misses the client limit"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.446,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157969.446,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_100",
+    "as_of": "2026-05-05",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.446,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.463,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.486,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.515,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.515,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.515,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157969.515,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_100",
+    "as_of": "2026-05-05"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.515,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157969.515,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157969.579,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_129\",\"scope_id\":\"scope_1383\",\"reason\":\"secondary metric misses the client limit\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1383\",\"result_needed_by\":\"2026-05-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client requested a split of $160 across the two approved markets (Northeast and Midwest).\",\"Ad 129 is excluded due to failing the secondary metric limit.\",\"The test question 'could an isolated first-flavor shot improve qualified orders?' is awaiting approval.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157969.579,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result": "4 limits"
+  },
+  {
+   "t": 1797157969.579,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":true,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":\"scope_1383\",\"result_needed_by\":\"2026-05-09\",\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":false,\"notes\":[\"The client requested a split of $160 across the two approved markets (Northeast and Midwest).\",\"Ad 129 is excluded due to failing the secondary metric limit.\",\"The test question 'could an isolated first-flavor shot improve qualified orders?' is awaiting approval.\"],\"source\":\"llm+rules\"}",
+   "notes": [
+    "dropped solver-known exclusion ad_129@scope_1383"
+   ]
+  },
+  {
+   "t": 1797157969.579,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_127\",\"scope_1383\",95.0,\"ad_limit\"],[\"ad_128\",\"scope_1384\",65.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.579,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_100",
+    "as_of": "2026-05-05"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157969.579,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.595,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_127\",\"element\":\"video opening\",\"proposed_change\":\"Open with the close-up product shot and product-first framing.\",\"reason\":\"An isolated first-flavor shot isolates the product up front to test if it lowers cost per outcome.\",\"reference\":\"00:00.0-00:00.8\",\"source_id\":\"ad_128\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_128\",\"ad_129\"],\"varied\":[\"First-flavor shot opening vs train opening\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\"],\"comparison_id\":null,\"decision_rule\":\"Switch if isolated first-flavor shot lowers cost per retained order and secondary substitution rate stays at or below 10.00% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Delivered in Northeast with cost per outcome of $4.73 and secondary rate of 7.98%.\"},{\"source_id\":\"ad_128\",\"detail\":\"Delivered in Midwest with cost per outcome of $7.27 and secondary rate of 7.62%.\"}],\"rationale\":\"Split the $160 budget by allocating $95 to ad_127 in the Northeast and $65 to ad_128 in the Midwest. Ad_129 is blocked because its secondary rate of 15.38% misses the client limit of 10%. The proposed creative comparison regarding an isolated first-flavor shot should not affect today's spend because the test is awaiting approval and pending further rollout data. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.633,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the calculation or logic for the $95/$65 split requested in the question.\",\"The comparison proposed in the draft (ad_128 vs ad_129) contradicts the budget allocations, as ad_129 is blocked and cannot be part of a live comparison.\",\"The creative recommendation credits the 'isolated first-flavor shot' for potential performance improvements while the comparison design changes multiple elements (video opening, product framing, and potentially others) without isolating the variable.\",\"The draft does not confirm if the reference extract (00:00.0-00:00.8) is a valid benchmark for the proposed test.\"]}"
+  },
+  {
+   "t": 1797157969.674,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"video opening\",\"proposed_change\":\"Open the 6s video with a close-up of the Salted Caramel Creme bar followed by the Affogato bar.\",\"reason\":\"An isolated first-flavor shot tests whether highlighting the product immediately improves qualifying orders.\",\"reference\":\"00:00.0-00:02.8\",\"source_id\":\"ad_128\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_128\",\"ad_127\"],\"varied\":[\"video opening\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Copy\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if isolated first-flavor shot lowers cost per retained order and secondary substitution rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Northeast delivery generated 140 qualifying outcomes via outcome-report_4992 at $4.73 per outcome with a 7.98% secondary rate.\"},{\"source_id\":\"ad_128\",\"detail\":\"Midwest delivery generated 91 qualifying outcomes via outcome-report_4994 at $7.27 per outcome with a 7.62% secondary rate.\"}],\"rationale\":\"Split the $160 budget by allocating $95 to ad_127 in the Northeast and $65 to ad_128 in the Midwest based on their signed spend clearance caps of $95.00 and $90.00 respectively. Ad_129 is blocked because its 15.38% secondary rate misses the 10% client limit. The proposed creative comparison regarding an isolated first-flavor shot should not affect today's spend because the test is awaiting approval and cannot be run using blocked ads. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.703,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid and fulfilled orders that retain a featured Creme Bar, which is required to validate the performance of the proposed comparison.\",\"The creative recommendation attributes the potential improvement in qualified orders solely to the 'isolated first-flavor shot', but the comparison table indicates that the test arms (ad_128 vs ad_127) differ in multiple ways beyond just the video opening, violating the requirement to identify when credit is given to one element while several things changed.\",\"The draft does not explicitly state whether the reference extract (00:00.0-00:02.8) is a valid benchmark for the proposed test.\"]}"
+  },
+  {
+   "t": 1797157969.752,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"video opening\",\"proposed_change\":\"Open the 6s video with a close-up of the Salted Caramel Creme bar followed by the Affogato bar.\",\"reason\":\"An isolated first-flavor shot tests whether highlighting the product immediately improves qualifying orders, which generated 91 qualifying outcomes via outcome-report_4994 for ad_128 and 140 via outcome-report_4992 for ad_127.\",\"reference\":\"00:00.0-00:02.8\",\"source_id\":\"ad_128\"}],\"comparisons\":[{\"status\":\"proposed\",\"arms\":[\"ad_128\",\"ad_127\"],\"varied\":[\"video opening\",\"ad copy\",\"duration\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"CTA\",\"Spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if isolated first-flavor shot lowers cost per retained order and secondary substitution rate stays at or below 10.00% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"ad_127\",\"detail\":\"Northeast delivery generated 140 qualifying outcomes via outcome-report_4992 at $4.73 per outcome with a 7.98% secondary rate.\"},{\"source_id\":\"ad_128\",\"detail\":\"Midwest delivery generated 91 qualifying outcomes via outcome-report_4994 at $7.27 per outcome with a 7.62% secondary rate.\"}],\"rationale\":\"Split the $160 budget by allocating $95 to ad_127 in the Northeast and $65 to ad_128 in the Midwest. Ad_127 delivered 140 qualifying outcomes via outcome-report_4992, and ad_128 delivered 91 qualifying outcomes via outcome-report_4994. Ad_129 is blocked because its 15.38% secondary rate misses the 10% client limit. The proposed creative comparison regarding an isolated first-flavor shot should not affect today's spend because the test is awaiting approval, and multiple elements changed so the test cannot isolate the opening alone. The reference extract is not a valid benchmark here as the compared ads use different copy and durations. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157969.755,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (3 gaps)"
+   ]
+  }
+ ]
+}

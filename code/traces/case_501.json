@@ -1,0 +1,257 @@
+{
+ "case_id": "case_501",
+ "campaign_id": "campaign_14",
+ "as_of": "2026-09-18",
+ "elapsed_s": 0.32,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_64@scope_182": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157973.048,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797157973.048,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_501",
+    "as_of": "2026-09-18",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157973.048,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157973.064,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.064,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_164"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_501",
+    "as_of": "2026-09-18"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": "667 chars"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":false,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_164\",\"scope_181\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_501",
+    "as_of": "2026-09-18"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157973.114,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157973.165,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_164\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the standard ad copy.\",\"reason\":\"This single creative edit improved qualifying outcomes from 78 to 162 and lowered cost per eligible first app open from $6.63 to $3.19.\",\"reference\":\"Eligible adults can open the fantasy app to see the Battle Royale format.\",\"source_id\":\"ad_164\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_501\",\"decision_rule\":null,\"finding\":\"Arm A (ad_63) spent $516.84, achieved 78 qualifying outcomes at $6.63 per outcome, and recorded a secondary rate of 3.66% which passed the 5% limit. Arm B (ad_164) spent $516.84, achieved 162 qualifying outcomes at $3.19 per outcome, and recorded a secondary rate of 3.74% which passed the 5% limit. There are no pending reports, and this finding changes today's plan by validating ad_164 for deployment.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_501\",\"detail\":\"Comparison ab-test_501 isolated the added opening line in primary copy between ad_63 and ad_164.\"}],\"rationale\":\"We can claim that adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' successfully improved performance. Run ad_164 in designated area A with $140.00 as computed in the solver plan. Arm B achieved 162 qualifying outcomes at a cost of $3.19 per outcome, outperforming control ad_63 which cost $6.63 per outcome. Both ads met the secondary limit of 3.74% and 3.66% respectively against the 5% threshold. We can repeat this creative copy edit across eligible US fantasy football placements. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.217,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of one eligible first app open following a new install attributed to the ad as requested.\",\"The rationale credits the improvement solely to the opening line, but the comparison section notes that the test arms were identical in media asset, offer, and CTA, yet does not explicitly confirm if the media asset or other variables were truly identical or if the creative edit was the only change made.\"]}"
+  },
+  {
+   "t": 1797157973.286,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_164\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the standard ad copy.\",\"reason\":\"This single creative edit improved qualifying outcomes from 78 to 162 and lowered cost per eligible first app open from $6.63 to $3.19.\",\"reference\":\"Eligible adults can open the fantasy app to see the Battle Royale format.\",\"source_id\":\"ad_164\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_501\",\"finding\":\"Arm A (ad_63) spent $516.84, achieved 78 qualifying outcomes at $6.63 per outcome, and recorded a secondary rate of 3.66% which passed the 5% limit. Arm B (ad_164) spent $516.84, achieved 162 qualifying outcomes at $3.19 per outcome, and recorded a secondary rate of 3.74% which passed the 5% limit. There are no pending reports, and this finding changes today's plan by validating ad_164 for deployment. The test successfully isolated the added opening line because media asset, offer, original body copy, and CTA were held fixed.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_501\",\"detail\":\"Comparison ab-test_501 isolated the added opening line in primary copy between ad_63 and ad_164.\"},{\"source_id\":\"outcome-report_1268\",\"detail\":\"Outcome report confirming 162 eligible attributed first app opens following a new install for ad_164.\"}],\"rationale\":\"Run ad_164 in designated area A with $140.00 as computed in the solver plan. We can claim 162 qualifying outcomes (each defined as one eligible first app open following a new install attributed to the ad) confirmed via outcome-report_1268. Arm B achieved these 162 qualifying outcomes at a cost of $3.19 per outcome, outperforming control ad_63 which cost $6.63 per outcome across 78 qualifying outcomes. Both ads met the secondary limit with rates of 3.74% and 3.66% respectively against the 5% threshold. We can repeat this creative copy edit across eligible US fantasy football placements. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.327,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft claims the improvement is due to a single creative edit, but the comparison finding states that Arm A and Arm B spent $516.84 each, which contradicts the current plan allocation of $140.00.\",\"The draft fails to address the specific request to count one eligible first app open following a new install attributed to the ad, instead providing aggregate totals.\"]}"
+  },
+  {
+   "t": 1797157973.364,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_164\",\"element\":\"primary copy\",\"proposed_change\":\"Prepend the line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the standard ad copy.\",\"reason\":\"This single creative edit improved qualifying outcomes from 78 to 162 and lowered cost per eligible first app open from $6.63 to $3.19.\",\"reference\":\"Eligible adults can open the fantasy app to see the Battle Royale format.\",\"source_id\":\"ad_164\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"comparison_id\":\"ab-test_501\",\"finding\":\"Arm A (ad_63) spent $516.84, achieved 78 qualifying outcomes at $6.63 per outcome, and recorded a secondary rate of 3.66% which passed the 5% limit. Arm B (ad_164) spent $516.84, achieved 162 qualifying outcomes at $3.19 per outcome, and recorded a secondary rate of 3.74% which passed the 5% limit. There are no pending reports, and this finding changes today's plan by validating ad_164 for deployment. The test successfully isolated the added opening line because media asset, offer, original body copy, and CTA were held fixed.\"}],\"extra_evidence\":[{\"source_id\":\"ab-test_501\",\"detail\":\"Comparison ab-test_501 isolated the added opening line in primary copy between ad_63 and ad_164.\"},{\"source_id\":\"outcome-report_1268\",\"detail\":\"Outcome report confirming 162 eligible attributed first app opens following a new install for ad_164.\"}],\"rationale\":\"Run ad_164 in designated area A with $140.00 as computed in the solver plan. We can claim 162 qualifying outcomes, each counted as one eligible first app open following a new install attributed to the ad and confirmed via outcome-report_1268. Arm B achieved these outcomes at $3.19 per outcome, outperforming control ad_63 which cost $6.63 per outcome across 78 qualifying outcomes. Both ads met the secondary limit with rates of 3.74% and 3.66% respectively against the 5% threshold. We can repeat this single creative copy edit across eligible US fantasy football placements. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157973.367,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

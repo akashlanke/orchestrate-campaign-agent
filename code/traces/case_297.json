@@ -1,0 +1,249 @@
+{
+ "case_id": "case_297",
+ "campaign_id": "campaign_27",
+ "as_of": "2026-05-08",
+ "elapsed_s": 0.26,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_127@scope_833": "scope is not eligible for this request",
+   "ad_128@scope_833": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157971.199,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157971.199,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_297",
+    "as_of": "2026-05-08",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "result": "6 ad-scope pairs, 4 fundable"
+  },
+  {
+   "t": 1797157971.199,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157971.23,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": "3 scopes"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_297",
+    "as_of": "2026-05-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": "688 chars"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_127\",\"scope_831\",160.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_297",
+    "as_of": "2026-05-08"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157971.245,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157971.31,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1592\",\"detail\":\"ad_127 delivered in scope_831 with a cost per outcome of $6.28 and secondary rate of 8.21%.\"},{\"source_id\":\"scope_831\",\"detail\":\"Northeast mobile scope is eligible and receives the $160.00 spend allocation.\"}],\"rationale\":\"Allocate the next spend to ad_127 in scope_831, which achieved the most efficient qualified delivery at $6.28 per outcome with an 8.21% secondary substitution rate, comfortably meeting the 10% limit. The device breakdown matters because mobile device delivery in scope_831 delivered qualifying outcomes at $6.28 each, whereas desktop delivery in scope_832 for the same ad reached $13.34 per outcome. Alternative scope_833 is blocked because it is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.364,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the count of paid and fulfilled orders that retained a featured Creme Bar as requested.\",\"The rationale attributes the efficiency solely to the device breakdown, but the comparison between scope_831 and scope_832 involves different scopes, which may contain other variables beyond just the device type.\"]}"
+  },
+  {
+   "t": 1797157971.397,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1592\",\"detail\":\"ad_127 delivered in scope_831 with 238 qualifying outcomes at $6.28 per outcome and an 8.21% secondary rate in outcome-report_3349.\"},{\"source_id\":\"scope_831\",\"detail\":\"Northeast mobile scope is eligible and receives the $160.00 spend allocation.\"}],\"rationale\":\"Allocate the next spend to ad_127 in scope_831, which achieved the most efficient qualified delivery at $6.28 per outcome with 238 qualifying outcomes in outcome-report_3349 and an 8.21% secondary substitution rate, meeting the 10% limit. The breakdown by scope matters because scope_831 covers mobile users in the Northeast achieving $6.28 per outcome, whereas scope_832 covers desktop users reaching $13.34 per outcome for the same ad. Alternative scope_833 is blocked because it is not eligible for this request. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.402,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to provide the specific count of paid and fulfilled orders that retained a featured Creme Bar after returns and substitutions as requested in the prompt.\",\"The draft does not explicitly state why the scope breakdown is the most relevant factor for determining efficient qualified delivery compared to other potential breakdowns like device type or region.\"]}"
+  },
+  {
+   "t": 1797157971.456,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"delivery_1592\",\"detail\":\"ad_127 delivered in scope_831 with 238 qualifying outcomes at $6.28 per outcome and an 8.21% secondary rate in outcome-report_3349.\"},{\"source_id\":\"scope_831\",\"detail\":\"Northeast mobile scope is eligible and receives the $160.00 spend allocation.\"}],\"rationale\":\"Allocate the next spend to ad_127 in scope_831, which achieved 238 paid and fulfilled orders retaining a featured Creme Bar after returns and substitutions with outcome-report_3349 at $6.28 per outcome and an 8.21% secondary rate meeting the 10% limit. The scope breakdown matters most because scope eligibility restricts delivery to eligible US Northeast mobile users, separating them from ineligible Midwest scopes and desktop scopes. Alternative ad_128 in scope_831 is blocked by higher cost per outcome at $11.86 in outcome-report_3351. There is $0.00 unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157971.458,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}

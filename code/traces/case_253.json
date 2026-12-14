@@ -1,0 +1,242 @@
+{
+ "case_id": "case_253",
+ "campaign_id": "campaign_15",
+ "as_of": "2026-12-16",
+ "elapsed_s": 0.15,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": 11,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_453",
+    "reason": "The ad limit ad-limit_96 restricts spend to $72.00, which is insufficient for the requested $145.00 commitment.",
+    "basis": "request_instruction"
+   }
+  ],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "historical_rate_floor",
+  "options_objective": "max_outcomes",
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": false,
+  "wants_proposed_test": false,
+  "wants_completed_test_readout": false,
+  "notes": [
+   "The client requires at least 11 confirmed outcomes before funding an unproven option; ad_67 has 22 confirmed outcomes, meeting this requirement.",
+   "The total budget of $145.00 is applied to the available scope scope_453.",
+   "Ad ad_68 is excluded due to the effective ad-limit_96 capping spend at $72.00, which prevents full utilization of the $145.00 budget."
+  ],
+  "source": "llm+rules"
+ },
+ "interpreter_notes": [],
+ "writer_notes": [],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_68@scope_453": "The ad limit ad-limit_96 restricts spend to $72.00, which is insufficient for the requested $145.00 commitment."
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157970.826,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797157970.826,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_253",
+    "as_of": "2026-12-16",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary_metric": "stock_related_cancellation_rate"
+   },
+   "result": "2 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157970.826,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157970.849,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.884,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157970.884,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": "1 scopes"
+  },
+  {
+   "t": 1797157970.884,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.884,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_253",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.884,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": "638 chars"
+  },
+  {
+   "t": 1797157970.884,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.915,
+   "kind": "llm",
+   "name": "interpret_request",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_68\",\"scope_id\":\"scope_453\",\"reason\":\"The ad limit ad-limit_96 restricts spend to $72.00, which is insufficient for the requested $145.00 commitment.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The client requires at least 11 confirmed outcomes before funding an unproven option; ad_67 has 22 confirmed outcomes, meeting this requirement.\",\"The total budget of $145.00 is applied to the available scope scope_453.\",\"Ad ad_68 is excluded due to the effective ad-limit_96 capping spend at $72.00, which prevents full utilization of the $145.00 budget.\"],\"source\":\"llm\"}"
+  },
+  {
+   "t": 1797157970.915,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": "1 limits"
+  },
+  {
+   "t": 1797157970.915,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":11,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[{\"ad_id\":\"ad_68\",\"scope_id\":\"scope_453\",\"reason\":\"The ad limit ad-limit_96 restricts spend to $72.00, which is insufficient for the requested $145.00 commitment.\",\"basis\":\"request_instruction\"}],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"historical_rate_floor\",\"options_objective\":\"max_outcomes\",\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":false,\"wants_proposed_test\":false,\"wants_completed_test_readout\":false,\"notes\":[\"The client requires at least 11 confirmed outcomes before funding an unproven option; ad_67 has 22 confirmed outcomes, meeting this requirement.\",\"The total budget of $145.00 is applied to the available scope scope_453.\",\"Ad ad_68 is excluded due to the effective ad-limit_96 capping spend at $72.00, which prevents full utilization of the $145.00 budget.\"],\"source\":\"llm+rules\"}",
+   "notes": []
+  },
+  {
+   "t": 1797157970.915,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_67\",\"scope_453\",145.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157970.915,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_253",
+    "as_of": "2026-12-16"
+   },
+   "result": "0 completed comparisons"
+  },
+  {
+   "t": 1797157970.915,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157970.95,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[],\"extra_evidence\":[{\"source_id\":\"ad_67\",\"detail\":\"Ad ad_67 delivered 22 confirmed outcomes at $4.75 per outcome with a 6.25% secondary rate.\"},{\"source_id\":\"ad_68\",\"detail\":\"Ad ad_68 is restricted by ad-limit_96 to $72.00 spend.\"}],\"rationale\":\"Commit the entire $145.00 budget to ad_67 for scope_453. Ad_67 achieved 22 confirmed outcomes at $4.75 per outcome with a 6.25% secondary cancellation rate, satisfying the <=8% limit and exceeding the 11-outcome requirement. Ad_68 cannot take the remaining funds because ad-limit_96 caps its spend at $72.00, which is insufficient for the requested commitment. There is zero unallocated money remaining.\"}"
+  },
+  {
+   "t": 1797157970.981,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":false,\"gaps\":[]}"
+  },
+  {
+   "t": 1797157970.981,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "case_id": "case_80",
+ "campaign_id": "campaign_23",
+ "as_of": "2026-10-24",
+ "elapsed_s": 0.31,
+ "spec": {
+  "mode": "greedy",
+  "min_confirmed_outcomes": null,
+  "unit_values": {},
+  "incentive_already_included": false,
+  "shared_caps": [],
+  "exclusions": [],
+  "options": [],
+  "max_options": 1,
+  "per_line_secondary_limit_pct": null,
+  "projection_rule": "given",
+  "options_objective": null,
+  "test": {
+   "requested": false,
+   "per_arm_usd": null,
+   "arms": 2,
+   "fixed_fee_usd": null,
+   "slot_scope_id": null,
+   "result_needed_by": null,
+   "delivery_days": null,
+   "reporting_days": null,
+   "question": null
+  },
+  "reference_delivery_ids": [],
+  "wants_creative_recommendation": true,
+  "wants_proposed_test": true,
+  "wants_completed_test_readout": true,
+  "notes": [],
+  "source": "rules"
+ },
+ "interpreter_notes": [
+  "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+ ],
+ "writer_notes": [
+  "revised after self-review round 2 (2 gaps)"
+ ],
+ "plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_usd": 0.0,
+  "excluded": {
+   "ad_108@scope_222": "scope is not eligible for this request"
+  },
+  "option_results": []
+ },
+ "steps": [
+  {
+   "t": 1797157969.279,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797157969.279,
+   "kind": "tool",
+   "name": "query_performance",
+   "args": {
+    "case_id": "case_80",
+    "as_of": "2026-10-24",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "live_mode_misrouting_rate"
+   },
+   "result": "3 ad-scope pairs, 2 fundable"
+  },
+  {
+   "t": 1797157969.279,
+   "kind": "tool",
+   "name": "played_windows",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": "0 played windows"
+  },
+  {
+   "t": 1797157969.313,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.327,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "list_scopes",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": "2 scopes"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_80",
+    "as_of": "2026-10-24"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": "692 chars"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": "0 limits"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "decision",
+   "name": "plan_spec",
+   "args": {},
+   "result": "{\"mode\":\"greedy\",\"min_confirmed_outcomes\":null,\"unit_values\":{},\"incentive_already_included\":false,\"shared_caps\":[],\"exclusions\":[],\"options\":[],\"max_options\":1,\"per_line_secondary_limit_pct\":null,\"projection_rule\":\"given\",\"options_objective\":null,\"test\":{\"requested\":false,\"per_arm_usd\":null,\"arms\":2,\"fixed_fee_usd\":null,\"slot_scope_id\":null,\"result_needed_by\":null,\"delivery_days\":null,\"reporting_days\":null,\"question\":null},\"reference_delivery_ids\":[],\"wants_creative_recommendation\":true,\"wants_proposed_test\":true,\"wants_completed_test_readout\":true,\"notes\":[],\"source\":\"rules\"}",
+   "notes": [
+    "no contractual or creative terms to interpret; rule reading used (LLM call skipped)"
+   ]
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "decision",
+   "name": "solver",
+   "args": {
+    "mode": "greedy"
+   },
+   "result": "[[\"ad_178\",\"scope_221\",140.0,\"budget\"]]",
+   "unallocated": 0.0
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "get_ab_tests",
+   "args": {
+    "case_id": "case_80",
+    "as_of": "2026-10-24"
+   },
+   "result": "1 completed comparisons"
+  },
+  {
+   "t": 1797157969.382,
+   "kind": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": "0 segments"
+  },
+  {
+   "t": 1797157969.409,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.417,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.435,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.45,
+   "kind": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result": "card"
+  },
+  {
+   "t": 1797157969.487,
+   "kind": "llm",
+   "name": "write_plan",
+   "args": {
+    "model": "gemini-3.5-flash-lite"
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":\"ad_178\",\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the assigned Payment Link in test mode before starting checkout.'\",\"reason\":\"This copy update paired with the Learn More button lowered the cost per outcome to $4.40 compared to $8.81 for the control.\",\"reference\":\"Open the assigned Payment Link in test mode before starting checkout.\",\"source_id\":\"delivery_667\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_80\",\"decision_rule\":null,\"finding\":\"Arm A (ad_107) spent $369.90, produced 42 outcomes at $8.81 per outcome, and had a secondary rate of 0.99% (numerator 3, denominator 303), passing the limit. Arm B (ad_178) spent $369.90, produced 84 outcomes at $4.40 per outcome, and had a secondary rate of 0.95% (numerator 3, denominator 315), passing the limit. Nothing is pending, and this test changes today's plan by establishing ad_178 as the winning variant.\"},{\"status\":\"proposed\",\"arms\":[\"arm_03\",\"arm_04\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if further testing lowers cost per first completed test checkout and live mode misrouting rate stays at or below 2% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ab-test_80\",\"detail\":\"Completed A/B test ab-test_80 evaluated ad_107 against ad_178 in scope_221 on 2025-12-25.\"},{\"source_id\":\"delivery_667\",\"detail\":\"Delivery 667 for ad_178 achieved 84 qualifying outcomes at a cost of $4.40 per outcome.\"}],\"rationale\":\"Use ad_178 in scope_221 for the $140.00 budget allocation. Arm B (ad_178) achieved 84 qualifying outcomes at $4.40 per outcome with a 0.95% secondary rate, outperforming Arm A (ad_107) which cost $8.81 per outcome with a 0.99% secondary rate. Both met the 2% secondary limit. Alternative scope scope_222 is blocked because it is not eligible for this request. We can claim that adding the specific opening copy and changing the CTA to Learn More doubled outcomes and halved the cost per outcome. We can repeat this messaging structure across similar merchant activation campaigns.\"}"
+  },
+  {
+   "t": 1797157969.491,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The rationale incorrectly credits a single creative edit for the performance improvement, while the comparison data shows that both the primary copy opening and the CTA button text were varied simultaneously.\",\"The draft fails to explicitly answer the user's question regarding what can be claimed, as it attributes the success to a single element despite the multi-variable change.\"]}"
+  },
+  {
+   "t": 1797157969.51,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 1
+   },
+   "result": "{\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_80\",\"finding\":\"Arm A (ad_107) spent $369.90, produced 42 outcomes at $8.81 per outcome, and achieved a secondary rate of 0.99% (numerator 3, denominator 303), passing the limit. Arm B (ad_178) spent $369.90, produced 84 outcomes at $4.40 per outcome, and achieved a secondary rate of 0.95% (numerator 3, denominator 315), passing the limit. Nothing is pending. This test changes today's plan by establishing ad_178 as the winning variant, though the test cannot isolate a single element because both the primary copy opening and the CTA button text changed simultaneously.\"},{\"status\":\"proposed\",\"arms\":[\"arm_03\",\"arm_04\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if further testing lowers cost per first completed test-mode checkout and live mode misrouting rate stays at or below 2% after both arms settle.\",\"finding\":null}],\"extra_evidence\":[{\"source_id\":\"ab-test_80\",\"detail\":\"Completed A/B test ab-test_80 evaluated ad_107 against ad_178 in scope_221 on 2025-12-25.\"},{\"source_id\":\"delivery_667\",\"detail\":\"Delivery 667 for ad_178 achieved 84 qualifying outcomes at $4.40 per outcome.\"}],\"rationale\":\"Use ad_178 in scope_221 for the $140.00 budget. Arm B (ad_178) achieved 84 qualifying outcomes at $4.40 per outcome with a 0.95% secondary rate, outperforming Arm A (ad_107) which cost $8.81 per outcome with a 0.99% secondary rate. Both met the 2% secondary limit. Alternative scope_222 is blocked because it is not eligible for this request. We cannot credit a single creative edit because the test varied both the primary copy opening and the CTA button text simultaneously. We can claim that the combined update produced 84 confirmed outcomes via outcome-report_1390 at $4.40 per outcome and repeat this compound variant in US Eastern.\"}"
+  },
+  {
+   "t": 1797157969.545,
+   "kind": "llm",
+   "name": "self_review",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"needs_revision\":true,\"gaps\":[\"The draft fails to explicitly credit the merchant's first completed checkout on the assigned Payment Link in test mode as requested.\",\"The draft does not specify what can go live today with the required timestamp, image detail, or copy line.\"]}"
+  },
+  {
+   "t": 1797157969.587,
+   "kind": "llm",
+   "name": "revise_plan",
+   "args": {
+    "round": 2
+   },
+   "result": "{\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"primary copy\",\"proposed_change\":\"Open the caption with 'Open the assigned Payment Link in test mode before starting checkout.' and change the CTA to 'Learn More'.\",\"reason\":\"The combined update in ad_178 achieved 84 qualifying outcomes at $4.40 per outcome compared to ad_107's 42 outcomes at $8.81 per outcome.\",\"reference\":\"Open the assigned Payment Link in test mode before starting checkout.\",\"source_id\":\"ad_178\"}],\"comparisons\":[{\"status\":\"analyzed\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary copy opening\",\"CTA button text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"comparison_id\":\"ab-test_80\",\"decision_rule\":null,\"finding\":\"Arm A spent $369.90, produced 42 outcomes at $8.81 per outcome, and achieved a secondary rate of 0.99% (numerator 3, denominator 303), passing the limit. Arm B spent $369.90, produced 84 outcomes at $4.40 per outcome, and achieved a secondary rate of 0.95% (numerator 3, denominator 315), passing the limit. Nothing is pending. This test changes today's plan by establishing ad_178 as the winning variant, though the test cannot isolate a single element because both the primary copy opening and the CTA button text changed simultaneously.\"},{\"status\":\"proposed\",\"arms\":[\"arm_03\",\"arm_04\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"copy\",\"spend per arm\"],\"comparison_id\":null,\"decision_rule\":\"Switch if further testing lowers cost per first completed test-mode checkout and live mode misrouting rate stays at or below 2% after both arms settle.\"}],\"extra_evidence\":[{\"source_id\":\"outcome-report_1390\",\"detail\":\"Outcome report 1390 confirms 84 qualifying outcomes for ad_178 in US Eastern.\"},{\"source_id\":\"ab-test_80\",\"detail\":\"Completed A/B test ab-test_80 evaluated ad_107 against ad_178 in scope_221 on 2025-12-25.\"}],\"rationale\":\"Run ad_178 in scope_221 for the $140.00 budget to credit the merchant's first completed checkout on the assigned Payment Link in test mode. Arm B (ad_178) achieved 84 qualifying outcomes at $4.40 per outcome via outcome-report_1390 with a 0.95% secondary rate, outperforming Arm A (ad_107) which cost $8.81 per outcome with a 0.99% secondary rate. Both met the 2% secondary limit. Alternative scope_222 is blocked because it is not eligible for this request. We cannot credit a single creative edit because the test varied both the primary copy opening and the CTA button text simultaneously. We can claim that the compound variant starting with 'Open the assigned Payment Link in test mode before starting checkout.' produced 84 confirmed outcomes and repeat it in US Eastern.\"}"
+  },
+  {
+   "t": 1797157969.589,
+   "kind": "decision",
+   "name": "verify_writer",
+   "args": {},
+   "result": "ok",
+   "notes": [
+    "revised after self-review round 2 (2 gaps)"
+   ]
+  }
+ ]
+}
