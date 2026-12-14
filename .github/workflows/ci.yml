@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dev tools
+        run: pip install "ruff>=0.6" "mypy>=1.10"
+      - name: Lint
+        run: ruff check .
+      - name: Type check
+        run: mypy code/campaign_agent code/main.py code/evaluation
+      - name: Tests
+        run: python -m unittest discover -s code/tests -v
+      - name: Offline smoke run on the worked samples
+        run: |
+          python code/main.py --offline --requests dataset/sample_marketing_requests.csv \
+            --out /tmp/sample_output.csv --traces /tmp/traces --usage /tmp/usage.json --cache /tmp/cache
+          python code/evaluation/main.py --output /tmp/sample_output.csv \
+            --requests dataset/sample_marketing_requests.csv --traces /tmp/traces \
+            --gold dataset/sample_output.csv --report /tmp/evaluation.md --json /tmp/evaluation.json
